@@ -1,0 +1,42 @@
+<!-- COMPONENT: lf-doc (library/longform/components/scenes) — a document card ("One-page scope"): teal icon tile, title and subtitle,
+     then labelled lines ("Problem: in the customer's own words") rising in one by one on their words.
+     Reference: references/longform-1 at 651.5 s (contact-9.jpg 656.7 s). Full-screen scene: track 5, character hidden.
+     Use: { use: "lf-doc", start, dur, track: 5, set: { ICON, KICKER, SUB, LINES } }   LINES: [{ label, text, at }]
+     Kit: library/longform/kit/. -->
+<template id="lf-doc-template">
+  <div data-composition-id="lf-doc" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-doc"]';
+        // ---------- settings (beats.js set) ----------
+        const ICON = "doc";
+        const KICKER = "One-page scope";                    // card title
+        const SUB = null;                                   // grey line under the title
+        const LINES = [{ label: "Problem", text: "in the customer's own words", at: 0.8 }, { label: "The number", text: "the one metric you're moving", at: 2 }, { label: "Done", text: "what done looks like", at: 3.2 }];
+        const DURATION = 8;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        const c = K.card(R, 380, 230, 1160, 520, { plain: true });
+        K.rise(tl, c, 0.05, { y: 20 });
+        K.tileOn(c, ICON, 44, 44, 64);
+        K.el(c, "", K.esc(KICKER), { position: "absolute", left: "128px", top: "46px", fontSize: "30px", fontWeight: 700 });
+        if (SUB) K.el(c, "dim", K.esc(SUB), { position: "absolute", left: "128px", top: "84px", fontSize: "22px" });
+        LINES.forEach((k, i) => K.rise(tl, K.el(c, "", `<span class="acc">${K.esc(k.label)}:</span> <span style="color:var(--lf-mark)">${K.esc(k.text)}</span>`,
+          { position: "absolute", left: "48px", top: px(170 + i * 76), fontSize: "38px", fontWeight: 600 }), k.at, { y: 10 }));
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-doc"] = tl;
+      })();
+    </script>
+  </div>
+</template>

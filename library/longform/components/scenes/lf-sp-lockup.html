@@ -1,0 +1,45 @@
+<!-- COMPONENT: lf-sp-lockup (library/longform/components/scenes) — the sponsor's lockup on the sponsor theme: a mono kicker with a
+     dot ("TODAY'S SPONSOR"), the brand mark + wordmark, the product name (+ tag, or inside an accent pill with a mono sub), a
+     "LINK IN THE DESCRIPTION" row, accent stripes. Measured on references/longform-1 188.5-193.1 s (intro) and 263.6-266.5 s
+     (outro). Transparent: the backdrop's "sponsor" theme is the background, the speaker's tall window sits on the right
+     (FRAMES mode tall). Every part focuses in on its word; stripes draw left -> right.
+     Use: { use: "lf-sp-lockup", start, dur, track: 5, set: { KICKER, BRAND, PRODUCT, LINK, STRIPES } }
+     KICKER { text, at, accent, y }. BRAND { logo, name, sub, at, y, size }. PRODUCT { name, tag, sub, pill, at, y, size }.
+     LINK { text, at, y }. STRIPES { at, y, lens }. Kit: library/longform/kit/ (sponsor.css, sponsor.js). -->
+<template id="lf-sp-lockup-template">
+  <div data-composition-id="lf-sp-lockup" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+/*INLINE:library/longform/kit/sponsor.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-sp-lockup"]';
+        // ---------- settings (beats.js set) ----------
+        const KICKER = { text: "Today's sponsor", at: 0.8, accent: true, y: 240 };
+        const BRAND = { name: "MULTIVERSE", sub: "COMPUTING", at: 1.9, y: 360, size: 150 };
+        const PRODUCT = { name: "CompactifAI", tag: "API", at: 3.5, y: 640, size: 52 };
+        const LINK = null;                      // { text, at, y }
+        const STRIPES = { at: 1.95, y: 780 };  // { at, y, lens: [px...] }
+        const DURATION = 5;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        /*INLINE:library/longform/kit/sponsor.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline();
+        K.drift(tl, R, DURATION, { z: 0.008, origin: "20% 45%" });
+        if (KICKER) K.spKick(R, tl, KICKER, KICKER.y == null ? 240 : KICKER.y);
+        if (BRAND) K.spBrand(R, tl, BRAND, 150, BRAND.y == null ? 360 : BRAND.y, BRAND.size || 150, BRAND.at);
+        if (PRODUCT) K.spProduct(R, tl, PRODUCT, 150, PRODUCT.y == null ? 640 : PRODUCT.y, PRODUCT.size || 52, PRODUCT.at);
+        if (LINK) K.spLink(R, tl, LINK, LINK.y == null ? 690 : LINK.y);
+        if (STRIPES) K.spStripes(R, tl, STRIPES, STRIPES.y == null ? 780 : STRIPES.y);
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-sp-lockup"] = tl;
+      })();
+    </script>
+  </div>
+</template>

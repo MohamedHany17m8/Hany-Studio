@@ -1,0 +1,50 @@
+<!-- COMPONENT: lf-promo (library/longform/components/overlays) — a promo card beside the speaker for the creator's own product: a
+     round logo, a small-caps kicker, a bold title (2 lines) and a link row in the accent ("aiautomationsociety.ai"). Measured on
+     references/longform-1 323.5-330.5 s (card 616 x 306 at x 1200, y 302, navy-tinted glass). The card pops in, the title focuses
+     in, the link row rises in on its word; the dark gradient on its side lies under it (SCRIM).
+     Use: { use: "lf-promo", start, dur, track: 7, set: { LOGO, KICKER, TITLE, LINK, X, Y, W, AT, UNTIL, SCRIM } }
+     LINK { text, at }. Kit: library/longform/kit/. -->
+<template id="lf-promo-template">
+  <div data-composition-id="lf-promo" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-promo"]';
+        // ---------- settings (beats.js set) ----------
+        const LOGO = "globe";                   // kit icon or logo:<name>, drawn in a white disc
+        const KICKER = "AI Automation Society";
+        const TITLE = "Certified AI Consultant program";
+        const LINK = { text: "aiautomationsociety.ai", at: 2.5 };
+        const X = 1200, Y = 302, W = 616;
+        const AT = 0.1;
+        const UNTIL = null;
+        const SCRIM = "auto";
+        const DURATION = 6;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+        K.scrim(R, tl, SCRIM === "auto" ? (X + W / 2 < 960 ? "left" : "right") : SCRIM, AT, UNTIL);
+        const c = K.el(R, "", null, { position: "absolute", left: px(X), top: px(Y), width: px(W), height: "306px", borderRadius: "20px", background: "linear-gradient(180deg, rgba(20,36,52,.9), rgba(14,26,38,.9))", border: "1.5px solid rgba(160,200,230,.14)", boxShadow: "0 20px 50px rgba(0,0,0,.35)" });
+        K.el(c, "", K.icon(LOGO, "width:40px;height:40px;stroke:#16202b;fill:none;stroke-width:2"), { position: "absolute", left: "36px", top: "34px", width: "64px", height: "64px", borderRadius: "50%", background: "#f3f5f7", display: "flex", alignItems: "center", justifyContent: "center", color: "#16202b" });
+        K.el(c, "", K.esc(KICKER), { position: "absolute", left: "124px", top: "54px", fontSize: "24px", fontWeight: 700, letterSpacing: "3.5px", textTransform: "uppercase", color: "#dfe6ec", whiteSpace: "nowrap" });
+        const ti = K.el(c, "", K.esc(TITLE), { position: "absolute", left: "36px", right: "36px", top: "122px", fontSize: "44px", fontWeight: 800, letterSpacing: "-1px", lineHeight: "1.12" });
+        K.popIn(tl, c, AT, { s: 0.94, blur: 8, d: 0.18 });
+        K.reveal(tl, ti, AT + 0.12, { y: 10, blur: 7, d: 0.2 });
+        if (LINK) {
+          const l = K.el(c, "", `${K.icon("link", "width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round")}<span>${K.esc(LINK.text)}</span>`, { position: "absolute", left: "36px", top: "240px", display: "flex", alignItems: "center", gap: "12px", fontSize: "29px", fontWeight: 600, color: "#5fd3ff" });
+          K.reveal(tl, l, LINK.at, { y: 8, blur: 6, d: 0.2 });
+        }
+        if (UNTIL != null) K.out(tl, c, UNTIL);
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-promo"] = tl;
+      })();
+    </script>
+  </div>
+</template>

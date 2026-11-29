@@ -1,0 +1,54 @@
+<!-- COMPONENT: lf-list (library/longform/components/scenes) — a numbered list beside the speaker window ("In this video"): a title,
+     then one card per item (big italic number, outlined icon, label) rising in on its word. Pair it with the pixel-character
+     FRAMES mode "left" (speaker window on the left, this list on the right).
+     Reference: references/longform-1 at 30 s and 795.7 s (comp/f-31.jpg). Track 5, transparent (the window shows beside it).
+     Use: { use: "lf-list", start, dur, track: 5, set: { TITLE, TITLE_AT, ITEMS, X, Y } }   ITEMS: [{ icon, label, at, locked, tag }]
+     locked: a teaser row (gold border, lock, blurred label) with tag, e.g. "STEP 5".
+     Kit: library/longform/kit/. -->
+<template id="lf-list-template">
+  <div data-composition-id="lf-list" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-list"]';
+        // ---------- settings (beats.js set) ----------
+        const TITLE = "In this video";
+        const ITEMS = [{ icon: "briefcase", label: "What this job is", at: 0.6 }, { icon: "user", label: "Are you a fit?", at: 1.6 }, { icon: "loop", label: "The exact roadmap", at: 2.6 }];
+        const X = 1245;                      // left edge of the list (right of the "left" speaker window)
+        const Y = 200;                       // title top
+        const TITLE_AT = 0.1;                // the title focuses in
+        const DURATION = 7;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        K.reveal(tl, K.el(R, "", K.md(TITLE), { position: "absolute", left: px(X), top: px(Y), fontSize: "44px", fontWeight: 700 }), TITLE_AT, { y: 12, blur: 8, d: 0.25 });
+        // rows measured on the reference (29-36 s): 602 x 102 px, 124 px apart, fill lighter at the top, hairline border; an italic
+        // number, a 62 px icon box, a bold label; each row focuses in on its word (0.17 s). A locked row (a teaser for a later
+        // step): gold border, gold lock, the label blurred, a gold letter-spaced tag top right ("STEP 5").
+        ITEMS.forEach((k, i) => {
+          const c = K.el(R, "", null, { position: "absolute", left: px(X), top: px(Y + 72 + i * 124), width: "602px", height: "102px", borderRadius: "16px",
+            background: "linear-gradient(180deg, var(--lf-chip-top), var(--lf-chip-bot))", border: "1.5px solid " + (k.locked ? "rgba(214, 170, 60, .75)" : "var(--lf-chip-border)"),
+            boxShadow: "0 12px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05)" });
+          K.el(c, "", String(i + 1), { position: "absolute", left: "34px", top: "12px", fontSize: "66px", lineHeight: "1.1", fontWeight: 800, fontStyle: "italic", letterSpacing: "-2px",
+            background: "linear-gradient(180deg, #fff, #c8cacc)", webkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" });
+          K.el(c, "", K.icon(k.locked ? "lock" : k.icon, `width:32px;height:32px;stroke:${k.locked ? "var(--lf-note)" : "#e6e8e9"};fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round`),
+            { position: "absolute", left: "94px", top: "20px", width: "62px", height: "62px", borderRadius: "14px", border: "1.5px solid rgba(255,255,255,.12)", background: "rgba(255,255,255,.03)", display: "flex", alignItems: "center", justifyContent: "center" });
+          K.el(c, "", K.md(k.label), { position: "absolute", left: "174px", top: "28px", fontSize: "34px", fontWeight: 700, letterSpacing: "-0.5px", whiteSpace: "nowrap", filter: k.locked ? "blur(7px)" : "none", opacity: k.locked ? 0.85 : 1 });
+          if (k.tag) K.el(c, "", K.esc(k.tag), { position: "absolute", right: "22px", top: "14px", fontSize: "21px", fontWeight: 800, letterSpacing: "3px", color: "var(--lf-note)" });
+          K.reveal(tl, c, k.at, { y: 12, blur: 10, d: 0.17 });
+        });
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-list"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,54 @@
+<!-- COMPONENT: lf-sp-price (library/longform/components/scenes) — sponsor-theme pricing: the small brand lockup and product, "runs
+     <MODEL> [tag]", then price panels (mono label, big value with a small currency sign, mono unit in the accent) that focus in
+     one after another on their words. Measured on references/longform-1 208.6-215.8 s (INPUT $0.20 / OUTPUT $0.64 per 1M
+     tokens). Transparent over the backdrop's sponsor theme; the speaker's tall window on the right.
+     Use: { use: "lf-sp-price", start, dur, track: 5, set: { BRAND, PRODUCT, RUNS, PANELS } }
+     BRAND { logo, name, sub, at }. PRODUCT { name, tag, at }. RUNS { label, model, tag, at }. PANELS [{ label, value, sign, unit, at }].
+     Kit: library/longform/kit/ (sponsor.css, sponsor.js). -->
+<template id="lf-sp-price-template">
+  <div data-composition-id="lf-sp-price" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+/*INLINE:library/longform/kit/sponsor.css*/
+      [data-composition-id="lf-sp-price"] .pp { position: absolute; top: 642px; width: 468px; height: 256px; border-color: rgba(238, 19, 56, .35); }
+      [data-composition-id="lf-sp-price"] .pp .pl { position: absolute; left: 40px; top: 40px; font-family: var(--lf-mono); font-size: 26px; letter-spacing: 5px; color: #c9ced8; }
+      [data-composition-id="lf-sp-price"] .pp .pv { position: absolute; left: 36px; top: 76px; font-size: 96px; font-weight: 700; letter-spacing: -2px; color: #fff; }
+      [data-composition-id="lf-sp-price"] .pp .pv sup { font-size: 44px; vertical-align: 38px; margin-right: 4px; }
+      [data-composition-id="lf-sp-price"] .pp .pu { position: absolute; left: 40px; top: 196px; font-family: var(--lf-mono); font-size: 25px; color: var(--sp-accent); }
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-sp-price"]';
+        // ---------- settings (beats.js set) ----------
+        const BRAND = { name: "MULTIVERSE", sub: "COMPUTING", at: 0.05 };
+        const PRODUCT = { name: "CompactifAI", tag: "API", at: 1.3 };
+        const RUNS = { label: "runs", model: "GLM 5.3", tag: "glm-5-3", at: 3.1 };
+        const PANELS = [{ label: "INPUT", value: "0.20", sign: "$", unit: "per 1M tokens", at: 4.3 }, { label: "OUTPUT", value: "0.64", sign: "$", unit: "per 1M tokens", at: 5.5 }];
+        const DURATION = 7;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        /*INLINE:library/longform/kit/sponsor.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+        K.drift(tl, R, DURATION, { z: 0.008, origin: "20% 45%" });
+        if (BRAND) K.spBrand(R, tl, BRAND, 150, 210, 90, BRAND.at);
+        if (PRODUCT) K.spProduct(R, tl, PRODUCT, 150, 348, 48, PRODUCT.at);
+        if (RUNS) {
+          const e = K.el(R, "", `<span style="font-weight:300;font-size:46px;color:#a3acbb;margin-right:24px">${K.esc(RUNS.label)}</span><span style="font-weight:700;font-size:92px;letter-spacing:-1.5px">${K.esc(RUNS.model)}</span>${RUNS.tag ? `<span class="sp-tag acc" style="font-size:48px">${K.esc(RUNS.tag)}</span>` : ""}`,
+            { position: "absolute", left: "150px", top: "470px", display: "flex", alignItems: "baseline", whiteSpace: "nowrap", color: "#fff" });
+          K.reveal(tl, e, RUNS.at, { y: 12, blur: 8, d: 0.25 });
+        }
+        (PANELS || []).forEach((p, i) => {
+          const b = K.el(R, "sp-panel pp", `<div class="pl">${K.esc(p.label)}</div><div class="pv"><sup>${K.esc(p.sign || "$")}</sup>${K.esc(p.value)}</div><div class="pu">${K.esc(p.unit || "")}</div>`, { left: px(150 + i * 500) });
+          K.popIn(tl, b, p.at, { s: 0.92, blur: 8, d: 0.18 });
+        });
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-sp-price"] = tl;
+      })();
+    </script>
+  </div>
+</template>

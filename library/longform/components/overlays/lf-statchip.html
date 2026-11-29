@@ -1,0 +1,48 @@
+<!-- COMPONENT: lf-statchip (library/longform/components/overlays) — a small stat card beside the speaker: a teal icon tile, a
+     small-caps kicker (up to 2 lines), the value, and a tick bar filled to the value (a share of 100). Measured on
+     references/longform-1 339.1-341.5 s ("POSTINGS THAT MENTION A DEGREE 20%": card 592 x 172 at x 1212, y 808). The card pops in,
+     the value counts up, the ticks light left -> right; the dark gradient on its side lies under it (SCRIM).
+     Use: { use: "lf-statchip", start, dur, track: 6, set: { ICON, KICKER, VALUE, SUFFIX, X, Y, AT, UNTIL, SCRIM } }   Kit: library/longform/kit/. -->
+<template id="lf-statchip-template">
+  <div data-composition-id="lf-statchip" data-start="0" data-duration="3" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-statchip"]';
+        // ---------- settings (beats.js set) ----------
+        const ICON = "graduation-cap";
+        const KICKER = "Postings that mention a degree";
+        const VALUE = 20, SUFFIX = "%";
+        const X = 1212, Y = 808, W = 592;
+        const AT = 0.1;
+        const UNTIL = null;
+        const SCRIM = "bottom";                 // bottom | left | right | null
+        const DURATION = 3;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+        K.scrim(R, tl, SCRIM, AT, UNTIL);
+        const c = K.el(R, "", null, { position: "absolute", left: px(X), top: px(Y), width: px(W), height: "172px", borderRadius: "18px", background: "rgba(26,28,29,.86)", border: "1.5px solid rgba(255,255,255,.08)", boxShadow: "0 18px 46px rgba(0,0,0,.4)" });
+        K.tileOn(c, ICON, 16, 38, 96).on.style.borderRadius = "22px";
+        K.el(c, "", K.esc(KICKER), { position: "absolute", left: "136px", top: "18px", width: px(W - 160), fontSize: "22px", fontWeight: 700, letterSpacing: "3.5px", lineHeight: "1.2", textTransform: "uppercase", color: "#c9ccce" });
+        const v = K.el(c, "", "", { position: "absolute", left: "136px", top: "76px", fontSize: "60px", fontWeight: 800, letterSpacing: "-1px", lineHeight: "1" });
+        const ticks = K.el(c, "", Array.from({ length: 50 }, () => '<i style="display:inline-block;width:3px;height:22px;margin-right:2.4px;background:#e8eaeb;border-radius:1px"></i>').join(""), { position: "absolute", left: "136px", top: "140px", whiteSpace: "nowrap", lineHeight: "0" });
+        K.popIn(tl, c, AT, { s: 0.9, blur: 8, d: 0.17 });
+        K.count(tl, v, AT + 0.1, 0, VALUE, { suffix: SUFFIX, d: 0.8 });
+        const tk = ticks.querySelectorAll("i"), on = Math.round(tk.length * Math.min(1, VALUE / 100));
+        K.hideAt0(tl, tk, { opacity: 0.18 });
+        tl.fromTo(Array.from(tk).slice(0, on), { opacity: 0.18 }, { opacity: 1, duration: 0.12, ease: "power2.out", stagger: 0.6 / Math.max(1, on), immediateRender: false, pace: false }, AT + 0.15);
+        if (UNTIL != null) K.out(tl, c, UNTIL);
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-statchip"] = tl;
+      })();
+    </script>
+  </div>
+</template>

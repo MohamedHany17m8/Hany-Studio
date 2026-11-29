@@ -1,0 +1,56 @@
+<!-- COMPONENT: lf-sidecard (library/longform/components/overlays) — a card beside the speaker: teal icon tile + small-caps kicker,
+     then bullet rows rising in on their words (a red ✕ row for a negative point).
+     Reference: references/longform-1 at 143 s, 520.6 s, 776.2 s (contact-7.jpg 523 s). Over the speaker: track 6-8.
+     Use: { use: "lf-sidecard", start, dur, track: 7, set: { KICKER, ICON, ITEMS, X, Y, W, H, AT, UNTIL } }
+     ITEMS: [{ text, at, neg }]. Text accepts the kit markup *mint* ~red~ {dim}. Kit: library/longform/kit/. -->
+<template id="lf-sidecard-template">
+  <div data-composition-id="lf-sidecard" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-sidecard"]';
+        // ---------- settings (beats.js set) ----------
+        const KICKER = "Your gap is probably";
+        const ICON = "target";
+        const ITEMS = [{ text: "Engineer: discovery, execs", icon: "code", at: 0.8 }, { text: "Consulting, ops, analytics: production builds", at: 2.2 }];
+        const X = 1240, Y = 200, W = 600;     // card position and width (px); reference Goldman card: X 100, Y 250
+        const H = null;                       // card height; null = fits the rows
+        const AT = 0.05;
+        const UNTIL = null;                   // fades out here (null = stay)
+        const SCRIM = "auto";                 // dark gradient on the card's side of the frame: auto | left | right | null
+        const DURATION = 8;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        // measured on the reference (Goldman Sachs, 143.6 s, full-res frames): translucent card, a 56 px aqua icon tile + small-caps
+        // kicker, rows 68 px apart, each with its line icon in a 46 px round chip (thin ring; a red chip with an x for a negative),
+        // text 102 px in, each row focusing in on its word
+        K.scrim(R, tl, SCRIM === "auto" ? (X + W / 2 < 960 ? "left" : "right") : SCRIM, AT, UNTIL);
+        const c = K.el(R, "", null, { position: "absolute", left: px(X), top: px(Y), width: px(W), height: px(H || 122 + ITEMS.length * 68), borderRadius: "20px", background: "rgba(26,28,29,.8)", border: "1.5px solid rgba(255,255,255,.08)", boxShadow: "0 20px 50px rgba(0,0,0,.35)" });
+        const tt = K.tileOn(c, ICON, 38, 35, 56);
+        tt.on.style.borderRadius = "14px";
+        K.el(c, "", K.esc(KICKER), { position: "absolute", left: "110px", top: "48px", fontSize: "22px", fontWeight: 700, letterSpacing: "3.5px", color: "var(--lf-dim)", textTransform: "uppercase" });
+        K.popIn(tl, c, AT, { s: 0.95, blur: 8, d: 0.18 });
+        ITEMS.forEach((k, i) => {
+          const chip = "flex:none;display:inline-flex;width:46px;height:46px;border-radius:50%;align-items:center;justify-content:center;margin-right:18px;";
+          const ic = k.neg ? `<span style="${chip}background:linear-gradient(180deg,#e6535a,#9a1c26);box-shadow:0 4px 12px rgba(198,58,78,.3)">${K.icon("x", "width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round")}</span>`
+            : `<span style="${chip}background:rgba(0,0,0,.14);border:1.5px solid rgba(255,255,255,.12)">${K.icon(k.icon || "check", "width:22px;height:22px;stroke:#eef0f0;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round")}</span>`;
+          const row = K.el(c, "", ic + `<span>${K.md(k.text)}</span>`, { position: "absolute", left: "38px", right: "20px", top: px(114 + i * 68), height: "46px", display: "flex", alignItems: "center", fontSize: "32px", fontWeight: 700, letterSpacing: "-0.4px", whiteSpace: "nowrap" });
+          K.reveal(tl, row, k.at, { y: 8, blur: 7, d: 0.17 });
+        });
+        if (UNTIL) K.out(tl, c, UNTIL);
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-sidecard"] = tl;
+      })();
+    </script>
+  </div>
+</template>

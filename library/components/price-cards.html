@@ -1,0 +1,148 @@
+<!-- COMPONENT: price-cards — outer frame with 2-4 provider sub-cards whose prices roll UP from $0 to the real price, then flip to a
+     yellow "$0" with a note ("not anymore"). Measured from references/short-1 hook (30 fps sheet zoom-0-0.7):
+       0.00-0.50 s frame widens from a thin centre bar (power2.out: 40% at 0.1 s, 92% at 0.3 s, settled ~0.55 s) · sub-cards rise in left to right 0.12 / 0.25 / 0.38 s · prices roll $0 -> price 0.67-1.40 s
+       (odometer, left to right) · key line masks at 1.6 s · $0 + note roll in per card from 2.17 s (0.1 s stagger).
+     Use: copy to compositions/. Edit CARDS (name, logo = svg path or a letter, color = sub-card border, key = masked key text,
+     from = price), NOTE, the times, TOP/H (tokens --hook-card-*). Transforms/opacity only; deterministic. -->
+<template id="price-cards-template">
+  <div data-composition-id="price-cards" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+    <div class="pc-card">
+      <div class="pc-fill"><div class="pc-row"></div></div>
+      <i class="pc-edge pc-el"></i><i class="pc-edge pc-er"></i>
+      <i class="h c tl"></i><i class="h c tr"></i><i class="h c bl"></i><i class="h c br"></i>
+      <i class="h p tm"></i><i class="h p bm"></i><i class="h v lm"></i><i class="h v rm"></i>
+      <div class="pc-cursor"><svg width="40" height="48" viewBox="0 0 54 64"><path d="M4 2 L4 50 L16 39 L25 60 L34 56 L25 36 L42 36 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    </div>
+
+    <style>
+      [data-composition-id="price-cards"] { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-display); }
+      [data-composition-id="price-cards"] .pc-card {
+        position: absolute; left: var(--card-left); top: var(--hook-card-top, 512px); width: var(--card-w); height: var(--hook-card-h, 472px);
+        border: 3px solid transparent;
+      }
+      /* opening (reference): the box is resized, not stretched — fill scales and clips, content/outline/handles keep their size */
+      [data-composition-id="price-cards"] .pc-fill { position: absolute; inset: -3px; background: var(--surface); border-top: 3px solid var(--border); border-bottom: 3px solid var(--border);
+        border-radius: 6px; overflow: hidden; transform-origin: 50% 50%; }
+      [data-composition-id="price-cards"] .pc-row { position: absolute; inset: 18px 21px; display: flex; gap: 16px; transform-origin: 50% 50%; }
+      [data-composition-id="price-cards"] .pc-edge { position: absolute; top: -3px; bottom: -3px; width: 3px; background: var(--border); }
+      [data-composition-id="price-cards"] .pc-el { left: -3px; } [data-composition-id="price-cards"] .pc-er { right: -3px; }
+      [data-composition-id="price-cards"] .pc-col { flex: 1; position: relative; padding: 24px 20px; border: 2px solid #333; border-radius: 10px; background: #141317; overflow: hidden; }
+      [data-composition-id="price-cards"] .pc-logo { width: 72px; height: 72px; border-radius: 16px; background: #fff center / 66% no-repeat; display: flex; align-items: center; justify-content: center; font: 800 36px var(--font-display); color: var(--text-dark); }
+      [data-composition-id="price-cards"] .pc-name { margin-top: 18px; font: 800 34px var(--font-display); color: var(--text); letter-spacing: -0.5px; }
+      [data-composition-id="price-cards"] .pc-sub { position: relative; height: 26px; margin-top: 4px; font: 500 20px var(--font-mono, monospace); color: var(--text-dim); }
+      [data-composition-id="price-cards"] .pc-sub span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+      [data-composition-id="price-cards"] .pc-sub .s1 { font: 600 21px var(--font-display); }
+      [data-composition-id="price-cards"] .pc-line { position: absolute; left: 20px; right: 20px; top: 228px; height: 2px; background: #2a2a30; }
+      [data-composition-id="price-cards"] .pc-per { position: absolute; left: 20px; top: 250px; font: 600 20px var(--font-display); color: var(--text-dim); }
+      [data-composition-id="price-cards"] .pc-note { position: absolute; left: 20px; top: 250px; font: 800 20px var(--font-display); color: var(--accent); opacity: 0; }
+      [data-composition-id="price-cards"] .pc-pbox { position: absolute; left: 20px; right: 10px; top: 286px; height: 86px; overflow: hidden; }
+      [data-composition-id="price-cards"] .pc-price { position: absolute; left: 0; top: 0; display: flex; font-variant-numeric: tabular-nums; font: 800 76px/86px var(--font-display); color: var(--text); letter-spacing: -1px; }
+      [data-composition-id="price-cards"] .pc-zero0 { position: absolute; left: 0; top: 0; font: 800 76px/86px var(--font-display); color: var(--text); letter-spacing: -1px; }
+      [data-composition-id="price-cards"] .pc-zero { position: absolute; left: 0; top: 0; font: 800 76px/86px var(--font-display); color: var(--accent); letter-spacing: -1px; opacity: 0; }
+      [data-composition-id="price-cards"] .od { position: relative; display: inline-block; height: 86px; }
+      [data-composition-id="price-cards"] .od u { visibility: hidden; text-decoration: none; }
+      [data-composition-id="price-cards"] .od i { position: absolute; left: 0; right: 0; top: 0; font-style: normal; text-align: center; }
+      [data-composition-id="price-cards"] .h { position: absolute; background: #fff; box-shadow: 0 0 0 2px rgba(0,0,0,0.25); }
+      [data-composition-id="price-cards"] .h.c { width: 18px; height: 18px; border-radius: 50%; }
+      [data-composition-id="price-cards"] .tl { left: -11px; top: -11px; } [data-composition-id="price-cards"] .tr { right: -11px; top: -11px; }
+      [data-composition-id="price-cards"] .bl { left: -11px; bottom: -11px; } [data-composition-id="price-cards"] .br { right: -11px; bottom: -11px; }
+      [data-composition-id="price-cards"] .h.p { width: 44px; height: 13px; border-radius: 999px; left: 50%; margin-left: -22px; }
+      [data-composition-id="price-cards"] .tm { top: -8px; } [data-composition-id="price-cards"] .bm { bottom: -8px; }
+      [data-composition-id="price-cards"] .h.v { width: 13px; height: 44px; border-radius: 999px; top: 50%; margin-top: -22px; }
+      [data-composition-id="price-cards"] .lm { left: -8px; } [data-composition-id="price-cards"] .rm { right: -8px; }
+      [data-composition-id="price-cards"] .pc-cursor { position: absolute; right: -36px; top: 50%; margin-top: 4px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35)); }
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="price-cards"]';
+        const CARDS = [                                              // EDIT
+          { name: "Service A", logo: "A", color: "#c96442", key: "sk-a-••••••", from: "$140" },
+          { name: "Service B", logo: "B", color: "#6b5bd6", key: "sk-b-••••••", from: "$100" },
+          { name: "Service C", logo: "C", color: "#3b82f6", key: "key-••••••", from: "$60" }
+        ];
+        const SUB = "API key", PER = "per month", NOTE = "not anymore";  // EDIT
+        const TOP = 512, H = 472;                                    // EDIT: tokens --hook-card-top / --hook-card-h
+        const OPEN_AT = 0.03, OPEN_DUR = 0.5, OPEN_EASE = "power2.out";         // frame widening, fitted per frame on the reference
+        // sub-cards rise in left to right (reference frames: faint at 0.12 / 0.25 / 0.38 s, settled ~0.13 s later, ~12 px rise)
+        const COL_AT = [0.12, 0.25, 0.38, 0.51], COL_DUR = 0.14, COL_RISE = 12;                     // sub-card appear times
+        const UP_AT = 0.67, UP_DUR = 0.7, KEY_AT = 1.6;              // roll $0 -> price; masked key line
+        const DOWN_AT = 2.17, DOWN_GAP = 0.1;                        // flip to yellow $0 + note
+        const DURATION = 3;                                          // EDIT: keep equal to data-duration
+
+        const $ = function (c) { return document.querySelector(root + " " + c); };
+        const card = $(".pc-card"); card.style.top = TOP + "px"; card.style.height = H + "px";
+        const row = $(".pc-row");
+        const cols = [];
+        CARDS.forEach(function (c) {
+          const col = document.createElement("div");
+          col.className = "pc-col";
+          col.style.borderColor = c.color + "aa";
+          col.innerHTML = '<div class="pc-logo"></div><div class="pc-name"></div><div class="pc-sub"><span class="s1" data-layout-allow-overlap></span><span class="s2" data-layout-allow-overlap></span></div>' +
+            '<div class="pc-line"></div><div class="pc-per" data-layout-allow-overlap></div><div class="pc-note" data-layout-allow-overlap></div><div class="pc-pbox"><div class="pc-price" data-layout-allow-overlap></div><div class="pc-zero0" data-layout-allow-overlap>$0</div><div class="pc-zero" data-layout-allow-overlap>$0</div></div>';
+          const lg = col.querySelector(".pc-logo");
+          if (/\.(svg|png|jpg|webp)$/i.test(c.logo)) lg.style.backgroundImage = "url('" + c.logo + "')"; else lg.textContent = c.logo;
+          col.querySelector(".pc-name").textContent = c.name;
+          col.querySelector(".s1").textContent = SUB;
+          col.querySelector(".s2").textContent = c.key; col.querySelector(".s2").style.opacity = 0;
+          col.querySelector(".pc-per").textContent = PER;
+          col.querySelector(".pc-note").textContent = NOTE;
+          // odometer: "$" then one column per digit, each column 0-9 x3
+          const price = col.querySelector(".pc-price");
+          const digits = [];
+          c.from.split("").forEach(function (ch) {
+            if (!/\d/.test(ch)) { const s = document.createElement("span"); s.textContent = ch; price.appendChild(s); return; }
+            const od = document.createElement("span"); od.className = "od"; od.setAttribute("data-layout-allow-overlap", "");
+            od.innerHTML = "<u>0</u><i></i><i></i>"; price.appendChild(od);
+            digits.push({ od: od, d: Number(ch), a: od.children[1], b: od.children[2], p: { v: 0 } });
+          });
+          row.appendChild(col);
+          cols.push({ el: col, digits: digits, price: price });
+        });
+
+        // roller: two glyphs per slot; v = position (0 = "0", 10 + d = d after one full turn); the next glyph slides up into place
+        const roll = function (g) { const k = Math.floor(g.p.v), f = g.p.v - k; g.a.textContent = String(((k % 10) + 10) % 10); g.b.textContent = String((((k + 1) % 10) + 10) % 10);
+          gsap.set(g.a, { y: -f * 34, opacity: 1 - f }); gsap.set(g.b, { y: (1 - f) * 34, opacity: f }); };
+        cols.forEach(function (c) { c.digits.forEach(roll); });
+        const tl = gsap.timeline({ paused: true });
+        // one width share drives the fill (scaled), the content (counter-scaled, so it is clipped), and the edges/handles (moved)
+        const fill = $(".pc-fill"), lefts = root + " .pc-el, " + root + " .tl, " + root + " .bl, " + root + " .lm",
+          rights = root + " .pc-er, " + root + " .tr, " + root + " .br, " + root + " .rm, " + root + " .pc-cursor";
+        const O = { s: 1 };
+        const drawOpen = function () {
+          const s = Math.max(O.s, 0.001), d = (1 - s) * card.offsetWidth / 2;
+          gsap.set(fill, { scaleX: s }); gsap.set(row, { scaleX: 1 / s });
+          gsap.set(lefts, { x: d }); gsap.set(rights, { x: -d });
+        };
+        O.s = 0.05; drawOpen();
+        tl.set(O, { s: 0.05, onComplete: drawOpen }, 0);
+        tl.fromTo(O, { s: 0.05 }, { s: 1, duration: OPEN_DUR, ease: OPEN_EASE, onUpdate: drawOpen, immediateRender: false }, OPEN_AT);
+        cols.forEach(function (c, i) {
+          gsap.set(c.el, { opacity: 0, y: COL_RISE }); tl.set(c.el, { opacity: 0, y: COL_RISE }, 0);
+          tl.fromTo(c.el, { opacity: 0.15, y: COL_RISE }, { opacity: 1, y: 0, duration: COL_DUR, ease: "power2.out", immediateRender: false },
+            COL_AT[i] !== undefined ? COL_AT[i] : COL_AT[COL_AT.length - 1] + (i - COL_AT.length + 1) * 0.13);
+          // $0 state: a plain "$0" until the roll starts, then every slot rolls from 0 to its digit
+          gsap.set(c.price, { opacity: 0 }); tl.set(c.price, { opacity: 0 }, 0);
+          tl.set(c.price, { opacity: 1 }, UP_AT + i * 0.06);   // motion-ok: content swap, both show $0 at this instant (the digits then roll)
+          tl.set(c.el.querySelector(".pc-zero0"), { opacity: 0 }, UP_AT + i * 0.06);   // motion-ok: content swap, both show $0 at this instant
+          c.digits.forEach(function (g, k) {
+            const last = k === c.digits.length - 1;
+            tl.set(g.p, { v: 0, onComplete: function () { roll(g); } }, 0);
+            const st = UP_AT + i * 0.06 + k * 0.08;
+            tl.fromTo(g.p, { v: 0 }, { v: 10 + g.d, duration: UP_DUR - k * 0.08, ease: "power3.out", onUpdate: function () { roll(g); }, immediateRender: false }, st);
+          });
+          tl.to(c.el.querySelector(".s1"), { opacity: 0, duration: 0.12, ease: "power2.out" }, KEY_AT + i * 0.05);
+          tl.fromTo(c.el.querySelector(".s2"), { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out", immediateRender: false }, KEY_AT + i * 0.05);
+          const dn = DOWN_AT + i * DOWN_GAP;
+          tl.to(c.price, { y: -86, duration: 0.18, ease: "power2.out" }, dn);
+          tl.fromTo(c.el.querySelector(".pc-zero"), { y: 86, opacity: 1 }, { y: 0, opacity: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, dn + 0.06);
+          tl.to(c.el.querySelector(".pc-per"), { opacity: 0, duration: 0.15, ease: "power2.out" }, dn);
+          tl.fromTo(c.el.querySelector(".pc-note"), { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, dn);
+        });
+        tl.set({}, {}, DURATION);
+        window.__timelines["price-cards"] = tl;
+      })();
+    </script>
+  </div>
+</template>

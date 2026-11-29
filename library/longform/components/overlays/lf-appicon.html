@@ -1,0 +1,46 @@
+<!-- COMPONENT: lf-appicon (library/longform/components/overlays) — an app / product icon tile that pops in beside the speaker when the
+     product is named, with its name under it ("Claude Code").
+     Reference: references/longform-1 at 104 s, 301.5 s, 715.5 s (comp/f-110.jpg). Over the speaker: track 6-8.
+     Use: { use: "lf-appicon", start, dur, track: 6, set: { ICON, LABEL, COLOR, X, Y, AT, UNTIL } }   Kit: library/longform/kit/. -->
+<template id="lf-appicon-template">
+  <div data-composition-id="lf-appicon" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-appicon"]';
+        // ---------- settings (beats.js set) ----------
+        const ICON = "sparkle";                 // kit icon name
+        const LABEL = "Claude Code";
+        const COLOR = "#e8754a";                // icon colour on the dark tile
+        const X = 1460, Y = 300;                // tile position (px)
+        const SIZE = 190;                       // tile size (px); reference: 190 (one tool), 110 (two tools beside the head, 306 s)
+        const AT = 0.05;
+        const UNTIL = null;                     // fades out here (null = stay)
+        const DURATION = 4;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        // measured on the reference (Palantir, 40.57 s): a 190 px dark tile (radius 44, fill lighter at the top, hairline), a 110 px
+        // line icon, the label bold under it. The tile pops in (overshoot, blur clearing), the label focuses in 0.2 s later.
+        const w = K.el(R, "", null, { position: "absolute", left: px(X), top: px(Y), width: px(SIZE) });
+        const tile = K.el(w, "", K.icon(ICON, `width:${SIZE * 0.55}px;height:${SIZE * 0.55}px;` + "stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"),
+          { width: px(SIZE), height: px(SIZE), borderRadius: px(SIZE * 0.23), background: "linear-gradient(180deg, #2a2b2d, #1b1c1e)", border: "1.5px solid rgba(255,255,255,.09)", display: "flex", alignItems: "center", justifyContent: "center", color: COLOR, boxShadow: "0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06)" });
+        const lab = K.el(w, "", K.esc(LABEL), { marginTop: px(SIZE * 0.095), marginLeft: px((SIZE - 500) / 2), textAlign: "center", fontSize: px(Math.max(22, SIZE * 0.158)), fontWeight: 700, width: "500px", whiteSpace: "nowrap", textShadow: "0 2px 10px rgba(0,0,0,.5)" });   // one line, centred under the tile
+        K.popIn(tl, tile, AT, { s: 0.75, blur: 12, d: 0.17 });
+        K.reveal(tl, lab, AT + 0.2, { y: 8, blur: 6, d: 0.15 });
+        if (UNTIL) K.out(tl, w, UNTIL);
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-appicon"] = tl;
+      })();
+    </script>
+  </div>
+</template>

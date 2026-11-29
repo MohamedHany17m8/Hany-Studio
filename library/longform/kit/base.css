@@ -1,0 +1,52 @@
+/* Long-form kit — base look shared by every long-form component (library/longform/components/**).
+   Inlined into each component's <style> by reel:build (marker INLINE:library/longform/kit/base.css).
+   Values are tokens (--lf-* in brand/tokens.css), measured on references/longform-1. Scope: .lf (each component's root). */
+.lf { position: absolute; inset: 0; overflow: hidden; font-family: var(--lf-font); color: var(--lf-text); -webkit-font-smoothing: antialiased; }
+.lf * { box-sizing: border-box; }
+
+/* text markup (kit/text.js): *mint* ~red~ {dim} _marker_ ; .w = one word (word-by-word reveal) */
+.lf .acc { color: var(--lf-accent); }
+.lf .red { color: var(--lf-red); }
+.lf .dim { color: var(--lf-dim); }
+.lf .w { display: inline-block; white-space: pre; }
+.lf .mk { position: relative; display: inline; font-weight: 800; color: #fff; }
+.lf .mkw { position: relative; display: inline-block; }
+.lf .mkfill { position: absolute; left: -4px; right: -4px; top: 2px; bottom: -2px; background: var(--lf-mark-fill); transform-origin: 0 50%; border-radius: 3px; }
+.lf .mkline { position: absolute; left: -4px; right: -4px; bottom: -8px; height: 5px; background: var(--lf-mark); transform-origin: 0 50%; border-radius: 3px; }
+
+/* titles (kit/parts.js titleBlock) */
+.lf .title { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 64px; letter-spacing: -1.5px; line-height: 1.1; }
+.lf .sub { position: absolute; left: 0; right: 0; text-align: center; font-weight: 500; font-size: 30px; color: var(--lf-dim); }
+.lf .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; }
+.lf .num { font-weight: 800; font-style: italic; letter-spacing: -3px; }
+.lf .mono { font-family: var(--lf-mono); }
+
+/* card + its lit state (kit/parts.js card / light) */
+.lf .card { position: absolute; border-radius: 22px; background: var(--lf-card); border: 2px solid var(--lf-border); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); }
+.lf .lit { position: absolute; inset: -2px; border-radius: 22px; border: 2px solid var(--lf-lit-border); background: radial-gradient(120% 70% at 50% 110%, var(--lf-lit-glow), transparent 60%), var(--lf-card-lit); box-shadow: 0 0 40px var(--lf-lit-shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.03); }
+
+/* icon tile, off (grey) and on (teal) (kit/parts.js tile) */
+.lf .tile { position: absolute; border-radius: 22%; display: flex; align-items: center; justify-content: center; }
+.lf .tile.off { background: var(--lf-tile-off); border: 2px solid var(--lf-border); color: var(--lf-faint); }
+.lf .tile.on { background: linear-gradient(160deg, var(--lf-teal-1), var(--lf-teal-2)); box-shadow: 0 8px 30px var(--lf-lit-shadow); color: #fff; }
+.lf .tile svg { width: 52%; height: 52%; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* pill chip with a round icon (kit/parts.js chip), measured on the reference chips: 68 px pill, fill lighter at the top, hairline
+   border, a 48 px aqua icon circle with a soft glow, white 30 px label; .shine = the light that runs along the top edge once */
+.lf .chip { position: absolute; display: flex; align-items: center; gap: 16px; height: 68px; padding: 0 30px 0 10px; border-radius: 999px; background: linear-gradient(180deg, var(--lf-chip-top), var(--lf-chip-bot)); border: 1.5px solid var(--lf-chip-border); font-weight: 700; font-size: 30px; letter-spacing: -0.3px; white-space: nowrap; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.lf .chip .ci { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, var(--lf-teal-1), var(--lf-teal-2)); box-shadow: 0 0 18px rgba(80, 240, 210, 0.32); color: #fff; flex: none; }
+.lf .chip .ci.plain { background: rgba(255, 255, 255, 0.08); box-shadow: none; }
+.lf .chip.neg { border-color: rgba(229, 72, 77, .42); }
+.lf .chip.neg .ci, .lf .chip .ci.neg { background: linear-gradient(180deg, var(--lf-red-1), var(--lf-red)); box-shadow: 0 0 16px rgba(220, 70, 90, 0.3); }
+.lf .chip .ci svg { width: 54%; height: 54%; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.lf .strike-line { position: absolute; left: 60px; right: 26px; top: 50%; height: 3px; margin-top: -1px; background: var(--lf-red); border-radius: 2px; transform-origin: 0 50%; }
+.lf .shine { position: absolute; left: 26px; right: 26px; top: -1.5px; height: 2px; overflow: hidden; border-radius: 2px; pointer-events: none; }
+.lf .shine i { position: absolute; top: 0; bottom: 0; left: 0; width: 38%; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.95) 55%, rgba(255, 255, 255, 0)); }
+
+/* handwritten note (gold) + caret */
+.lf .note { position: absolute; font-family: var(--lf-hand); font-style: italic; font-size: 62px; color: var(--lf-note); white-space: nowrap; line-height: 1; }
+.lf .caret { display: inline-block; width: 3px; height: 1.05em; background: var(--lf-text); vertical-align: -0.15em; margin-left: 2px; }
+.lf .caret.under { width: 0.5em; height: 0.09em; vertical-align: baseline; margin-left: 0.06em; background: currentColor; }
+
+/* macOS window dots (kit/parts.js windowDots) */
+.lf .dots i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }

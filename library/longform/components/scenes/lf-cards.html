@@ -1,0 +1,54 @@
+<!-- COMPONENT: lf-cards (library/longform/components/scenes) — a row of 1-4 icon cards that start dim and light up one by one on
+     their words (teal border + glow, teal icon tile, label brightens); a card can dim again (until) or get a red ✕ (xAt).
+     Reference: references/longform-1 at 270 s, 350 s, 407 s, 569.4 s, 784.8 s (comp/f-274.jpg). Full-screen scene: track 5.
+     Use: { use: "lf-cards", start, dur, track: 5, set: { TITLE, SUB, AT, CARDS, H, Y } }
+     CARDS: [{ icon, label, sub, at (lights up), until (dims), xAt (red ✕ above), size (label px), big (label as a big number) }]
+     Text accepts the kit markup *mint* ~red~ {dim} _marker_. Kit: library/longform/kit/. -->
+<template id="lf-cards-template">
+  <div data-composition-id="lf-cards" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-cards"]';
+        // ---------- settings (beats.js set) ----------
+        const TITLE = null;                      // e.g. "Read literally, they want *all three*"
+        const SUB = null;
+        const AT = 0.05;                         // title words start rising
+        const CARDS = [{ icon: "code", label: "A senior engineer", at: 0.8 }, { icon: "briefcase", label: "A consultant", at: 1.6 }, { icon: "layers", label: "A product manager", at: 2.4 }];
+        const H = 600;                           // card height
+        const Y = null;                          // card top; null = centred under the title
+        const DURATION = 6;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        const top = K.titleBlock(R, tl, TITLE, SUB, AT, 120);
+        const n = CARDS.length, gap = 24, w = Math.min(500, (1700 - (n - 1) * gap) / n), h = H;
+        const x0 = (1920 - (n * w + (n - 1) * gap)) / 2, y = Y || Math.max(top + 70, (1080 - h) / 2 + 40);
+        CARDS.forEach((k, i) => {
+          const x = x0 + i * (w + gap);
+          const c = K.card(R, x, y, w, h);
+          K.rise(tl, c, 0.1 + i * 0.06, { y: 20 });
+          const t = k.icon ? K.tile(c, k.icon, w / 2 - 80, h * 0.24, 160) : null;
+          const l = K.el(c, "lbl", K.md(k.label), { top: px(k.icon ? h * 0.24 + 205 : h / 2 - 60), fontSize: px(k.size || 44), lineHeight: "1.2", padding: "0 30px", opacity: 0.35 });
+          const s = k.sub ? K.el(c, "lbl dim", K.md(k.sub), { top: px(h * 0.24 + 270), fontSize: "28px", fontWeight: 500, padding: "0 30px", opacity: 0.35 }) : null;
+          if (k.big) { l.style.top = px(h * 0.18); l.style.fontSize = "150px"; l.classList.add("num"); }
+          const labels = [l, s].filter(Boolean);
+          if (k.at != null) K.light(tl, c, t, k.at, labels);
+          if (k.until != null) K.dim(tl, c, t, k.until, labels);
+          if (k.xAt != null) K.pop(tl, K.badge(R, x + w / 2 - 34, y - 34, K.icon("x"), 68), k.xAt);
+        });
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-cards"] = tl;
+      })();
+    </script>
+  </div>
+</template>

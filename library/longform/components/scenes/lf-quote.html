@@ -1,0 +1,60 @@
+<!-- COMPONENT: lf-quote (library/longform/components/scenes) — quote / document card: a round icon (mic for something said,
+     doc for something written), a small-caps kicker, the source, the quote in large text whose words rise in, and a yellow
+     marker that sweeps under the _marked_ phrase. Faint quote marks top-right. Reference: references/longform-1 at 83.1 s,
+     94.7 s, 339 s, 441.8 s, 765.7 s (comp/f-87.5.jpg). Full-screen scene: track 5, character hidden.
+     Use: { use: "lf-quote", start, dur, track: 5, set: { ICON, KICKER, SOURCE, LINES, MARK_AT } }
+     LINES: one string per line; wrap the highlighted phrase in _underscores_ (each marked span sweeps 0.45 s after the last).
+     Kit: library/longform/kit/. -->
+<template id="lf-quote-template">
+  <div data-composition-id="lf-quote" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-quote"]';
+        // ---------- settings (beats.js set) ----------
+        const ICON = "mic";                                                   // mic | doc | any kit icon
+        const KICKER = "Forward deployed engineering 101, AI Engineer";      // shown in small caps
+        const SOURCE = "Kevin Bai, Anthropic";
+        const LINES = ["An FDE is nothing more than", "_a customer-facing software engineer._"];
+        const MARK_AT = 1.2;                                                  // marker sweep starts
+        const WORDS_AT = null;                                                // [t per word]: the words wait as a ghost and light up as
+                                                                              // they are spoken (reference 441.8 s); null = all in ~0.5 s
+        const DURATION = 6;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline();
+
+        // measured on the reference (54.6 s): card 1600 wide, 500 tall for 3 lines, fill lighter at the top; doc badge 84 px; small-caps
+        // kicker + white source line; body 64 px / 76 px lines, words focusing in one after another; the marked phrase bold
+        // white with a yellow marker that sweeps in (0.3 s). The scene pushes in slowly.
+        K.drift(tl, R, DURATION, { z: 0.01 });
+        const w = 1600, x = 160, h = 272 + LINES.length * 76, y = (1080 - h) / 2 - 20;
+        const c = K.card(R, x, y, w, h, { plain: true });
+        c.style.background = "linear-gradient(180deg, #25282a, #1c1e20)";
+        K.reveal(tl, c, 0.03, { y: 20, blur: 8, d: 0.25 });
+        K.el(c, "", `<svg viewBox="0 0 24 24" width="132" height="132" style="position:absolute;right:28px;top:-8px;opacity:.1"><path transform="rotate(180 12 11.5)" d="M7 6h4v5H8c0 2 1 3 3 3v3c-4 0-6-2-6-6zm8 0h4v5h-3c0 2 1 3 3 3v3c-4 0-6-2-6-6z" fill="#fff"/></svg>`);   // reference: a closing quote (”)
+        K.el(c, "", K.icon(ICON, "width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"),
+          { position: "absolute", left: "88px", top: "68px", width: "84px", height: "84px", borderRadius: "50%", background: "linear-gradient(180deg, #2b2e30, #1e2022)", border: "1.5px solid rgba(255,255,255,.08)", boxShadow: "0 8px 22px rgba(0,0,0,.35)", display: "flex", alignItems: "center", justifyContent: "center", color: "#eceeef" });
+        const kk = K.el(c, "", K.esc(KICKER), { position: "absolute", left: "196px", top: "74px", fontSize: "22px", fontWeight: 700, letterSpacing: "3.5px", color: "var(--lf-dim)", textTransform: "uppercase" });
+        const so = K.el(c, "", K.esc(SOURCE), { position: "absolute", left: "196px", top: "106px", fontSize: "30px", fontWeight: 600, letterSpacing: "-0.3px" });
+        K.reveal(tl, [kk, so], 0.06, { y: 8, blur: 6, d: 0.2, stagger: 0.04 });
+        const body = K.el(c, "", LINES.map((l) => K.md(l, true)).join("<br>"), { position: "absolute", left: "87px", right: "80px", top: "200px", fontSize: "64px", fontWeight: 600, lineHeight: "76px", letterSpacing: "-1.5px", color: "#dcdee0" });
+        if (WORDS_AT && WORDS_AT.length) {
+          // spoken: every word is shown as a ghost from the start and brightens on its own word time
+          body.querySelectorAll(".w").forEach((w, i) => K.reveal(tl, w, WORDS_AT[Math.min(i, WORDS_AT.length - 1)], { ghost: 0.22, from0: 0.06, y: 6, blur: 3, d: 0.18 }));
+        } else K.words(tl, body, 0.06, { stagger: 0.016, d: 0.2 });   // reference: the whole text in ~0.5 s
+        K.marks(tl, body, MARK_AT);
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-quote"] = tl;
+      })();
+    </script>
+  </div>
+</template>

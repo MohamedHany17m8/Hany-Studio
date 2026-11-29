@@ -1,0 +1,38 @@
+<!-- COMPONENT: lf-urlpill (library/longform/components/overlays) — a web address pill over a page recording: dark pill with an
+     accent outline, a round accent icon (globe for a site, file-text for docs) and the address in mono. Measured on
+     references/longform-1 259.8 / 263.5 s (bottom left, x 80 y 834, 80 px tall). It pops in with focus blur and leaves eased.
+     Use: { use: "lf-urlpill", start, dur, track: 6, set: { URL, ICON, X, Y, AT, UNTIL, ACCENT } }   Kit: library/longform/kit/. -->
+<template id="lf-urlpill-template">
+  <div data-composition-id="lf-urlpill" data-start="0" data-duration="3" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-urlpill"]';
+        // ---------- settings (beats.js set) ----------
+        const URL = "example.com";
+        const ICON = "globe";
+        const X = 80, Y = 834;
+        const AT = 0.2;
+        const UNTIL = null;
+        const ACCENT = "#ee1338";
+        const DURATION = 3;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+        const p = K.el(R, "", `<span style="flex:none;width:44px;height:44px;border-radius:50%;background:${ACCENT};display:flex;align-items:center;justify-content:center">${K.icon(ICON, "width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round")}</span><span>${K.esc(URL)}</span>`,
+          { position: "absolute", left: px(X), top: px(Y), height: "80px", padding: "0 34px 0 18px", borderRadius: "40px", display: "flex", alignItems: "center", gap: "20px", background: "rgba(20,22,28,.94)", border: `2.5px solid ${ACCENT}`, boxShadow: "0 12px 34px rgba(0,0,0,.45)", fontFamily: "var(--lf-mono)", fontSize: "34px", fontWeight: 700, color: "#fff", whiteSpace: "nowrap" });
+        K.popIn(tl, p, AT, { s: 0.9, blur: 8, d: 0.17 });
+        if (UNTIL != null) K.out(tl, p, UNTIL);
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-urlpill"] = tl;
+      })();
+    </script>
+  </div>
+</template>

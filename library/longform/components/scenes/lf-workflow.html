@@ -1,0 +1,174 @@
+<!-- COMPONENT: lf-workflow (library/longform/components/scenes) — an automation workflow on a light node-editor canvas (the kind of
+     screen the reference records when it says "you've built an agent or an automation"): breadcrumb, Editor / Executions /
+     Evaluations tabs, Publish button, nodes in a row joined by connectors, an AI-agent node with its model under it, zoom
+     buttons, an Execute button, a Logs bar. RUN: the cursor clicks Execute, the nodes turn green with a check one after another
+     and each connector says "1 item". TOAST: the "Workflow published" card over the dimmed canvas. MODAL: a credential dialog
+     (API key, base URL...) over the blurred canvas. Measured on references/longform-1 193.1-198.8 s and 247.1-252.9 s.
+     Opaque full-frame UI: place it `under: true` (track 2) so the speaker's window stays on top (FRAMES mode tallsm).
+     Use: { use: "lf-workflow", start, dur, track: 2, set: { CRUMB, NODES, MODEL, RUN, CURSOR, TOAST, MODAL } }
+     NODES [{ icon, label, sub, wide, color }]. MODEL { logo, label }. RUN { at, step }. CURSOR [{ t, x, y, click }].
+     TOAST { at, title, text }. MODAL { at, logo, title, sub, fields: [{ label, value, dots, focus, hint, toggle, select }] }. -->
+<template id="lf-workflow-template">
+  <div data-composition-id="lf-workflow" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+      [data-composition-id="lf-workflow"] .wf { position: absolute; inset: 0; background-color: #f5f5f6; background-image: radial-gradient(#d6d7dc 1.3px, transparent 1.4px); background-size: 22px 22px; font-family: var(--lf-font); color: #2b2d33; }
+      [data-composition-id="lf-workflow"] .wf svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      [data-composition-id="lf-workflow"] .bar-l { position: absolute; left: 0; top: 0; bottom: 0; width: 56px; background: #fafafb; border-right: 1.5px solid #e3e4e8; }
+      [data-composition-id="lf-workflow"] .crumb { position: absolute; left: 90px; top: 28px; font-size: 20px; color: #55575f; white-space: nowrap; }
+      [data-composition-id="lf-workflow"] .crumb b { color: #23252b; font-weight: 600; }
+      [data-composition-id="lf-workflow"] .tabs { position: absolute; left: 830px; top: 66px; height: 40px; display: flex; border-radius: 8px; background: #ececef; padding: 3px; gap: 2px; font-size: 18px; }
+      [data-composition-id="lf-workflow"] .tabs span { padding: 0 18px; line-height: 34px; border-radius: 6px; color: #55575f; }
+      [data-composition-id="lf-workflow"] .tabs span.on { background: #fff; color: #23252b; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+      [data-composition-id="lf-workflow"] .pub { position: absolute; right: 60px; top: 22px; height: 42px; padding: 0 18px; border-radius: 8px; border: 1.5px solid #d9dae0; background: #fff; display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; }
+      [data-composition-id="lf-workflow"] .nd { position: absolute; top: 356px; height: 128px; border-radius: 18px; background: #fff; border: 2px solid #c9cbd3; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 26px; font-weight: 600; }
+      [data-composition-id="lf-workflow"] .nd .on { position: absolute; inset: -2px; border-radius: 18px; border: 2.5px solid #35b866; }
+      [data-composition-id="lf-workflow"] .nd .ok { position: absolute; right: 8px; bottom: 8px; width: 26px; height: 26px; color: #35b866; }
+      [data-composition-id="lf-workflow"] .nl { position: absolute; top: 498px; width: 300px; text-align: center; font-size: 25px; font-weight: 600; white-space: nowrap; }
+      [data-composition-id="lf-workflow"] .nl small { display: block; font-size: 19px; font-weight: 400; color: #8a8c94; margin-top: 4px; }
+      [data-composition-id="lf-workflow"] .cn { position: absolute; top: 419px; height: 2px; background: #b9bbc3; }
+      [data-composition-id="lf-workflow"] .cn .g { position: absolute; inset: 0; background: #35b866; transform-origin: 0 50%; }
+      [data-composition-id="lf-workflow"] .cn .it { position: absolute; left: 0; right: 0; top: -30px; text-align: center; font-size: 18px; color: #6c6e76; }
+      [data-composition-id="lf-workflow"] .port { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid #9fa1a9; }
+      [data-composition-id="lf-workflow"] .btn { position: absolute; display: flex; align-items: center; justify-content: center; }
+      [data-composition-id="lf-workflow"] .dim { position: absolute; inset: 0; background: rgba(20, 22, 28, .32); }
+      [data-composition-id="lf-workflow"] .wfcard { position: absolute; background: #fff; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.28); }
+      [data-composition-id="lf-workflow"] .fl { position: absolute; left: 260px; font-size: 19px; font-weight: 600; color: #2b2d33; }
+      [data-composition-id="lf-workflow"] .fi { position: absolute; left: 260px; width: 1050px; height: 46px; border-radius: 8px; border: 1.5px solid #d9dae0; background: #fff; font-size: 18px; line-height: 44px; padding: 0 14px; box-sizing: border-box; color: #3a3c44; }
+      [data-composition-id="lf-workflow"] .fi.focus { border: 2px solid #3a3c44; }
+      [data-composition-id="lf-workflow"] .cur { position: absolute; left: 0; top: 0; width: 34px; height: 40px; }
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-workflow"]';
+        // ---------- settings (beats.js set) ----------
+        const CRUMB = ["Personal", "Support Ticket Agent"];
+        const NODES = [{ icon: "clock", label: "Every 15 minutes" }, { icon: "braces", label: "Get new tickets", color: "#f39c12" }, { icon: "bot", label: "Triage Agent", wide: true }, { icon: "square-pen", label: "Post summary to team", sub: "manual", color: "#4f6bed" }];
+        const MODEL = { logo: "logo:openai", label: "OpenAI Chat Model" };   // under the wide (agent) node
+        const RUN = { at: 2.8, step: 0.18 };     // null = not executed
+        const CURSOR = [{ t: 0, x: 1010, y: 1010 }, { t: 2.6, x: 996, y: 994, click: true }];
+        const TOAST = null;                       // { at, title, text }
+        const MODAL = null;                       // { at, logo, title, sub, fields: [...] }
+        const DURATION = 6;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+        const wf = K.el(R, "wf", null), cv = K.el(wf, "", null, { position: "absolute", inset: 0 });
+        // chrome
+        const bl = K.el(cv, "bar-l", null);
+        ["plus", "search", "layers", "zap", "house"].forEach((n, i) => K.el(bl, "btn", K.icon(n, "width:22px;height:22px"), { left: "12px", top: px(18 + i * 46), width: "32px", height: "32px", color: "#55575f" }));
+        ["chart-bar", "info", "settings"].forEach((n, i) => K.el(bl, "btn", K.icon(n, "width:22px;height:22px"), { left: "12px", top: px(950 + i * 40), width: "32px", height: "32px", color: "#55575f" }));
+        K.el(cv, "crumb", `${K.esc(CRUMB[0])} &nbsp;/&nbsp; <b>${K.esc(CRUMB[1])}</b> &nbsp; <span style="letter-spacing:2px">···</span>`);
+        K.el(cv, "tabs", "<span class=on>Editor</span><span>Executions</span><span>Evaluations</span>");
+        const pub = K.el(cv, "pub", `Publish ${K.icon("chevron-down", "width:18px;height:18px")}`);
+        ["plus", "search", "file-text", "layers", "sparkles"].forEach((n, i) => K.el(cv, "btn", K.icon(n, "width:24px;height:24px"), { right: "24px", top: px(120 + i * 50), width: "36px", height: "36px", color: "#55575f" }));
+        // nodes in a row (measured centres: 412, 732, 1158 (wide), 1564; y 420)
+        const xs = [348, 668, 1010, 1500], nodes = [];
+        K.el(cv, "btn", K.icon("zap", "width:26px;height:26px;fill:#55575f;stroke:none"), { left: "300px", top: "406px", width: "30px", height: "30px" });
+        NODES.forEach((n, i) => {
+          const w = n.wide ? 296 : 128, x = xs[i] != null ? xs[i] : 348 + i * 320;
+          const box = K.el(cv, "nd", K.icon(n.icon, `width:${n.wide ? 46 : 60}px;height:${n.wide ? 46 : 60}px;color:${n.color || "#3a3c44"}`) + (n.wide ? `<span>${K.esc(n.label)}</span>` : ""), { left: px(x), width: px(w) });
+          const on = K.el(box, "on", null), ok = K.el(box, "ok", K.icon("circle-check", "width:26px;height:26px;stroke-width:2.4"));
+          if (!n.wide) K.el(cv, "nl", `${K.esc(n.label)}${n.sub ? `<small>${K.esc(n.sub)}</small>` : ""}`, { left: px(x + w / 2 - 150) });
+          K.el(cv, "port", null, { left: px(x - 8), top: "413px" }); K.el(cv, "port", null, { left: px(x + w - 6), top: "413px" });
+          nodes.push({ box, on, ok, x, w });
+        });
+        const links = [];
+        for (let i = 0; i < nodes.length - 1; i++) {
+          const a = nodes[i], b = nodes[i + 1], l = K.el(cv, "cn", `<div class="g"></div><div class="it">1 item</div>`, { left: px(a.x + a.w + 10), width: px(b.x - a.x - a.w - 20) });
+          links.push(l);
+        }
+        K.el(cv, "btn", K.icon("plus", "width:20px;height:20px"), { left: px(nodes[nodes.length - 1].x + nodes[nodes.length - 1].w + 30), top: "406px", width: "28px", height: "28px", color: "#8a8c94", border: "1.5px solid #c9cbd3", borderRadius: "6px", background: "#fff" });
+        // the agent's model under it (dashed link from its "Chat Model" port)
+        const ag = nodes.find((n, i) => NODES[i].wide);
+        let mdl = null;
+        if (MODEL && ag) {
+          ["Chat Model*", "Memory", "Tool"].forEach((t, i) => {
+            const x = ag.x + 55 + i * 95;
+            K.el(cv, "", null, { position: "absolute", left: px(x - 7), top: "478px", width: "14px", height: "14px", transform: "rotate(45deg)", border: "2px solid #9fa1a9", background: "#fff" });
+            K.el(cv, "", K.esc(t), { position: "absolute", left: px(x - 70), width: "140px", top: "500px", textAlign: "center", fontSize: "17px", color: "#6c6e76" });
+            if (i) K.el(cv, "btn", K.icon("plus", "width:16px;height:16px"), { left: px(x - 13), top: "562px", width: "26px", height: "26px", color: "#8a8c94", border: "1.5px solid #c9cbd3", borderRadius: "5px", background: "#fff" });
+          });
+          K.el(cv, "", null, { position: "absolute", left: px(ag.x + 54), top: "530px", height: "120px", borderLeft: "2px dashed #b9bbc3", transform: "rotate(6deg)", transformOrigin: "top" });
+          K.el(cv, "", "Model", { position: "absolute", left: px(ag.x + 10), width: "100px", top: "608px", textAlign: "center", fontSize: "17px", color: "#6c6e76" });
+          mdl = K.el(cv, "nd", K.icon(MODEL.logo, "width:58px;height:58px;color:#2b2d33"), { left: px(ag.x - 22), top: "654px", width: "104px", height: "104px", borderRadius: "50%" });
+          mdl.querySelector(".on") || K.el(mdl, "on", null, { borderRadius: "50%" });
+          K.el(mdl, "ok", K.icon("circle-check", "width:22px;height:22px;stroke-width:2.4"), { right: "36px", bottom: "-4px" });
+          K.el(cv, "nl", K.esc(MODEL.label), { left: px(ag.x + 30 - 150), top: "770px" });
+        }
+        // bottom: zoom buttons, Execute, Logs
+        ["maximize", "zoom-in", "zoom-out", "sparkles"].forEach((n, i) => K.el(cv, "btn", K.icon(n, "width:22px;height:22px"), { left: px(86 + i * 50), top: "960px", width: "40px", height: "40px", color: "#55575f", background: "#fff", border: "1.5px solid #d9dae0", borderRadius: "8px" }));
+        const ex = K.el(cv, "btn", `${K.icon("clock", "width:20px;height:20px")}<span style="margin-left:10px">Execute</span>`, { left: "914px", top: "962px", width: "150px", height: "44px", borderRadius: "22px", background: "#2f3138", color: "#fff", fontSize: "19px", fontWeight: 600 });
+        K.el(cv, "", "Logs", { position: "absolute", left: "56px", right: 0, top: "1038px", height: "42px", background: "#fff", borderTop: "1.5px solid #e3e4e8", fontSize: "19px", fontWeight: 600, lineHeight: "42px", paddingLeft: "28px" });
+        // run state hidden at the start
+        const runEls = nodes.map((n) => [n.on, n.ok]).flat().concat(links.map((l) => l.querySelector(".it")));
+        K.hideAt0(tl, runEls, { opacity: 0 });
+        if (mdl) K.hideAt0(tl, [mdl.querySelector(".on"), mdl.querySelector(".ok")], { opacity: 0 });
+        links.forEach((l) => K.hideAt0(tl, l.querySelector(".g"), { scaleX: 0 }));
+        K.reveal(tl, wf, 0.02, { y: 0, blur: 6, d: 0.2 });
+        if (RUN) {
+          const st = RUN.step || 0.18;
+          nodes.forEach((n, i) => {
+            const t = RUN.at + i * st * 2;
+            tl.fromTo([n.on], { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, t);
+            K.popIn(tl, n.ok, t + 0.05, { s: 0.6, blur: 0, d: 0.12 });
+            if (links[i]) { K.grow(tl, links[i].querySelector(".g"), t + st, "x", st * 1.2, "power2.out"); K.fade(tl, links[i].querySelector(".it"), t + st, 0.2); }
+            if (mdl && NODES[i].wide) { tl.fromTo(mdl.querySelector(".on"), { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, t + 0.1); K.popIn(tl, mdl.querySelector(".ok"), t + 0.15, { s: 0.6, blur: 0, d: 0.12 }); }
+          });
+        }
+        // a dialog card over the dimmed canvas
+        const dialog = (at, x, y, w, h, html, blur) => {
+          const dm = K.el(wf, "dim", null), cd = K.el(wf, "wfcard", html, { left: px(x), top: px(y), width: px(w), height: px(h) });
+          K.fade(tl, dm, at, 0.25);
+          if (blur) {
+            K.hideAt0(tl, cv, { filter: "blur(0px)" }); tl.fromTo(cv, { filter: "blur(0px)" }, { filter: "blur(5px)", duration: 0.3, ease: "power2.out", immediateRender: false }, at);
+            // the canvas text under the dialog fades out (it is blurred away in the reference; never two texts on top of each other)
+            const tx = cv.querySelectorAll(".nl, .crumb, .tabs, .pub, .cn .it");
+            K.hideAt0(tl, tx, { opacity: 1 }); tl.to(tx, { opacity: 0, duration: 0.3, ease: "power2.out" }, at);
+          }
+          K.popIn(tl, cd, at, { s: 0.94, blur: 8, d: 0.18 });
+          return cd;
+        };
+        if (TOAST) {
+          const pubd = K.el(cv, "pub", `<span style="width:10px;height:10px;border-radius:50%;background:#35b866"></span>Published ${K.icon("chevron-down", "width:18px;height:18px")}`, { background: "#f4f5f7" });
+          K.hideAt0(tl, pubd, { opacity: 0 }); K.fade(tl, pubd, TOAST.at - 0.2, 0.2); tl.to(pub, { opacity: 0, duration: 0.2, ease: "power2.out" }, TOAST.at - 0.2);
+          dialog(TOAST.at, 652, 360, 616, 332, `<div style="position:absolute;left:34px;top:34px;font-size:28px;font-weight:700">${K.esc(TOAST.title || "Workflow published")}</div><div style="position:absolute;left:34px;right:34px;top:84px;font-size:19px;line-height:1.55;color:#55575f">${K.esc(TOAST.text || "")}</div><div style="position:absolute;left:34px;bottom:34px;font-size:18px;color:#6c6e76">Don't show again</div><div style="position:absolute;right:30px;bottom:24px;height:40px;padding:0 22px;border-radius:8px;background:#2f3138;color:#fff;font-size:18px;font-weight:600;line-height:40px">Got it</div>`);
+        }
+        if (MODAL) {
+          const f = (MODAL.fields || []), rows = [];
+          let y = 186;
+          f.forEach((q) => {
+            rows.push(`<div class="fl" style="top:${y}px">${K.esc(q.label)}</div>`);
+            if (q.toggle) { rows.push(`<div style="position:absolute;left:260px;top:${y + 34}px;width:52px;height:28px;border-radius:14px;background:#d9dae0"><div style="position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff"></div></div>`); y += 110; return; }
+            const val = q.dots ? "•".repeat(30) : K.esc(q.value || "");
+            rows.push(`<div class="fi${q.focus ? " focus" : ""}" style="top:${y + 30}px">${val}${q.select ? `<span style="position:absolute;right:14px;top:0">${K.icon("chevron-down", "width:18px;height:18px")}</span>` : ""}</div>`);
+            if (q.hint) rows.push(`<div style="position:absolute;left:260px;top:${y + 84}px;font-size:16px;color:#8a8c94">${K.esc(q.hint)}</div>`);
+            y += q.hint ? 134 : 116;
+          });
+          const head = `<div style="position:absolute;left:52px;top:44px;color:#2b2d33">${K.icon(MODAL.logo || "key", "width:40px;height:40px")}</div><div style="position:absolute;left:108px;top:36px;font-size:30px;font-weight:700">${K.esc(MODAL.title)}</div><div style="position:absolute;left:108px;top:76px;font-size:18px;color:#8a8c94">${K.esc(MODAL.sub || "")}</div>` +
+            `<div style="position:absolute;right:92px;top:40px;height:40px;padding:0 20px;border-radius:20px;background:#2f3138;color:#fff;font-size:18px;font-weight:600;line-height:40px">Save</div><div style="position:absolute;right:40px;top:44px;color:#55575f">${K.icon("x", "width:30px;height:30px")}</div>` +
+            `<div style="position:absolute;left:36px;top:118px;width:188px;height:38px;border-radius:8px;background:#f0f0f2"></div>` + ["Connection", "Sharing", "Details"].map((t, i) => `<div style="position:absolute;left:56px;top:${124 + i * 46}px;font-size:19px;${i ? "" : "font-weight:600"}">${t}</div>`).join("") +
+            `<div style="position:absolute;left:260px;top:120px;height:36px;padding:0 16px;border-radius:8px;border:1.5px solid #c9a7f5;color:#7b3fe4;font-size:17px;line-height:34px">Ask the assistant</div><div style="position:absolute;left:470px;top:126px;font-size:18px;color:#55575f">for setup instructions or read the docs</div>`;
+          dialog(MODAL.at, 288, 108, 1316, 920, head + rows.join(""), true);
+        }
+        // the cursor: glides between points (ease-out), presses on a click
+        if (CURSOR && CURSOR.length) {
+          const cu = K.el(wf, "cur", `<svg viewBox="0 0 24 28" width="34" height="40" style="stroke:#fff;stroke-width:1.6;fill:#111"><path d="M2 2 2 22 7.5 17 11 25 14.5 23.5 11 15.8 18 15.8Z"/></svg>`);
+          gsap.set(cu, { x: CURSOR[0].x, y: CURSOR[0].y }); tl.set(cu, { x: CURSOR[0].x, y: CURSOR[0].y }, 0);
+          for (let i = 1; i < CURSOR.length; i++) {
+            const c = CURSOR[i], p = CURSOR[i - 1], d = Math.min(0.7, Math.max(0.3, (c.t - p.t) * 0.6));
+            tl.to(cu, { x: c.x, y: c.y, duration: d, ease: "power3.out", pace: false }, c.t - d);
+            if (c.click) { tl.to(cu, { scale: 0.86, duration: 0.08, ease: "power2.out", pace: false }, c.t); tl.to(cu, { scale: 1, duration: 0.14, ease: "power2.out", pace: false }, c.t + 0.08); tl.to(ex, { scale: 0.95, duration: 0.08, ease: "power2.out", pace: false }, c.t); tl.to(ex, { scale: 1, duration: 0.16, ease: "power2.out", pace: false }, c.t + 0.08); }
+          }
+        }
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-workflow"] = tl;
+      })();
+    </script>
+  </div>
+</template>

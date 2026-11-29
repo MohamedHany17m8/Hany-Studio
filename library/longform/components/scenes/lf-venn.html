@@ -1,0 +1,59 @@
+<!-- COMPONENT: lf-venn (library/longform/components/scenes) — two overlapping circles with an icon + label each; the overlap lights
+     teal on its word, and a chip under them names it ("Hard to find").
+     Reference: references/longform-1 at 309.7 s (comp/f-314.jpg). Full-screen scene: track 5, character hidden.
+     Use: { use: "lf-venn", start, dur, track: 5, set: { TITLE, SUB, TITLE_AT, LEFT, RIGHT, AT, CHIP } }
+     LEFT / RIGHT: { icon, label }. AT = the overlap lights. CHIP: { label, icon, at } or null. Kit: library/longform/kit/. -->
+<template id="lf-venn-template">
+  <div data-composition-id="lf-venn" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-venn"]';
+        // ---------- settings (beats.js set) ----------
+        const TITLE = "The hard part: *both*";
+        const SUB = null;
+        const TITLE_AT = 0.05;                                   // title words start rising
+        const LEFT = { icon: "code", label: "Super technical" };
+        const RIGHT = { icon: "users", label: "Good with people" };
+        const AT = 1;                                            // the overlap lights up
+        const CHIP = null;                                       // { label, icon, at } chip under the circles
+        const DURATION = 8;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        // measured (full res 316.5 s): circles r 286 at (760, 612) / (1160, 612), hairline white 28%; inside each an icon tile
+        // (64 px) and a 44 px label; the chip "Hard to find" 94 px tall under the overlap
+        K.drift(tl, R, DURATION, { z: 0.012 });
+        K.titleBlock(R, tl, TITLE, SUB, TITLE_AT, 74);
+        const uid = root.replace(/\W/g, ""), r = 286, cy = 612, cl = 760, cr = 1160;
+        [[cl, LEFT, 0], [cr, RIGHT, 1]].forEach(([cx, k, i]) => {
+          K.rise(tl, K.el(R, "", null, { position: "absolute", left: px(cx - r), top: px(cy - r), width: px(2 * r), height: px(2 * r), borderRadius: "50%", border: "2px solid rgba(255,255,255,.28)", background: "rgba(255,255,255,.02)" }), 0.1 + i * 0.1);
+          const ox = cx + (i ? 96 : -96);
+          const ic = K.el(R, "", K.icon(k.icon, "width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:1.8"), { position: "absolute", left: px(ox - 32), top: px(cy - 96), width: "64px", height: "64px", borderRadius: "16px", background: "linear-gradient(180deg, #2a2d2f, #1e2022)", border: "1.5px solid rgba(255,255,255,.08)", display: "flex", alignItems: "center", justifyContent: "center", color: "#e6e8e9" });
+          const l = K.el(R, "lbl", K.esc(k.label), { left: px(ox - 150), right: "auto", width: "300px", top: px(cy - 14), fontSize: "44px", lineHeight: "1.1", letterSpacing: "-1px" });
+          K.rise(tl, [ic, l], 0.25 + i * 0.1, { y: 8 });
+          if (k.at != null) { const lb = [l, ic]; K.hideAt0(tl, lb, { filter: "brightness(0.5)" }); tl.fromTo(lb, { filter: "brightness(0.5)" }, { filter: "brightness(1)", duration: 0.3, ease: "power3.out", immediateRender: false }, k.at); }
+        });
+        const lens = K.el(R, "", `<svg width="1920" height="1080" style="position:absolute;left:0;top:0"><defs><clipPath id="c${uid}"><circle cx="${cl}" cy="${cy}" r="${r}"/></clipPath><radialGradient id="r${uid}"><stop offset="0" stop-color="#5ff0c8" stop-opacity=".9"/><stop offset="1" stop-color="#14a37e" stop-opacity=".25"/></radialGradient></defs><circle cx="${cr}" cy="${cy}" r="${r}" fill="url(#r${uid})" clip-path="url(#c${uid})"/></svg>`);
+        K.fade(tl, lens, AT);
+        if (CHIP) {
+          const wrap = K.el(R, "", null, { position: "absolute", left: 0, right: 0, top: px(cy + r + 22), display: "flex", justifyContent: "center" });
+          const ch = K.chip(wrap, CHIP.icon || "target", CHIP.label, { position: "relative", height: "94px", fontSize: "38px", padding: "0 70px 0 84px", gap: "22px" });
+          const ci = ch.querySelector(".ci"); if (ci) { ci.style.width = ci.style.height = "58px"; }
+          K.rise(tl, wrap, CHIP.at, { y: 12 });
+        }
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-venn"] = tl;
+      })();
+    </script>
+  </div>
+</template>

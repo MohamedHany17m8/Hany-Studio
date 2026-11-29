@@ -1,0 +1,39 @@
+<!-- COMPONENT: lf-endbar (library/longform/components/overlays) — the end card's info bar under the centred speaker window: video
+     title, channel avatar + name, Subscribe button, Like chip. Pair with the pixel-character FRAMES mode "end".
+     Reference: references/longform-1 at 827.4 s (comp/f-830.jpg). Track 5-8, transparent.
+     Use: { use: "lf-endbar", start, dur, track: 5, set: { TITLE, CHANNEL, AT } }   Kit: library/longform/kit/. -->
+<template id="lf-endbar-template">
+  <div data-composition-id="lf-endbar" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-endbar"]';
+        // ---------- settings (beats.js set) ----------
+        const TITLE = "How I'd Become a Forward Deployed Engineer (Roadmap)";
+        const CHANNEL = "Your channel";
+        const AT = 0.1;
+        const DURATION = 6;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline();
+
+        const b = K.el(R, "", null, { position: "absolute", left: "390px", top: "850px", width: "1140px", height: "150px" });
+        K.el(b, "", K.esc(TITLE), { position: "absolute", left: "0", top: "0", fontSize: "34px", fontWeight: 700 });
+        K.el(b, "", `<span style="display:inline-block;width:52px;height:52px;border-radius:50%;background:linear-gradient(160deg,var(--lf-teal-1),var(--lf-teal-2));vertical-align:middle;margin-right:16px"></span>${K.esc(CHANNEL)}<span style="margin-left:24px;padding:10px 24px;border-radius:999px;background:#f1f1f1;color:#111;font-size:24px;font-weight:700">Subscribe</span>`,
+          { position: "absolute", left: "0", top: "62px", fontSize: "28px", fontWeight: 600 });
+        K.el(b, "chip", "👍 Like", { right: "0", top: "60px", height: "56px", padding: "0 24px", fontSize: "24px" });
+        K.rise(tl, b, AT, { y: 14 });
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-endbar"] = tl;
+      })();
+    </script>
+  </div>
+</template>

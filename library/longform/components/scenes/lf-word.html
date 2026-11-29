@@ -1,0 +1,97 @@
+<!-- COMPONENT: lf-word (library/longform/components/scenes) — a statement word, measured frame by frame on references/longform-1 at
+     15.1-19.3 s ("THE JOB" -> "Forward Deployed Engineer" -> "FDE"):
+       1. a kicker (white, letter-spaced) with an accent underline that grows from its centre;
+       2. FROM: the whole phrase waits as blurred ghost words (7% white, 10 px blur, 17 px low); each word focuses in and rises
+          when it is spoken (WORD_AT, 0.23 s, ease-out);
+       3. at AT the first letters of the words turn accent with a glow; from AT + 0.2 the other letters vanish from the end of each
+          word while the initials grow in place, then from AT + 0.33 the initials slide together into BIG (2x, 0.35 s, ease-out). Without FROM, BIG pops in on its own at AT.
+     The scene pushes in very slowly. Full-screen scene: track 5, character hidden.
+     Use: { use: "lf-word", start, dur, track: 5, set: { KICKER, FROM, WORD_AT, BIG, AT } }   times = seconds inside the clip
+     Kit (inlined by reel:build): library/longform/kit/. -->
+<template id="lf-word-template">
+  <div data-composition-id="lf-word" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+      [data-composition-id="lf-word"] .kick { position: absolute; left: 0; right: 0; top: 268px; text-align: center; }
+      [data-composition-id="lf-word"] .kick span { position: relative; display: inline-block; font-size: 52px; font-weight: 800; letter-spacing: 8px; padding-left: 8px; }
+      [data-composition-id="lf-word"] .kick i { position: absolute; left: 4px; right: -6px; bottom: -21px; height: 5px; border-radius: 3px; background: var(--lf-accent); box-shadow: 0 0 14px var(--lf-accent-glow); }
+      [data-composition-id="lf-word"] .phrase { position: absolute; left: 0; right: 0; top: 405px; text-align: center; font-size: 128px; font-weight: 800; letter-spacing: -3px; line-height: 1.1; white-space: nowrap; }
+      [data-composition-id="lf-word"] .pw { display: inline-block; white-space: pre; }
+      [data-composition-id="lf-word"] .ini { display: inline-block; position: relative; }
+      [data-composition-id="lf-word"] .ini b { position: absolute; left: 0; top: 0; font-weight: 800; color: var(--lf-accent); text-shadow: 0 0 22px var(--lf-accent-glow), 0 0 60px rgba(94, 255, 224, .18); }
+      [data-composition-id="lf-word"] .rest { display: inline-block; }
+      [data-composition-id="lf-word"] .rl { display: inline-block; white-space: pre; }
+      [data-composition-id="lf-word"] .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -6px; line-height: 1; white-space: nowrap; color: var(--lf-accent); }
+      [data-composition-id="lf-word"] .big.solo { text-shadow: 0 0 26px var(--lf-accent-glow), 0 0 70px rgba(94, 255, 224, .18); }
+      [data-composition-id="lf-word"] .big.ghost { visibility: hidden; }
+      [data-composition-id="lf-word"] .big.ghost span { display: inline-block; }
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-word"]';
+        // ---------- settings (beats.js set) ----------
+        const KICKER = "THE JOB";             // small caps line above, with the accent underline
+        const FROM = "Forward Deployed Engineer";   // the phrase, ghosted until each word is spoken (null = BIG only)
+        const WORD_AT = [0.5, 0.95, 1.45];    // when each word of FROM focuses in (null = all at 0.3, one after another)
+        const BIG = "FDE";                    // the word the initials build (accent, glowing)
+        const AT = 2.2;                       // the initials light up; they fly into BIG 0.2 s later
+        const BIG_SCALE = 2.0;                // BIG's size relative to FROM (measured: FDE 193 px cap height from 98 px initials)
+        const DURATION = 4;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+        K.drift(tl, R, DURATION, { z: 0.012, origin: "50% 45%" });
+
+        if (KICKER) {
+          const k = K.el(R, "kick", `<span>${K.esc(KICKER)}<i></i></span>`);
+          K.reveal(tl, k.firstChild, 0.02, { y: 10, blur: 8, d: 0.22 });
+          const u = k.querySelector("i"); gsap.set(u, { transformOrigin: "50% 50%" });
+          K.grow(tl, u, 0.06, "x", 0.45, K.ease.grow);
+        }
+
+        if (!FROM) {
+          const w = K.el(R, "big solo", K.esc(BIG), { top: "400px", fontSize: px(128 * BIG_SCALE * 0.78) });
+          K.popIn(tl, w, AT, { s: 0.85, blur: 14, d: 0.2 });
+        } else {
+          const words = FROM.split(/\s+/);
+          const line = K.el(R, "phrase", words.map((w, i) => `<span class="pw"><span class="ini">${K.esc(w[0])}<b>${K.esc(w[0])}</b></span><span class="rest">${w.slice(1).split("").map((c) => `<span class="rl">${K.esc(c)}</span>`).join("")}</span></span>${i < words.length - 1 ? " " : ""}`).join(""));
+          const pws = Array.from(line.querySelectorAll(".pw"));
+          // 2. ghost words, each focusing in on its word
+          pws.forEach((pw, i) => {
+            const at = WORD_AT && WORD_AT[i] != null ? WORD_AT[i] : 0.3 + i * 0.35;
+            K.reveal(tl, pw, at, { ghost: 0.07, blur: 10, y: 17, d: 0.23, from0: 0.04 });
+          });
+          // 3. the initials light up, the rest blurs out, the initials fly into BIG
+          const inis = Array.from(line.querySelectorAll(".ini")), rests = Array.from(line.querySelectorAll(".rest"));
+          const lit = inis.map((n) => n.querySelector("b"));
+          K.hideAt0(tl, lit, { opacity: 0 });
+          tl.fromTo(lit, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out", immediateRender: false }, AT);
+          // the other letters vanish from the end of each word, right to left (reference 18.0-18.25 s)
+          rests.forEach((r) => tl.to(r.querySelectorAll(".rl"), { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.out", stagger: { each: 0.028, from: "end" } }, AT + 0.2));
+          // target layout: BIG set (invisible) at its final size, centred where the phrase is; letter centres measured at
+          // render time (function-based values: fonts are loaded by then; offsets, not screen rects, so scaling never skews it)
+          const fs = 128 * BIG_SCALE;
+          const ghost = K.el(R, "big ghost", BIG.split("").map((c) => `<span>${K.esc(c)}</span>`).join(""), { top: px(497 - fs * 0.5), fontSize: px(fs) });
+          const off = (el) => { let x = 0, y = 0, n = el; while (n && n !== R) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x: x + el.offsetWidth / 2, y: y + el.offsetHeight / 2 }; };
+          const targets = Array.from(ghost.children);
+          inis.forEach((n, i) => {
+            const tg = targets[i] || targets[targets.length - 1];
+            gsap.set(n, { transformOrigin: "50% 50%" });
+            K.hideAt0(tl, n, { x: 0, y: 0, scale: 1 });
+            // the initials grow in place while the letters around them vanish, then slide together into BIG
+            tl.fromTo(n, { scale: 1 }, { scale: 1.35, duration: 0.15, ease: "power2.out", immediateRender: false }, AT + 0.2);
+            tl.fromTo(n, { x: 0, y: 0, scale: 1.35 }, { x: () => off(tg).x - off(n).x, y: () => off(tg).y - off(n).y, scale: BIG_SCALE, duration: 0.35, ease: "power3.out", immediateRender: false }, AT + 0.33);
+          });
+        }
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-word"] = tl;
+      })();
+    </script>
+  </div>
+</template>

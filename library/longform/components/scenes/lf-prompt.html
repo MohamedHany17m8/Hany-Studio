@@ -1,0 +1,45 @@
+<!-- COMPONENT: lf-prompt (library/longform/components/scenes) — an AI chat app window (dots + app name), a serif-italic heading with
+     the app's asterisk mark, and an input box where the prompt types itself with a caret; orange send button.
+     Reference: references/longform-1 at 496.9 s and 626.4 s (comp/f-640.jpg); also code snippets (sponsor, 247 s).
+     Full-screen scene: track 5, character hidden.
+     Use: { use: "lf-prompt", start, dur, track: 5, set: { APP, TITLE, TEXT, AT, CPS } }   Kit: library/longform/kit/. -->
+<template id="lf-prompt-template">
+  <div data-composition-id="lf-prompt" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-prompt"]';
+        // ---------- settings (beats.js set) ----------
+        const APP = "Claude";                                   // name in the window bar
+        const TITLE = "Practice discovery";                     // serif-italic heading
+        const TEXT = "Act as the VP of Operations at a 200-person logistics company. You bought an AI platform three months ago, and nothing is working.";
+        const AT = 0.6;                                         // typing starts
+        const CPS = 32;                                         // characters per second
+        const DURATION = 8;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline();
+
+        const c = K.card(R, 260, 200, 1400, 640, { plain: true });
+        c.style.background = "#232324";
+        K.rise(tl, c, 0.05, { y: 20 });
+        K.windowDots(c, { left: "26px", top: "18px", fontSize: "22px", fontWeight: 600, color: "#cfcac0" }, `<span style="color:#e8754a;margin-left:10px">✻</span> ${K.esc(APP)}`);
+        K.el(c, "lbl", `<span style="color:#e8754a">✻</span> ` + K.esc(TITLE), { top: "62px", fontSize: "52px", fontFamily: "var(--lf-hand)", fontStyle: "italic", fontWeight: 400, color: "#e7e2d6" });
+        const box = K.el(c, "", null, { position: "absolute", left: "60px", right: "60px", top: "140px", bottom: "60px", borderRadius: "22px", background: "#2f2f30", border: "2px solid rgba(255,255,255,.08)" });
+        K.el(box, "", null, { position: "absolute", right: "26px", bottom: "26px", width: "56px", height: "56px", borderRadius: "14px", background: "#e8754a" });
+        const tx = K.el(box, "", "", { position: "absolute", left: "40px", right: "40px", top: "36px", fontSize: "36px", lineHeight: "1.45", color: "#ecebe6", fontWeight: 500 });
+        K.type(tl, tx, TEXT, AT, CPS);
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-prompt"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,41 @@
+<!-- COMPONENT: lf-keyline (library/longform/components/overlays) — the key line of a sentence in a dark caption bar under the speaker,
+     words rising in, accent words in mint ("The same work, for a *real company with real stakes*").
+     Reference: references/longform-1 at 108 s, 181 s, 401 s, 593 s ... (comp/f-110.jpg). Over the speaker: track 6-8.
+     Use: { use: "lf-keyline", start, dur, track: 7, set: { TEXT, AT, UNTIL, Y } }   Kit: library/longform/kit/. -->
+<template id="lf-keyline-template">
+  <div data-composition-id="lf-keyline" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-keyline"]';
+        // ---------- settings (beats.js set) ----------
+        const TEXT = "The same work, for a *real company with real stakes*";
+        const AT = 0.05;                     // bar rises in, words follow
+        const UNTIL = null;                  // fades out here (null = stay)
+        const Y = 880;                       // bar top (measured)
+        const SCRIM = "bottom";              // the dark gradient under the bar (reference 110.7 s), null = none
+        const DURATION = 5;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        K.scrim(R, tl, SCRIM, AT, UNTIL);
+        const wrap = K.el(R, "", null, { position: "absolute", left: 0, right: 0, top: px(Y), display: "flex", justifyContent: "center" });
+        const b = K.el(wrap, "", K.md(TEXT, true), { position: "relative", padding: "20px 42px", borderRadius: "16px", background: "rgba(22,24,25,.8)", border: "1.5px solid rgba(255,255,255,.08)", fontSize: "38px", fontWeight: 700, letterSpacing: "-0.5px", boxShadow: "0 10px 30px rgba(0,0,0,.35)" });
+        K.popIn(tl, b, AT, { s: 0.92, blur: 8, d: 0.17 });
+        K.words(tl, b, AT + 0.08, { stagger: 0.04, d: 0.18 });
+        if (UNTIL) K.out(tl, wrap, UNTIL);
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-keyline"] = tl;
+      })();
+    </script>
+  </div>
+</template>

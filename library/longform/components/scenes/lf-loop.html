@@ -1,0 +1,86 @@
+<!-- COMPONENT: lf-loop (library/longform/components/scenes) — a process in hexagon steps joined by dotted connectors; each step
+     lights (teal hexagon, label brightens) on its word. SINGLE: only the latest step stays lit; KEEP: every lit step stays lit.
+     Reference: references/longform-1 at 416 s, 559.6 s, 678.6 s (comp/f-420.jpg). Full-screen scene: track 5.
+     Use: { use: "lf-loop", start, dur, track: 5, set: { TITLE, SUB, AT, STEPS, SINGLE, KEEP } }
+     STEPS: 2-5 of [{ icon, label, at }]. Text accepts the kit markup *mint* ~red~ {dim} _marker_. Kit: library/longform/kit/. -->
+<template id="lf-loop-template">
+  <div data-composition-id="lf-loop" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-loop"]';
+        // ---------- settings (beats.js set) ----------
+        const TITLE = "This job is *the whole loop*";
+        const SUB = null;
+        const AT = 0.05;
+        const STEPS = [{ icon: "search", label: "Find the real problem", at: 0.8 }, { icon: "hammer", label: "Build it", at: 1.8 }, { icon: "check", label: "Prove it works", at: 2.8 }];
+        const SINGLE = false;               // true: a step dims when the next one lights
+        const KEEP = false;                 // true: never dim (overrides SINGLE)
+        const MODE = null;                  // "steps" (reference 416-427 s): big hexagons; a step waits out of focus, becomes current
+                                            // (bright) on its word, then done (dim, sharp) when the next one comes; the last lights teal
+        const DURATION = 5;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        if (MODE === "steps") {
+          // measured (full res 418.6 / 421.6 s): hexagons ~206 x 226 (s 240), centres x 434 / 960 / 1482, y 540; labels 48 px
+          // under them; dashed connectors appear as the next step comes; title at y 150
+          K.drift(tl, R, DURATION, { z: 0.012 });
+          K.titleBlock(R, tl, TITLE, SUB, AT, 150);
+          const HX = (fill, stroke, sw, s) => `<svg viewBox="0 0 100 100" width="${s}" height="${s}"><polygon points="50,3 93,27 93,73 50,97 7,73 7,27" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
+          const n = STEPS.length, s = 240, step = n > 1 ? Math.min(524, 1500 / (n - 1)) : 0, x0 = 960 - ((n - 1) * step) / 2 - s / 2, y = 420;
+          STEPS.forEach((k, i) => {
+            const x = x0 + i * step, last = k.lit != null ? k.lit : i === n - 1, nx = STEPS[i + 1];
+            const g = K.el(R, "", null, { position: "absolute", left: px(x), top: px(y), width: px(s), height: px(s) });
+            K.el(g, "", HX("#191c1d", "rgba(255,255,255,.16)", 2, s), { position: "absolute", inset: 0 });
+            const hl = last ? K.el(g, "", HX("#123029", "var(--lf-teal-1)", 2.6, s), { position: "absolute", inset: 0, filter: "drop-shadow(0 0 22px rgba(46,210,160,.5))", opacity: 0 }) : null;
+            const ti = K.el(g, "tile", K.icon(k.icon), { left: px(s * 0.22), top: px(s * 0.22), width: px(s * 0.56), height: px(s * 0.56), color: "#fff" });
+            ti.querySelector("svg").style.width = ti.querySelector("svg").style.height = "62%";
+            const l = K.el(R, "lbl", K.md(k.label), { left: px(x + s / 2 - 220), right: "auto", width: "440px", top: px(y + s + 46), fontSize: "48px", lineHeight: "1.18", letterSpacing: "-1px" });
+            if (i) { const c = K.el(R, "", null, { position: "absolute", left: px(x - step + s - 30), top: px(y + s / 2), width: px(step - s + 60 - 60), marginLeft: "30px", height: "0", borderTop: "3px dashed rgba(255,255,255,.22)" }); K.fade(tl, c, k.at != null ? k.at : 0.2, 0.3); }
+            // waiting: out of focus
+            K.hideAt0(tl, [g, l], { opacity: 0.22, filter: "blur(7px)" });
+            K.fade(tl, [g, l], 0.1 + i * 0.05, 0.3, 0, 0.22);
+            if (k.at == null) return;
+            tl.fromTo([g, l], { opacity: 0.22, filter: "blur(7px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, k.at);
+            if (hl) K.fade(tl, hl, k.at, 0.3);
+            const fin = STEPS[n - 1].at;
+            if (!last && fin != null) tl.to([g, l], { opacity: 0.45, duration: 0.4, ease: "power3.out" }, fin + 1.5);
+          });
+          tl.set({}, {}, DURATION);
+          window.__timelines["lf-loop"] = tl;
+          return;
+        }
+        K.titleBlock(R, tl, TITLE, SUB, AT, 120);
+        const HEX = (fill, stroke, sw, s) => `<svg viewBox="0 0 100 100" width="${s}" height="${s}"><polygon points="50,3 93,27 93,73 50,97 7,73 7,27" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
+        const n = STEPS.length, gap = n > 3 ? 110 : 170, s = n > 3 ? 170 : 200, x0 = (1920 - (n * s + (n - 1) * gap)) / 2, y = 380;
+        STEPS.forEach((k, i) => {
+          const x = x0 + i * (s + gap);
+          if (i) K.fade(tl, K.el(R, "", null, { position: "absolute", left: px(x - gap + 14), top: px(y + s / 2), width: px(gap - 28), height: "0", borderTop: "3px dotted rgba(255,255,255,.18)" }), 0.1);
+          const hx = K.el(R, "", HEX("#1c1f20", "rgba(255,255,255,.12)", 2.5, s), { position: "absolute", left: px(x), top: px(y) });
+          const hl = K.el(R, "", HEX("#14302a", "var(--lf-teal-1)", 3, s), { position: "absolute", left: px(x), top: px(y), filter: "drop-shadow(0 0 18px rgba(46,210,160,.45))", opacity: 0 });
+          const ic = K.el(R, "tile", K.icon(k.icon), { left: px(x + s / 2 - s * 0.3), top: px(y + s / 2 - s * 0.3), width: px(s * 0.6), height: px(s * 0.6), color: "#fff" });
+          const l = K.el(R, "lbl", K.md(k.label), { left: px(x - 90), right: "auto", width: px(s + 200), top: px(y + s + 34), fontSize: "42px", lineHeight: "1.2" });
+          K.rise(tl, [hx, ic], 0.1 + i * 0.05, { y: 10 });
+          K.fade(tl, l, 0.15 + i * 0.05, 0.3, 0, 0.35);
+          if (k.at == null) return;
+          K.fade(tl, hl, k.at, 0.3);
+          tl.fromTo(l, { opacity: 0.35 }, { opacity: 1, duration: 0.3, immediateRender: false }, k.at);
+          const nx = STEPS[i + 1];
+          if (SINGLE && !KEEP && nx && nx.at != null) { tl.to(hl, { opacity: 0, duration: 0.3 }, nx.at); tl.to(l, { opacity: 0.35, duration: 0.3 }, nx.at); }
+        });
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-loop"] = tl;
+      })();
+    </script>
+  </div>
+</template>

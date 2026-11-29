@@ -1,0 +1,84 @@
+<!-- COMPONENT: lf-chapters (library/longform/components/scenes) — chapter window, measured frame by frame on references/longform-1
+     at 37.87-39.87 s: an app window (1676 x 859, dots + title bar) holding the video's chapters as numbered cards (347 x 410).
+     Pending chapters are dim and blurred (their labels most); the current one lights up on its word: it pops up 5.5%, a teal
+     border and inner glow fade in, its icon becomes a teal tile, its label sharpens, a glow spreads under it. An optional
+     handwritten note ("what it is", white) focuses in above it and its arrow draws down onto the card. The window pushes in
+     slowly. Full-screen scene: track 5.
+     Use: { use: "lf-chapters", start, dur, track: 5, set: { WINDOW, STEPS, CURRENT, AT, NOTE } }
+     STEPS: [{ icon, label }]. CURRENT: index of the chapter that lights up at AT. NOTE: { text, at, color, size } (arrow onto the
+     current card). Kit: library/longform/kit/. -->
+<template id="lf-chapters-template">
+  <div data-composition-id="lf-chapters" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+      [data-composition-id="lf-chapters"] .ch-win { position: absolute; left: 136px; top: 111px; width: 1676px; height: 859px; border-radius: 26px; background: linear-gradient(180deg, #17191a, #111314); border: 1.5px solid rgba(255, 255, 255, .08); box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+      [data-composition-id="lf-chapters"] .ch-bar { position: absolute; left: 0; right: 0; top: 0; height: 72px; border-bottom: 1.5px solid rgba(255, 255, 255, .06); }
+      [data-composition-id="lf-chapters"] .ch-title { position: absolute; left: 0; right: 0; top: 20px; text-align: center; font-size: 24px; font-weight: 600; color: #bfc3c5; }
+      [data-composition-id="lf-chapters"] .ch-card { position: absolute; width: 347px; height: 410px; border-radius: 22px; background: linear-gradient(180deg, #202324, #191b1c); border: 1.5px solid rgba(255, 255, 255, .07); }
+      [data-composition-id="lf-chapters"] .ch-lit { position: absolute; inset: -1.5px; border-radius: 22px; border: 2px solid var(--lf-lit-border); background: radial-gradient(90% 50% at 50% 105%, rgba(60, 222, 192, .30), transparent 70%), linear-gradient(180deg, #1f2524, #1a1e1d); box-shadow: 0 0 38px rgba(60, 222, 192, .22); }
+      [data-composition-id="lf-chapters"] .ch-num { position: absolute; left: 30px; top: 14px; font-size: 96px; font-weight: 800; font-style: italic; letter-spacing: -3px; line-height: 1.1; color: #fff; }
+      [data-composition-id="lf-chapters"] .ch-ico { position: absolute; left: 104px; top: 70px; width: 138px; height: 138px; border-radius: 30px; display: flex; align-items: center; justify-content: center; color: #9a9fa1; }
+      [data-composition-id="lf-chapters"] .ch-ico svg { width: 50%; height: 50%; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      [data-composition-id="lf-chapters"] .ch-ico.on { background: linear-gradient(160deg, var(--lf-teal-1), var(--lf-teal-2)); box-shadow: 0 10px 30px rgba(60, 222, 192, .28); color: #fff; }
+      [data-composition-id="lf-chapters"] .ch-lbl { position: absolute; left: 14px; right: 14px; top: 236px; text-align: center; font-size: 40px; font-weight: 700; line-height: 1.22; letter-spacing: -0.5px; }
+      [data-composition-id="lf-chapters"] .ch-under { position: absolute; height: 150px; border-radius: 50%; background: radial-gradient(closest-side, rgba(60, 222, 192, .26), transparent); }
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-chapters"]';
+        // ---------- settings (beats.js set) ----------
+        const WINDOW = "Forward Deployed Engineer · the roadmap";       // window title bar text
+        const STEPS = [{ icon: "briefcase", label: "What the job actually is" }, { icon: "user", label: "Are you a fit?" }, { icon: "calendar", label: "A week in the job" }, { icon: "loop", label: "The 5-step roadmap" }];
+        const CURRENT = 0;                                              // index of the chapter that lights up
+        const AT = 0.6;                                                 // when it lights up
+        const NOTE = null;                                              // { text, at, color, size }: note + arrow onto the current card
+        const DURATION = 4;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+        K.drift(tl, R, DURATION, { z: 0.012 });
+        const win = K.el(R, "ch-win", `<div class="ch-bar"></div><div class="ch-title">${K.esc(WINDOW)}</div>`);
+        K.windowDots(win, { left: "28px", top: "28px" });
+        K.reveal(tl, win, 0.02, { y: 14, blur: 8, d: 0.25 });
+        // cards: 347 x 410, 41 px apart, centred in the window, top 337 px into it (measured)
+        const n = STEPS.length, w = 347, gap = 41, x0 = 136 + (1676 - (n * w + (n - 1) * gap)) / 2, y = 448;
+        STEPS.forEach((k, i) => {
+          const x = x0 + i * (w + gap), cur = i === CURRENT;
+          const under = cur ? K.el(R, "ch-under", null, { left: px(x - 40), top: px(y + 330), width: px(w + 80) }) : null;
+          const card = K.el(R, "ch-card", null, { left: px(x), top: px(y) });
+          const lit = cur ? K.el(card, "ch-lit", null) : null;
+          const num = K.el(card, "ch-num", String(i + 1));
+          const ico = K.el(card, "ch-ico", K.icon(k.icon));
+          const ion = cur ? K.el(card, "ch-ico on", K.icon(k.icon)) : null;
+          const lbl = K.el(card, "ch-lbl", K.md(k.label));
+          // entrance: every card waits dim and out of focus (the label most)
+          K.reveal(tl, card, 0.06 + i * 0.04, { y: 16, blur: 6, d: 0.25 });
+          // chapters already covered stay readable (dim, sharp); the ones still to come are dim and out of focus (reference 268, 436 s)
+          if (i < CURRENT) { K.hideAt0(tl, [num, ico], { opacity: 0.5, filter: "blur(0px)" }); K.hideAt0(tl, lbl, { opacity: 0.55, filter: "blur(0px)" }); }
+          else { K.hideAt0(tl, [num, ico], { opacity: 0.32, filter: "blur(2px)" }); K.hideAt0(tl, lbl, { opacity: 0.3, filter: "blur(9px)" }); }
+          if (!cur) return;
+          // the current chapter lights up on its word
+          gsap.set(card, { transformOrigin: "50% 50%" });
+          K.hideAt0(tl, [lit, ion], { opacity: 0 });
+          K.hideAt0(tl, under, { opacity: 0 });
+          tl.fromTo(card, { scale: 1 }, { scale: 1.055, duration: 0.3, ease: "back.out(2)", immediateRender: false }, AT);
+          tl.fromTo([lit, under], { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, AT);
+          tl.fromTo(ion, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, AT);
+          tl.fromTo([num, ico], { opacity: 0.32, filter: "blur(2px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", immediateRender: false }, AT);
+          tl.fromTo(lbl, { opacity: 0.3, filter: "blur(9px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", immediateRender: false }, AT);
+          // note above it, its arrow comes down onto the card's top edge (reference: note at x + 254, 175 px above the card)
+          // NOTE.side "left" (reference 436 s "Monday to Friday"): the note sits left of the card and its arrow leaves its right end
+          if (NOTE) K.note(R, tl, Object.assign({ color: "white", size: 60 }, NOTE), NOTE.side === "left" ? x + w / 2 - 60 - String(NOTE.text).length * 24 : x + 254, y - 186, x + w / 2 - 2, y - 14);
+        });
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-chapters"] = tl;
+      })();
+    </script>
+  </div>
+</template>

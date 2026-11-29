@@ -1,0 +1,53 @@
+<!-- COMPONENT: lf-search (library/longform/components/scenes) — a search box that types its query, then result chips appear row by
+     row on their words (optional tag such as "LESS TECHNICAL", one chip can be highlighted teal).
+     Reference: references/longform-1 at 728.5 s (comp/f-738.jpg). Full-screen scene: track 5, character hidden.
+     Use: { use: "lf-search", start, dur, track: 5, set: { TITLE, SUB, AT, QUERY, CPS, CHIPS } }
+     CHIPS: [{ icon, label, at, row (0, 1, 2 ...), tag, hl }]. AT = title words and typing start. Kit: library/longform/kit/. -->
+<template id="lf-search-template">
+  <div data-composition-id="lf-search" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-search"]';
+        // ---------- settings (beats.js set) ----------
+        const TITLE = "Search *more than one title*";
+        const SUB = null;
+        const AT = 0.3;                         // title words and typing start
+        const QUERY = "forward deployed";
+        const CPS = 14;                         // typing speed (characters per second)
+        const CHIPS = [{ icon: "doc", label: "FDE", at: 2, row: 0 }, { icon: "doc", label: "Forward deployed software engineer", at: 2.6, row: 0 }, { icon: "doc", label: "Deployment strategist", tag: "LESS TECHNICAL", at: 3.4, row: 1 }, { icon: "users", label: "AI consultant", hl: true, at: 4.2, row: 2 }];
+        const DURATION = 8;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        K.titleBlock(R, tl, TITLE, SUB, AT, 40);
+        const box = K.el(R, "chip", K.icon("search", "width:34px;height:34px;stroke:#aaa;fill:none;stroke-width:2") + '<span class="q"></span>',
+          { left: "260px", top: "190px", width: "1400px", height: "104px", padding: "0 40px", fontSize: "42px", fontWeight: 500, justifyContent: "flex-start" });
+        K.rise(tl, box, 0.05);
+        K.type(tl, box.querySelector(".q"), QUERY, AT, CPS);
+        const rows = [];
+        CHIPS.forEach((k) => (rows[k.row || 0] = rows[k.row || 0] || []).push(k));
+        rows.forEach((row, r) => {
+          const widths = row.map((k) => 120 + k.label.length * 20 + (k.tag ? 220 : 0));
+          let x = (1920 - (widths.reduce((a, b) => a + b, 0) + (row.length - 1) * 24)) / 2;
+          row.forEach((k, j) => {
+            const ch = K.chip(R, k.icon || "doc", k.label, { left: px(x), top: px(350 + r * 110), height: "84px", fontSize: "34px" }, { plain: !k.hl, tag: k.tag });
+            x += widths[j] + 24;
+            K.rise(tl, ch, k.at, { y: 12 });
+          });
+        });
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-search"] = tl;
+      })();
+    </script>
+  </div>
+</template>

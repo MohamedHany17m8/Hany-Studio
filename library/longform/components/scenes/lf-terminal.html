@@ -1,0 +1,87 @@
+<!-- COMPONENT: lf-terminal (library/longform/components/scenes) — a full-frame terminal: a prompt with the command, a hairline, the
+     file with line numbers and syntax colours (comments, strings, keywords, keyword arguments, calls), one highlighted line, a
+     second hairline, then the program's output and a blinking block caret. Measured on references/longform-1 243.9-247.1 s
+     (bat ask.py && python3 ask.py). The terminal is opaque (it fills the frame); the speaker window stays on top only if this
+     scene is placed `under` (track 2). The command and code are there from the cut, the output appears on its word.
+     Use: { use: "lf-terminal", start, dur, track: 5, set: { CMD, LINES, HIGHLIGHT, OUTPUT, ACCENT } }
+     LINES: code lines (strings). HIGHLIGHT: 1-based line number. OUTPUT: { text, at }. Kit: library/longform/kit/. -->
+<template id="lf-terminal-template">
+  <div data-composition-id="lf-terminal" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+      [data-composition-id="lf-terminal"] .tm-bg { position: absolute; inset: 0; background: #041019; }
+      [data-composition-id="lf-terminal"] .tm-line { position: absolute; left: 0; height: 44px; line-height: 44px; font-family: var(--lf-mono); font-size: 31px; white-space: pre; color: #e6e8ec; }
+      [data-composition-id="lf-terminal"] .tm-ln { position: absolute; left: 0; width: 146px; text-align: right; color: #56606b; }
+      [data-composition-id="lf-terminal"] .tm-code { position: absolute; left: 200px; }
+      [data-composition-id="lf-terminal"] .tm-hl { position: absolute; left: 200px; right: 60px; height: 40px; background: #262c35; }
+      [data-composition-id="lf-terminal"] .tm-rule { position: absolute; height: 1.5px; background: #1e2a36; }
+      [data-composition-id="lf-terminal"] .c-cm { color: #7d8794; } [data-composition-id="lf-terminal"] .c-st { color: #8ddd8b; }
+      [data-composition-id="lf-terminal"] .c-kw { color: #ff6fa6; } [data-composition-id="lf-terminal"] .c-ka { color: #ff6b6b; }
+      [data-composition-id="lf-terminal"] .c-fn { color: #ff6fa6; } [data-composition-id="lf-terminal"] .c-nm { color: #f5c07a; }
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-terminal"]';
+        // ---------- settings (beats.js set) ----------
+        const CMD = "bat -H 7 ask.py && python3 ask.py";
+        const LINES = ["# a comment", "import os", "print(\"hello\")"];
+        const HIGHLIGHT = null;                  // 1-based line to highlight
+        const OUTPUT = { text: "hello", at: 1.2 };
+        const ACCENT = "#ee1338";                // prompt and caret colour
+        const AT = 0.02;
+        const DURATION = 4;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+        const wrap = K.el(R, "", null, { position: "absolute", inset: 0 });
+        K.el(wrap, "tm-bg", null);
+        // a small Python-ish highlighter: comments, strings, keywords, keyword arguments (name=), calls (Name(), numbers
+        const KW = /^(import|from|as|def|return|print|for|in|if|else|class|with|True|False|None)$/;
+        const hi = (s) => {
+          const c = s.indexOf("#") >= 0 && !/["'][^"']*#/.test(s) ? s.indexOf("#") : -1;
+          const code = c >= 0 ? s.slice(0, c) : s, com = c >= 0 ? s.slice(c) : "";
+          let out = "", i = 0;
+          const re = /("[^"]*"?)|('[^']*'?)|([A-Za-z_][A-Za-z_0-9]*)(?=\s*=(?!=))|([A-Za-z_][A-Za-z_0-9]*)(?=\()|([A-Za-z_][A-Za-z_0-9]*)|(\d+)/g;
+          let m;
+          while ((m = re.exec(code))) {
+            out += K.esc(code.slice(i, m.index)); i = re.lastIndex;
+            if (m[1] || m[2]) out += `<span class="c-st">${K.esc(m[0])}</span>`;
+            else if (m[3]) out += `<span class="c-ka">${K.esc(m[0])}</span>`;
+            else if (m[4]) out += `<span class="${KW.test(m[4]) ? "c-kw" : "c-fn"}">${K.esc(m[0])}</span>`;
+            else if (m[5]) out += KW.test(m[5]) ? `<span class="c-kw">${K.esc(m[0])}</span>` : K.esc(m[0]);
+            else out += `<span class="c-nm">${K.esc(m[0])}</span>`;
+          }
+          out += K.esc(code.slice(i));
+          return out + (com ? `<span class="c-cm">${K.esc(com)}</span>` : "");
+        };
+        // measured: prompt row y 100 (centre), rule y 144, code from y 190 (44 px rows), gutter rule x 168, rule under the code, output
+        K.el(wrap, "tm-line", `<span style="color:${ACCENT}">❯</span> ${K.esc(CMD)}`, { left: "60px", top: "78px" });
+        K.el(wrap, "tm-rule", null, { left: "0", right: "60px", top: "143px" });
+        const y0 = 168, n = LINES.length;
+        if (HIGHLIGHT) K.el(wrap, "tm-hl", null, { top: px(y0 + (HIGHLIGHT - 1) * 44 + 2) });
+        LINES.forEach((l, i) => { const r = K.el(wrap, "tm-line", null, { top: px(y0 + i * 44), width: "1860px" }); K.el(r, "tm-ln", String(i + 1)); K.el(r, "tm-code", hi(l)); });
+        K.el(wrap, "tm-rule", null, { left: "168px", width: "1.5px", height: px(n * 44 + 24), top: px(y0 - 12) });
+        const yo = y0 + n * 44 + 26;
+        K.el(wrap, "tm-rule", null, { left: "0", right: "60px", top: px(yo) });
+        const caretAt = (y) => { const c = K.el(wrap, "tm-line", `<span style="color:${ACCENT}">❯</span> <span class="cb" style="display:inline-block;width:18px;height:36px;vertical-align:-6px;background:${ACCENT}"></span>`, { left: "60px", top: px(y) }); return c; };
+        const c1 = caretAt(yo + 22);
+        K.reveal(tl, wrap, AT, { y: 0, blur: 6, d: 0.2 });
+        if (OUTPUT) {
+          const o = K.el(wrap, "tm-line", K.esc(OUTPUT.text), { left: "60px", top: px(yo + 22) });
+          K.fade(tl, o, OUTPUT.at, 0.2);
+          tl.to(c1, { y: 46, duration: 0.2, ease: "power2.out" }, OUTPUT.at);      // the prompt moves under the output
+        }
+        // the block caret blinks (0.5 s on / 0.5 s off, eased fades)
+        const cb = c1.querySelector(".cb");
+        for (let t = AT + 0.5; t < DURATION - 0.3; t += 1) { tl.to(cb, { opacity: 0, duration: 0.12, ease: "power2.out" }, t); tl.to(cb, { opacity: 1, duration: 0.12, ease: "power2.out" }, t + 0.5); }
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-terminal"] = tl;
+      })();
+    </script>
+  </div>
+</template>

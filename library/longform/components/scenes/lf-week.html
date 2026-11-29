@@ -1,0 +1,61 @@
+<!-- COMPONENT: lf-week (library/longform/components/scenes) — a week planner: one column card per day (day name, icon tile + task),
+     each lighting up on its day's word, its bullet points rising in one after another. Pair with the pixel-character FRAMES
+     mode "pip" (speaker window bottom-right, which the columns leave free).
+     Reference: references/longform-1 at 447.5 s (comp/f-470.jpg). Track 5.
+     Use: { use: "lf-week", start, dur, track: 5, set: { TITLE, SUB, AT, DAYS } }
+     DAYS: [{ day, icon, label, bullets: [...], at, gap (s between bullets), until }]. Kit: library/longform/kit/. -->
+<template id="lf-week-template">
+  <div data-composition-id="lf-week" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-week"]';
+        // ---------- settings (beats.js set) ----------
+        const TITLE = "A typical *week*";            // left-aligned
+        const SUB = null;
+        const AT = 0.05;
+        const DAYS = [
+          { day: "Monday", icon: "pin", label: "On site", at: 0.5, bullets: ["Sit with the ops team", "Discovery"] },
+          { day: "Tuesday", icon: "doc", label: "Scope", at: 2.5, bullets: ["The problem", "What done means"] },
+          { day: "Wednesday", icon: "hammer", label: "Build", at: 4.5, bullets: ["Agent into their CRM"] },
+          { day: "Thursday", icon: "hammer", label: "Build", at: 5, bullets: ["Test on their real stuff"] },
+          { day: "Friday", icon: "monitor", label: "Demo", at: 7, bullets: ["Demo to stakeholders"] },
+        ];
+        const DURATION = 10;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        K.titleBlock(R, tl, TITLE, SUB, AT, 70);
+        const tt = R.querySelector(".title");
+        if (tt) { tt.style.textAlign = "left"; tt.style.left = "90px"; }
+        const n = DAYS.length, gap = 24, w = (1740 - (n - 1) * gap) / n, x0 = 90, y = 210, h = 500;
+        DAYS.forEach((k, i) => {
+          const c = K.card(R, x0 + i * (w + gap), y, w, h);
+          K.rise(tl, c, 0.1 + i * 0.05, { y: 16 });
+          const dy = K.el(c, "", K.esc(k.day.toUpperCase()), { position: "absolute", left: "26px", top: "28px", fontSize: "26px", fontWeight: 700, letterSpacing: "2px", color: "var(--lf-dim)", opacity: 0.35 });
+          const t = K.tile(c, k.icon, 24, 76, 62);
+          const l = K.el(c, "", K.esc(k.label), { position: "absolute", left: "102px", top: "84px", fontSize: "40px", fontWeight: 700, opacity: 0.35 });
+          K.el(c, "", null, { position: "absolute", left: "24px", right: "24px", top: "164px", height: "2px", background: "rgba(255,255,255,.07)" });
+          const bl = (k.bullets || []).map((b, j) => K.el(c, "", '<span style="color:var(--lf-accent);margin-right:12px">•</span>' + K.esc(b),
+            { position: "absolute", left: "28px", right: "20px", top: px(190 + j * 92), fontSize: "30px", fontWeight: 600, lineHeight: "1.3", paddingLeft: "22px", textIndent: "-22px", opacity: 0 }));
+          if (k.at == null) return;
+          K.light(tl, c, t, k.at, [dy, l]);
+          bl.forEach((b, j) => K.rise(tl, b, k.at + 0.35 + j * (k.gap || 0.9), { y: 10 }));
+          // past days dim (reference 460 s: only the current day is lit; the others keep their bullets, greyed)
+          if (k.until) { K.dim(tl, c, t, k.until, []); tl.to([dy, l, ...bl], { opacity: 0.5, duration: 0.3, ease: "power3.out" }, k.until); }
+        });
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-week"] = tl;
+      })();
+    </script>
+  </div>
+</template>

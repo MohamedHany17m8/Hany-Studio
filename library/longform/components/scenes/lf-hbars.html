@@ -1,0 +1,52 @@
+<!-- COMPONENT: lf-hbars (library/longform/components/scenes) — a ranked horizontal bar list: icon + name per row, a track, a bar that
+     grows from the left on its word and a value that counts up at its end; the first row (or rows with hl) is the light bar.
+     Reference: references/longform-1 at 703.7 s (comp/f-710.jpg), also the sponsor price comparison (222.9 s).
+     Full-screen scene: track 5, character hidden.
+     Use: { use: "lf-hbars", start, dur, track: 5, set: { TITLE, SUB, AT, MAX, ROWS } }
+     ROWS: [{ icon, label, value, at, hl, prefix, suffix, dec (decimals) }]. Kit: library/longform/kit/. -->
+<template id="lf-hbars-template">
+  <div data-composition-id="lf-hbars" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-hbars"]';
+        // ---------- settings (beats.js set) ----------
+        const TITLE = "Most *open FDE roles*";
+        const SUB = null;
+        const AT = 0.05;
+        const MAX = 60;                           // value of a full-width bar
+        const ROWS = [{ icon: "db", label: "Databricks", value: 56, at: 0.6 }, { icon: "star", label: "Palantir", value: 40, at: 1.2 }, { icon: "sparkle", label: "OpenAI", value: 38, at: 1.8 }, { icon: "layers", label: "Scale AI", value: 9, at: 2.4 }];
+        const DURATION = 8;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        const top = K.titleBlock(R, tl, TITLE, SUB, AT, 90);
+        const n = ROWS.length, rh = Math.min(84, (900 - top - 40) / n), y0 = top + 40, xl = 360, xb = 720, wb = 960;
+        ROWS.forEach((r, i) => {
+          const y = y0 + i * rh, bw = Math.max(14, (wb * r.value) / MAX);
+          const ic = K.el(R, "", K.icon(r.icon || "star", "width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:1.8"), { position: "absolute", left: px(xl), top: px(y + rh / 2 - 18), width: "36px", height: "36px", color: "#cfd3d2" });
+          const l = K.el(R, "", K.esc(r.label), { position: "absolute", left: px(xl + 56), top: px(y + rh / 2 - 22), fontSize: "34px", fontWeight: 600 });
+          K.rise(tl, [ic, l], 0.1 + i * 0.04, { y: 8 });
+          K.fade(tl, K.el(R, "", null, { position: "absolute", left: px(xb), top: px(y + rh / 2 - 16), width: px(wb), height: "32px", borderRadius: "10px", background: "rgba(255,255,255,.04)" }), 0.1 + i * 0.04);
+          const b = K.el(R, "", null, { position: "absolute", left: px(xb), top: px(y + rh / 2 - 16), width: px(bw), height: "32px", borderRadius: "10px", transformOrigin: "0 50%",
+            background: i === 0 || r.hl ? "linear-gradient(90deg,#9aa09f,#d6dad9)" : "linear-gradient(90deg,#3c4141,#6c7271)" });
+          K.grow(tl, b, r.at, "x", 0.6);
+          const v = K.el(R, "", "", { position: "absolute", left: px(xb + bw + 20), top: px(y + rh / 2 - 22), fontSize: "34px", fontWeight: 700 });
+          K.count(tl, v, r.at, 0, r.value, { d: 0.6, prefix: r.prefix, suffix: r.suffix, dec: r.dec });
+          K.rise(tl, v, r.at, { y: 6 });
+        });
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-hbars"] = tl;
+      })();
+    </script>
+  </div>
+</template>

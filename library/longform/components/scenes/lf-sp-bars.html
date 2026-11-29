@@ -1,0 +1,75 @@
+<!-- COMPONENT: lf-sp-bars (library/longform/components/scenes) — sponsor-theme cost comparison: mono kicker, input chips ("80M input
+     tokens"), then rows: a title (bold + light sub, optional note under it), a bar drawn to scale (grey = the expensive
+     option, accent = the sponsor), its value, an accent tag ("UNDER $30") and a mono formula in the bar's track, and a mono
+     footnote. Measured on references/longform-1 222.9-243.9 s ($200 / $28.80 / $15.40, bars to scale on 1000 px).
+     Use: { use: "lf-sp-bars", start, dur, track: 5, set: { KICKER, CHIPS, MAX, ROWS, FOOT } }
+     CHIPS [{ hi, text, at }]. ROWS [{ title, sub, note, value, label, color: "grey" | "accent", at, barAt, noteAt, tag, formula }].
+     FOOT { text, at }. Kit: library/longform/kit/ (sponsor.css, sponsor.js). -->
+<template id="lf-sp-bars-template">
+  <div data-composition-id="lf-sp-bars" data-start="0" data-duration="20" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+/*INLINE:library/longform/kit/sponsor.css*/
+      [data-composition-id="lf-sp-bars"] .sb-chip { position: absolute; top: 262px; height: 60px; padding: 0 22px; border-radius: 8px; display: flex; align-items: center; gap: 12px; font-family: var(--lf-mono); font-size: 29px; color: #eef0f4; background: rgba(25, 36, 55, .8); border: 1.5px solid var(--sp-line); white-space: nowrap; }
+      [data-composition-id="lf-sp-bars"] .sb-chip b { color: var(--sp-accent); }
+      [data-composition-id="lf-sp-bars"] .sb-title { position: absolute; left: 150px; font-size: 36px; font-weight: 700; white-space: nowrap; color: #fff; }
+      [data-composition-id="lf-sp-bars"] .sb-title span { font-weight: 300; color: #a3acbb; margin-left: 14px; }
+      [data-composition-id="lf-sp-bars"] .sb-note { position: absolute; left: 150px; font-size: 26px; color: #a3acbb; white-space: nowrap; }
+      [data-composition-id="lf-sp-bars"] .sb-track { position: absolute; left: 150px; width: 1000px; border-radius: 8px; }
+      [data-composition-id="lf-sp-bars"] .sb-track.acc { background: rgba(20, 28, 44, .9); border: 1.5px solid rgba(148, 170, 205, .12); }
+      [data-composition-id="lf-sp-bars"] .sb-bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; }
+      [data-composition-id="lf-sp-bars"] .sb-val { position: absolute; font-size: 54px; font-weight: 700; letter-spacing: -1px; color: #fff; white-space: nowrap; display: flex; align-items: center; }
+      [data-composition-id="lf-sp-bars"] .sb-val .tg { margin-left: 20px; height: 40px; padding: 0 12px; border-radius: 6px; display: flex; align-items: center; font-family: var(--lf-mono); font-size: 22px; font-weight: 700; letter-spacing: 3px; color: var(--sp-accent); background: rgba(238, 19, 56, .14); border: 1.5px solid rgba(238, 19, 56, .45); }
+      [data-composition-id="lf-sp-bars"] .sb-val .fm { margin-left: 20px; font-family: var(--lf-mono); font-size: 22px; font-weight: 400; letter-spacing: 0; color: #8d97a8; }
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-sp-bars"]';
+        // ---------- settings (beats.js set) ----------
+        const KICKER = { text: "One agent, one month", at: 1.1 };
+        const CHIPS = [{ hi: "80M", text: "input tokens", at: 2.1 }, { hi: "20M", text: "output tokens", at: 3.1 }];
+        const MAX = 200;
+        const ROWS = [{ title: "GLM 5.3", sub: "on the model maker's own API (Z.ai)", value: 200, label: "$200", color: "grey", at: 4.1 },
+          { title: "GLM 5.3", sub: "on CompactifAI API", value: 28.8, label: "$28.80", color: "accent", at: 6.7, tag: "UNDER $30", formula: "80M × $0.20 + 20M × $0.64" }];
+        const FOOT = { text: "Z.ai list price: 80M × $1.40 + 20M × $4.40. Bars to scale.", at: 5 };
+        const DURATION = 20;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        /*INLINE:library/longform/kit/sponsor.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+        K.drift(tl, R, DURATION, { z: 0.008, origin: "20% 45%" });
+        if (KICKER) K.spKick(R, tl, KICKER, 196);
+        let cx = 150;
+        (CHIPS || []).forEach((c) => {
+          const e = K.el(R, "sb-chip", `<b>${K.esc(c.hi)}</b>${K.esc(c.text)}`, { left: px(cx) });
+          cx += 30 + 22 * 2 + 29 * 0.6 * (c.hi.length + c.text.length + 1);
+          K.popIn(tl, e, c.at, { s: 0.92, blur: 6, d: 0.16 });
+        });
+        // rows: title at y, bar under it (grey 36 px / accent 46 px in a 58 px track), measured tops 390 / 544 / 698
+        (ROWS || []).forEach((r, i) => {
+          const y = r.y == null ? 390 + i * 154 : r.y, acc = r.color === "accent", w = Math.max(24, 1000 * r.value / MAX);
+          const t = K.el(R, "sb-title", `${K.esc(r.title)}<span>${K.esc(r.sub || "")}</span>`, { top: px(y - 24) });
+          K.reveal(tl, t, r.at, { y: 10, blur: 6, d: 0.22 });
+          let off = acc ? 39 : 50;                    // measured: grey bar top 50 px under its title, accent track 39 px (71 with a note)
+          if (r.note) { const n = K.el(R, "sb-note", K.esc(r.note), { top: px(y + 22) }); K.reveal(tl, n, r.noteAt == null ? r.at + 0.3 : r.noteAt, { y: 6, blur: 5, d: 0.2 }); off = 71; }
+          const ty = y + off, th = acc ? 58 : 36;
+          const track = K.el(R, "sb-track" + (acc ? " acc" : ""), null, { top: px(ty), height: px(th) });
+          const bar = K.el(track, "sb-bar", null, { width: px(w), background: acc ? "linear-gradient(90deg, #c40f30, var(--sp-accent))" : "linear-gradient(90deg, #4d596b, #687486)", boxShadow: acc ? "0 0 22px rgba(238,19,56,.4)" : "none", top: acc ? "6px" : 0, bottom: acc ? "6px" : 0 });
+          const ba = r.barAt == null ? r.at + 0.25 : r.barAt;
+          K.fade(tl, track, ba, 0.25);
+          K.growRight(tl, bar, ba, 0.6, "8px", "power3.out");
+          const v = K.el(R, "sb-val", `${K.esc(r.label)}${r.tag ? `<span class="tg">${K.esc(r.tag)}</span>` : ""}${r.formula ? `<span class="fm">${K.esc(r.formula)}</span>` : ""}`, { left: px(150 + w + 24), top: px(ty + th / 2 - 34) });
+          K.reveal(tl, v, ba + 0.35, { y: 8, blur: 6, d: 0.22 });
+        });
+        if (FOOT) K.fade(tl, K.el(R, "", K.esc(FOOT.text), { position: "absolute", left: "150px", top: px(390 + (ROWS || []).length * 154 + 20), fontFamily: "var(--lf-mono)", fontSize: "20px", color: "#717a8a" }), FOOT.at, 0.4);
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-sp-bars"] = tl;
+      })();
+    </script>
+  </div>
+</template>

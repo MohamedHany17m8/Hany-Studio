@@ -1,0 +1,72 @@
+<!-- COMPONENT: lf-sp-headline (library/longform/components/scenes) — a sponsor-theme headline: mono kicker, light headline lines
+     with bold accent words ("Can you *afford*"), optional product name, link row, and an optional log PANEL: rows that appear one
+     by one ("09:00 • schedule  run -> model  48,210 tokens"), their token values turning accent (paid) at RED_AT, then a
+     "BILLED TO YOU" bar that grows. Measured on references/longform-1 198.8-208.6 s and 252.9-259 s.
+     Use: { use: "lf-sp-headline", start, dur, track: 5, set: { KICKER, LINES, PRODUCT, LINK, PANEL } }
+     LINES [{ text, at, dim, y, size }]. PANEL { at, x, y, w, h, rows: [{ time, kind, what, tokens, at }], redAt,
+     billed: { label, at, d }, foot }. Kit: library/longform/kit/ (sponsor.css, sponsor.js). -->
+<template id="lf-sp-headline-template">
+  <div data-composition-id="lf-sp-headline" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+/*INLINE:library/longform/kit/sponsor.css*/
+      [data-composition-id="lf-sp-headline"] .lg-row { position: absolute; left: 40px; right: 40px; height: 44px; display: flex; align-items: center; font-family: var(--lf-mono); font-size: 27px; color: #9aa4b5; white-space: nowrap; }
+      [data-composition-id="lf-sp-headline"] .lg-row .tm { width: 112px; color: #eef0f4; font-weight: 700; }
+      [data-composition-id="lf-sp-headline"] .lg-row .dt { width: 16px; height: 16px; border-radius: 50%; margin-right: 18px; background: #6f7c90; }
+      [data-composition-id="lf-sp-headline"] .lg-row .dt.tr { background: var(--sp-accent); }
+      [data-composition-id="lf-sp-headline"] .lg-row .kd { width: 220px; }
+      [data-composition-id="lf-sp-headline"] .lg-row .tk { margin-left: auto; position: relative; }
+      [data-composition-id="lf-sp-headline"] .lg-row .tk b { position: absolute; right: 0; top: 0; font-weight: 400; color: var(--sp-accent); white-space: nowrap; }
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-sp-headline"]';
+        // ---------- settings (beats.js set) ----------
+        const KICKER = { text: "Your agent, switched on", at: 0.5, y: 160 };
+        const LINES = [{ text: "Can you *afford*", at: 1.1, y: 214 }, { text: "to leave it running?", at: 1.7, dim: true, y: 312 }];
+        const PRODUCT = null;                   // { name, tag, at, y, size }  big bold product name ("Sign up for / CompactifAI API")
+        const LINK = null;                      // { text, at, y }
+        const PANEL = { at: 0.1, rows: [{ time: "09:00", kind: "schedule", what: "run → model", tokens: "48,210 tokens", at: 3.5 }], redAt: 6.7, billed: { label: "BILLED TO YOU", at: 7.9, d: 1.2 }, foot: "Illustrative token counts" };
+        const DURATION = 10;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        /*INLINE:library/longform/kit/sponsor.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+        K.drift(tl, R, DURATION, { z: 0.008, origin: "20% 45%" });
+        if (KICKER) K.spKick(R, tl, KICKER, KICKER.y == null ? 160 : KICKER.y);
+        (LINES || []).forEach((l, i) => {
+          const e = K.el(R, "sp-head", (l.dim ? '<span class="dim">' : "<span>") + K.spMd(l.text) + "</span>", { top: px(l.y == null ? 214 + i * 98 : l.y), fontSize: px(l.size || 88) });
+          K.reveal(tl, e, l.at, { y: 14, blur: 8, d: 0.25 });
+        });
+        if (PRODUCT) K.spProduct(R, tl, PRODUCT, 150, PRODUCT.y == null ? 410 : PRODUCT.y, PRODUCT.size || 100, PRODUCT.at);
+        if (LINK) K.spLink(R, tl, LINK, LINK.y == null ? 560 : LINK.y);
+        if (PANEL) {
+          const P = Object.assign({ x: 150, y: 438, w: 1060, h: 376 }, PANEL);
+          const box = K.el(R, "sp-panel", null, { left: px(P.x), top: px(P.y), width: px(P.w), height: px(P.h) });
+          K.reveal(tl, box, P.at, { y: 10, blur: 6, d: 0.25 });
+          (P.rows || []).forEach((r, i) => {
+            const row = K.el(box, "lg-row", `<span class="tm">${K.esc(r.time)}</span><span class="dt${r.kind === "trigger" ? " tr" : ""}"></span><span class="kd">${K.esc(r.kind)}</span><span>${K.esc(r.what)}</span><span class="tk">${K.esc(r.tokens)}<b>${K.esc(r.tokens)}</b></span>`, { top: px(30 + i * 52) });
+            K.reveal(tl, row, r.at, { y: 8, blur: 5, d: 0.2 });
+            if (P.redAt != null) K.fade(tl, row.querySelector(".tk b"), P.redAt + i * 0.06, 0.3);   // the values turn accent: you pay for them
+          });
+          if (P.billed) {
+            const by = P.y + P.h + 44;
+            const lab = K.el(R, "", K.esc(P.billed.label), { position: "absolute", left: px(P.x), top: px(by - 16), fontFamily: "var(--lf-mono)", fontSize: "26px", fontWeight: 700, letterSpacing: "4px", color: "#eef0f4" });
+            const track = K.el(R, "", null, { position: "absolute", left: px(P.x + 250), top: px(by - 6), width: px(P.w - 250), height: "12px", borderRadius: "6px", background: "rgba(255,255,255,.08)" });
+            const bar = K.el(track, "", null, { position: "absolute", left: 0, top: 0, bottom: 0, width: "100%", borderRadius: "6px", background: "linear-gradient(90deg, #b30d2b, var(--sp-accent))", boxShadow: "0 0 18px rgba(238,19,56,.45)" });
+            K.reveal(tl, [lab, track], P.billed.at, { y: 6, blur: 4, d: 0.2 });
+            K.growRight(tl, bar, P.billed.at + 0.1, P.billed.d || 1.2, "6px", "power2.out");
+          }
+          if (P.foot) K.fade(tl, K.el(R, "", K.esc(P.foot), { position: "absolute", left: px(P.x), top: px(P.y + P.h + (P.billed ? 80 : 26)), fontFamily: "var(--lf-mono)", fontSize: "20px", color: "#717a8a" }), P.at + 3, 0.4);
+        }
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-sp-headline"] = tl;
+      })();
+    </script>
+  </div>
+</template>

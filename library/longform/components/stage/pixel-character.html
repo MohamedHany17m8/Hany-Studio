@@ -1,0 +1,108 @@
+<!-- COMPONENT: pixel-character (library/longform/components/stage) — the presenter of long-form (horizontal 1920x1080) videos: the user's pixel-art double
+     seated at the desk in the warm studio, talking over the narration (lip sync), blinking, breathing, nodding and gesturing.
+     Drawn on a 480x270 canvas shown at 4x (image-rendering: pixelated). Everything is a function of time, so preview and render match.
+     Rig: library/character/pixel-rig.js (inlined by reel:build). Art: the hybrid character (AI sheets cleaned by Pixel Art Studio,
+     library/character/hybrid/importer.py) + the studio, packed by library/character/hybrid/pack.py -> library/character/looks/hybrid.parts.json.
+     Use from beats.js (helpers fill the data):
+       { use: "pixel-character", start: 0, dur: D, track: 3, set: {
+           ART: h.look(), MOUTH: h.lipsync(), ACTS: [...h.autoActs(), ...own], NODS: h.autoNods(),
+           SHOTS: [{ t: 0, shot: "wide" }, { t: 12, shot: "close", dur: 0.6 }] } }
+     ACTS poses: rest talk explain open one two three raise point pointL shrug together wave think thumbs chest (ART.poses).
+     Shots: wide (the whole studio) | medium | close (face and hands) | board (pushes in on the iMac screen). Camera moves use the
+     house curve (HFMotion.camera), no motion blur.
+     FRAMES: where the whole scene sits on screen (references/longform-1): full (the scene fills the frame) | hide (graphic scenes:
+     the backdrop shows) | pip (small window bottom-right, x 1484 y 800 w 356) | left (window x 90 y 208 w 1102, a list beside it) |
+     end (centred window for the end card) | tall (sponsor slides: a tall window right, x 1545 y 456 320 x 568, the scene cropped
+     around the face) | tallsm (the same over a web recording: x 1604 y 564 262 x 460). Rows { t, mode, dur }. A window is a
+     rectangle that moves and resizes on screen (every change eased, never a cut); a window narrower than 16:9 crops the scene
+     around the face. Teal hairline on pip / left / end; none on the sponsor windows (reference). -->
+<template id="pixel-character-template">
+  <div data-composition-id="pixel-character" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+    <div class="pc-win"><div class="pc-frame"><div class="pc-stage"><canvas class="pc-canvas"></canvas></div></div><div class="pc-border"></div></div>
+
+    <style>
+      [data-composition-id="pixel-character"] { position: absolute; inset: 0; overflow: hidden; }
+      [data-composition-id="pixel-character"] .pc-win { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+      [data-composition-id="pixel-character"] .pc-frame { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+      [data-composition-id="pixel-character"] .pc-border { position: absolute; inset: 0; border-radius: inherit; border: 0 solid rgba(64,214,166,.7); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+      [data-composition-id="pixel-character"] .pc-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+      [data-composition-id="pixel-character"] .pc-canvas { width: 1920px; height: 1080px; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="pixel-character"]';
+        const ART = { grid: [480, 270], palette: [], parts: {} };          // EDIT (beats.js: h.look() -> library/character/looks/hybrid.parts.json)
+        const MOUTH = [], ACTS = [], NODS = [];                            // EDIT (beats.js: h.lipsync / h.autoActs / h.autoNods)
+        const SHOTS = [{ t: 0, shot: "wide" }];                            // EDIT
+        const FRAMES = [{ t: 0, mode: "full" }];                           // EDIT
+        const SEED = 7, DURATION = 10;                                     // EDIT
+
+        /*INLINE:library/character/pixel-rig.js*/
+
+        const $ = function (c) { return document.querySelector(root + " " + c); };
+        const rig = window.PixelRig.create($(".pc-canvas"), ART, { mouth: MOUTH, acts: ACTS, nods: NODS, seed: SEED, duration: DURATION });
+        const tl = gsap.timeline({ paused: true });
+        const S = { t: 0 };
+        rig.draw(0);
+        tl.fromTo(S, { t: 0 }, { t: DURATION, duration: DURATION, ease: "none", onUpdate: function () { rig.draw(S.t); }, immediateRender: false }, 0);   // motion-ok: clock that drives the canvas rig
+
+        // camera. SHOTS rows { t, shot, zoom, dur, ease }: shot = wide | base (the talking framing; "medium" is the same) | close |
+        // board; zoom = an extra scale about the reference's zoom anchor (screen 960, 104: its zooms keep the head in place),
+        // e.g. 1.12 = a punch-in on a key word, 1 = back out. Every change moves on an ease-out curve (default 0.85 s, power2.out):
+        // never a cut (motion rule). A move that starts while the previous one runs picks up from where the camera is.
+        const SW = 1920, SH = 1080, k = SW / rig.W;                       // screen px per pixel (4 on the 480x270 grid)
+        const F = ART.face || [rig.W / 2, rig.H / 3], BD = ART.board || [0, 0, rig.W, rig.H];
+        const cxs = F[0] * k, cys = F[1] * k;                              // face centre on screen
+        const B = { x: BD[0], y: BD[1], w: BD[2] - BD[0], h: BD[3] - BD[1] };
+        const base = { s: 1.4, fx: cxs + 60, fy: cys + 120 };
+        const SHOT = {
+          wide: { s: 1, fx: SW / 2, fy: SH / 2 }, base: base, medium: base,
+          close: { s: 2, fx: cxs, fy: cys + 70 },
+          board: { s: Math.min(SW / ((B.w + 24) * k), SH / ((B.h + 24) * k)), fx: (B.x + B.w / 2) * k, fy: (B.y + B.h / 2) * k },
+        };
+        const ZA = { x: SW / 2, y: 104 };
+        const fill = function (x, y, s) { return { x: Math.min(0, Math.max(SW - SW * s, x)), y: Math.min(0, Math.max(SH - SH * s, y)), scale: s }; };
+        const cam = function (row) {
+          const c = SHOT[row.shot] || base, b0 = fill(SW / 2 - c.fx * c.s, SH / 2 - c.fy * c.s, c.s), z = row.zoom || 1;
+          return fill(ZA.x - (ZA.x - b0.x) * z, ZA.y - (ZA.y - b0.y) * z, b0.scale * z);
+        };
+        // eased moves between states, continuous even when they overlap
+        const mover = function (el, rows, state, defDur, defEase) {
+          const first = state(rows[0]);
+          gsap.set(el, first); tl.set(el, first, 0);   // motion-ok: start state at t = 0
+          let prev = { a: first, b: first, t: 0, d: 0, e: function () { return 1; } };
+          for (let i = 1; i < rows.length; i++) {
+            const r = rows[i], d = r.dur || defDur, E = gsap.parseEase(r.ease || defEase), to = state(r);
+            const p = prev.d ? Math.min(1, Math.max(0, (r.t - prev.t) / prev.d)) : 1, q = prev.e(p), from = {};
+            for (const key in to) from[key] = typeof to[key] === "number" ? prev.a[key] + (prev.b[key] - prev.a[key]) * q : to[key];
+            window.HFMotion.camera(tl, el, from, to, d, r.t, { ease: E });
+            prev = { a: from, b: to, t: r.t, d: d, e: E };
+          }
+        };
+        const stage = $(".pc-stage");
+        mover(stage, SHOTS, cam, 0.85, "power2.out");
+        // frames: the whole scene placed on screen (full / hidden / windowed); changes ease (default 0.45 s, measured on the
+        // reference's window shrink at 28.45 s), never cut
+        // window rectangles on screen (px); r = corner radius on screen; b = teal hairline
+        const FR = { full: { x: 0, y: 0, w: 1920, h: 1080, r: 0, opacity: 1, b: 0 }, hide: { x: 0, y: 0, w: 1920, h: 1080, r: 0, opacity: 0, b: 0 },
+          pip: { x: 1484, y: 800, w: 356, h: 200.25, r: 7.4, opacity: 1, b: 1 }, left: { x: 90, y: 208, w: 1102, h: 619.9, r: 23, opacity: 1, b: 1 },
+          end: { x: 384, y: 150, w: 1152, h: 648, r: 24, opacity: 1, b: 1 },
+          tall: { x: 1545, y: 456, w: 320, h: 568, r: 18, opacity: 1, b: 0 }, tallsm: { x: 1604, y: 564, w: 262, h: 460, r: 16, opacity: 1, b: 0 } };
+        const win = $(".pc-win"), frame = $(".pc-frame"), border = $(".pc-border");
+        const fdef = function (row) { return FR[row.mode] || FR.full; };
+        // a window narrower than 16:9 shows a crop of the scene centred on the face (fills the window's height)
+        const inner = function (f) { const s = Math.max(f.w / SW, f.h / SH), cw = f.w / s, cx = Math.min(SW - cw, Math.max(0, cxs - cw / 2)); return { x: -cx * s, y: 0, scale: s }; };
+        const fv = function (row) { const f = fdef(row); return { left: f.x, top: f.y, width: f.w, height: f.h, borderRadius: f.r, opacity: f.opacity }; };
+        // a cut-like change (full <-> hide, the reference cuts to its scenes) eases in 0.25 s; a window move in 0.45 s
+        const FD = FRAMES.map(function (r, i) { const p = FRAMES[i - 1]; return Object.assign({}, r, { dur: r.dur || (p && (FR[p.mode] || FR.full).b === 0 && (FR[r.mode] || FR.full).b === 0 ? 0.4 : 0.7) }); });   // x ~1.6 of the measured 0.25 / 0.45 s (kit/motion.js PACE note)
+        mover(win, FD, fv, 0.45, "power2.out");
+        mover(frame, FD, function (row) { return inner(fdef(row)); }, 0.45, "power2.out");
+        mover(border, FD, function (row) { const f = fdef(row); return { opacity: f.b, borderWidth: Math.max(1, 6 * f.w / SW) }; }, 0.45, "power2.out");
+        tl.set({}, {}, DURATION);
+        window.__timelines["pixel-character"] = tl;
+      })();
+    </script>
+  </div>
+</template>

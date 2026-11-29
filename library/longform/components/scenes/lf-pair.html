@@ -1,0 +1,74 @@
+<!-- COMPONENT: lf-pair (library/longform/components/scenes) — two numbers side by side ("83% vs 12%", "24 AI companies / ~200
+     roles", "$0.20 / $0.64"): two cards with a big italic value and a label; each card lights on its word.
+     Reference: references/longform-1 at 123.2 s, 332.7 s (contact-5.jpg 336.7 s). Full-screen scene: track 5.
+     Use: { use: "lf-pair", start, dur, track: 5, set: { TITLE, SUB, AT, ITEMS, VS } }   ITEMS: [{ value, label, at }] (2)
+     Text accepts the kit markup *mint* ~red~ {dim} _marker_. Kit: library/longform/kit/. -->
+<template id="lf-pair-template">
+  <div data-composition-id="lf-pair" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-pair"]';
+        // ---------- settings (beats.js set) ----------
+        const TITLE = "Years of experience *they ask for*";
+        const SUB = null;
+        const AT = 0.05;
+        const ITEMS = [{ value: "83%", label: "ask for 5 or more years", at: 0.6 }, { value: "12%", label: "said 3 years or less (about 1 in 10)", at: 2 }];
+        const VS = "vs";                       // word between the cards ("" = none)
+        const KICKER = null;                   // small-caps line; with KICKER the pair is ONE card split in two (reference 123.2 s)
+        const DURATION = 6;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        if (KICKER) {
+          // measured (123.2-130.67 s): kicker 26 px letter-spaced at y 232, one card 1216 x 506 at y 287 with a divider, numbers
+          // ~190 px heavy italic (metallic; the highlighted one aqua), labels 42 px bold, dim until their number focuses in
+          K.drift(tl, R, DURATION, { z: 0.012 });
+          const kk = K.el(R, "lbl", K.esc(KICKER), { top: "214px", fontSize: "26px", fontWeight: 700, letterSpacing: "6px", color: "#b9bcbe", textTransform: "uppercase" });
+          K.reveal(tl, kk, AT, { y: 8, blur: 6, d: 0.2 });
+          const card = K.el(R, "", null, { position: "absolute", left: "352px", top: "287px", width: "1216px", height: "506px", borderRadius: "26px", background: "linear-gradient(180deg, #26292b, #1c1e20)", border: "1.5px solid rgba(255,255,255,.08)", boxShadow: "0 24px 60px rgba(0,0,0,.4)" });
+          K.reveal(tl, card, AT + 0.03, { y: 16, blur: 8, d: 0.25 });
+          K.fade(tl, K.el(card, "", null, { position: "absolute", left: "607px", top: "112px", width: "1.5px", height: "282px", background: "rgba(255,255,255,.08)" }), AT + 0.1);
+          ITEMS.forEach((k, i) => {
+            const half = K.el(card, "", null, { position: "absolute", left: px(i * 608), top: 0, width: "608px", height: "506px" });
+            const grad = k.hl ? "linear-gradient(180deg, #c6fff2 0%, #6ff2d8 45%, #3fcfba 100%)" : "linear-gradient(180deg, #fafafb 0%, #e3e4e7 55%, #b5b7bb 100%)";
+            const n = K.el(half, "lbl num", K.esc(k.value), { top: "120px", fontSize: "205px", lineHeight: "1", letterSpacing: "-6px", paddingRight: "20px", background: grad, webkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" });
+            const l = K.el(half, "lbl", K.md(k.label), { top: "345px", fontSize: "42px", fontWeight: 700, letterSpacing: "-1px" });
+            K.hideAt0(tl, l, { opacity: 0.35 });
+            if (k.at != null) { K.reveal(tl, n, k.at, { y: 18, blur: 12, d: 0.22 }); tl.fromTo(l, { opacity: 0.35 }, { opacity: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, k.at); }
+          });
+          tl.set({}, {}, DURATION);
+          window.__timelines["lf-pair"] = tl;
+          return;
+        }
+        // two cards (measured 332.7-339 s): 780 x 635 at x 128 / 1012, y 254, title above; each number (~210 px heavy italic,
+        // metallic grey, the highlighted one aqua) focuses in on its word; the labels are there from the start (the highlighted
+        // card's label white, the other grey); a round "vs" badge between the cards
+        K.drift(tl, R, DURATION, { z: 0.012 });
+        K.titleBlock(R, tl, TITLE, SUB, AT, 70);
+        const w = 780, h = 635, y = 254;
+        ITEMS.forEach((k, i) => {
+          const hl = k.hl != null ? k.hl : i === ITEMS.length - 1;
+          const c = K.el(R, "", null, { position: "absolute", left: px(i ? 1012 : 128), top: px(y), width: px(w), height: px(h), borderRadius: "22px", background: "linear-gradient(180deg, #262829, #1c1e1f)", border: hl ? "1.5px solid rgba(98,255,223,.16)" : "1.5px solid rgba(255,255,255,.07)", boxShadow: "0 24px 60px rgba(0,0,0,.4)" });
+          K.reveal(tl, c, AT + 0.04 + i * 0.06, { y: 16, blur: 8, d: 0.25 });
+          const grad = hl ? "linear-gradient(180deg, #c6fff2 0%, #6ff2d8 45%, #3fcfba 100%)" : "linear-gradient(180deg, #b9bbbf 0%, #8d9094 55%, #6d7074 100%)";
+          const n = K.el(c, "lbl num", K.esc(k.value), { top: "170px", fontSize: "212px", lineHeight: "1", letterSpacing: "-6px", paddingRight: "20px", background: grad, webkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" });
+          K.el(c, "lbl", K.md(k.label), { top: "440px", fontSize: "40px", fontWeight: hl ? 700 : 500, color: hl ? "#fff" : "#a7abae", padding: "0 30px" });
+          if (k.at != null) K.reveal(tl, n, k.at, { y: 18, blur: 12, d: 0.22 }); else K.hideAt0(tl, n, { opacity: 1 });
+        });
+        if (VS) { const v = K.el(R, "", K.esc(VS), { position: "absolute", left: "933px", top: "549px", width: "54px", height: "54px", borderRadius: "50%", background: "#111314", border: "1.5px solid rgba(255,255,255,.1)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "24px", fontWeight: 800, fontStyle: "italic", color: "#9ea2a4" }); K.popIn(tl, v, AT + 0.2, { s: 0.7, blur: 6, d: 0.16 }); }
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-pair"] = tl;
+      })();
+    </script>
+  </div>
+</template>

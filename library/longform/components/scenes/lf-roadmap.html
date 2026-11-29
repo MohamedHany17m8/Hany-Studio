@@ -1,0 +1,70 @@
+<!-- COMPONENT: lf-roadmap (library/longform/components/scenes) — numbered step cards in a row with a progress line and dots
+     under them. The current step is lit (teal), steps before it can show as done, steps after it are dimmed and softened;
+     the progress line grows to the current dot; an optional handwritten note points at a step ("which half?").
+     Reference: references/longform-1 at 513 s, 537.8 s, 617.6 s, 670 s, 696.5 s, 824 s (comp/f-515.jpg).
+     Full-screen scene: track 5, character hidden.
+     Use: { use: "lf-roadmap", start, dur, track: 5, set: { TITLE, SUB, AT, STEPS, CURRENT, DONE, LINE, NOTE } }
+     STEPS: [{ icon, label, at (lights at this time; else the CURRENT step lights at 0.3) }]. NOTE: { text, step, at }.
+     Kit: library/longform/kit/ (K.stepCard is shared with lf-chapters). -->
+<template id="lf-roadmap-template">
+  <div data-composition-id="lf-roadmap" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-roadmap"]';
+        // ---------- settings (beats.js set) ----------
+        const TITLE = "The *roadmap*";
+        const SUB = null;
+        const AT = 0.05;                     // title words start rising
+        const STEPS = [{ icon: "scale", label: "Find the half you're missing" }, { icon: "code", label: "Learn the build stack" }, { icon: "chat", label: "Practice the customer half" }, { icon: "trophy", label: "One proof project" }, { icon: "pin", label: "Where to apply" }];
+        const CURRENT = 0;                   // index of the lit step (null = only steps with `at` light)
+        const DONE = null;                   // steps before this index show as done (mint icon, brighter label)
+        const LINE = true;                   // progress line + dots under the cards
+        const NOTE = null;                   // { text, step, at } handwritten note under a step
+        const DURATION = 4;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        K.titleBlock(R, tl, TITLE, SUB, AT, 120);
+        const n = STEPS.length, gap = 22, w = (1780 - (n - 1) * gap) / n, h = 340, x0 = (1920 - (n * w + (n - 1) * gap)) / 2, y = 290;
+        const dots = [];
+        STEPS.forEach((k, i) => {
+          const x = x0 + i * (w + gap);
+          const s = K.stepCard(R, tl, x, y, w, h, i, k, 0.1 + i * 0.05);
+          const on = k.at != null ? k.at : CURRENT === i ? 0.3 : null;
+          if (on != null) K.light(tl, s.c, s.t, on, [s.num, s.l]);
+          else if (DONE != null && i < DONE) { [s.num, s.l].forEach((q) => (q.style.opacity = 0.7)); s.t.off.style.color = "var(--lf-accent)"; }
+          else if (CURRENT != null && i > CURRENT) { [s.l, s.t.off].forEach((q) => (q.style.filter = "blur(5px)")); s.c.style.opacity = 0.75; }   // not reached yet: dimmed and softened (static, not motion)
+          if (LINE) dots.push(K.el(R, "", null, { position: "absolute", left: px(x + w / 2 - 14), top: px(y + h + 70), width: "28px", height: "28px", borderRadius: "50%", border: "3px solid rgba(255,255,255,.35)", background: "var(--lf-bg)" }));
+        });
+        if (dots.length) {
+          const cur = CURRENT != null ? CURRENT : STEPS.findIndex((k) => k.at != null);
+          const ln = K.el(R, "", null, { position: "absolute", left: px(x0 + w / 2), top: px(y + h + 83), width: px((n - 1) * (w + gap)), height: "3px", background: "rgba(255,255,255,.15)" });
+          R.insertBefore(ln, dots[0]); K.fade(tl, ln, 0.1);
+          const prog = K.el(R, "", null, { position: "absolute", left: px(x0 + w / 2), top: px(y + h + 83), width: px(Math.max(0, cur) * (w + gap)), height: "3px", background: "var(--lf-teal-1)", transformOrigin: "0 50%" });
+          R.insertBefore(prog, dots[0]);
+          // the line already covers the steps before; it grows the last segment to the current dot
+          const from = Math.max(0, cur - 1) / Math.max(1, cur);
+          K.hideAt0(tl, prog, { scaleX: from });
+          tl.fromTo(prog, { scaleX: from }, { scaleX: 1, duration: 0.6, ease: K.ease.strong, immediateRender: false }, 0.2);
+          dots.forEach((d, i) => {
+            if (i <= cur) d.style.borderColor = "var(--lf-teal-1)";
+            if (i === cur) { d.style.boxShadow = "0 0 20px var(--lf-lit-shadow)"; d.style.background = "#0f3a30"; K.pop(tl, d, 0.6, { s: 0.5 }); }
+          });
+          if (NOTE) K.note(R, tl, NOTE, x0 + NOTE.step * (w + gap) + w / 2 + 40, y + h + 150);
+        }
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-roadmap"] = tl;
+      })();
+    </script>
+  </div>
+</template>

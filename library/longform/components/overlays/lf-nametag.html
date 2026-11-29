@@ -1,0 +1,55 @@
+<!-- COMPONENT: lf-nametag (library/longform/components/overlays) — a person's name tag beside the speaker: translucent dark box with
+     white corner brackets, the name, their role in mint, the organisation in spaced capitals.
+     Reference: references/longform-1 at 78.3 s, 438 s (comp/f-80.jpg). Over the speaker: track 6-8, transparent.
+     Use: { use: "lf-nametag", start, dur, track: 6, set: { NAME, ROLE, ORG, X, Y, W, AT, UNTIL } }   Kit: library/longform/kit/. -->
+<template id="lf-nametag-template">
+  <div data-composition-id="lf-nametag" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-nametag"]';
+        // ---------- settings (beats.js set) ----------
+        const NAME = "Kevin Bai";
+        const ROLE = "Applied AI at Anthropic, ex-Palantir";
+        const ORG = "ANTHROPIC";
+        const X = 105, Y = 295, W = 560;      // box position and width (px), measured
+        const AT = 0.05;
+        const UNTIL = null;                   // fades out here (null = stay)
+        const SCRIM = "auto";                 // dark gradient on the tag's side of the frame (reference 78.5 s): auto | left | right | null
+        const DURATION = 5;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        // measured on the reference (78.47 s, 30 fps): the box pops in with focus blur, the name types itself with an underscore
+        // caret (27 characters/s, caret gone when it is complete), the role types in the accent colour (45/s, no caret), then
+        // the org focuses in. Over the speaker.
+        K.scrim(R, tl, SCRIM === "auto" ? (X + W / 2 < 960 ? "left" : "right") : SCRIM, AT, UNTIL);
+        const c = K.el(R, "", null, { position: "absolute", left: px(X), top: px(Y), width: px(W), height: "230px", background: "rgba(26,28,29,.72)", borderRadius: "6px", boxShadow: "0 10px 30px rgba(0,0,0,.25)" });
+        const bracket = (s) => K.el(c, "", null, Object.assign({ position: "absolute", width: "24px", height: "24px", borderColor: "#eef0ef", borderStyle: "solid", borderWidth: "0" }, s));
+        bracket({ left: "-5px", top: "-5px", borderLeftWidth: "3px", borderTopWidth: "3px" });
+        bracket({ right: "-5px", top: "-5px", borderRightWidth: "3px", borderTopWidth: "3px" });
+        bracket({ left: "-5px", bottom: "-5px", borderLeftWidth: "3px", borderBottomWidth: "3px" });
+        bracket({ right: "-5px", bottom: "-5px", borderRightWidth: "3px", borderBottomWidth: "3px" });
+        const nm = K.el(c, "", "", { position: "absolute", left: "38px", top: "30px", fontSize: "46px", fontWeight: 700, letterSpacing: "-0.5px" });
+        const rl = K.el(c, "acc", "", { position: "absolute", left: "38px", top: "98px", fontSize: "28px", fontWeight: 600, whiteSpace: "nowrap" });
+        const og = K.el(c, "", K.esc(ORG), { position: "absolute", left: "38px", top: "150px", fontSize: "28px", fontWeight: 800, letterSpacing: "3px" });
+        K.popIn(tl, c, AT, { s: 0.94, blur: 8, d: 0.17 });
+        K.type(tl, nm, NAME, AT + 0.04, 27, { caret: "under" });
+        K.type(tl, rl, ROLE, AT + 0.42, 45, { caret: false });
+        K.reveal(tl, og, AT + 1.03, { y: 6, blur: 6, d: 0.12 });
+        if (UNTIL) K.out(tl, c, UNTIL);
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-nametag"] = tl;
+      })();
+    </script>
+  </div>
+</template>

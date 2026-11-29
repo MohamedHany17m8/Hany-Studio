@@ -1,0 +1,63 @@
+<!-- COMPONENT: lf-titlecard (library/longform/components/scenes) — one wide card naming a thing: an icon tile, a small-caps kicker,
+     a big title and a sub line (*accent* words). It waits dim, lights up on its word (teal border, glow from below, teal icon
+     tile, white text) and can go grey again when the narration says it is over (DIM_AT: "was the hottest job"). Measured on
+     references/longform-1 407-416 s (Prompt Engineer: card 1016 x 528 at x 452, y 244).
+     Use: { use: "lf-titlecard", start, dur, track: 5, set: { ICON, KICKER, TITLE, SUB, AT, LIT_AT, DIM_AT, X, Y, W, H } }
+     Kit: library/longform/kit/. -->
+<template id="lf-titlecard-template">
+  <div data-composition-id="lf-titlecard" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-titlecard"]';
+        // ---------- settings (beats.js set) ----------
+        const ICON = "flame";
+        const KICKER = "Job title, 2023";
+        const TITLE = "Prompt Engineer";
+        const SUB = "The *hottest job* of 2023";
+        const AT = 0.05;                        // the card appears (dim)
+        const LIT_AT = 1.2;                     // lights up
+        const DIM_AT = null;                    // goes grey again (null = stays lit)
+        const X = 452, Y = 244, W = 1016, H = 528;
+        const DURATION = 8;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+        K.drift(tl, R, DURATION, { z: 0.014 });
+        const c = K.el(R, "", null, { position: "absolute", left: px(X), top: px(Y), width: px(W), height: px(H), borderRadius: "22px", background: "linear-gradient(180deg, #232627, #1a1c1d)", border: "1.5px solid rgba(255,255,255,.07)", boxShadow: "0 30px 80px rgba(0,0,0,.45)" });
+        const lit = K.el(c, "", null, { position: "absolute", inset: "-1.5px", borderRadius: "22px", border: "2px solid var(--lf-lit-border)", background: "radial-gradient(80% 45% at 50% 108%, rgba(60,222,192,.28), transparent 70%), linear-gradient(180deg, #212827, #1a1e1d)", boxShadow: "0 0 44px rgba(60,222,192,.2)" });
+        const t = K.tile(c, ICON, 70, 62, 96);
+        t.off.style.borderRadius = t.on.style.borderRadius = "20px";
+        const body = K.el(c, "", `<div style="font-size:28px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:#9ea2a4;position:absolute;left:120px;top:32px;white-space:nowrap">${K.esc(KICKER)}</div>` +
+          `<div style="position:absolute;left:0;top:118px;font-size:104px;font-weight:800;letter-spacing:-3px;white-space:nowrap;line-height:1">${K.esc(TITLE)}</div>` +
+          `<div style="position:absolute;left:0;top:256px;font-size:54px;font-weight:700;letter-spacing:-1px;white-space:nowrap">${K.md(SUB || "")}</div>`, { position: "absolute", left: "70px", top: "62px", right: "40px", bottom: "40px" });
+        K.reveal(tl, c, AT, { y: 16, blur: 8, d: 0.25 });
+        // dim until lit (text grey, accent words grey), then lit; DIM_AT: back to grey (obsolete)
+        const grey = { opacity: 0.55 };
+        K.hideAt0(tl, lit, { opacity: 0 }); K.hideAt0(tl, body, grey);
+        K.hideAt0(tl, body.querySelectorAll(".acc, .mint"), { color: "#e6e8e9" });
+        if (LIT_AT != null) {
+          K.light(tl, null, t, LIT_AT, []);
+          K.fade(tl, lit, LIT_AT, 0.3);
+          tl.fromTo(body, grey, { opacity: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, LIT_AT);
+          tl.fromTo(body.querySelectorAll(".acc, .mint"), { color: "#e6e8e9" }, { color: "#62ffdf", duration: 0.3, ease: "power3.out", immediateRender: false }, LIT_AT);
+        }
+        if (DIM_AT != null) {
+          K.dim(tl, null, t, DIM_AT, []);
+          tl.to(lit, { opacity: 0, duration: 0.4, ease: "power3.out" }, DIM_AT);
+          tl.to(body, { opacity: 0.5, duration: 0.4, ease: "power3.out" }, DIM_AT);
+          tl.to(body.querySelectorAll(".acc, .mint"), { color: "#e6e8e9", duration: 0.4, ease: "power3.out" }, DIM_AT);
+        }
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-titlecard"] = tl;
+      })();
+    </script>
+  </div>
+</template>

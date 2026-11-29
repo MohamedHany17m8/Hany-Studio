@@ -1,0 +1,136 @@
+<!-- COMPONENT: lf-flow (library/longform/components/scenes) — a two-node diagram: a node card on each side joined by a dashed link;
+     optional: a pill on the link ("AI product", or a red "Here's your login. Good luck"), a red "?" badge on the right node,
+     the right node's tool chips scattered under it with a red zig-zag (broken), a middle node that pops in ("Engineer", "Us"),
+     and pills above (one struck through, one highlighted). Reference: references/longform-1 at 41.6 s, 65.5 s, 166.3 s
+     (comp/f-176.jpg). Full-screen scene: track 5, character hidden.
+     Use: { use: "lf-flow", start, dur, track: 5, set: { LEFT, RIGHT, LINK, PAID, BADGE, CHIPS, MID, PILLS } }
+     LEFT / RIGHT: { icon, label, sub, logos: ["logo:openai", "logo:anthropic"] } (logos: brand marks side by side instead of the icon tile). LINK: { icon, label, red, at, slide, strikeAt, until }. PAID: { label, at }. BADGE: { at, until }.
+     CHIPS: { items, at, brokenAt, fixedAt }. MID: { icon, label, at, from: [x, y], to: [x, y], moveAt, litAt }.
+     PILLS: [{ icon, label, at, x, y, hl, strike, strikeAt }]. BADGE: { at }. CHIPS: { items: [{ icon, label }], at, brokenAt }.
+     MID: { icon, label, at }. PILLS: [{ icon, label, at, x, y, strike, hl }]. Kit: library/longform/kit/. -->
+<template id="lf-flow-template">
+  <div data-composition-id="lf-flow" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-flow"]';
+        // ---------- settings (beats.js set) ----------
+        const LEFT = { icon: "bolt", label: "AI company" };
+        const RIGHT = { icon: "briefcase", label: "The customer", sub: "A company that just bought it" };
+        const LINK = null;                                            // { icon, label, red, at, slide } pill on the link (slide: glides from the left node to the right one)
+        const PAID = null;                                            // { label, at } small green tag above the link pill ("$ Paid")
+        const BADGE = null;                                           // { at } red "?" on the right node
+        const CHIPS = null;                                           // { items, at, brokenAt } under the right node
+        const MID = null;                                             // { icon, label, at } node that pops in between
+        const PILLS = [];                                             // [{ icon, label, at, x, y, strike, hl }] above
+        const DURATION = 8;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        // measured on the reference (41.6-54.6 s): nodes 490 x 306 at y 294, a dashed link at y 447; the "AI product" pill (281 x 90)
+        // pops in by the left node and glides to the right node; "$ Paid" above it; a 100 px red "?" on the right node's corner;
+        // four tilted chips under the right node, 0.075 s apart; a red zigzag that draws itself between their rows.
+        K.drift(tl, R, DURATION, { z: 0.01 });
+        // strike an element through (red line grows left -> right, text dims, border reddens)
+        const strike = (el, at) => {
+          const ln = K.el(el, "strike-line", null);
+          K.hideAt0(tl, ln, { scaleX: 0 });
+          tl.fromTo(ln, { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, at);
+          tl.to(el, { color: "#e9707c", borderColor: "rgba(229,72,77,.55)", duration: 0.2, ease: "power2.out" }, at);
+        };
+        const node = (k, x) => {
+          const c = K.card(R, x, 294, 490, 306, { plain: true });
+          c.style.background = "linear-gradient(180deg, #222527, #1b1d1f)";
+          K.reveal(tl, c, 0.03, { y: 14, blur: 6, d: 0.25 });
+          if (k.logos && k.logos.length)        // reference 41.6 s: the companies' own marks, white, 76 px, no tile
+            K.el(c, "", k.logos.map((n) => K.icon(n, "width:84px;height:84px;flex:none")).join(""), { position: "absolute", left: 0, right: 0, top: "66px", display: "flex", justifyContent: "center", gap: "26px", color: "#f4f5f5" });
+          else K.el(c, "tile off", K.icon(k.icon), { left: "197px", top: "46px", width: "96px", height: "96px", color: "#e6e8e9" });
+          K.el(c, "lbl", K.esc(k.label), { top: k.logos && k.logos.length ? "184px" : "160px", fontSize: "44px", letterSpacing: "-1px" });
+          if (k.sub) K.el(c, "lbl dim", K.esc(k.sub), { top: "226px", fontSize: "28px", fontWeight: 500 });
+        };
+        node(LEFT, 120);
+        node(RIGHT, 1310);
+        K.fade(tl, K.el(R, "", null, { position: "absolute", left: "636px", top: "446px", width: "654px", height: "0", borderTop: "3px dashed rgba(255,255,255,.2)" }), 0.12);
+        if (LINK && LINK.slide) {
+          const p = K.chip(R, LINK.icon || "cube", LINK.label, { left: "992px", top: "403px", height: "90px", fontSize: "34px", padding: "0 32px 0 14px", gap: "18px" }, { plain: true, neg: LINK.red });
+          const ci = p.querySelector(".ci"); if (ci) { ci.style.width = ci.style.height = "60px"; }
+          gsap.set(p, { x: -336 });
+          K.popIn(tl, p, LINK.at, { s: 0.8, blur: 10, d: 0.15 });
+          tl.fromTo(p, { x: -336 }, { x: 0, duration: 0.55, ease: "power3.out", immediateRender: false }, LINK.at + 0.17);
+          K.hideAt0(tl, p, { x: -336 });
+        } else if (LINK) {
+          const lp = K.chip(R, LINK.icon || "link", LINK.label, { left: "780px", top: "412px", height: "64px", fontSize: "26px" }, { plain: true, neg: LINK.red });
+          K.popIn(tl, lp, LINK.at, { s: 0.85, blur: 8, d: 0.15 });
+          if (LINK.strikeAt != null) strike(lp, LINK.strikeAt);
+          if (LINK.until != null) K.out(tl, lp, LINK.until, 0.25);
+        }
+        if (PAID) {
+          const g = K.el(R, "chip", `<span style="color:#45d66e;font-weight:800">${K.esc(PAID.label || "$ Paid")}</span>`, { left: "1155px", top: "305px", height: "60px", padding: "0 24px", fontSize: "30px" });
+          K.popIn(tl, g, PAID.at, { s: 0.8, blur: 8, d: 0.12 });
+        }
+        if (MID) {
+          // a card that pops in at FROM, travels to TO (moveAt, 0.55 s) and lights up on arrival (litAt): reference "Engineer"
+          // (69.97 s: under the company, then beside the customer) and "Us" (166.9 s)
+          const to = MID.to || [1022, 562], from = MID.from || to;
+          const m = K.card(R, to[0], to[1], 224, 150);
+          m.style.background = "linear-gradient(180deg, #222527, #1b1d1f)";
+          K.el(m, "tile off", K.icon(MID.icon || "user"), { left: "76px", top: "18px", width: "72px", height: "72px", borderRadius: "50%", color: "#e6e8e9" });
+          const on = K.el(m, "tile on", K.icon(MID.icon || "user"), { left: "76px", top: "18px", width: "72px", height: "72px", borderRadius: "50%" });
+          K.el(m, "lbl", K.esc(MID.label), { top: "100px", fontSize: "30px" });
+          gsap.set(m, { x: from[0] - to[0], y: from[1] - to[1] });
+          K.hideAt0(tl, m, { x: from[0] - to[0], y: from[1] - to[1] });
+          K.popIn(tl, m, MID.at, { s: 0.85, blur: 8, d: 0.18 });
+          if (MID.moveAt != null) tl.fromTo(m, { x: from[0] - to[0], y: from[1] - to[1] }, { x: 0, y: 0, duration: 0.55, ease: "power3.out", immediateRender: false }, MID.moveAt);
+          const lit = MID.litAt != null ? MID.litAt : MID.at;
+          K.hideAt0(tl, [m._lit, on], { opacity: 0 });
+          tl.fromTo([m._lit, on], { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, lit);
+        }
+        if (BADGE) {
+          const bd = K.badge(R, 1747, 244, "?", 100);
+          bd.style.background = "radial-gradient(circle at 36% 30%, #ff5c70, #d0263f 58%, #a8182d)";
+          bd.style.boxShadow = "0 10px 26px rgba(200, 30, 60, .38)";
+          K.popIn(tl, bd, BADGE.at, { s: 0.6, blur: 8, d: 0.14 });
+          if (BADGE.until != null) tl.to(bd, { opacity: 0, scale: 0.6, duration: 0.2, ease: "power2.out" }, BADGE.until);
+        }
+        if (CHIPS) {
+          const pos = [[1278, 668, -2.5], [1565, 680, 2.5], [1330, 805, 1], [1605, 815, -1.5]];
+          const chipEls = [];
+          CHIPS.items.forEach((k, i) => {
+            const q = pos[i % 4], dy = Math.floor(i / 4) * 250;
+            const ch = K.chip(R, k.icon, k.label, { left: px(q[0]), top: px(q[1] + dy), height: "88px", fontSize: "34px", padding: "0 30px 0 12px", borderRadius: "18px" }, { plain: true });   // rounded cards, not pills (reference)
+            gsap.set(ch, { rotation: q[2] });
+            K.popIn(tl, ch, CHIPS.at + i * 0.075, { s: 0.8, blur: 8, d: 0.12 });
+            chipEls.push(ch);
+          });
+          // fixed (reference 74.87 s): the zigzag goes and the chips' borders turn teal
+          if (CHIPS.fixedAt != null) chipEls.forEach((ch) => { const g = K.el(ch, "", null, { position: "absolute", inset: "-1.5px", borderRadius: "18px", border: "1.5px solid var(--lf-lit-border)", boxShadow: "0 0 18px rgba(60,222,192,.18)" }); K.hideAt0(tl, g, { opacity: 0 }); tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, CHIPS.fixedAt); });
+          if (CHIPS.brokenAt != null) {
+            const pts = Array.from({ length: 30 }, (_, i) => `${1268 + i * 20.3} ${i % 2 ? 772 : 795}`).join(" L");
+            const zz = K.el(R, "", `<svg width="1920" height="1080" style="position:absolute;left:0;top:0;overflow:visible"><path d="M${pts}" style="stroke:#e5484d;stroke-width:3.5;fill:none;stroke-linejoin:round;stroke-linecap:round"/></svg>`, { position: "absolute", left: 0, top: 0 });
+            K.draw(tl, zz.querySelector("path"), CHIPS.brokenAt, 0.2);
+            if (CHIPS.fixedAt != null) K.out(tl, zz, CHIPS.fixedAt, 0.25);
+          }
+        }
+        // pills: hl = teal border + glow + aqua icon (reference "What they actually need"); strike / strikeAt = struck through in red
+        PILLS.forEach((k, i) => {
+          const p = K.chip(R, k.icon || "target", k.label, { left: px(k.x || 640 + i * 640), top: px(k.y || 140), height: "80px", fontSize: "32px" }, { plain: !k.hl });
+          if (k.hl) { p.style.borderColor = "var(--lf-lit-border)"; p.style.boxShadow = "0 0 30px rgba(60,222,192,.25), 0 12px 34px rgba(0,0,0,.4)"; }
+          K.popIn(tl, p, k.at, { s: 0.85, blur: 8, d: 0.15 });
+          if (k.strike) strike(p, k.at + 0.2);
+          if (k.strikeAt != null) strike(p, k.strikeAt);
+        });
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-flow"] = tl;
+      })();
+    </script>
+  </div>
+</template>

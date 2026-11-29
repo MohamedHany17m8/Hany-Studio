@@ -1,0 +1,25 @@
+/* Long-form kit — sponsor theme (inlined by the lf-sp-* components after base.css). Measured on references/longform-1
+   188.5-266.5 s (the sponsor read): navy background (the backdrop's "sponsor" theme), one brand accent (--sp-accent, the
+   reference's red #ee1338), mono letter-spaced kickers with a dot, light headlines with bold accent words, thin-bordered navy
+   panels. Everything sits left (x 150) and leaves the right side to the speaker's tall window. */
+.lf { --sp-accent: #ee1338; --sp-panel: #161f2f; --sp-line: rgba(148, 170, 205, .22); --sp-dim: #8d97a8; }
+.lf .sp-kick { position: absolute; left: 150px; display: flex; align-items: center; gap: 16px; font-family: var(--lf-mono); font-size: 30px; font-weight: 700; letter-spacing: 8px; color: #c9ced8; text-transform: uppercase; white-space: nowrap; }
+.lf .sp-kick i { display: block; width: 14px; height: 14px; border-radius: 50%; background: #c9ced8; }
+.lf .sp-kick.acc { color: var(--sp-accent); }
+.lf .sp-kick.acc i { background: var(--sp-accent); box-shadow: 0 0 12px var(--sp-accent); }
+.lf .sp-head { position: absolute; left: 150px; font-weight: 300; font-size: 88px; line-height: 1.12; letter-spacing: -1px; white-space: nowrap; color: #eef0f4; }
+.lf .sp-head .dim { color: #a3acbb; }
+.lf .sp-head b, .lf .sp-acc { font-weight: 700; color: var(--sp-accent); }
+.lf .sp-panel { position: absolute; border-radius: 12px; background: linear-gradient(180deg, rgba(25, 36, 55, .92), rgba(16, 24, 38, .92)); border: 1.5px solid var(--sp-line); box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
+.lf .sp-mono { font-family: var(--lf-mono); }
+.lf .sp-tag { display: inline-flex; align-items: center; height: 1.25em; padding: 0 .32em; border-radius: 6px; border: 2px solid rgba(255, 255, 255, .35); font-family: var(--lf-mono); font-weight: 700; font-size: .62em; letter-spacing: 1px; vertical-align: .18em; margin-left: .3em; color: #fff; }
+.lf .sp-tag.acc { border-color: rgba(238, 19, 56, .6); background: rgba(238, 19, 56, .12); color: #ffd7de; }
+.lf .sp-brand { position: absolute; display: flex; align-items: center; gap: 30px; }
+.lf .sp-brand .bt { display: flex; flex-direction: column; align-items: center; line-height: 1; color: #fff; }
+.lf .sp-brand .bt b { font-weight: 800; letter-spacing: 3px; }
+.lf .sp-brand .bt span { font-weight: 500; letter-spacing: 2px; margin-top: .2em; }
+.lf .sp-stripes { position: absolute; left: 150px; }
+.lf .sp-stripes i { display: block; height: 4px; margin-bottom: 7px; border-radius: 2px; background: linear-gradient(90deg, var(--sp-accent), rgba(238, 19, 56, .55)); transform-origin: 0 50%; }
+.lf .sp-link { position: absolute; left: 150px; display: flex; align-items: center; gap: 18px; font-family: var(--lf-mono); font-size: 30px; letter-spacing: 6px; color: #c9ced8; white-space: nowrap; }
+.lf .sp-link .li { width: 40px; height: 40px; border-radius: 9px; background: var(--sp-accent); display: flex; align-items: center; justify-content: center; }
+.lf .sp-link .li svg { width: 24px; height: 24px; stroke: #fff; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }

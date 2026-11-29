@@ -1,0 +1,60 @@
+<!-- COMPONENT: lf-range (library/longform/components/scenes) — a value range on a scale (salary band): title, a track with tick
+     labels, white markers that pop onto values with a big label above each, and a teal band that grows between two values.
+     Reference: references/longform-1 at 129.6 s (comp/f-134.jpg). Full-screen scene: track 5, character hidden.
+     Use: { use: "lf-range", start, dur, track: 5, set: { TITLE, SUB, AT, MIN, MAX, STEP, PREFIX, UNIT, MARKS, BAND } }
+     MARKS: [{ value, label, sub, at }]. BAND: { from, to, at, d }. Kit: library/longform/kit/. -->
+<template id="lf-range-template">
+  <div data-composition-id="lf-range" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-range"]';
+        // ---------- settings (beats.js set) ----------
+        const TITLE = "Typical *base salary* range";
+        const SUB = null;
+        const AT = 0.05;
+        const MIN = 100000, MAX = 350000, STEP = 50000;       // scale and tick spacing
+        const PREFIX = "$";                                    // tick label prefix
+        const UNIT = 1000;                                     // tick values are divided by this and get "K"
+        const MARKS = [{ value: 180000, label: "~$180K", sub: "low end", at: 1 }, { value: 275000, label: "~$275K", sub: "high end", at: 2.2 }];
+        const BAND = null;                                     // { from, to, at, d } teal band between two values (d: grow time)
+        const DURATION = 8;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        // measured on the reference (130.67-137.57 s, full-res frame 136.2 s): a 44 px track from x 240 to 1674, centre y 703,
+        // ticks under it; each mark: the value focuses in (heavy italic, metallic; hl = aqua) with its sub, then its 68 px white
+        // dot pops on the track; the band grows from the first dot to the second (0.35 s, power2.out, brightening, dark teal to
+        // light aqua) just before the second dot lands. Slow push-in.
+        K.drift(tl, R, DURATION, { z: 0.012 });
+        K.titleBlock(R, tl, TITLE, SUB, AT, 170);
+        const x0 = 240, x1 = 1674, y = 681, TH = 44, DOT = 68, X = (v) => x0 + ((x1 - x0) * (v - MIN)) / (MAX - MIN);
+        K.reveal(tl, K.el(R, "", null, { position: "absolute", left: px(x0), top: px(y), width: px(x1 - x0), height: px(TH), borderRadius: px(TH / 2), background: "rgba(255,255,255,.05)", border: "1.5px solid rgba(255,255,255,.07)" }), 0.08, { y: 8, blur: 6, d: 0.25 });
+        for (let v = MIN; v <= MAX; v += STEP) K.reveal(tl, K.el(R, "lbl dim", PREFIX + v / UNIT + "K", { left: px(X(v) - 80), right: "auto", width: "160px", top: px(y + 61), fontSize: "26px", fontWeight: 500 }), 0.12, { y: 6, blur: 5, d: 0.2 });
+        if (BAND) {
+          const b = K.el(R, "", null, { position: "absolute", left: px(X(BAND.from)), top: px(y), width: px(X(BAND.to) - X(BAND.from)), height: px(TH), borderRadius: px(TH / 2), background: "linear-gradient(90deg, #1f9d95, #79eedf)", boxShadow: "0 0 34px var(--lf-lit-shadow)" });
+          K.growRight(tl, b, BAND.at, BAND.d || 0.35, px(TH / 2));
+        }
+        MARKS.forEach((m, i) => {
+          const hl = m.hl != null ? m.hl : i === MARKS.length - 1 && MARKS.length > 1;
+          const grad = hl ? "linear-gradient(180deg, #c6fff2 0%, #6ff2d8 45%, #3fcfba 100%)" : "linear-gradient(180deg, #fafafb 0%, #e3e4e7 55%, #b5b7bb 100%)";
+          const v = K.el(R, "lbl num", K.esc(m.label), { left: px(X(m.value) - 260), right: "auto", width: "520px", top: px(y - 227), fontSize: "104px", lineHeight: "1.1", letterSpacing: "-4px", background: grad, webkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" });
+          K.reveal(tl, v, m.at, { y: 16, blur: 12, d: 0.22 });
+          if (m.sub) K.reveal(tl, K.el(R, "lbl dim", K.esc(m.sub), { left: px(X(m.value) - 150), right: "auto", width: "300px", top: px(y - 83), fontSize: "30px", fontWeight: 500 }), m.at + 0.08, { y: 6, blur: 6, d: 0.18 });
+          K.popIn(tl, K.el(R, "", null, { position: "absolute", left: px(X(m.value) - DOT / 2), top: px(y + TH / 2 - DOT / 2), width: px(DOT), height: px(DOT), borderRadius: "50%", background: "#f2f2f4", boxShadow: "0 6px 18px rgba(0,0,0,.45)" }), m.at + 0.25, { s: 0.5, blur: 4, d: 0.14 });
+        });
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-range"] = tl;
+      })();
+    </script>
+  </div>
+</template>

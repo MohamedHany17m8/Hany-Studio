@@ -1,0 +1,59 @@
+<!-- COMPONENT: lf-backdrop (library/longform/components/stage) — the long-form graphic scene background (track 2, the whole video),
+     measured on references/longform-1: near-black, lighter in the upper middle (#1a1e1d) and dark in the corners (#060a09), a
+     faint 96 px grid (1 px lines on multiples of 96 px across, rows at 84 + 96k) that fades out towards the edges, a soft teal
+     glow low and right of centre, a vignette. The grid is in every graphic scene of the reference (15, 45, 58, 125, 272 s).
+     Seen wherever the pixel character is hidden or windowed. The glows drift very slowly (an ambient loop).
+     THEMES: segments with their own look, crossfaded in and out (0.5 s, ease-out). "sponsor" (reference 188.5-266.5 s, the sponsor
+     read): deep navy (#0a0f1c -> #05070d), a soft red glow left of centre (ACCENT), no grid, and a thin white progress line along
+     the bottom edge that runs across the segment (a time indicator, so it grows at constant speed).
+     Use: { use: "lf-backdrop", start: 0, dur: D, track: 0, set: { DURATION: D, GRID: true, THEMES: [{ from, to, theme: "sponsor", accent }] } } -->
+<template id="lf-backdrop-template">
+  <div data-composition-id="lf-backdrop" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+    <div class="bd-base"></div><div class="bd-grid"></div><div class="bd-glow"></div><div class="bd-glow2"></div><div class="bd-vig"></div><div class="bd-themes"></div>
+    <style>
+      [data-composition-id="lf-backdrop"] { position: absolute; inset: 0; overflow: hidden; }
+      [data-composition-id="lf-backdrop"] .bd-base { position: absolute; inset: 0; background: radial-gradient(ellipse 78% 72% at 50% 36%, var(--lf-bg-2) 0%, var(--lf-bg) 52%, var(--lf-bg-edge) 100%); }
+      [data-composition-id="lf-backdrop"] .bd-grid { position: absolute; inset: 0;
+        background-image: linear-gradient(var(--lf-grid) 1px, transparent 1px), linear-gradient(90deg, var(--lf-grid) 1px, transparent 1px);
+        background-size: 96px 96px; background-position: 0 84px;
+        -webkit-mask-image: radial-gradient(ellipse 46% 50% at 50% 52%, #000 30%, transparent 100%); mask-image: radial-gradient(ellipse 46% 50% at 50% 52%, #000 30%, transparent 100%); }
+      [data-composition-id="lf-backdrop"] .bd-glow { position: absolute; left: 760px; top: 760px; width: 1000px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, var(--lf-glow), transparent); }
+      [data-composition-id="lf-backdrop"] .bd-glow2 { position: absolute; left: 420px; top: 820px; width: 760px; height: 420px; border-radius: 50%; background: radial-gradient(closest-side, rgba(24, 150, 124, .09), transparent); }
+      [data-composition-id="lf-backdrop"] .bd-themes, [data-composition-id="lf-backdrop"] .bd-th { position: absolute; inset: 0; }
+      [data-composition-id="lf-backdrop"] .bd-th.sponsor { background: radial-gradient(ellipse 80% 75% at 40% 40%, #0d1424 0%, #090d18 55%, #04060b 100%); }
+      [data-composition-id="lf-backdrop"] .bd-th .th-glow { position: absolute; left: 150px; top: 240px; width: 960px; height: 620px; border-radius: 50%; }
+      [data-composition-id="lf-backdrop"] .bd-th .th-prog { position: absolute; left: 0; bottom: 0; height: 4px; width: 1920px; background: rgba(255, 255, 255, .92); transform-origin: 0 50%; }
+      [data-composition-id="lf-backdrop"] .bd-vig { position: absolute; inset: 0; background: radial-gradient(120% 95% at 50% 40%, transparent 58%, rgba(0, 0, 0, .5)); }
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-backdrop"]';
+        const DURATION = 10;   // EDIT
+        const GRID = true;     // EDIT: the 96 px grid (false = plain)
+        const THEMES = [];     // EDIT: [{ from, to, theme: "sponsor", accent: "#e8193c", progress: true }]
+        const tl = gsap.timeline({ paused: true });
+        const $ = (s) => document.querySelector(root + " " + s);
+        if (!GRID) $(".bd-grid").style.display = "none";
+        tl.fromTo($(".bd-glow"), { x: -100 }, { x: 100, duration: 20, ease: "sine.inOut", repeat: Math.ceil(DURATION / 20), yoyo: true, immediateRender: false }, 0);   // motion-ok: ambient loop (the glow drifts forever)
+        tl.fromTo($(".bd-glow2"), { x: 80, opacity: 0.6 }, { x: -140, opacity: 1, duration: 26, ease: "sine.inOut", repeat: Math.ceil(DURATION / 26), yoyo: true, immediateRender: false }, 0);   // motion-ok: ambient loop
+        // segment themes: a full-frame layer that fades in over the house look and out again
+        THEMES.forEach((s) => {
+          const th = document.createElement("div"); th.className = "bd-th " + (s.theme || "sponsor"); $(".bd-themes").appendChild(th);
+          const g = document.createElement("div"); g.className = "th-glow"; g.style.background = `radial-gradient(closest-side, ${s.accent || "#e8193c"}38, transparent)`; th.appendChild(g);
+          gsap.set(th, { opacity: 0 }); tl.set(th, { opacity: 0 }, 0);
+          tl.fromTo(th, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, s.from);
+          tl.to(th, { opacity: 0, duration: 0.5, ease: "power2.out" }, Math.max(s.from, s.to - 0.5));
+          tl.fromTo(g, { x: -40, opacity: 0.8 }, { x: 60, opacity: 1, duration: 9, ease: "sine.inOut", repeat: Math.ceil((s.to - s.from) / 9), yoyo: true, immediateRender: false }, s.from);   // motion-ok: ambient loop
+          if (s.progress !== false) {
+            const p = document.createElement("div"); p.className = "th-prog"; th.appendChild(p);
+            gsap.set(p, { scaleX: 0 }); tl.set(p, { scaleX: 0 }, 0);
+            tl.fromTo(p, { scaleX: 0 }, { scaleX: 1, duration: s.to - s.from, ease: "none", immediateRender: false }, s.from);   // motion-ok: progress clock (the segment's elapsed time)
+          }
+        });
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-backdrop"] = tl;
+      })();
+    </script>
+  </div>
+</template>

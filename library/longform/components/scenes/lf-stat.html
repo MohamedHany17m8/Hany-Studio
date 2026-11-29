@@ -1,0 +1,52 @@
+<!-- COMPONENT: lf-stat (library/longform/components/scenes) — one big statistic: a teal icon tile, a heavy italic number that
+     counts up, a label whose words rise in, a source line. Reference: references/longform-1 at 56.4 s (comp/f-58.jpg).
+     Full-screen scene: track 5, character hidden.
+     Use: { use: "lf-stat", start, dur, track: 5, set: { ICON, COUNT, PREFIX, SUFFIX, VALUE, LABEL, LABEL_AT, SOURCE } }
+     Text settings accept the kit markup *mint* ~red~ {dim} _marker_. Kit: library/longform/kit/. -->
+<template id="lf-stat-template">
+  <div data-composition-id="lf-stat" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-stat"]';
+        // ---------- settings (beats.js set) ----------
+        const ICON = "down";                                             // kit icon name (kit/icons.js)
+        const COUNT = [0, 95];                                           // count from -> to; null = show VALUE as it is
+        const PREFIX = "";
+        const SUFFIX = "%";
+        const VALUE = "95%";                                             // used when COUNT is null
+        const LABEL = "of companies got ~zero return~ on GenAI spending";
+        const LABEL_AT = 0.6;                                            // label words start rising
+        const SOURCE = null;                                             // small grey line under the label
+        const DURATION = 6;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline();
+
+        // measured on the reference (57.55 s): a 130 px aqua tile, the number in heavy italic ~330 px with a white -> grey metallic
+        // fill, focusing in (or counting when COUNT is set), the label 56 px words focusing in, the source 34 px grey. Slow push-in.
+        K.drift(tl, R, DURATION, { z: 0.012 });
+        const tt = K.tileOn(R, ICON, 895, 210, 130);
+        tt.on.style.borderRadius = "30px";
+        K.popIn(tl, tt.on, 0.02, { s: 0.75, blur: 10, d: 0.15 });
+        const n = K.el(R, "lbl num", "", { top: "380px", fontSize: "330px", lineHeight: "1", letterSpacing: "-10px", paddingRight: "30px",
+          background: "linear-gradient(180deg, #fafafb 0%, #e6e7ea 52%, #b8babe 100%)", webkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" });
+        if (COUNT) { K.rise(tl, n, 0.05, { y: 24 }); K.count(tl, n, 0.05, COUNT[0], COUNT[1], { prefix: PREFIX, suffix: SUFFIX, d: 1.1 }); }
+        else { n.textContent = VALUE; K.reveal(tl, n, 0.05, { y: 20, blur: 14, d: 0.26 }); }
+        const l = K.el(R, "lbl", K.md(LABEL, true), { top: "735px", fontSize: "56px", letterSpacing: "-1px" });
+        K.words(tl, l, LABEL_AT, { stagger: 0.03, d: 0.2 });
+        if (SOURCE) { const s = K.el(R, "lbl dim", K.esc(SOURCE), { top: "822px", fontSize: "34px", fontWeight: 500 }); K.words(tl, s, LABEL_AT + 0.4, { stagger: 0.03, d: 0.2 }); }
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-stat"] = tl;
+      })();
+    </script>
+  </div>
+</template>

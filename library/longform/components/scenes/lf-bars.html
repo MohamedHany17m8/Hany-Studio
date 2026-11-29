@@ -1,0 +1,80 @@
+<!-- COMPONENT: lf-bars (library/longform/components/scenes) — vertical bar chart, measured frame by frame on references/longform-1
+     at 6.8-11 s: title (accent words in aqua) + a source line that focuses in word by word, tall ghost tracks for every bar, a
+     baseline, bars that grow from the base on their word (expo.out, 0.7 s: 71% of the height in the first 0.09 s) with their
+     value riding on top, the highlighted bar in an aqua -> deep teal gradient with a light inner edge, an outer glow and a floor
+     glow; year labels under the base; an optional gold handwritten note whose arrow draws itself to the bar ("10x+"). The whole
+     scene pushes in very slowly. The faint grid behind it is the backdrop's (lf-backdrop). Full-screen scene: track 5.
+     Use: { use: "lf-bars", start, dur, track: 5, set: { TITLE, SUB, AT, MAX, BARS, NOTE } }
+     BARS: [{ label, value (0..MAX), text (shown above), at, hl, count (count the value up instead of text), suffix }]
+     NOTE: { text, bar (index), at, size }. Text accepts the kit markup *accent* ~red~ {dim} _marker_. Kit: library/longform/kit/. -->
+<template id="lf-bars-template">
+  <div data-composition-id="lf-bars" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+      [data-composition-id="lf-bars"] .bar-track { position: absolute; border-radius: 22px; border: 2px solid rgba(255, 255, 255, .05); background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .012)); }
+      [data-composition-id="lf-bars"] .bar { position: absolute; border-radius: 18px 18px 0 0; }
+      [data-composition-id="lf-bars"] .bar.hl { background: linear-gradient(180deg, var(--lf-bar-1) 0%, var(--lf-bar-2) 48%, var(--lf-bar-3) 100%); box-shadow: inset 0 0 0 2px rgba(170, 255, 236, .32), inset 0 2px 0 rgba(255, 255, 255, .35); }
+      [data-composition-id="lf-bars"] .bar.lo { background: linear-gradient(180deg, #3a3e3d, #202423); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .05), inset 0 2px 0 rgba(255, 255, 255, .10); }
+      [data-composition-id="lf-bars"] .bar-glow { position: absolute; border-radius: 30px; background: var(--lf-bar-glow); filter: blur(28px); transform-origin: 50% 100%; }
+      [data-composition-id="lf-bars"] .floor-glow { position: absolute; height: 110px; border-radius: 50%; background: radial-gradient(closest-side, rgba(64, 230, 196, .22), transparent); }
+      [data-composition-id="lf-bars"] .bar-val { position: absolute; text-align: center; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-bars"]';
+        // ---------- settings (beats.js set) ----------
+        const TITLE = "Forward deployed engineer *job postings*";
+        const SUB = null;                                  // grey source line under the title
+        const AT = 0.05;                                   // title words focus in
+        const MAX = 100;                                   // value of a full-height bar
+        const BARS = [{ label: "2024", value: 10, text: "1x", at: 0.15 }, { label: "2025", value: 100, text: "10x", at: 1.2, hl: true }];
+        const NOTE = null;                                 // { text, bar, at, size }
+        const DURATION = 5;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+
+        K.drift(tl, R, DURATION, { z: 0.012 });
+        K.titleBlock(R, tl, TITLE, SUB, AT, 70);
+        // geometry measured at 1920x1080: two bars 310 px wide, 308 px apart, base y 912, tracks from y 335
+        const n = BARS.length, gap = n <= 2 ? 308 : Math.max(50, 260 - n * 30);
+        const bw = Math.min(310, (1500 - (n - 1) * gap) / n), base = 912, trackTop = 335, H = base - trackTop;
+        const x0 = (1920 - (n * bw + (n - 1) * gap)) / 2;
+        const axis = K.el(R, "", null, { position: "absolute", left: px(x0 - 72), top: px(base - 1), width: px(n * bw + (n - 1) * gap + 144), height: "2px", background: "var(--lf-axis)", transformOrigin: "50% 50%" });
+        K.grow(tl, axis, 0.02, "x", 0.5);
+        BARS.forEach((b, i) => {
+          // a full bar (MAX) reaches 83% of its track (reference: track top 335, full bar top 430), its value inside the track top
+          const x = x0 + i * (bw + gap), h = Math.max(50, H * 0.835 * (b.value / MAX)), top = base - h;
+          const track = K.el(R, "bar-track", null, { left: px(x), top: px(trackTop), width: px(bw), height: px(H) });
+          K.reveal(tl, track, 0.04 + i * 0.05, { y: 10, blur: 6, d: 0.25 });
+          let glow = null, floor = null;
+          if (b.hl) {
+            glow = K.el(R, "bar-glow", null, { left: px(x - 10), top: px(top - 10), width: px(bw + 20), height: px(h + 10) });
+            floor = K.el(R, "floor-glow", null, { left: px(x - 90), top: px(base - 40), width: px(bw + 180) });
+          }
+          const bar = K.el(R, "bar " + (b.hl ? "hl" : "lo"), null, { left: px(x), top: px(top), width: px(bw), height: px(h) });
+          K.growUp(tl, bar, b.at, 0.7);
+          if (glow) { K.grow(tl, glow, b.at, "y", 0.7, K.ease.grow); K.fade(tl, glow, b.at, 0.35); K.fade(tl, floor, b.at + 0.05, 0.4); }
+          // the value rides on the bar top while it grows, then stays 24 px above it
+          const v = K.el(R, "bar-val", "", { left: px(x - 60), width: px(bw + 120), top: px(top - 100), fontSize: "86px", color: b.hl ? "var(--lf-accent)" : "var(--lf-text)" });
+          if (b.count) K.count(tl, v, b.at, 0, b.value, { suffix: b.suffix || "", d: 0.7 }); else v.textContent = b.text;
+          K.hideAt0(tl, v, { opacity: 0, y: h, filter: "blur(6px)" });
+          tl.fromTo(v, { y: h }, { y: 0, duration: 0.7, ease: K.ease.grow, immediateRender: false }, b.at);
+          tl.fromTo(v, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out", immediateRender: false }, b.at + 0.05);
+          const lb = K.el(R, "lbl", K.esc(b.label), { left: px(x - 60), right: "auto", width: px(bw + 120), top: px(base + 26), fontSize: "36px", fontWeight: 700, color: b.hl ? "var(--lf-text)" : "var(--lf-dim)" });
+          K.reveal(tl, lb, 0.08 + i * 0.05, { y: 8, blur: 6, d: 0.22 });
+          // the note sits right of its bar, 60% down; the arrow lands on the bar's right edge, 70 px under its top
+          if (NOTE && NOTE.bar === i) K.note(R, tl, NOTE, x + bw + 140, top + h * 0.4, x + bw + 15, top + 70);
+        });
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-bars"] = tl;
+      })();
+    </script>
+  </div>
+</template>
