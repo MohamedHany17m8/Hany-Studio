@@ -1,0 +1,3286 @@
+{
+ "generated": "2026-11-25 04:26",
+ "spec": "library/character/SPEC.md",
+ "display_scale": 4,
+ "canvases": {
+  "head": {
+   "W": 96,
+   "H": 96,
+   "ox": 48,
+   "oy": 52,
+   "s": 1.0
+  },
+  "upper_body": {
+   "W": 256,
+   "H": 208,
+   "ox": 128,
+   "oy": 48,
+   "s": 1.0
+  },
+  "full_body": {
+   "W": 128,
+   "H": 192,
+   "ox": 64,
+   "oy": 25,
+   "s": 0.52
+  },
+  "studio": {
+   "W": 480,
+   "H": 270
+  }
+ },
+ "assets": [
+  {
+   "file": "assets/procedural/character/heads/front/front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "heads",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "smiling",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/heads.png",
+     "x": 2,
+     "y": 2,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/heads/left/left-30.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "heads",
+   "direction": "left-30",
+   "yaw": -30,
+   "expression": "smiling",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/heads.png",
+     "x": 100,
+     "y": 2,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/heads/left/left-60.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "heads",
+   "direction": "left-60",
+   "yaw": -60,
+   "expression": "smiling",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/heads.png",
+     "x": 198,
+     "y": 2,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/heads/left/left-90.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "heads",
+   "direction": "left-90",
+   "yaw": -90,
+   "expression": "smiling",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/heads.png",
+     "x": 296,
+     "y": 2,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/heads/right/right-30.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "heads",
+   "direction": "right-30",
+   "yaw": 30,
+   "expression": "smiling",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/heads.png",
+     "x": 2,
+     "y": 100,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/heads/right/right-60.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "heads",
+   "direction": "right-60",
+   "yaw": 60,
+   "expression": "smiling",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/heads.png",
+     "x": 100,
+     "y": 100,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/heads/right/right-90.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "heads",
+   "direction": "right-90",
+   "yaw": 90,
+   "expression": "smiling",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/heads.png",
+     "x": 198,
+     "y": 100,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/heads/rear/rear-left.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "heads",
+   "direction": "rear-left",
+   "yaw": -135,
+   "expression": "smiling",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/heads.png",
+     "x": 296,
+     "y": 100,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/heads/rear/rear.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "heads",
+   "direction": "rear",
+   "yaw": 180,
+   "expression": "smiling",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/heads.png",
+     "x": 2,
+     "y": 198,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/heads/rear/rear-right.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "heads",
+   "direction": "rear-right",
+   "yaw": 135,
+   "expression": "smiling",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/heads.png",
+     "x": 100,
+     "y": 198,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/neutral-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "neutral",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 2,
+     "y": 2,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/neutral-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "neutral",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 100,
+     "y": 2,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/neutral-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "neutral",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 198,
+     "y": 2,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/speaking-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "speaking",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 296,
+     "y": 2,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/speaking-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "speaking",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 394,
+     "y": 2,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/speaking-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "speaking",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 492,
+     "y": 2,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/smiling-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "smiling",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 590,
+     "y": 2,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/smiling-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "smiling",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 2,
+     "y": 100,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/smiling-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "smiling",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 100,
+     "y": 100,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/big-smile-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "big-smile",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 198,
+     "y": 100,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/big-smile-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "big-smile",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 296,
+     "y": 100,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/big-smile-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "big-smile",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 394,
+     "y": 100,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/thinking-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "thinking",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 492,
+     "y": 100,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/thinking-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "thinking",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 590,
+     "y": 100,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/thinking-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "thinking",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 2,
+     "y": 198,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/surprised-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "surprised",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 100,
+     "y": 198,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/surprised-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "surprised",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 198,
+     "y": 198,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/surprised-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "surprised",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 296,
+     "y": 198,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/confident-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "confident",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 394,
+     "y": 198,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/confident-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "confident",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 492,
+     "y": 198,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/confident-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "confident",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 590,
+     "y": 198,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/serious-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "serious",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 2,
+     "y": 296,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/serious-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "serious",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 100,
+     "y": 296,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/serious-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "serious",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 198,
+     "y": 296,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/puzzled-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "puzzled",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 296,
+     "y": 296,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/puzzled-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "puzzled",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 394,
+     "y": 296,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/puzzled-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "puzzled",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 492,
+     "y": 296,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/excited-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "excited",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 590,
+     "y": 296,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/excited-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "excited",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 2,
+     "y": 394,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/excited-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "excited",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 100,
+     "y": 394,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/winking-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "winking",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 198,
+     "y": 394,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/winking-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "winking",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 296,
+     "y": 394,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/winking-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "winking",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 394,
+     "y": 394,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/laughing-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "laughing",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 492,
+     "y": 394,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/laughing-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "laughing",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 590,
+     "y": 394,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/laughing-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "laughing",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 2,
+     "y": 492,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/concerned-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "concerned",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 100,
+     "y": 492,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/concerned-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "concerned",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 198,
+     "y": 492,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/concerned-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "concerned",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 296,
+     "y": 492,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/focused-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "focused",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 394,
+     "y": 492,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/focused-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "focused",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 492,
+     "y": 492,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/focused-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "focused",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 590,
+     "y": 492,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/explaining-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "explaining",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 2,
+     "y": 590,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/explaining-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "explaining",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 100,
+     "y": 590,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/explaining-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "explaining",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 198,
+     "y": 590,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/curious-front.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "front",
+   "yaw": 0,
+   "expression": "curious",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 296,
+     "y": 590,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/curious-left-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "left-3q",
+   "yaw": -32,
+   "expression": "curious",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 394,
+     "y": 590,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/expressions/curious-right-3q.png",
+   "width": 96,
+   "height": 96,
+   "transparent_background": true,
+   "collection": "expressions",
+   "direction": "right-3q",
+   "yaw": 32,
+   "expression": "curious",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/expressions.png",
+     "x": 492,
+     "y": 590,
+     "w": 96,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/idle.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "idle",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 2,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/explain-open-hand.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "explain-open-hand",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 260,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/point-left.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "point-left",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 518,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/point-right.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "point-right",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 776,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/point-up.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "point-up",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 2,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/count-one.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "count-one",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 260,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/count-two.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "count-two",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 518,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/count-three.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "count-three",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 776,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/present-palm-up.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "present-palm-up",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 2,
+     "y": 422,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/emphasize-both-hands.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "emphasize-both-hands",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 260,
+     "y": 422,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/compare-two-options.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "compare-two-options",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 518,
+     "y": 422,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/think-hand-on-chin.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "think-hand-on-chin",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 776,
+     "y": 422,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/wave.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "wave",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 2,
+     "y": 632,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/thumbs-up.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "thumbs-up",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 260,
+     "y": 632,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-left/hands-resting-on-desk.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-left",
+   "direction": "facing-left",
+   "gesture": "hands-resting-on-desk",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-left.png",
+     "x": 518,
+     "y": 632,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/idle.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "idle",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 2,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/explain-open-hand.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "explain-open-hand",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 260,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/point-left.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "point-left",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 518,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/point-right.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "point-right",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 776,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/point-up.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "point-up",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 2,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/count-one.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "count-one",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 260,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/count-two.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "count-two",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 518,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/count-three.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "count-three",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 776,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/present-palm-up.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "present-palm-up",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 2,
+     "y": 422,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/emphasize-both-hands.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "emphasize-both-hands",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 260,
+     "y": 422,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/compare-two-options.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "compare-two-options",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 518,
+     "y": 422,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/think-hand-on-chin.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "think-hand-on-chin",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 776,
+     "y": 422,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/wave.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "wave",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 2,
+     "y": 632,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/thumbs-up.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "thumbs-up",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 260,
+     "y": 632,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/gestures/facing-right/hands-resting-on-desk.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "gestures-facing-right",
+   "direction": "facing-right",
+   "gesture": "hands-resting-on-desk",
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/gestures-facing-right.png",
+     "x": 518,
+     "y": 632,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/talking/talking-01.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "talking",
+   "frame": 1,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-talking.png",
+     "x": 2,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/talking/talking-02.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "talking",
+   "frame": 2,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-talking.png",
+     "x": 260,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/talking/talking-03.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "talking",
+   "frame": 3,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-talking.png",
+     "x": 518,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/talking/talking-04.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "talking",
+   "frame": 4,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-talking.png",
+     "x": 2,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/talking/talking-05.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "talking",
+   "frame": 5,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-talking.png",
+     "x": 260,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/talking/talking-06.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "talking",
+   "frame": 6,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-talking.png",
+     "x": 518,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/talking/talking-07.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "talking",
+   "frame": 7,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-talking.png",
+     "x": 2,
+     "y": 422,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/talking/talking-08.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "talking",
+   "frame": 8,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-talking.png",
+     "x": 260,
+     "y": 422,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/blinking/blinking-01.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "blinking",
+   "frame": 1,
+   "duration_ms": 1600,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-blinking.png",
+     "x": 2,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/blinking/blinking-02.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "blinking",
+   "frame": 2,
+   "duration_ms": 60,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-blinking.png",
+     "x": 260,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/blinking/blinking-03.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "blinking",
+   "frame": 3,
+   "duration_ms": 70,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-blinking.png",
+     "x": 2,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/blinking/blinking-04.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "blinking",
+   "frame": 4,
+   "duration_ms": 60,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-blinking.png",
+     "x": 260,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/nodding/nodding-01.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "nodding",
+   "frame": 1,
+   "duration_ms": 110,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-nodding.png",
+     "x": 2,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/nodding/nodding-02.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "nodding",
+   "frame": 2,
+   "duration_ms": 110,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-nodding.png",
+     "x": 260,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/nodding/nodding-03.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "nodding",
+   "frame": 3,
+   "duration_ms": 110,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-nodding.png",
+     "x": 2,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/nodding/nodding-04.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "nodding",
+   "frame": 4,
+   "duration_ms": 110,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-nodding.png",
+     "x": 260,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/thinking/thinking-01.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "thinking",
+   "frame": 1,
+   "duration_ms": 140,
+   "loop": false,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-thinking.png",
+     "x": 2,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/thinking/thinking-02.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "thinking",
+   "frame": 2,
+   "duration_ms": 120,
+   "loop": false,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-thinking.png",
+     "x": 260,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/thinking/thinking-03.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "thinking",
+   "frame": 3,
+   "duration_ms": 120,
+   "loop": false,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-thinking.png",
+     "x": 518,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/thinking/thinking-04.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "thinking",
+   "frame": 4,
+   "duration_ms": 600,
+   "loop": false,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-thinking.png",
+     "x": 2,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/thinking/thinking-05.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "thinking",
+   "frame": 5,
+   "duration_ms": 400,
+   "loop": false,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-thinking.png",
+     "x": 260,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/thinking/thinking-06.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "thinking",
+   "frame": 6,
+   "duration_ms": 140,
+   "loop": false,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-thinking.png",
+     "x": 518,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/head-shake/head-shake-01.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "head-shake",
+   "frame": 1,
+   "duration_ms": 100,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-head-shake.png",
+     "x": 2,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/head-shake/head-shake-02.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "head-shake",
+   "frame": 2,
+   "duration_ms": 100,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-head-shake.png",
+     "x": 260,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/head-shake/head-shake-03.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "head-shake",
+   "frame": 3,
+   "duration_ms": 100,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-head-shake.png",
+     "x": 518,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/head-shake/head-shake-04.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "head-shake",
+   "frame": 4,
+   "duration_ms": 100,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-head-shake.png",
+     "x": 2,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/head-shake/head-shake-05.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "head-shake",
+   "frame": 5,
+   "duration_ms": 100,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-head-shake.png",
+     "x": 260,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/head-shake/head-shake-06.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "head-shake",
+   "frame": 6,
+   "duration_ms": 100,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-head-shake.png",
+     "x": 518,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/look-left-right/look-left-right-01.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "look-left-right",
+   "frame": 1,
+   "duration_ms": 150,
+   "loop": false,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-look-left-right.png",
+     "x": 2,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/look-left-right/look-left-right-02.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "look-left-right",
+   "frame": 2,
+   "duration_ms": 150,
+   "loop": false,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-look-left-right.png",
+     "x": 260,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/look-left-right/look-left-right-03.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "look-left-right",
+   "frame": 3,
+   "duration_ms": 150,
+   "loop": false,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-look-left-right.png",
+     "x": 518,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/look-left-right/look-left-right-04.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "look-left-right",
+   "frame": 4,
+   "duration_ms": 150,
+   "loop": false,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-look-left-right.png",
+     "x": 2,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/look-left-right/look-left-right-05.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "look-left-right",
+   "frame": 5,
+   "duration_ms": 150,
+   "loop": false,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-look-left-right.png",
+     "x": 260,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/look-left-right/look-left-right-06.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "look-left-right",
+   "frame": 6,
+   "duration_ms": 150,
+   "loop": false,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-look-left-right.png",
+     "x": 518,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/hand-emphasis/hand-emphasis-01.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "hand-emphasis",
+   "frame": 1,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-hand-emphasis.png",
+     "x": 2,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/hand-emphasis/hand-emphasis-02.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "hand-emphasis",
+   "frame": 2,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-hand-emphasis.png",
+     "x": 260,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/hand-emphasis/hand-emphasis-03.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "hand-emphasis",
+   "frame": 3,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-hand-emphasis.png",
+     "x": 518,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/hand-emphasis/hand-emphasis-04.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "hand-emphasis",
+   "frame": 4,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-hand-emphasis.png",
+     "x": 2,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/hand-emphasis/hand-emphasis-05.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "hand-emphasis",
+   "frame": 5,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-hand-emphasis.png",
+     "x": 260,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/hand-emphasis/hand-emphasis-06.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "hand-emphasis",
+   "frame": 6,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-hand-emphasis.png",
+     "x": 518,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/hand-emphasis/hand-emphasis-07.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "hand-emphasis",
+   "frame": 7,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-hand-emphasis.png",
+     "x": 2,
+     "y": 422,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/hand-emphasis/hand-emphasis-08.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "hand-emphasis",
+   "frame": 8,
+   "duration_ms": 90,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-hand-emphasis.png",
+     "x": 260,
+     "y": 422,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/idle/idle-01.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "idle",
+   "frame": 1,
+   "duration_ms": 180,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-idle.png",
+     "x": 2,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/idle/idle-02.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "idle",
+   "frame": 2,
+   "duration_ms": 180,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-idle.png",
+     "x": 260,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/idle/idle-03.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "idle",
+   "frame": 3,
+   "duration_ms": 180,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-idle.png",
+     "x": 518,
+     "y": 2,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/idle/idle-04.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "idle",
+   "frame": 4,
+   "duration_ms": 180,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-idle.png",
+     "x": 2,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/idle/idle-05.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "idle",
+   "frame": 5,
+   "duration_ms": 180,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-idle.png",
+     "x": 260,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/animations/idle/idle-06.png",
+   "width": 256,
+   "height": 208,
+   "transparent_background": true,
+   "collection": "animations",
+   "animation": "idle",
+   "frame": 6,
+   "duration_ms": 180,
+   "loop": true,
+   "direction": "front",
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/animation-idle.png",
+     "x": 518,
+     "y": 212,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/sitting-idle.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body",
+   "pose": "sitting-idle",
+   "direction": "front",
+   "frame": 0,
+   "props": [
+    "chair"
+   ],
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/full-body.png",
+     "x": 2,
+     "y": 2,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/props/sitting-idle-props-back.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body-props",
+   "pose": "sitting-idle",
+   "layer": "back"
+  },
+  {
+   "file": "assets/procedural/character/full-body/sitting-explaining.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body",
+   "pose": "sitting-explaining",
+   "direction": "front",
+   "frame": 0,
+   "props": [
+    "chair"
+   ],
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/full-body.png",
+     "x": 132,
+     "y": 2,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/props/sitting-explaining-props-back.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body-props",
+   "pose": "sitting-explaining",
+   "layer": "back"
+  },
+  {
+   "file": "assets/procedural/character/full-body/sitting-thinking.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body",
+   "pose": "sitting-thinking",
+   "direction": "front",
+   "frame": 0,
+   "props": [
+    "chair"
+   ],
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/full-body.png",
+     "x": 262,
+     "y": 2,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/props/sitting-thinking-props-back.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body-props",
+   "pose": "sitting-thinking",
+   "layer": "back"
+  },
+  {
+   "file": "assets/procedural/character/full-body/leaning-forward.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body",
+   "pose": "leaning-forward",
+   "direction": "front",
+   "frame": 0,
+   "props": [
+    "chair"
+   ],
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/full-body.png",
+     "x": 392,
+     "y": 2,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/props/leaning-forward-props-back.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body-props",
+   "pose": "leaning-forward",
+   "layer": "back"
+  },
+  {
+   "file": "assets/procedural/character/full-body/leaning-backward.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body",
+   "pose": "leaning-backward",
+   "direction": "front",
+   "frame": 0,
+   "props": [
+    "chair"
+   ],
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/full-body.png",
+     "x": 2,
+     "y": 196,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/props/leaning-backward-props-back.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body-props",
+   "pose": "leaning-backward",
+   "layer": "back"
+  },
+  {
+   "file": "assets/procedural/character/full-body/typing-on-macbook.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body",
+   "pose": "typing-on-macbook",
+   "direction": "front",
+   "frame": 0,
+   "props": [
+    "chair",
+    "macbook"
+   ],
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/full-body.png",
+     "x": 132,
+     "y": 196,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/props/typing-on-macbook-props-back.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body-props",
+   "pose": "typing-on-macbook",
+   "layer": "back"
+  },
+  {
+   "file": "assets/procedural/character/full-body/props/typing-on-macbook-props-front.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body-props",
+   "pose": "typing-on-macbook",
+   "layer": "front"
+  },
+  {
+   "file": "assets/procedural/character/full-body/writing-on-tablet.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body",
+   "pose": "writing-on-tablet",
+   "direction": "front",
+   "frame": 0,
+   "props": [
+    "chair",
+    "tablet"
+   ],
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/full-body.png",
+     "x": 262,
+     "y": 196,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/props/writing-on-tablet-props-back.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body-props",
+   "pose": "writing-on-tablet",
+   "layer": "back"
+  },
+  {
+   "file": "assets/procedural/character/full-body/props/writing-on-tablet-props-front.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body-props",
+   "pose": "writing-on-tablet",
+   "layer": "front"
+  },
+  {
+   "file": "assets/procedural/character/full-body/presenting-from-left.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body",
+   "pose": "presenting-from-left",
+   "direction": "front",
+   "frame": 0,
+   "props": [],
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/full-body.png",
+     "x": 392,
+     "y": 196,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/presenting-from-right.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body",
+   "pose": "presenting-from-right",
+   "direction": "front",
+   "frame": 0,
+   "props": [],
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/full-body.png",
+     "x": 2,
+     "y": 390,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/standing-explaining.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "full-body",
+   "pose": "standing-explaining",
+   "direction": "front",
+   "frame": 0,
+   "props": [],
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/full-body.png",
+     "x": 132,
+     "y": 390,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/turnaround/left.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "turnaround",
+   "direction": "left",
+   "yaw": -90,
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/turnaround.png",
+     "x": 2,
+     "y": 2,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/turnaround/left-3q.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "turnaround",
+   "direction": "left-3q",
+   "yaw": -60,
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/turnaround.png",
+     "x": 132,
+     "y": 2,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/turnaround/front.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "turnaround",
+   "direction": "front",
+   "yaw": 0,
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/turnaround.png",
+     "x": 262,
+     "y": 2,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/turnaround/right-3q.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "turnaround",
+   "direction": "right-3q",
+   "yaw": 60,
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/turnaround.png",
+     "x": 2,
+     "y": 196,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/turnaround/right.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "turnaround",
+   "direction": "right",
+   "yaw": 90,
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/turnaround.png",
+     "x": 132,
+     "y": 196,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/procedural/character/full-body/turnaround/back.png",
+   "width": 128,
+   "height": 192,
+   "transparent_background": true,
+   "collection": "turnaround",
+   "direction": "back",
+   "yaw": 180,
+   "frame": 0,
+   "atlas": [
+    {
+     "atlas": "output/sprite-atlases/turnaround.png",
+     "x": 262,
+     "y": 196,
+     "w": 128,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "file": "assets/backgrounds/studio/studio-back.png",
+   "width": 480,
+   "height": 270,
+   "transparent_background": false,
+   "collection": "background",
+   "layer": "back (behind the character)"
+  },
+  {
+   "file": "assets/backgrounds/studio/studio-front.png",
+   "width": 480,
+   "height": 270,
+   "transparent_background": true,
+   "collection": "background",
+   "layer": "front (in front of the character)"
+  },
+  {
+   "file": "assets/backgrounds/studio/studio.png",
+   "width": 480,
+   "height": 270,
+   "transparent_background": false,
+   "collection": "background",
+   "layer": "both"
+  },
+  {
+   "file": "assets/backgrounds/desktop-wallpapers/macos-waves.png",
+   "width": 240,
+   "height": 135,
+   "transparent_background": false,
+   "collection": "wallpaper"
+  },
+  {
+   "file": "assets/scenes/main-studio/main-studio-character.png",
+   "width": 480,
+   "height": 270,
+   "transparent_background": true,
+   "collection": "scenes",
+   "scene": "main-studio",
+   "layer": "character"
+  },
+  {
+   "file": "assets/scenes/main-studio/main-studio.png",
+   "width": 480,
+   "height": 270,
+   "transparent_background": false,
+   "collection": "scenes",
+   "scene": "main-studio",
+   "layer": "composite"
+  },
+  {
+   "file": "assets/scenes/explaining/explaining-character.png",
+   "width": 480,
+   "height": 270,
+   "transparent_background": true,
+   "collection": "scenes",
+   "scene": "explaining",
+   "layer": "character"
+  },
+  {
+   "file": "assets/scenes/explaining/explaining.png",
+   "width": 480,
+   "height": 270,
+   "transparent_background": false,
+   "collection": "scenes",
+   "scene": "explaining",
+   "layer": "composite"
+  },
+  {
+   "file": "assets/scenes/coding/coding-character.png",
+   "width": 480,
+   "height": 270,
+   "transparent_background": true,
+   "collection": "scenes",
+   "scene": "coding",
+   "layer": "character"
+  },
+  {
+   "file": "assets/scenes/coding/coding.png",
+   "width": 480,
+   "height": 270,
+   "transparent_background": false,
+   "collection": "scenes",
+   "scene": "coding",
+   "layer": "composite"
+  },
+  {
+   "file": "assets/scenes/concept-explanation/concept-explanation-character.png",
+   "width": 480,
+   "height": 270,
+   "transparent_background": true,
+   "collection": "scenes",
+   "scene": "concept-explanation",
+   "layer": "character"
+  },
+  {
+   "file": "assets/scenes/concept-explanation/concept-explanation.png",
+   "width": 480,
+   "height": 270,
+   "transparent_background": false,
+   "collection": "scenes",
+   "scene": "concept-explanation",
+   "layer": "composite"
+  }
+ ]
+}

@@ -1,0 +1,2368 @@
+{
+ "head_px": 58,
+ "canvases": {
+  "head": [
+   128,
+   112,
+   [
+    64,
+    80
+   ]
+  ],
+  "upper": [
+   256,
+   224,
+   [
+    128,
+    76
+   ]
+  ],
+  "full": [
+   176,
+   200,
+   [
+    88,
+    196
+   ]
+  ]
+ },
+ "palette": [
+  "#000000",
+  "#040104",
+  "#0b0405",
+  "#0d2d03",
+  "#190d10",
+  "#240e14",
+  "#281316",
+  "#2c181d",
+  "#312935",
+  "#32630c",
+  "#331e22",
+  "#332126",
+  "#332228",
+  "#351b21",
+  "#352225",
+  "#3d2428",
+  "#442122",
+  "#443946",
+  "#4b3d4a",
+  "#552d2e",
+  "#957578",
+  "#a05a47",
+  "#ae8583",
+  "#c4705c",
+  "#d37343",
+  "#d46d39",
+  "#d6c3be",
+  "#e98757",
+  "#f1bb7d",
+  "#f2a355",
+  "#f7ac7d",
+  "#f7e4d3",
+  "#f9b267",
+  "#faf6f0",
+  "#fba363",
+  "#fcc77c",
+  "#fcd48a",
+  "#fcf3eb",
+  "#feac6b",
+  "#ffa86d"
+ ],
+ "sprites": [
+  {
+   "file": "assets/character/master/master.png",
+   "collection": "master",
+   "label": "master",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "01-master.png",
+   "cell": [
+    31,
+    15,
+    993,
+    1016
+   ],
+   "scale": 5.707
+  },
+  {
+   "file": "assets/character/heads/front.png",
+   "collection": "heads",
+   "label": "front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "02-heads.png",
+   "cell": [
+    20,
+    112,
+    305,
+    468
+   ],
+   "scale": 3.612
+  },
+  {
+   "file": "assets/character/heads/left-30.png",
+   "collection": "heads",
+   "label": "left-30",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "02-heads.png",
+   "cell": [
+    338,
+    112,
+    609,
+    468
+   ],
+   "scale": 3.612
+  },
+  {
+   "file": "assets/character/heads/left-60.png",
+   "collection": "heads",
+   "label": "left-60",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "02-heads.png",
+   "cell": [
+    668,
+    112,
+    907,
+    468
+   ],
+   "scale": 3.612
+  },
+  {
+   "file": "assets/character/heads/left-90.png",
+   "collection": "heads",
+   "label": "left-90",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "02-heads.png",
+   "cell": [
+    971,
+    112,
+    1195,
+    468
+   ],
+   "scale": 3.612
+  },
+  {
+   "file": "assets/character/heads/right-30.png",
+   "collection": "heads",
+   "label": "right-30",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "02-heads.png",
+   "cell": [
+    1232,
+    112,
+    1515,
+    468
+   ],
+   "scale": 3.612
+  },
+  {
+   "file": "assets/character/heads/right-60.png",
+   "collection": "heads",
+   "label": "right-60",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "02-heads.png",
+   "cell": [
+    20,
+    570,
+    285,
+    933
+   ],
+   "scale": 3.612
+  },
+  {
+   "file": "assets/character/heads/right-90.png",
+   "collection": "heads",
+   "label": "right-90",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "02-heads.png",
+   "cell": [
+    342,
+    570,
+    566,
+    933
+   ],
+   "scale": 3.612
+  },
+  {
+   "file": "assets/character/heads/rear-left.png",
+   "collection": "heads",
+   "label": "rear-left",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "02-heads.png",
+   "cell": [
+    629,
+    570,
+    907,
+    933
+   ],
+   "scale": 3.612
+  },
+  {
+   "file": "assets/character/heads/rear.png",
+   "collection": "heads",
+   "label": "rear",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "02-heads.png",
+   "cell": [
+    928,
+    570,
+    1212,
+    933
+   ],
+   "scale": 3.612
+  },
+  {
+   "file": "assets/character/heads/rear-right.png",
+   "collection": "heads",
+   "label": "rear-right",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "02-heads.png",
+   "cell": [
+    1232,
+    570,
+    1515,
+    933
+   ],
+   "scale": 3.612
+  },
+  {
+   "file": "assets/character/expressions/neutral-front.png",
+   "collection": "expressions",
+   "label": "neutral-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    3,
+    9,
+    253,
+    255
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/speaking-front.png",
+   "collection": "expressions",
+   "label": "speaking-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    260,
+    9,
+    510,
+    255
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/smiling-front.png",
+   "collection": "expressions",
+   "label": "smiling-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    516,
+    9,
+    765,
+    255
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/big-smile-front.png",
+   "collection": "expressions",
+   "label": "big-smile-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    772,
+    9,
+    1022,
+    255
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/thinking-front.png",
+   "collection": "expressions",
+   "label": "thinking-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    10,
+    263,
+    252,
+    511
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/surprised-front.png",
+   "collection": "expressions",
+   "label": "surprised-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    260,
+    263,
+    510,
+    511
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/confident-front.png",
+   "collection": "expressions",
+   "label": "confident-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    516,
+    265,
+    765,
+    511
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/serious-front.png",
+   "collection": "expressions",
+   "label": "serious-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    772,
+    265,
+    1022,
+    511
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/puzzled-front.png",
+   "collection": "expressions",
+   "label": "puzzled-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    3,
+    521,
+    253,
+    767
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/excited-front.png",
+   "collection": "expressions",
+   "label": "excited-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    260,
+    519,
+    510,
+    767
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/winking-front.png",
+   "collection": "expressions",
+   "label": "winking-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    516,
+    522,
+    765,
+    767
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/laughing-front.png",
+   "collection": "expressions",
+   "label": "laughing-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    772,
+    519,
+    1022,
+    767
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/concerned-front.png",
+   "collection": "expressions",
+   "label": "concerned-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    4,
+    777,
+    253,
+    1024
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/focused-front.png",
+   "collection": "expressions",
+   "label": "focused-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    260,
+    778,
+    510,
+    1024
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/explaining-front.png",
+   "collection": "expressions",
+   "label": "explaining-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    517,
+    774,
+    765,
+    1024
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/curious-front.png",
+   "collection": "expressions",
+   "label": "curious-front",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "03-expressions-front.png",
+   "cell": [
+    772,
+    775,
+    1022,
+    1024
+   ],
+   "scale": 2.405
+  },
+  {
+   "file": "assets/character/expressions/neutral-left-3q.png",
+   "collection": "expressions",
+   "label": "neutral-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    15,
+    13,
+    251,
+    254
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/speaking-left-3q.png",
+   "collection": "expressions",
+   "label": "speaking-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    271,
+    13,
+    507,
+    254
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/smiling-left-3q.png",
+   "collection": "expressions",
+   "label": "smiling-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    527,
+    12,
+    764,
+    254
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/big-smile-left-3q.png",
+   "collection": "expressions",
+   "label": "big-smile-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    783,
+    12,
+    1021,
+    254
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/thinking-left-3q.png",
+   "collection": "expressions",
+   "label": "thinking-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    16,
+    269,
+    251,
+    510
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/surprised-left-3q.png",
+   "collection": "expressions",
+   "label": "surprised-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    271,
+    269,
+    507,
+    510
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/confident-left-3q.png",
+   "collection": "expressions",
+   "label": "confident-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    527,
+    269,
+    763,
+    510
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/serious-left-3q.png",
+   "collection": "expressions",
+   "label": "serious-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    783,
+    269,
+    1021,
+    510
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/puzzled-left-3q.png",
+   "collection": "expressions",
+   "label": "puzzled-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    16,
+    522,
+    251,
+    765
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/excited-left-3q.png",
+   "collection": "expressions",
+   "label": "excited-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    271,
+    524,
+    507,
+    765
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/winking-left-3q.png",
+   "collection": "expressions",
+   "label": "winking-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    527,
+    524,
+    763,
+    765
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/laughing-left-3q.png",
+   "collection": "expressions",
+   "label": "laughing-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    783,
+    523,
+    1021,
+    765
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/concerned-left-3q.png",
+   "collection": "expressions",
+   "label": "concerned-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    15,
+    781,
+    252,
+    1024
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/focused-left-3q.png",
+   "collection": "expressions",
+   "label": "focused-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    271,
+    781,
+    507,
+    1024
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/explaining-left-3q.png",
+   "collection": "expressions",
+   "label": "explaining-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    512,
+    781,
+    767,
+    1024
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/curious-left-3q.png",
+   "collection": "expressions",
+   "label": "curious-left-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "04-expressions-left.png",
+   "cell": [
+    784,
+    781,
+    1021,
+    1024
+   ],
+   "scale": 2.431
+  },
+  {
+   "file": "assets/character/expressions/neutral-right-3q.png",
+   "collection": "expressions",
+   "label": "neutral-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    0,
+    6,
+    247,
+    256
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/speaking-right-3q.png",
+   "collection": "expressions",
+   "label": "speaking-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    256,
+    5,
+    504,
+    256
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/smiling-right-3q.png",
+   "collection": "expressions",
+   "label": "smiling-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    512,
+    6,
+    759,
+    256
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/big-smile-right-3q.png",
+   "collection": "expressions",
+   "label": "big-smile-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    768,
+    6,
+    1016,
+    256
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/thinking-right-3q.png",
+   "collection": "expressions",
+   "label": "thinking-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    6,
+    261,
+    247,
+    512
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/surprised-right-3q.png",
+   "collection": "expressions",
+   "label": "surprised-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    256,
+    261,
+    504,
+    512
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/confident-right-3q.png",
+   "collection": "expressions",
+   "label": "confident-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    512,
+    261,
+    759,
+    512
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/serious-right-3q.png",
+   "collection": "expressions",
+   "label": "serious-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    768,
+    261,
+    1016,
+    512
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/puzzled-right-3q.png",
+   "collection": "expressions",
+   "label": "puzzled-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    0,
+    518,
+    247,
+    768
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/excited-right-3q.png",
+   "collection": "expressions",
+   "label": "excited-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    256,
+    517,
+    504,
+    768
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/winking-right-3q.png",
+   "collection": "expressions",
+   "label": "winking-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    512,
+    517,
+    759,
+    768
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/laughing-right-3q.png",
+   "collection": "expressions",
+   "label": "laughing-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    768,
+    517,
+    1016,
+    768
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/concerned-right-3q.png",
+   "collection": "expressions",
+   "label": "concerned-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    0,
+    773,
+    247,
+    1024
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/focused-right-3q.png",
+   "collection": "expressions",
+   "label": "focused-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    256,
+    773,
+    504,
+    1024
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/explaining-right-3q.png",
+   "collection": "expressions",
+   "label": "explaining-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    518,
+    773,
+    768,
+    1024
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/expressions/curious-right-3q.png",
+   "collection": "expressions",
+   "label": "curious-right-3q",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "05-expressions-right.png",
+   "cell": [
+    768,
+    773,
+    1016,
+    1024
+   ],
+   "scale": 2.672
+  },
+  {
+   "file": "assets/character/mouths/X-rest.png",
+   "collection": "mouths",
+   "label": "X-rest",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "06-mouths.png",
+   "cell": [
+    7,
+    37,
+    378,
+    505
+   ],
+   "scale": 4.259
+  },
+  {
+   "file": "assets/character/mouths/A-mbp.png",
+   "collection": "mouths",
+   "label": "A-mbp",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "06-mouths.png",
+   "cell": [
+    391,
+    37,
+    761,
+    505
+   ],
+   "scale": 4.259
+  },
+  {
+   "file": "assets/character/mouths/B-teeth.png",
+   "collection": "mouths",
+   "label": "B-teeth",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "06-mouths.png",
+   "cell": [
+    775,
+    36,
+    1145,
+    505
+   ],
+   "scale": 4.259
+  },
+  {
+   "file": "assets/character/mouths/C-ah.png",
+   "collection": "mouths",
+   "label": "C-ah",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "06-mouths.png",
+   "cell": [
+    1159,
+    37,
+    1529,
+    505
+   ],
+   "scale": 4.259
+  },
+  {
+   "file": "assets/character/mouths/D-wide.png",
+   "collection": "mouths",
+   "label": "D-wide",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "06-mouths.png",
+   "cell": [
+    7,
+    548,
+    378,
+    1017
+   ],
+   "scale": 4.259
+  },
+  {
+   "file": "assets/character/mouths/E-o.png",
+   "collection": "mouths",
+   "label": "E-o",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "06-mouths.png",
+   "cell": [
+    391,
+    548,
+    761,
+    1017
+   ],
+   "scale": 4.259
+  },
+  {
+   "file": "assets/character/mouths/F-oo.png",
+   "collection": "mouths",
+   "label": "F-oo",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "06-mouths.png",
+   "cell": [
+    775,
+    548,
+    1145,
+    1017
+   ],
+   "scale": 4.259
+  },
+  {
+   "file": "assets/character/mouths/smile.png",
+   "collection": "mouths",
+   "label": "smile",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "06-mouths.png",
+   "cell": [
+    1159,
+    548,
+    1529,
+    1017
+   ],
+   "scale": 4.259
+  },
+  {
+   "file": "assets/character/mouths/overlay-X-rest.png",
+   "collection": "mouths-overlays",
+   "label": "X-rest",
+   "kind": "overlay",
+   "x": 54,
+   "y": 72,
+   "width": 21,
+   "height": 13,
+   "canvas": "head",
+   "source": "06-mouths.png"
+  },
+  {
+   "file": "assets/character/mouths/overlay-A-mbp.png",
+   "collection": "mouths-overlays",
+   "label": "A-mbp",
+   "kind": "overlay",
+   "x": 54,
+   "y": 72,
+   "width": 21,
+   "height": 13,
+   "canvas": "head",
+   "source": "06-mouths.png"
+  },
+  {
+   "file": "assets/character/mouths/overlay-B-teeth.png",
+   "collection": "mouths-overlays",
+   "label": "B-teeth",
+   "kind": "overlay",
+   "x": 54,
+   "y": 72,
+   "width": 21,
+   "height": 13,
+   "canvas": "head",
+   "source": "06-mouths.png"
+  },
+  {
+   "file": "assets/character/mouths/overlay-C-ah.png",
+   "collection": "mouths-overlays",
+   "label": "C-ah",
+   "kind": "overlay",
+   "x": 54,
+   "y": 72,
+   "width": 21,
+   "height": 13,
+   "canvas": "head",
+   "source": "06-mouths.png"
+  },
+  {
+   "file": "assets/character/mouths/overlay-D-wide.png",
+   "collection": "mouths-overlays",
+   "label": "D-wide",
+   "kind": "overlay",
+   "x": 54,
+   "y": 72,
+   "width": 21,
+   "height": 13,
+   "canvas": "head",
+   "source": "06-mouths.png"
+  },
+  {
+   "file": "assets/character/mouths/overlay-E-o.png",
+   "collection": "mouths-overlays",
+   "label": "E-o",
+   "kind": "overlay",
+   "x": 54,
+   "y": 72,
+   "width": 21,
+   "height": 13,
+   "canvas": "head",
+   "source": "06-mouths.png"
+  },
+  {
+   "file": "assets/character/mouths/overlay-F-oo.png",
+   "collection": "mouths-overlays",
+   "label": "F-oo",
+   "kind": "overlay",
+   "x": 54,
+   "y": 72,
+   "width": 21,
+   "height": 13,
+   "canvas": "head",
+   "source": "06-mouths.png"
+  },
+  {
+   "file": "assets/character/mouths/overlay-smile.png",
+   "collection": "mouths-overlays",
+   "label": "smile",
+   "kind": "overlay",
+   "x": 54,
+   "y": 72,
+   "width": 21,
+   "height": 13,
+   "canvas": "head",
+   "source": "06-mouths.png"
+  },
+  {
+   "file": "assets/character/eyes/open.png",
+   "collection": "eyes",
+   "label": "open",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "07-eyes.png",
+   "cell": [
+    4,
+    23,
+    381,
+    486
+   ],
+   "scale": 4.164
+  },
+  {
+   "file": "assets/character/eyes/half.png",
+   "collection": "eyes",
+   "label": "half",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "07-eyes.png",
+   "cell": [
+    388,
+    23,
+    765,
+    486
+   ],
+   "scale": 4.164
+  },
+  {
+   "file": "assets/character/eyes/closed.png",
+   "collection": "eyes",
+   "label": "closed",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "07-eyes.png",
+   "cell": [
+    772,
+    23,
+    1149,
+    486
+   ],
+   "scale": 4.164
+  },
+  {
+   "file": "assets/character/eyes/wide.png",
+   "collection": "eyes",
+   "label": "wide",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "07-eyes.png",
+   "cell": [
+    1156,
+    23,
+    1533,
+    486
+   ],
+   "scale": 4.164
+  },
+  {
+   "file": "assets/character/eyes/look-left.png",
+   "collection": "eyes",
+   "label": "look-left",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "07-eyes.png",
+   "cell": [
+    4,
+    535,
+    381,
+    998
+   ],
+   "scale": 4.164
+  },
+  {
+   "file": "assets/character/eyes/look-right.png",
+   "collection": "eyes",
+   "label": "look-right",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "07-eyes.png",
+   "cell": [
+    388,
+    535,
+    765,
+    998
+   ],
+   "scale": 4.164
+  },
+  {
+   "file": "assets/character/eyes/look-up.png",
+   "collection": "eyes",
+   "label": "look-up",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "07-eyes.png",
+   "cell": [
+    772,
+    535,
+    1149,
+    998
+   ],
+   "scale": 4.164
+  },
+  {
+   "file": "assets/character/eyes/happy.png",
+   "collection": "eyes",
+   "label": "happy",
+   "kind": "head",
+   "width": 128,
+   "height": 112,
+   "anchor": [
+    64,
+    80
+   ],
+   "source": "07-eyes.png",
+   "cell": [
+    1156,
+    535,
+    1533,
+    998
+   ],
+   "scale": 4.164
+  },
+  {
+   "file": "assets/character/eyes/overlay-open.png",
+   "collection": "eyes-overlays",
+   "label": "open",
+   "kind": "overlay",
+   "x": 45,
+   "y": 53,
+   "width": 39,
+   "height": 16,
+   "canvas": "head",
+   "source": "07-eyes.png"
+  },
+  {
+   "file": "assets/character/eyes/overlay-half.png",
+   "collection": "eyes-overlays",
+   "label": "half",
+   "kind": "overlay",
+   "x": 45,
+   "y": 53,
+   "width": 39,
+   "height": 16,
+   "canvas": "head",
+   "source": "07-eyes.png"
+  },
+  {
+   "file": "assets/character/eyes/overlay-closed.png",
+   "collection": "eyes-overlays",
+   "label": "closed",
+   "kind": "overlay",
+   "x": 45,
+   "y": 53,
+   "width": 39,
+   "height": 16,
+   "canvas": "head",
+   "source": "07-eyes.png"
+  },
+  {
+   "file": "assets/character/eyes/overlay-wide.png",
+   "collection": "eyes-overlays",
+   "label": "wide",
+   "kind": "overlay",
+   "x": 45,
+   "y": 53,
+   "width": 39,
+   "height": 16,
+   "canvas": "head",
+   "source": "07-eyes.png"
+  },
+  {
+   "file": "assets/character/eyes/overlay-look-left.png",
+   "collection": "eyes-overlays",
+   "label": "look-left",
+   "kind": "overlay",
+   "x": 45,
+   "y": 53,
+   "width": 39,
+   "height": 16,
+   "canvas": "head",
+   "source": "07-eyes.png"
+  },
+  {
+   "file": "assets/character/eyes/overlay-look-right.png",
+   "collection": "eyes-overlays",
+   "label": "look-right",
+   "kind": "overlay",
+   "x": 45,
+   "y": 53,
+   "width": 39,
+   "height": 16,
+   "canvas": "head",
+   "source": "07-eyes.png"
+  },
+  {
+   "file": "assets/character/eyes/overlay-look-up.png",
+   "collection": "eyes-overlays",
+   "label": "look-up",
+   "kind": "overlay",
+   "x": 45,
+   "y": 53,
+   "width": 39,
+   "height": 16,
+   "canvas": "head",
+   "source": "07-eyes.png"
+  },
+  {
+   "file": "assets/character/eyes/overlay-happy.png",
+   "collection": "eyes-overlays",
+   "label": "happy",
+   "kind": "overlay",
+   "x": 45,
+   "y": 53,
+   "width": 39,
+   "height": 16,
+   "canvas": "head",
+   "source": "07-eyes.png"
+  },
+  {
+   "file": "assets/character/gestures/front/explain-open-hand.png",
+   "collection": "gestures-front",
+   "label": "explain-open-hand",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-a.png",
+   "cell": [
+    16,
+    28,
+    497,
+    469
+   ],
+   "scale": 2.647
+  },
+  {
+   "file": "assets/character/gestures/front/point-left.png",
+   "collection": "gestures-front",
+   "label": "point-left",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-a.png",
+   "cell": [
+    531,
+    29,
+    968,
+    472
+   ],
+   "scale": 2.647
+  },
+  {
+   "file": "assets/character/gestures/front/point-right.png",
+   "collection": "gestures-front",
+   "label": "point-right",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-a.png",
+   "cell": [
+    1092,
+    29,
+    1516,
+    472
+   ],
+   "scale": 2.647
+  },
+  {
+   "file": "assets/character/gestures/front/point-up.png",
+   "collection": "gestures-front",
+   "label": "point-up",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-a.png",
+   "cell": [
+    53,
+    539,
+    458,
+    985
+   ],
+   "scale": 2.647
+  },
+  {
+   "file": "assets/character/gestures/front/count-one.png",
+   "collection": "gestures-front",
+   "label": "count-one",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-a.png",
+   "cell": [
+    583,
+    541,
+    968,
+    985
+   ],
+   "scale": 2.647
+  },
+  {
+   "file": "assets/character/gestures/front/count-two.png",
+   "collection": "gestures-front",
+   "label": "count-two",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-a.png",
+   "cell": [
+    1092,
+    541,
+    1476,
+    985
+   ],
+   "scale": 2.647
+  },
+  {
+   "file": "assets/character/gestures/front/count-three.png",
+   "collection": "gestures-front",
+   "label": "count-three",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-b.png",
+   "cell": [
+    55,
+    20,
+    469,
+    473
+   ],
+   "scale": 2.897
+  },
+  {
+   "file": "assets/character/gestures/front/present-palm-up.png",
+   "collection": "gestures-front",
+   "label": "present-palm-up",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-b.png",
+   "cell": [
+    465,
+    20,
+    1004,
+    473
+   ],
+   "scale": 2.897
+  },
+  {
+   "file": "assets/character/gestures/front/emphasize-both-hands.png",
+   "collection": "gestures-front",
+   "label": "emphasize-both-hands",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-b.png",
+   "cell": [
+    1084,
+    21,
+    1494,
+    470
+   ],
+   "scale": 2.897
+  },
+  {
+   "file": "assets/character/gestures/front/compare-two-options.png",
+   "collection": "gestures-front",
+   "label": "compare-two-options",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-b.png",
+   "cell": [
+    9,
+    522,
+    532,
+    975
+   ],
+   "scale": 2.897
+  },
+  {
+   "file": "assets/character/gestures/front/think-hand-on-chin.png",
+   "collection": "gestures-front",
+   "label": "think-hand-on-chin",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-b.png",
+   "cell": [
+    611,
+    522,
+    943,
+    975
+   ],
+   "scale": 2.897
+  },
+  {
+   "file": "assets/character/gestures/front/wave.png",
+   "collection": "gestures-front",
+   "label": "wave",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-b.png",
+   "cell": [
+    1063,
+    522,
+    1498,
+    988
+   ],
+   "scale": 2.897
+  },
+  {
+   "file": "assets/character/gestures/front/thumbs-up.png",
+   "collection": "gestures-front",
+   "label": "thumbs-up",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-c.png",
+   "cell": [
+    58,
+    19,
+    456,
+    465
+   ],
+   "scale": 2.776
+  },
+  {
+   "file": "assets/character/gestures/front/hands-resting-on-desk.png",
+   "collection": "gestures-front",
+   "label": "hands-resting-on-desk",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-c.png",
+   "cell": [
+    569,
+    19,
+    968,
+    481
+   ],
+   "scale": 2.776
+  },
+  {
+   "file": "assets/character/gestures/front/arms-relaxed.png",
+   "collection": "gestures-front",
+   "label": "arms-relaxed",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-c.png",
+   "cell": [
+    1099,
+    18,
+    1461,
+    465
+   ],
+   "scale": 2.776
+  },
+  {
+   "file": "assets/character/gestures/front/shrug.png",
+   "collection": "gestures-front",
+   "label": "shrug",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-c.png",
+   "cell": [
+    11,
+    528,
+    502,
+    977
+   ],
+   "scale": 2.776
+  },
+  {
+   "file": "assets/character/gestures/front/hand-on-chest.png",
+   "collection": "gestures-front",
+   "label": "hand-on-chest",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-c.png",
+   "cell": [
+    572,
+    530,
+    968,
+    993
+   ],
+   "scale": 2.776
+  },
+  {
+   "file": "assets/character/gestures/front/stop-palm-out.png",
+   "collection": "gestures-front",
+   "label": "stop-palm-out",
+   "kind": "upper",
+   "width": 256,
+   "height": 224,
+   "anchor": [
+    128,
+    76
+   ],
+   "source": "08-gestures-front-c.png",
+   "cell": [
+    1081,
+    530,
+    1468,
+    993
+   ],
+   "scale": 2.776
+  },
+  {
+   "file": "assets/character/full-body/stand-left.png",
+   "collection": "full-body",
+   "label": "stand-left",
+   "kind": "full",
+   "width": 176,
+   "height": 200,
+   "anchor": [
+    88,
+    196
+   ],
+   "source": "11-full-body.png",
+   "cell": [
+    101,
+    44,
+    201,
+    527
+   ],
+   "scale": 2.636
+  },
+  {
+   "file": "assets/character/full-body/stand-left-3q.png",
+   "collection": "full-body",
+   "label": "stand-left-3q",
+   "kind": "full",
+   "width": 176,
+   "height": 200,
+   "anchor": [
+    88,
+    196
+   ],
+   "source": "11-full-body.png",
+   "cell": [
+    328,
+    43,
+    464,
+    528
+   ],
+   "scale": 2.636
+  },
+  {
+   "file": "assets/character/full-body/stand-front.png",
+   "collection": "full-body",
+   "label": "stand-front",
+   "kind": "full",
+   "width": 176,
+   "height": 200,
+   "anchor": [
+    88,
+    196
+   ],
+   "source": "11-full-body.png",
+   "cell": [
+    563,
+    43,
+    715,
+    526
+   ],
+   "scale": 2.636
+  },
+  {
+   "file": "assets/character/full-body/stand-right-3q.png",
+   "collection": "full-body",
+   "label": "stand-right-3q",
+   "kind": "full",
+   "width": 176,
+   "height": 200,
+   "anchor": [
+    88,
+    196
+   ],
+   "source": "11-full-body.png",
+   "cell": [
+    814,
+    43,
+    952,
+    528
+   ],
+   "scale": 2.636
+  },
+  {
+   "file": "assets/character/full-body/stand-right.png",
+   "collection": "full-body",
+   "label": "stand-right",
+   "kind": "full",
+   "width": 176,
+   "height": 200,
+   "anchor": [
+    88,
+    196
+   ],
+   "source": "11-full-body.png",
+   "cell": [
+    1086,
+    43,
+    1185,
+    527
+   ],
+   "scale": 2.636
+  },
+  {
+   "file": "assets/character/full-body/stand-back.png",
+   "collection": "full-body",
+   "label": "stand-back",
+   "kind": "full",
+   "width": 176,
+   "height": 200,
+   "anchor": [
+    88,
+    196
+   ],
+   "source": "11-full-body.png",
+   "cell": [
+    1306,
+    43,
+    1454,
+    526
+   ],
+   "scale": 2.636
+  },
+  {
+   "file": "assets/character/full-body/sit-idle.png",
+   "collection": "full-body",
+   "label": "sit-idle",
+   "kind": "full",
+   "width": 176,
+   "height": 200,
+   "anchor": [
+    88,
+    196
+   ],
+   "source": "11-full-body.png",
+   "cell": [
+    41,
+    577,
+    247,
+    986
+   ],
+   "scale": 2.636
+  },
+  {
+   "file": "assets/character/full-body/sit-explaining.png",
+   "collection": "full-body",
+   "label": "sit-explaining",
+   "kind": "full",
+   "width": 176,
+   "height": 200,
+   "anchor": [
+    88,
+    196
+   ],
+   "source": "11-full-body.png",
+   "cell": [
+    264,
+    577,
+    502,
+    987
+   ],
+   "scale": 2.636
+  },
+  {
+   "file": "assets/character/full-body/sit-thinking.png",
+   "collection": "full-body",
+   "label": "sit-thinking",
+   "kind": "full",
+   "width": 176,
+   "height": 200,
+   "anchor": [
+    88,
+    196
+   ],
+   "source": "11-full-body.png",
+   "cell": [
+    538,
+    578,
+    735,
+    986
+   ],
+   "scale": 2.636
+  },
+  {
+   "file": "assets/character/full-body/lean-forward.png",
+   "collection": "full-body",
+   "label": "lean-forward",
+   "kind": "full",
+   "width": 176,
+   "height": 200,
+   "anchor": [
+    88,
+    196
+   ],
+   "source": "11-full-body.png",
+   "cell": [
+    771,
+    603,
+    972,
+    987
+   ],
+   "scale": 2.636
+  },
+  {
+   "file": "assets/character/full-body/typing-laptop.png",
+   "collection": "full-body",
+   "label": "typing-laptop",
+   "kind": "full",
+   "width": 176,
+   "height": 200,
+   "anchor": [
+    88,
+    196
+   ],
+   "source": "11-full-body.png",
+   "cell": [
+    1015,
+    581,
+    1217,
+    986
+   ],
+   "scale": 2.636
+  },
+  {
+   "file": "assets/character/full-body/presenting-side.png",
+   "collection": "full-body",
+   "label": "presenting-side",
+   "kind": "full",
+   "width": 176,
+   "height": 200,
+   "anchor": [
+    88,
+    196
+   ],
+   "source": "11-full-body.png",
+   "cell": [
+    1262,
+    577,
+    1514,
+    986
+   ],
+   "scale": 2.636
+  }
+ ],
+ "notes": [
+  "05-expressions-right.png: these cells measured a different head size (>12 %), check them by eye: thinking"
+ ]
+}

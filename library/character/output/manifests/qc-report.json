@@ -1,0 +1,74 @@
+{
+ "passed": true,
+ "fails": [],
+ "warnings": [],
+ "info": {
+  "master_hair_box": [
+   24,
+   19,
+   72,
+   46
+  ],
+  "animations": {
+   "talking": {
+    "frames": 8,
+    "max_head_drift_px": 0,
+    "max_changed_pixels": 0.029
+   },
+   "blinking": {
+    "frames": 4,
+    "max_head_drift_px": 0,
+    "max_changed_pixels": 0.006
+   },
+   "nodding": {
+    "frames": 4,
+    "max_head_drift_px": 1,
+    "max_changed_pixels": 0.068
+   },
+   "thinking": {
+    "frames": 6,
+    "max_head_drift_px": 1.0,
+    "max_changed_pixels": 0.282
+   },
+   "head-shake": {
+    "frames": 6,
+    "max_head_drift_px": 1.5,
+    "max_changed_pixels": 0.085
+   },
+   "look-left-right": {
+    "frames": 6,
+    "max_head_drift_px": 1.5,
+    "max_changed_pixels": 0.083
+   },
+   "hand-emphasis": {
+    "frames": 8,
+    "max_head_drift_px": 0,
+    "max_changed_pixels": 0.119
+   },
+   "idle": {
+    "frames": 6,
+    "max_head_drift_px": 1,
+    "max_changed_pixels": 0.067
+   }
+  },
+  "left_right": {
+   "idle": 0.999,
+   "explain-open-hand": 0.999,
+   "point-left": 0.95,
+   "point-right": 1.049,
+   "point-up": 0.999,
+   "count-one": 0.999,
+   "count-two": 0.999,
+   "count-three": 0.999,
+   "present-palm-up": 0.999,
+   "emphasize-both-hands": 0.999,
+   "compare-two-options": 0.999,
+   "think-hand-on-chin": 0.998,
+   "wave": 0.999,
+   "thumbs-up": 0.999,
+   "hands-resting-on-desk": 0.999
+  },
+  "character_colours": 72,
+  "sprites_checked": 161
+ }
+}
