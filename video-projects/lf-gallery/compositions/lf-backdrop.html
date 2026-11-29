@@ -1,0 +1,28 @@
+<!-- COMPONENT: lf-backdrop (library/longform/components/stage) — the long-form graphic scene background (track 2, the whole video): near-black with a soft teal
+     glow low in the frame and a faint vignette (references/longform-1). Seen wherever the pixel character is hidden or windowed.
+     The glow drifts very slowly (opacity / transform only). -->
+<template id="lf-backdrop-template">
+  <div data-composition-id="lf-backdrop" data-start="0" data-duration="130" data-width="1920" data-height="1080">
+    <div class="bd-base"></div><div class="bd-glow"></div><div class="bd-glow2"></div><div class="bd-vig"></div>
+    <style>
+      [data-composition-id="lf-backdrop"] { position: absolute; inset: 0; overflow: hidden; }
+      [data-composition-id="lf-backdrop"] .bd-base { position: absolute; inset: 0; background: linear-gradient(180deg, var(--lf-bg-2), var(--lf-bg) 70%); }
+      [data-composition-id="lf-backdrop"] .bd-glow { position: absolute; left: 560px; top: 640px; width: 900px; height: 600px; border-radius: 50%; background: radial-gradient(closest-side, var(--lf-glow), transparent); }
+      [data-composition-id="lf-backdrop"] .bd-glow2 { position: absolute; left: 1100px; top: 560px; width: 700px; height: 500px; border-radius: 50%; background: radial-gradient(closest-side, rgba(26,160,128,.10), transparent); }
+      [data-composition-id="lf-backdrop"] .bd-vig { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.55)); }
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-backdrop"]';
+        const DURATION = 130;   // EDIT
+        const tl = gsap.timeline({ paused: true });
+        const g = document.querySelector(root + " .bd-glow"), g2 = document.querySelector(root + " .bd-glow2");
+        tl.fromTo(g, { x: -120 }, { x: 120, duration: 20, ease: "sine.inOut", repeat: Math.ceil(DURATION / 20), yoyo: true, immediateRender: false }, 0);
+        tl.fromTo(g2, { x: 80, opacity: 0.6 }, { x: -160, opacity: 1, duration: 26, ease: "sine.inOut", repeat: Math.ceil(DURATION / 26), yoyo: true, immediateRender: false }, 0);
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-backdrop"] = tl;
+      })();
+    </script>
+  </div>
+</template>

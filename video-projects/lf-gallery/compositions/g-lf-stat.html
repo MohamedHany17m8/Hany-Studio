@@ -1,0 +1,236 @@
+<!-- COMPONENT: g-lf-stat (library/longform/components/scenes) — one big statistic: a teal icon tile, a heavy italic number that
+     counts up, a label whose words rise in, a source line. Reference: references/longform-1 at 56.4 s (comp/f-58.jpg).
+     Full-screen scene: track 5, character hidden.
+     Use: { use: "g-lf-stat", start, dur, track: 5, set: { ICON, COUNT, PREFIX, SUFFIX, VALUE, LABEL, LABEL_AT, SOURCE } }
+     Text settings accept the kit markup *mint* ~red~ {dim} _marker_. Kit: library/longform/kit/. -->
+<template id="g-lf-stat-template">
+  <div data-composition-id="g-lf-stat" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/* Long-form kit — base look shared by every long-form component (library/longform/components/**).
+   Inlined into each component's <style> by reel:build (marker INLINE:library/longform/kit/base.css).
+   Values are tokens (--lf-* in brand/tokens.css), measured on references/longform-1. Scope: .lf (each component's root). */
+.lf { position: absolute; inset: 0; overflow: hidden; font-family: var(--lf-font); color: var(--lf-text); -webkit-font-smoothing: antialiased; }
+.lf * { box-sizing: border-box; }
+
+/* text markup (kit/text.js): *mint* ~red~ {dim} _marker_ ; .w = one word (word-by-word reveal) */
+.lf .acc { color: var(--lf-accent); }
+.lf .red { color: var(--lf-red); }
+.lf .dim { color: var(--lf-dim); }
+.lf .w { display: inline-block; white-space: pre; }
+.lf .mk { position: relative; display: inline; }
+.lf .mkw { position: relative; display: inline-block; }
+.lf .mkfill { position: absolute; left: -4px; right: -4px; top: 2px; bottom: -2px; background: var(--lf-mark-fill); transform-origin: 0 50%; border-radius: 3px; }
+.lf .mkline { position: absolute; left: -4px; right: -4px; bottom: -8px; height: 5px; background: var(--lf-mark); transform-origin: 0 50%; border-radius: 3px; }
+
+/* titles (kit/parts.js titleBlock) */
+.lf .title { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 64px; letter-spacing: -1.5px; line-height: 1.1; }
+.lf .sub { position: absolute; left: 0; right: 0; text-align: center; font-weight: 500; font-size: 30px; color: var(--lf-dim); }
+.lf .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; }
+.lf .num { font-weight: 800; font-style: italic; letter-spacing: -3px; }
+.lf .mono { font-family: var(--lf-mono); }
+
+/* card + its lit state (kit/parts.js card / light) */
+.lf .card { position: absolute; border-radius: 22px; background: var(--lf-card); border: 2px solid var(--lf-border); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); }
+.lf .lit { position: absolute; inset: -2px; border-radius: 22px; border: 2px solid var(--lf-lit-border); background: radial-gradient(120% 70% at 50% 110%, var(--lf-lit-glow), transparent 60%), var(--lf-card-lit); box-shadow: 0 0 40px var(--lf-lit-shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.03); }
+
+/* icon tile, off (grey) and on (teal) (kit/parts.js tile) */
+.lf .tile { position: absolute; border-radius: 22%; display: flex; align-items: center; justify-content: center; }
+.lf .tile.off { background: var(--lf-tile-off); border: 2px solid var(--lf-border); color: var(--lf-faint); }
+.lf .tile.on { background: linear-gradient(160deg, var(--lf-teal-1), var(--lf-teal-2)); box-shadow: 0 8px 30px var(--lf-lit-shadow); color: #fff; }
+.lf .tile svg { width: 52%; height: 52%; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* pill chip with a round icon (kit/parts.js chip) */
+.lf .chip { position: absolute; display: flex; align-items: center; gap: 14px; height: 64px; padding: 0 26px 0 10px; border-radius: 999px; background: var(--lf-chip); border: 2px solid var(--lf-border); font-weight: 600; font-size: 28px; white-space: nowrap; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+.lf .chip .ci { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, var(--lf-teal-1), var(--lf-teal-2)); color: #fff; flex: none; }
+.lf .chip .ci.plain { background: rgba(255, 255, 255, 0.08); }
+.lf .chip.neg .ci, .lf .chip .ci.neg { background: linear-gradient(160deg, #ff6b6b, #c9343a); }
+.lf .chip .ci svg { width: 58%; height: 58%; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* handwritten note + caret */
+.lf .note { position: absolute; font-family: var(--lf-hand); font-style: italic; font-size: 40px; color: var(--lf-text); white-space: nowrap; }
+.lf .caret { display: inline-block; width: 3px; height: 1.05em; background: var(--lf-text); vertical-align: -0.15em; margin-left: 2px; }
+
+/* macOS window dots (kit/parts.js windowDots) */
+.lf .dots i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="g-lf-stat"]';
+        // ---------- settings (beats.js set) ----------
+        const ICON = "down";                                             // kit icon name (kit/icons.js)
+        const COUNT = [0, 95];                                           // count from -> to; null = show VALUE as it is
+        const PREFIX = "";
+        const SUFFIX = "%";
+        const VALUE = "95%";                                             // used when COUNT is null
+        const LABEL = "of companies got ~zero return~ on GenAI spending";
+        const LABEL_AT = 0.6;                                            // label words start rising
+        const SOURCE = null;                                             // small grey line under the label
+        const DURATION = 5;
+        // ---------- kit ----------
+        /* Long-form kit — line icons (24x24 stroke paths). Inlined by reel:build (marker INLINE:library/longform/kit/icons.js).
+   LFK.icon(name) -> "<svg ...>" (unknown names fall back to "sparkle"). LFK.iconNames lists them. Add an icon here once and
+   every component can use it by name. */
+(function () {
+  const K = (window.LFK = window.LFK || {});
+  if (K.icon) return;
+  const I = {
+    code: "M8 7l-5 5 5 5M16 7l5 5-5 5", briefcase: "M3 8h18v11H3zM8 8V5h8v3M3 13h18", layers: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",
+    user: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6", users: "M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c1-4 3-6 7-6s6 2 7 6M17 4a4 4 0 010 7M19 15c2 1 3 3 3 6",
+    search: "M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5", wrench: "M14 7a4 4 0 015 5l-8 8-3-3 8-8a4 4 0 01-2-2zM5 19l-2 2",
+    check: "M12 21a9 9 0 100-18 9 9 0 000 18zM8 12l3 3 5-6", rocket: "M5 15c-1 2-1 4-1 4s2 0 4-1M9 15l-3-3c2-6 7-9 14-9 0 7-3 12-9 14zM14 10a1 1 0 100-2 1 1 0 000 2",
+    home: "M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6", calendar: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5", mail: "M3 6h18v12H3zM3 7l9 6 9-6",
+    mic: "M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3zM6 11a6 6 0 0012 0M12 17v4", doc: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5",
+    down: "M3 7l7 7 4-4 7 7M21 12v5h-5", up: "M3 17l7-7 4 4 7-7M21 12V7h-5", trophy: "M7 4h10v5a5 5 0 01-10 0zM5 5H3v2a3 3 0 003 3M19 5h2v2a3 3 0 01-3 3M12 14v4M8 21h8",
+    pin: "M12 21s7-6 7-12a7 7 0 00-14 0c0 6 7 12 7 12zM12 11a2 2 0 100-4 2 2 0 000 4", chat: "M4 5h16v10H9l-5 4zM8 9h8M8 12h5",
+    scale: "M12 4v16M5 8h14M5 8l-3 6h6zM19 8l-3 6h6zM8 20h8", monitor: "M3 5h18v11H3zM8 20h8M12 16v4", hammer: "M14 4l6 6-3 3-6-6zM11 7l-8 8 3 3 8-8",
+    bolt: "M13 2L4 14h7l-1 8 9-12h-7z", db: "M4 6c0-2 16-2 16 0v12c0 2-16 2-16 0zM4 6c0 2 16 2 16 0M4 12c0 2 16 2 16 0",
+    target: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8zM12 12h.01", link: "M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1",
+    loop: "M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2M20 4v5h-5M4 20v-5h5", chart: "M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3", x: "M6 6l12 12M18 6L6 18",
+    sparkle: "M12 3v6M12 15v6M3 12h6M15 12h6", cloud: "M7 18a5 5 0 010-10 6 6 0 0111 2 4 4 0 010 8zM12 11v5M10 14l2 2 2-2",
+    cpu: "M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4", star: "M12 3l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z",
+    linkedin: "M5 9v10M5 5v.01M10 19v-6a3 3 0 016 0v6M10 9v10",
+  };
+  K.icons = I;
+  K.iconNames = Object.keys(I);
+  // style: optional inline style for the <svg> (size / colour / stroke) when the CSS context does not set it
+  K.icon = (n, style) => `<svg viewBox="0 0 24 24"${style ? ` style="${style}"` : ""}><path d="${I[n] || I.sparkle}"/></svg>`;
+})();
+
+        /* Long-form kit — text markup. Inlined by reel:build (marker INLINE:library/longform/kit/text.js).
+   Every text setting of every long-form component accepts the same markup:
+     *mint accent*   ~red~   {dim}   _marker highlight (yellow fill + underline, swept in by LFK.marks)_
+   LFK.esc(s)         HTML-escapes plain text.
+   LFK.md(s, words)   markup -> HTML; words = true wraps every word in <span class="w"> for the word-by-word reveal.
+   A literal tilde in a number ("~200") collides with ~red~: write "∼200" (U+223C). */
+(function () {
+  const K = (window.LFK = window.LFK || {});
+  if (K.md) return;
+  K.esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  K.md = function (s, words) {
+    let out = "", cls = [], mark = false;
+    for (const t of String(s).split(/(\*|~|\{|\}|_)/)) {
+      if (t === "*") { cls = cls.includes("acc") ? cls.filter((c) => c !== "acc") : cls.concat("acc"); continue; }
+      if (t === "~") { cls = cls.includes("red") ? cls.filter((c) => c !== "red") : cls.concat("red"); continue; }
+      if (t === "{") { cls = cls.concat("dim"); continue; }
+      if (t === "}") { cls = cls.filter((c) => c !== "dim"); continue; }
+      if (t === "_") { out += mark ? `</span><span class="mkline"></span></span>` : `<span class="mkw"><span class="mkfill"></span><span class="mk">`; mark = !mark; continue; }
+      if (!t) continue;
+      for (const p of words ? t.split(/(\s+)/) : [t]) {
+        if (!p) continue;
+        if (/^\s+$/.test(p)) { out += p; continue; }
+        out += `<span class="${words ? "w " : ""}${cls.join(" ")}">${K.esc(p)}</span>`;
+      }
+    }
+    return out;
+  };
+})();
+
+        /* Long-form kit — motion. Inlined by reel:build (marker INLINE:library/longform/kit/motion.js).
+   The long-form layer on top of the house motion standard (library/motion.js): everything eases out (fast start, soft
+   landing), elements rise + fade in, boxes light by cross-fading a lit layer, bars and lines grow by scale from their base,
+   numbers count. Opacity and transforms only, no blur (house rule). Every helper is seek-safe: the start state is set at
+   t = 0 of the clip's timeline, and tweens use fromTo with immediateRender: false, so preview, snapshot and render match.
+   All times are seconds inside the clip. Correct a motion here (or in library/motion.js), never inside one video. */
+(function () {
+  const K = (window.LFK = window.LFK || {});
+  if (K.rise) return;
+  const E = "power2.out", E3 = "power3.out";
+  K.ease = { out: E, strong: E3, pop: "back.out(1.6)", sweep: "power2.inOut" };
+  K.hideAt0 = (tl, t, v) => { gsap.set(t, v); tl.set(t, v, 0); };
+  // fade in while rising y px (o: { y, d, ease, stagger })
+  K.rise = (tl, t, at, o) => { o = o || {}; const y = o.y == null ? 18 : o.y; K.hideAt0(tl, t, { opacity: 0, y }); tl.fromTo(t, { opacity: 0, y }, { opacity: 1, y: 0, duration: o.d || 0.4, ease: o.ease || E, immediateRender: false, stagger: o.stagger || 0 }, at); };
+  // fade in while scaling up from o.s, with a small overshoot
+  K.pop = (tl, t, at, o) => { o = o || {}; const s = o.s || 0.92; K.hideAt0(tl, t, { opacity: 0, scale: s }); tl.fromTo(t, { opacity: 0, scale: s }, { opacity: 1, scale: 1, duration: o.d || 0.35, ease: o.ease || K.ease.pop, immediateRender: false }, at); };
+  K.fade = (tl, t, at, d, from, to) => { const a = from == null ? 0 : from; K.hideAt0(tl, t, { opacity: a }); tl.fromTo(t, { opacity: a }, { opacity: to == null ? 1 : to, duration: d || 0.3, ease: E, immediateRender: false }, at); };
+  K.out = (tl, t, at, d) => { tl.to(t, { opacity: 0, duration: d || 0.25, ease: "power1.in" }, at); };
+  // grow along one axis from 0 (bars, progress lines, range bands): axis "x" | "y"; the element's transform-origin sets the base
+  K.grow = (tl, t, at, axis, d) => { const k = axis === "x" ? "scaleX" : "scaleY"; K.hideAt0(tl, t, { [k]: 0 }); tl.fromTo(t, { [k]: 0 }, { [k]: 1, duration: d || 0.7, ease: E3, immediateRender: false }, at); };
+  // the words (.w) of a text block rise in one after another
+  K.words = (tl, node, at, o) => { const ws = node.querySelectorAll(".w"); o = o || {}; if (!ws.length) return K.rise(tl, node, at, o); K.rise(tl, ws, at, { y: o.y || 14, d: o.d || 0.35, stagger: o.stagger == null ? 0.04 : o.stagger }); };
+  // marker highlight (_text_): fill + underline sweep in from the left, one marked span after another
+  K.marks = (tl, node, at) => { node.querySelectorAll(".mkw").forEach((m, i) => { const f = m.querySelector(".mkfill"), l = m.querySelector(".mkline"); K.hideAt0(tl, [f, l], { scaleX: 0 }); tl.fromTo([f, l], { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: K.ease.sweep, immediateRender: false }, at + i * 0.45); }); };
+  // a number counting from -> to, written by onUpdate from the tween progress (o: { prefix, suffix, dec, d, ease })
+  K.count = (tl, node, at, from, to, o) => { o = o || {}; const S = { v: from }; const fmt = (v) => (o.prefix || "") + (o.dec ? v.toFixed(o.dec) : Math.round(v).toLocaleString("en-US")) + (o.suffix || ""); node.textContent = fmt(from); tl.set(S, { v: from, onComplete: () => (node.textContent = fmt(from)) }, 0); tl.fromTo(S, { v: from }, { v: to, duration: o.d || 1, ease: o.ease || E3, immediateRender: false, onUpdate: () => (node.textContent = fmt(S.v)) }, at); };
+  // typing: text appears character by character at cps (characters per second), with a caret
+  K.type = (tl, node, text, at, cps) => { const S = { n: 0 }; const draw = () => (node.innerHTML = K.esc(text.slice(0, Math.round(S.n))) + '<span class="caret"></span>'); draw(); tl.set(S, { n: 0, onComplete: draw }, 0); tl.fromTo(S, { n: 0 }, { n: text.length, duration: text.length / (cps || 30), ease: "none", immediateRender: false, onUpdate: draw }, at); };
+})();
+
+        /* Long-form kit — building blocks shared by the components (cards, icon tiles, chips, titles, notes, step cards).
+   Inlined by reel:build (marker INLINE:library/longform/kit/parts.js) after icons.js, text.js and motion.js.
+   Every block takes the timeline (tl) so its motion follows kit/motion.js; positions are px on the 1920x1080 frame. */
+(function () {
+  const K = (window.LFK = window.LFK || {});
+  if (K.card) return;
+  const px = (n) => n + "px";
+  K.px = px;
+  // a div with classes, inner HTML and inline style, appended to parent
+  K.el = (parent, cls, html, css) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (css) Object.assign(d.style, css); parent.appendChild(d); return d; };
+
+  // card with a lit layer (hidden until K.light); o.plain = no lit layer
+  K.card = (parent, x, y, w, h, o) => { const c = K.el(parent, "card", null, { left: px(x), top: px(y), width: px(w), height: px(h) }); c._lit = o && o.plain ? null : K.el(c, "lit", null, { opacity: 0 }); return c; };
+  // icon tile: grey "off" tile with a teal "on" tile on top (hidden until K.light); { off, on }
+  K.tile = (parent, icon, x, y, s) => { const box = { left: px(x), top: px(y), width: px(s), height: px(s) }; const off = K.el(parent, "tile off", K.icon(icon), box); const on = K.el(parent, "tile on", K.icon(icon), Object.assign({ opacity: 0 }, box)); return { off, on }; };
+  // a tile that is lit from the start (teal), no off state
+  K.tileOn = (parent, icon, x, y, s) => { const t = K.tile(parent, icon, x, y, s); t.off.style.opacity = 0; t.on.style.opacity = 1; return t; };
+  // light a card + tile + labels at `at`: the lit layer fades in, the teal tile pops in, labels brighten from 0.35 to 1
+  K.light = (tl, c, t, at, labels) => {
+    if (c && c._lit) K.fade(tl, c._lit, at, 0.3);
+    if (t) { K.hideAt0(tl, t.on, { opacity: 0, scale: 0.85 }); tl.fromTo(t.on, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, at); }
+    (labels || []).forEach((l) => { K.hideAt0(tl, l, { opacity: 0.35 }); tl.fromTo(l, { opacity: 0.35 }, { opacity: 1, duration: 0.3, ease: K.ease.out, immediateRender: false }, at); });
+  };
+  K.dim = (tl, c, t, at, labels) => { if (c && c._lit) tl.to(c._lit, { opacity: 0, duration: 0.3 }, at); if (t) tl.to(t.on, { opacity: 0, duration: 0.3 }, at); (labels || []).forEach((l) => tl.to(l, { opacity: 0.35, duration: 0.3 }, at)); };
+
+  // centred title (+ optional subtitle); words rise in from `at`. Returns the y below the block.
+  K.titleBlock = (root, tl, title, sub, at, y) => {
+    if (!title) return y;
+    const t = K.el(root, "title", K.md(title, true), { top: px(y) }); K.words(tl, t, at);
+    if (!sub) return y + 84;
+    const s = K.el(root, "sub", K.md(sub), { top: px(y + 88) }); K.rise(tl, s, at + 0.15, { y: 10 });
+    return y + 130;
+  };
+  // handwritten note with a curved arrow pointing up-left to (x - 60, y - 66): { text, at }
+  K.note = (root, tl, n, x, y) => {
+    if (!n) return;
+    const d = K.el(root, "note", K.esc(n.text), { left: px(x), top: px(y) });
+    const a = K.el(root, "", `<svg width="70" height="70" viewBox="0 0 70 70" style="position:absolute;left:${x - 60}px;top:${y - 66}px;overflow:visible"><path d="M58 60 C 30 58, 18 40, 16 8 M6 20 L16 6 L26 18" stroke="#f4f5f4" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+    K.rise(tl, [d, a], n.at, { y: 8, d: 0.4 });
+  };
+  // pill chip HTML: icon in a round badge + label; o: { neg, plain, tag, strike }
+  K.chipHTML = (icon, label, o) => { o = o || {}; return `<span class="ci${o.plain ? " plain" : ""}${o.neg ? " neg" : ""}">${K.icon(icon || "sparkle")}</span>` + (o.strike ? `<span style="text-decoration:line-through;text-decoration-color:var(--lf-red);text-decoration-thickness:3px;color:var(--lf-dim)">${K.md(label)}</span>` : K.md(label)) + (o.tag ? `<span style="margin-left:10px;padding:4px 12px;border-radius:8px;font-size:18px;letter-spacing:2px;background:rgba(95,227,192,.12);color:var(--lf-accent)">${K.esc(o.tag)}</span>` : ""); };
+  K.chip = (parent, icon, label, css, o) => K.el(parent, "chip" + (o && o.neg ? " neg" : ""), K.chipHTML(icon, label, o), css);
+  // macOS-style window dots (+ optional text after them)
+  K.windowDots = (parent, css, text) => K.el(parent, "dots", `<i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>${text || ""}`, Object.assign({ position: "absolute" }, css));
+  // red round badge with an icon (✕) or a character ("?")
+  K.badge = (parent, x, y, content, s) => { s = s || 64; const b = K.el(parent, "", content.length > 2 ? content : K.esc(content), { position: "absolute", left: px(x), top: px(y), width: px(s), height: px(s), borderRadius: "50%", background: "var(--lf-red)", color: "#fff", fontSize: px(s * 0.62), fontWeight: 800, textAlign: "center", lineHeight: px(s), display: "flex", alignItems: "center", justifyContent: "center" }); const sv = b.querySelector("svg"); if (sv) sv.setAttribute("style", `width:${s * 0.6}px;height:${s * 0.6}px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round`); return b; };
+
+  // numbered step card (roadmap, chapter window): big italic number, icon tile, label; returns { c, t, num, l }
+  K.stepCard = (root, tl, x, y, w, h, i, step, enterAt) => {
+    const c = K.card(root, x, y, w, h); K.rise(tl, c, enterAt, { y: 16 });
+    const num = K.el(c, "", String(i + 1), { position: "absolute", left: "26px", top: "18px", fontSize: "64px", fontWeight: 800, fontStyle: "italic", color: "#fff", opacity: 0.25 });
+    const t = K.tile(c, step.icon, w / 2 - 52, 70, 104);
+    const l = K.el(c, "lbl", K.md(step.label), { top: "196px", fontSize: "32px", lineHeight: "1.25", padding: "0 18px", opacity: 0.25 });
+    return { c, t, num, l };
+  };
+})();
+
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = gsap.timeline({ paused: true });
+
+        const tt = K.tileOn(R, ICON, 905, 210, 110);
+        K.pop(tl, tt.on, 0.05);
+        const n = K.el(R, "lbl num", "", { top: "345px", fontSize: "250px", lineHeight: "1", color: "var(--lf-num)" });
+        K.rise(tl, n, 0.15, { y: 24 });
+        if (COUNT) K.count(tl, n, 0.15, COUNT[0], COUNT[1], { prefix: PREFIX, suffix: SUFFIX, d: 1.1 });
+        else n.textContent = VALUE;
+        const l = K.el(R, "lbl", K.md(LABEL, true), { top: "740px", fontSize: "52px" });
+        K.words(tl, l, LABEL_AT);
+        if (SOURCE) { const s = K.el(R, "lbl dim", K.esc(SOURCE), { top: "830px", fontSize: "26px", fontWeight: 500 }); K.rise(tl, s, LABEL_AT + 0.5, { y: 8 }); }
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["g-lf-stat"] = tl;
+      })();
+    </script>
+  </div>
+</template>

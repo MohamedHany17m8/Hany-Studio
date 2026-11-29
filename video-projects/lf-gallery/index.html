@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Long-form component gallery</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=block"
+    />
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      [data-composition-id="main"] { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      [data-composition-id="main"] .layer { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- Long-form horizontal standard (brand/longform.md). The presenter is the pixel character (track 3), the narration is
+         assets/narration.wav (track 1). Everything between the markers is written by npm run reel:build from beats.js. -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="130"
+      data-width="1920"
+      data-height="1080"
+    >
+      <audio id="source-audio" data-start="0" data-duration="130" data-track-index="1" src="assets/narration.wav" data-volume="1"></audio>
+
+      <!-- SCREEN-MEDIA-START -->
+
+      <!-- SCREEN-MEDIA-END -->
+
+      <!-- LAYERS-START -->
+      <div id="lf-backdrop" class="layer" data-composition-id="lf-backdrop" data-composition-src="compositions/lf-backdrop.html" data-start="0" data-duration="130" data-track-index="2" data-width="1920" data-height="1080"></div>
+
+      <div id="pixel-character" class="layer" data-composition-id="pixel-character" data-composition-src="compositions/pixel-character.html" data-start="0" data-duration="130" data-track-index="3" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-bars" class="layer" data-composition-id="g-lf-bars" data-composition-src="compositions/g-lf-bars.html" data-start="0" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-cards" class="layer" data-composition-id="g-lf-cards" data-composition-src="compositions/g-lf-cards.html" data-start="5" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-chapters" class="layer" data-composition-id="g-lf-chapters" data-composition-src="compositions/g-lf-chapters.html" data-start="10" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-doc" class="layer" data-composition-id="g-lf-doc" data-composition-src="compositions/g-lf-doc.html" data-start="15" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-flow" class="layer" data-composition-id="g-lf-flow" data-composition-src="compositions/g-lf-flow.html" data-start="20" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-halves" class="layer" data-composition-id="g-lf-halves" data-composition-src="compositions/g-lf-halves.html" data-start="25" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-hbars" class="layer" data-composition-id="g-lf-hbars" data-composition-src="compositions/g-lf-hbars.html" data-start="30" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-list" class="layer" data-composition-id="g-lf-list" data-composition-src="compositions/g-lf-list.html" data-start="35" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-loop" class="layer" data-composition-id="g-lf-loop" data-composition-src="compositions/g-lf-loop.html" data-start="40" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-pair" class="layer" data-composition-id="g-lf-pair" data-composition-src="compositions/g-lf-pair.html" data-start="45" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-prompt" class="layer" data-composition-id="g-lf-prompt" data-composition-src="compositions/g-lf-prompt.html" data-start="50" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-quote" class="layer" data-composition-id="g-lf-quote" data-composition-src="compositions/g-lf-quote.html" data-start="55" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-range" class="layer" data-composition-id="g-lf-range" data-composition-src="compositions/g-lf-range.html" data-start="60" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-ring" class="layer" data-composition-id="g-lf-ring" data-composition-src="compositions/g-lf-ring.html" data-start="65" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-roadmap" class="layer" data-composition-id="g-lf-roadmap" data-composition-src="compositions/g-lf-roadmap.html" data-start="70" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-search" class="layer" data-composition-id="g-lf-search" data-composition-src="compositions/g-lf-search.html" data-start="75" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-stat" class="layer" data-composition-id="g-lf-stat" data-composition-src="compositions/g-lf-stat.html" data-start="80" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-venn" class="layer" data-composition-id="g-lf-venn" data-composition-src="compositions/g-lf-venn.html" data-start="85" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-week" class="layer" data-composition-id="g-lf-week" data-composition-src="compositions/g-lf-week.html" data-start="90" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-word" class="layer" data-composition-id="g-lf-word" data-composition-src="compositions/g-lf-word.html" data-start="95" data-duration="5" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-appicon" class="layer" data-composition-id="g-lf-appicon" data-composition-src="compositions/g-lf-appicon.html" data-start="100" data-duration="5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-chips" class="layer" data-composition-id="g-lf-chips" data-composition-src="compositions/g-lf-chips.html" data-start="105" data-duration="5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-endbar" class="layer" data-composition-id="g-lf-endbar" data-composition-src="compositions/g-lf-endbar.html" data-start="110" data-duration="5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-keyline" class="layer" data-composition-id="g-lf-keyline" data-composition-src="compositions/g-lf-keyline.html" data-start="115" data-duration="5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-nametag" class="layer" data-composition-id="g-lf-nametag" data-composition-src="compositions/g-lf-nametag.html" data-start="120" data-duration="5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="g-lf-sidecard" class="layer" data-composition-id="g-lf-sidecard" data-composition-src="compositions/g-lf-sidecard.html" data-start="125" data-duration="5" data-track-index="6" data-width="1920" data-height="1080"></div>
+      <!-- LAYERS-END -->
+
+      <!-- SFX-START -->
+
+      <!-- SFX-END -->
+
+      <script src="assets/gsap.min.js"></script>
+      <script src="assets/motion.js"></script>
+      <script>
+        (function () {
+          window.__timelines = window.__timelines || {};
+          const tl = gsap.timeline({ paused: true });
+          // SCREEN-MEDIA-START
+
+          // SCREEN-MEDIA-END
+          tl.set({}, {}, 130);
+          window.__timelines["main"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

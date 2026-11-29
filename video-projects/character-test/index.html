@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Character Test</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=block"
+    />
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      [data-composition-id="main"] { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      [data-composition-id="main"] .layer { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- Long-form horizontal standard (brand/longform.md). The presenter is the pixel character (track 3), the narration is
+         assets/narration.wav (track 1). Everything between the markers is written by npm run reel:build from beats.js. -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="35"
+      data-width="1920"
+      data-height="1080"
+    >
+      <audio id="source-audio" data-start="0" data-duration="35" data-track-index="1" src="assets/narration.wav" data-volume="1"></audio>
+
+      <!-- SCREEN-MEDIA-START -->
+
+      <!-- SCREEN-MEDIA-END -->
+
+      <!-- LAYERS-START -->
+      <div id="pixel-character" class="layer" data-composition-id="pixel-character" data-composition-src="compositions/pixel-character.html" data-start="0" data-duration="35" data-track-index="3" data-width="1920" data-height="1080"></div>
+      <!-- LAYERS-END -->
+
+      <!-- SFX-START -->
+
+      <!-- SFX-END -->
+
+      <script src="assets/gsap.min.js"></script>
+      <script src="assets/motion.js"></script>
+      <script>
+        (function () {
+          window.__timelines = window.__timelines || {};
+          const tl = gsap.timeline({ paused: true });
+          // SCREEN-MEDIA-START
+
+          // SCREEN-MEDIA-END
+          tl.set({}, {}, 35);
+          window.__timelines["main"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>
