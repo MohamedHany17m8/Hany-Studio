@@ -1,0 +1,118 @@
+/* Brand tokens — the house style. Every value was measured on references/short-1 and proven in the first finished reel
+   (video-projects/apinex-reel). reel:build copies this file to each reel's assets/tokens.css; components only use these tokens.
+   One style only (no variants): to change the look, change it here and every future reel follows.
+   Motion (easing, durations, rise distances) lives in library/motion.js, not here. */
+
+/* Fonts (user's own copies, git-ignored, in brand/fonts/; reel:build copies them to assets/fonts/; local() = installed copy).
+   Malinton = display, titles, captions, cards (trial licence: check before commercial use). Midable = caption accent words. */
+@font-face { font-family: "Malinton"; font-weight: 100; src: url("fonts/Malinton-Thin.otf"), local("Malinton Trial Version Thin"); font-display: block; }
+@font-face { font-family: "Malinton"; font-weight: 200; src: url("fonts/Malinton-ExtLt.otf"), local("Malinton Trial Version ExtLt"); font-display: block; }
+@font-face { font-family: "Malinton"; font-weight: 300; src: url("fonts/Malinton-Light.otf"), local("Malinton Trial Version Light"); font-display: block; }
+@font-face { font-family: "Malinton"; font-weight: 400; src: url("fonts/Malinton-Regular.otf"), local("Malinton Trial Version"); font-display: block; }
+@font-face { font-family: "Malinton"; font-weight: 500; src: url("fonts/Malinton-Medium.otf"), local("Malinton Trial Version Medium"); font-display: block; }
+@font-face { font-family: "Malinton"; font-weight: 600; src: url("fonts/Malinton-SemiBold.otf"), local("Malinton Trial Version SemiBold"); font-display: block; }
+@font-face { font-family: "Malinton"; font-weight: 700; src: url("fonts/Malinton-Bold.otf"), local("Malinton Trial Version Bold"); font-display: block; }
+@font-face { font-family: "Malinton"; font-weight: 800; src: url("fonts/Malinton-ExtBd.otf"), local("Malinton Trial Version ExtBd"); font-display: block; }
+@font-face { font-family: "Malinton"; font-weight: 900; src: url("fonts/Malinton-Black.otf"), local("Malinton Trial Version Black"); font-display: block; }
+@font-face { font-family: "Midable"; font-weight: 400; src: url("fonts/Midable.ttf"), local("Midable"); font-display: block; }
+
+:root, [data-style="green-pop"] {
+  /* colour (pixel samples of the reference) */
+  --bg: #128a62;                 /* speaker-beat green */
+  --bg-cover-top: #168b65;       /* graphic-only beats: gradient top */
+  --bg-cover-bottom: #0f6445;    /* graphic-only beats: gradient bottom */
+  --grid: rgba(255, 255, 255, 0.08);
+  --mat: #129065;                /* cutting-mat background behind the speaker window */
+  --mat-minor: rgba(255, 255, 255, 0.10);
+  --mat-major: rgba(255, 255, 255, 0.42);
+  --mat-ink: rgba(255, 255, 255, 0.72);   /* ruler numbers, protractor arcs, labels */
+  --surface: #111013;            /* card fill */
+  --surface-2: #1a191d;
+  --border: #ffffff;             /* card / window outlines and handles */
+  --text: #ffffff;
+  --text-dark: #0b0f19;
+  --text-dim: #9a9aa3;
+  --accent: #e8d848;             /* yellow: highlight boxes, emphasis */
+  --highlight: #e8d848;          /* emphasised caption word */
+  --select: #eecd43;             /* iOS-style selection behind the title's second line */
+  --cta-blue: #1f6fd1;           /* blue iOS-style selection behind the CTA label */
+  --cta-handle: #2f86ff;
+
+  /* type */
+  --font-display: "Malinton", "Inter", system-ui, sans-serif;            /* 800 = ExtraBold */
+  --font-accent: "Midable", Impact, "Arial Narrow", sans-serif;          /* product / model names in captions (1.2 em) */
+  --accent-style: normal;
+  --font-body: "Inter", system-ui, sans-serif;                           /* browser chrome text */
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;         /* model ids, keys, ruler numbers */
+  --fw-display: 800;
+  --lh-tight: 1.05;
+  --fs-caption: 78px;
+  --fs-typed: 78px;              /* title line 1 ("Stop Paying For" = 606 px wide) */
+
+  /* 1080x1920 safe zones and caption position */
+  --safe-top: 220px;
+  --safe-bottom: 420px;
+  --safe-side: 70px;
+  --caption-y: 1037px;           /* speaker beats; graphic-only beats +363, close-up +367 (Y_STATES in captions) */
+
+  /* geometry (px on the 1080x1920 canvas) */
+  --window-left: 108px;          /* speaker window: x 108-972, top 1344, runs off the bottom */
+  --window-top: 1344px;
+  --window-w: 864px;
+  --panel-left: 91px;            /* browser cards and list cards: outer x 91-988, 5 px outline */
+  --panel-w: 898px;
+  --card-left: 108px;            /* number card */
+  --card-top: 252px;
+  --card-w: 864px;
+  --card-h: 728px;
+  --hook-card-top: 512px;        /* price cards under the two-line title */
+  --hook-card-h: 472px;
+  --gcard-top: 252px;            /* graphic-only beats: tall cards, caption at 1400 */
+  --gcard-h: 1028px;
+  --gcard-top-header: 440px;     /* when a logo header or badge sits above the card */
+  --gcard-h-header: 832px;
+}
+
+/* ---------- Long-form (horizontal, brand/longform.md): component library library/longform/ (kit/base.css + components) ----------
+   Measured frame by frame on references/longform-1 (2026-11-25, 30 fps, pixel samples): an aqua accent (not green), a near-black
+   scene lighter in the upper middle with a faint 96 px grid, bars in an aqua -> deep teal gradient with a glow, pill chips with
+   aqua icon circles, gold handwritten notes, a yellow marker for quotes. */
+:root {
+  --lf-font: "Inter", system-ui, sans-serif;
+  --lf-hand: "Instrument Serif", Georgia, serif;          /* handwritten notes ("10x+", "which half?") */
+  --lf-mono: "JetBrains Mono", ui-monospace, monospace;
+  --lf-bg: #111514;                                       /* scene mid tone */
+  --lf-bg-2: #1a1e1d;                                     /* scene centre (upper middle) */
+  --lf-bg-edge: #060a09;                                  /* scene corners */
+  --lf-glow: rgba(24, 150, 124, 0.20);                    /* teal glow, low centre-right */
+  --lf-grid: rgba(255, 255, 255, 0.017);                  /* the 96 px background grid (every scene) */
+  --lf-card: #1c1e1f;
+  --lf-card-lit: #1b2624;
+  --lf-chip-top: #2a2e2d;                                 /* pill chip fill, top -> bottom */
+  --lf-chip-bot: #1c201f;
+  --lf-chip-border: rgba(255, 255, 255, 0.09);
+  --lf-tile-off: #232627;
+  --lf-border: rgba(255, 255, 255, 0.08);
+  --lf-lit-border: rgba(98, 255, 223, 0.70);
+  --lf-lit-glow: rgba(60, 222, 192, 0.28);
+  --lf-lit-shadow: rgba(60, 222, 192, 0.26);
+  --lf-text: #f2f4f4;
+  --lf-num: #e9ecea;
+  --lf-dim: #9ea2a4;                                      /* subtitles, inactive labels */
+  --lf-faint: #4c5251;
+  --lf-ghost: rgba(255, 255, 255, 0.07);                  /* words not spoken yet (blurred) */
+  --lf-axis: #3b4345;                                     /* chart baselines */
+  --lf-accent: #62ffdf;                                   /* aqua accent words, values, FDE */
+  --lf-accent-glow: rgba(94, 255, 224, 0.45);             /* glow around accent text */
+  --lf-teal-1: #67fcdc;                                   /* icon circles / tiles, top -> bottom */
+  --lf-teal-2: #24b499;
+  --lf-bar-1: #86fce2;                                    /* highlighted bar: top, middle, base */
+  --lf-bar-2: #2cc2a7;
+  --lf-bar-3: #126555;
+  --lf-bar-glow: rgba(64, 230, 196, 0.30);
+  --lf-red: #c63a4e;                                      /* negative chips (red icon circle) */
+  --lf-red-1: #e2586b;
+  --lf-note: #eec551;                                     /* handwritten notes and their arrows (gold) */
+  --lf-mark: #f2c43a;                                     /* quote marker underline */
+  --lf-mark-fill: rgba(242, 196, 58, 0.16);
+}
