@@ -1,0 +1,43 @@
+{
+  "name": "claude-code-video-kit",
+  "version": "2.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "AI video editing with Claude Code: HyperFrames reels and long-form videos built from your recording, with a component library, skills and a visual studio.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "os": "npm --prefix os run dev",
+    "reel:new": "node scripts/new-reel.js",
+    "reel:build": "node scripts/build-reel.js",
+    "speaker:frame": "node scripts/speaker-frame.js",
+    "reel:preview": "hyperframes preview",
+    "reel:check": "node scripts/reel-check.js",
+    "reel:render": "hyperframes render",
+    "ref:analyze": "node scripts/analyze-reference.js",
+    "capture": "node scripts/capture.js",
+    "ref:sheet": "node scripts/ref-sheet.js",
+    "doctor": "node scripts/lib/tools.js",
+    "reel:captions": "node scripts/fill-captions.js",
+    "media:prep": "node scripts/prep-media.js",
+    "reel:guard": "node scripts/reel-guard.js",
+    "reel:verify": "node scripts/verify-render.js",
+    "video:new": "node scripts/new-video.js",
+    "video:build": "node scripts/build-reel.js",
+    "lf:gallery": "node scripts/lf-gallery.js",
+    "motion:lint": "node scripts/motion-lint.js",
+    "video:script": "node scripts/video-script.js"
+  },
+  "devDependencies": {
+    "gsap": "3.14.2",
+    "hyperframes": "0.7.109",
+    "playwright": "^1.59.1"
+  },
+  "dependencies": {
+    "@turf/turf": "7.3.2",
+    "maplibre-gl": "6.4.1"
+  },
+  "license": "MIT"
+}

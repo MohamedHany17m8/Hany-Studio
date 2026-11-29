@@ -1,0 +1,3799 @@
+{
+ "source": "references/longform-1\\source.mp4",
+ "fps": 10.0,
+ "base_anchor_px": 103.57999999999993,
+ "stats": {
+  "seconds": 834.8,
+  "share": {
+   "speaker": 0.423,
+   "window": 0.209,
+   "graphic": 0.368
+  },
+  "speaker_stretch_s": {
+   "median": 6.1,
+   "p25": 3.55,
+   "p75": 9.7,
+   "max": 28.7,
+   "count": 43
+  },
+  "graphic_scene_s": {
+   "median": 5.7,
+   "p25": 2.6,
+   "p75": 11.6,
+   "count": 65
+  },
+  "punch_ins_per_speaker_minute": 3.4,
+  "punch_in": {
+   "count": 20,
+   "median_size": 0.12400000000000011,
+   "median_dur": 1.2
+  },
+  "zoom_outs": 20
+ },
+ "segments": [
+  {
+   "state": "speaker",
+   "from": 0.0,
+   "to": 6.8,
+   "dur": 6.8,
+   "says": "Okay, so OpenAI is hiring for a job right now that"
+  },
+  {
+   "state": "graphic",
+   "from": 6.8,
+   "to": 8.1,
+   "dur": 1.3,
+   "says": "And postings for this job grew more than"
+  },
+  {
+   "state": "window",
+   "from": 8.1,
+   "to": 11.0,
+   "dur": 2.9,
+   "says": "grew more than 10x the last year"
+  },
+  {
+   "state": "speaker",
+   "from": 11.0,
+   "to": 15.1,
+   "dur": 4.1,
+   "says": "because companies are buying AI way faster"
+  },
+  {
+   "state": "graphic",
+   "from": 15.1,
+   "to": 17.3,
+   "dur": 2.2,
+   "says": "And this role is called a Forward Deployed Engineer"
+  },
+  {
+   "state": "window",
+   "from": 17.3,
+   "to": 18.2,
+   "dur": 0.9,
+   "says": "Engineer or FDE. And it's not just"
+  },
+  {
+   "state": "graphic",
+   "from": 18.2,
+   "to": 19.3,
+   "dur": 1.1,
+   "says": "FDE. And it's not just a career"
+  },
+  {
+   "state": "speaker",
+   "from": 19.3,
+   "to": 28.7,
+   "dur": 9.4,
+   "says": "And it's not just a career that software engineers are"
+  },
+  {
+   "state": "window",
+   "from": 28.7,
+   "to": 36.9,
+   "dur": 8.2,
+   "says": "So in this video, I'm going to show you what this job is, whether"
+  },
+  {
+   "state": "speaker",
+   "from": 36.9,
+   "to": 37.9,
+   "dur": 1.0,
+   "says": "apply. So let's get into it. Okay, so a little bit of backstory."
+  },
+  {
+   "state": "graphic",
+   "from": 37.9,
+   "to": 39.9,
+   "dur": 2.0,
+   "says": "get into it. Okay, so a little bit of backstory. This role started"
+  },
+  {
+   "state": "speaker",
+   "from": 39.9,
+   "to": 41.6,
+   "dur": 1.7,
+   "says": "This role started at Palantir. And the easiest way to"
+  },
+  {
+   "state": "graphic",
+   "from": 41.6,
+   "to": 55.1,
+   "dur": 13.5,
+   "says": "And the easiest way to understand it is to look at what happens"
+  },
+  {
+   "state": "window",
+   "from": 55.1,
+   "to": 62.5,
+   "dur": 7.4,
+   "says": "all know that MIT report that came out last year that"
+  },
+  {
+   "state": "speaker",
+   "from": 62.5,
+   "to": 65.5,
+   "dur": 3.0,
+   "says": "I think I quoted that all the time. You probably heard it all the time"
+  },
+  {
+   "state": "graphic",
+   "from": 65.5,
+   "to": 78.3,
+   "dur": 12.8,
+   "says": "So instead of handing them a login and just wishing"
+  },
+  {
+   "state": "speaker",
+   "from": 78.3,
+   "to": 83.1,
+   "dur": 4.8,
+   "says": "So Kevin Bailly, who came out of Palantir and is now on"
+  },
+  {
+   "state": "graphic",
+   "from": 83.1,
+   "to": 89.1,
+   "dur": 6.0,
+   "says": "basically put it in one line. Which is, an FTE is"
+  },
+  {
+   "state": "speaker",
+   "from": 89.1,
+   "to": 94.7,
+   "dur": 5.6,
+   "says": "And he said that the customer isn't really buying software or buying"
+  },
+  {
+   "state": "graphic",
+   "from": 94.7,
+   "to": 102.2,
+   "dur": 7.5,
+   "says": "So Anthropic's own FTE posting says that what you will do"
+  },
+  {
+   "state": "speaker",
+   "from": 102.2,
+   "to": 123.2,
+   "dur": 21.0,
+   "says": "You're basically helping the customer make sure that the"
+  },
+  {
+   "state": "graphic",
+   "from": 123.2,
+   "to": 135.5,
+   "dur": 12.3,
+   "says": "For this video, I pulled every live forward deployed engineer"
+  },
+  {
+   "state": "window",
+   "from": 135.5,
+   "to": 137.6,
+   "dur": 2.1,
+   "says": "to 275 grand. And get this,"
+  },
+  {
+   "state": "speaker",
+   "from": 137.6,
+   "to": 166.3,
+   "dur": 28.7,
+   "says": "And get this, the median total pay after you add"
+  },
+  {
+   "state": "graphic",
+   "from": 166.3,
+   "to": 178.8,
+   "dur": 12.5,
+   "says": "we'd walk into a real estate agency or an"
+  },
+  {
+   "state": "speaker",
+   "from": 178.8,
+   "to": 188.5,
+   "dur": 9.7,
+   "says": "Or maybe they were right the first time and we just had to build it in a"
+  },
+  {
+   "state": "window",
+   "from": 188.5,
+   "to": 193.1,
+   "dur": 4.6,
+   "says": "All right, real quick, guys, I have to take a second to thank the sponsor of"
+  },
+  {
+   "state": "speaker",
+   "from": 193.1,
+   "to": 198.8,
+   "dur": 5.7,
+   "says": "So you've probably all built an agent or an automation before,"
+  },
+  {
+   "state": "window",
+   "from": 198.8,
+   "to": 215.8,
+   "dur": 17.0,
+   "says": "the question became whether you could actually afford to keep this"
+  },
+  {
+   "state": "speaker",
+   "from": 215.8,
+   "to": 222.9,
+   "dur": 7.1,
+   "says": "And you can check this all for yourself on Artificial Analysis"
+  },
+  {
+   "state": "window",
+   "from": 222.9,
+   "to": 247.1,
+   "dur": 24.2,
+   "says": "So for example, an agent doing 80 million input and 20"
+  },
+  {
+   "state": "speaker",
+   "from": 247.1,
+   "to": 252.9,
+   "dur": 5.8,
+   "says": "And in that same workflow, you can swap in any base"
+  },
+  {
+   "state": "window",
+   "from": 252.9,
+   "to": 260.9,
+   "dur": 8.0,
+   "says": "So if the token bill has kept you from leaving an agent running,"
+  },
+  {
+   "state": "speaker",
+   "from": 260.9,
+   "to": 263.6,
+   "dur": 2.7,
+   "says": "website and API docs are available to the same code. So if you're reading the job postings are up on screen and linked down below."
+  },
+  {
+   "state": "window",
+   "from": 263.6,
+   "to": 267.6,
+   "dur": 4.0,
+   "says": "below. So huge thanks to Multiverse Computing for sponsoring this part"
+  },
+  {
+   "state": "graphic",
+   "from": 267.6,
+   "to": 274.0,
+   "dur": 6.4,
+   "says": "to it. So who is this for? If you're reading the job"
+  },
+  {
+   "state": "window",
+   "from": 274.0,
+   "to": 276.9,
+   "dur": 2.9,
+   "says": "a consultant, a product manager, all in one person."
+  },
+  {
+   "state": "speaker",
+   "from": 276.9,
+   "to": 281.6,
+   "dur": 4.7,
+   "says": "And if you look at what actually showed up across those 200 roles,"
+  },
+  {
+   "state": "graphic",
+   "from": 281.6,
+   "to": 294.4,
+   "dur": 12.8,
+   "says": "About 80 % of these roles or job descriptions mention"
+  },
+  {
+   "state": "speaker",
+   "from": 294.4,
+   "to": 309.7,
+   "dur": 15.3,
+   "says": "It's also interesting that Python showed up in about 60 % of"
+  },
+  {
+   "state": "graphic",
+   "from": 309.7,
+   "to": 318.6,
+   "dur": 8.9,
+   "says": "But what these companies have a hard time finding is someone who"
+  },
+  {
+   "state": "speaker",
+   "from": 318.6,
+   "to": 332.7,
+   "dur": 14.1,
+   "says": "But now that you don't have to be super technical, people are"
+  },
+  {
+   "state": "graphic",
+   "from": 332.7,
+   "to": 333.8,
+   "dur": 1.1,
+   "says": "most of this postings are asking for five or more"
+  },
+  {
+   "state": "window",
+   "from": 333.8,
+   "to": 339.1,
+   "dur": 5.3,
+   "says": "are asking for five or more years. And then only"
+  },
+  {
+   "state": "speaker",
+   "from": 339.1,
+   "to": 341.5,
+   "dur": 2.4,
+   "says": "Only about one in five even mentioned a degree."
+  },
+  {
+   "state": "graphic",
+   "from": 341.5,
+   "to": 346.8,
+   "dur": 5.3,
+   "says": "And Anthropic literally writes that former technical"
+  },
+  {
+   "state": "speaker",
+   "from": 346.8,
+   "to": 350.1,
+   "dur": 3.3,
+   "says": "So for most people, this seems to be more of a lateral move."
+  },
+  {
+   "state": "graphic",
+   "from": 350.1,
+   "to": 354.8,
+   "dur": 4.7,
+   "says": "usually from one of three places. A software engineer"
+  },
+  {
+   "state": "window",
+   "from": 354.8,
+   "to": 366.4,
+   "dur": 11.6,
+   "says": "a consultant or an analyst or solutions engineer"
+  },
+  {
+   "state": "speaker",
+   "from": 366.4,
+   "to": 387.0,
+   "dur": 20.6,
+   "says": "So maybe you don't have that five years of experience yet. But the"
+  },
+  {
+   "state": "graphic",
+   "from": 387.0,
+   "to": 387.9,
+   "dur": 0.9,
+   "says": "About two thirds of the postings mention travel,"
+  },
+  {
+   "state": "window",
+   "from": 387.9,
+   "to": 392.2,
+   "dur": 4.3,
+   "says": "of the postings mention travel, usually somewhere between 25"
+  },
+  {
+   "state": "graphic",
+   "from": 392.2,
+   "to": 398.0,
+   "dur": 5.8,
+   "says": "And one recruiter in Pragmatic Engineer put"
+  },
+  {
+   "state": "window",
+   "from": 398.0,
+   "to": 400.6,
+   "dur": 2.6,
+   "says": "10 % of the market that wants that role,"
+  },
+  {
+   "state": "speaker",
+   "from": 400.6,
+   "to": 407.1,
+   "dur": 6.5,
+   "says": "which if you're in that 10 % that wants the role is"
+  },
+  {
+   "state": "graphic",
+   "from": 407.1,
+   "to": 427.1,
+   "dur": 20.0,
+   "says": "Because if we think back to like 2023, Prompt"
+  },
+  {
+   "state": "speaker",
+   "from": 427.1,
+   "to": 434.2,
+   "dur": 7.1,
+   "says": "But if you guys like building AI solutions, if you like"
+  },
+  {
+   "state": "graphic",
+   "from": 434.2,
+   "to": 438.0,
+   "dur": 3.8,
+   "says": "So let me talk a little bit about what a week in this job"
+  },
+  {
+   "state": "speaker",
+   "from": 438.0,
+   "to": 441.8,
+   "dur": 3.8,
+   "says": "So Colin Jarvis, who runs Forward Deployed Engineering"
+  },
+  {
+   "state": "graphic",
+   "from": 441.8,
+   "to": 447.5,
+   "dur": 5.7,
+   "says": "said in an interview that they tell new joiners"
+  },
+  {
+   "state": "speaker",
+   "from": 447.5,
+   "to": 450.5,
+   "dur": 3.0,
+   "says": "So based on these postings and firsthand accounts that I found,"
+  },
+  {
+   "state": "window",
+   "from": 450.5,
+   "to": 450.9,
+   "dur": 0.4,
+   "says": "typical week might look something like this. Monday,"
+  },
+  {
+   "state": "graphic",
+   "from": 450.9,
+   "to": 467.3,
+   "dur": 16.4,
+   "says": "might look something like this. Monday, you're"
+  },
+  {
+   "state": "window",
+   "from": 467.3,
+   "to": 482.7,
+   "dur": 15.4,
+   "says": "maybe Wednesday and Thursday, you're building. So you're wiring an agent into their"
+  },
+  {
+   "state": "graphic",
+   "from": 482.7,
+   "to": 483.1,
+   "dur": 0.4,
+   "says": "Now, Anthropics Posting also asks FDEs"
+  },
+  {
+   "state": "window",
+   "from": 483.1,
+   "to": 483.5,
+   "dur": 0.4,
+   "says": "Now, Anthropics Posting also asks FDEs to"
+  },
+  {
+   "state": "graphic",
+   "from": 483.5,
+   "to": 484.2,
+   "dur": 0.7,
+   "says": "Posting also asks FDEs to identify"
+  },
+  {
+   "state": "window",
+   "from": 484.2,
+   "to": 489.9,
+   "dur": 5.7,
+   "says": "also asks FDEs to identify and"
+  },
+  {
+   "state": "speaker",
+   "from": 489.9,
+   "to": 496.9,
+   "dur": 7.0,
+   "says": "So a big part of the job is taking what works once"
+  },
+  {
+   "state": "graphic",
+   "from": 496.9,
+   "to": 501.3,
+   "dur": 4.4,
+   "says": "I do a task once with Claude and then I say, okay, let's turn that into"
+  },
+  {
+   "state": "speaker",
+   "from": 501.3,
+   "to": 511.0,
+   "dur": 9.7,
+   "says": "So in FDEs, it's doing that same thing just across the whole company."
+  },
+  {
+   "state": "graphic",
+   "from": 511.0,
+   "to": 520.4,
+   "dur": 9.4,
+   "says": "like. How do you actually become one? All right, so here's what I'm thinking."
+  },
+  {
+   "state": "speaker",
+   "from": 520.4,
+   "to": 537.8,
+   "dur": 17.4,
+   "says": "If you're an engineer, your gap is probably more like discovery"
+  },
+  {
+   "state": "graphic",
+   "from": 537.8,
+   "to": 568.6,
+   "dur": 30.8,
+   "says": "So from those postings that I pulled, the stack is pretty clear."
+  },
+  {
+   "state": "speaker",
+   "from": 568.6,
+   "to": 569.4,
+   "dur": 0.8,
+   "says": "And like I said earlier, if you go deep on just one thing,"
+  },
+  {
+   "state": "graphic",
+   "from": 569.4,
+   "to": 580.4,
+   "dur": 11.0,
+   "says": "earlier, if you go deep on just one thing, make it evals."
+  },
+  {
+   "state": "speaker",
+   "from": 580.4,
+   "to": 582.2,
+   "dur": 1.8,
+   "says": "So think about when you build a skill with Cloud. On the first pass,"
+  },
+  {
+   "state": "graphic",
+   "from": 582.2,
+   "to": 589.3,
+   "dur": 7.1,
+   "says": "On the first pass, it's usually giving you maybe 60 % of the way there,"
+  },
+  {
+   "state": "window",
+   "from": 589.3,
+   "to": 592.1,
+   "dur": 2.8,
+   "says": "% or 95 % of the way there."
+  },
+  {
+   "state": "speaker",
+   "from": 592.1,
+   "to": 617.6,
+   "dur": 25.5,
+   "says": "Evals is basically that same idea, but way more formal and measurable."
+  },
+  {
+   "state": "graphic",
+   "from": 617.6,
+   "to": 620.0,
+   "dur": 2.4,
+   "says": "Now, the cheapest way that I know to practice discovery is to"
+  },
+  {
+   "state": "speaker",
+   "from": 620.0,
+   "to": 626.4,
+   "dur": 6.4,
+   "says": "is to have Cloud play the customer. Or meet up with people"
+  },
+  {
+   "state": "graphic",
+   "from": 626.4,
+   "to": 639.8,
+   "dur": 13.4,
+   "says": "But here's a prompt that you guys could run for Cloud."
+  },
+  {
+   "state": "window",
+   "from": 639.8,
+   "to": 647.3,
+   "dur": 7.5,
+   "says": "but make me ask good questions to find the"
+  },
+  {
+   "state": "speaker",
+   "from": 647.3,
+   "to": 651.5,
+   "dur": 4.2,
+   "says": "And then, what you can do is practice writing a one -page scope"
+  },
+  {
+   "state": "graphic",
+   "from": 651.5,
+   "to": 661.1,
+   "dur": 9.6,
+   "says": "And just keep this simple, right? The problem in the customer's"
+  },
+  {
+   "state": "speaker",
+   "from": 661.1,
+   "to": 670.0,
+   "dur": 8.9,
+   "says": "If you can't name the number, then you probably don't have a project"
+  },
+  {
+   "state": "graphic",
+   "from": 670.0,
+   "to": 674.5,
+   "dur": 4.5,
+   "says": "that. All right, so one project is enough as long as it"
+  },
+  {
+   "state": "speaker",
+   "from": 674.5,
+   "to": 678.6,
+   "dur": 4.1,
+   "says": "And that could be your own team at work or a friend's business or a"
+  },
+  {
+   "state": "graphic",
+   "from": 678.6,
+   "to": 690.4,
+   "dur": 11.8,
+   "says": "Now, run discovery, write the scope, build it,"
+  },
+  {
+   "state": "speaker",
+   "from": 690.4,
+   "to": 696.5,
+   "dur": 6.1,
+   "says": "And that case study is basically your audition tape. It's the"
+  },
+  {
+   "state": "graphic",
+   "from": 696.5,
+   "to": 698.6,
+   "dur": 2.1,
+   "says": "So most of these companies are going to post their jobs on Greenhouse,"
+  },
+  {
+   "state": "speaker",
+   "from": 698.6,
+   "to": 703.7,
+   "dur": 5.1,
+   "says": "on Greenhouse, Ashby, Lever, and"
+  },
+  {
+   "state": "graphic",
+   "from": 703.7,
+   "to": 715.3,
+   "dur": 11.6,
+   "says": "The ones with the most open FDE roles in my poll were"
+  },
+  {
+   "state": "speaker",
+   "from": 715.3,
+   "to": 728.5,
+   "dur": 13.2,
+   "says": "Google Cloud was also hiring for it as well, but on its"
+  },
+  {
+   "state": "graphic",
+   "from": 728.5,
+   "to": 744.5,
+   "dur": 16.0,
+   "says": "And you can, of course, search for more than just one title because this"
+  },
+  {
+   "state": "speaker",
+   "from": 744.5,
+   "to": 765.7,
+   "dur": 21.2,
+   "says": "So look at what the posting says that you'll do rather"
+  },
+  {
+   "state": "graphic",
+   "from": 765.7,
+   "to": 769.8,
+   "dur": 4.1,
+   "says": "because Anthropic Staff FTE Posting describes"
+  },
+  {
+   "state": "window",
+   "from": 769.8,
+   "to": 776.2,
+   "dur": 6.4,
+   "says": "walk into a discovery conversation with only a business problem"
+  },
+  {
+   "state": "speaker",
+   "from": 776.2,
+   "to": 784.8,
+   "dur": 8.6,
+   "says": "Ask what the business is trying to move before you pitch any solution."
+  },
+  {
+   "state": "graphic",
+   "from": 784.8,
+   "to": 788.6,
+   "dur": 3.8,
+   "says": "One engineer who just went through Google's FTE loop"
+  },
+  {
+   "state": "window",
+   "from": 788.6,
+   "to": 811.4,
+   "dur": 22.8,
+   "says": "debugging existing code with AI tools and"
+  },
+  {
+   "state": "speaker",
+   "from": 811.4,
+   "to": 824.0,
+   "dur": 12.6,
+   "says": "runs in production, prove that it works, and then actually get the whole team"
+  },
+  {
+   "state": "graphic",
+   "from": 824.0,
+   "to": 825.4,
+   "dur": 1.4,
+   "says": "Anyways, guys, that is going to do it for this one. So I hope that you enjoyed"
+  },
+  {
+   "state": "window",
+   "from": 825.4,
+   "to": 827.4,
+   "dur": 2.0,
+   "says": "to do it for this one. So I hope that you enjoyed or I hope that you learned something new."
+  },
+  {
+   "state": "speaker",
+   "from": 827.4,
+   "to": 827.9,
+   "dur": 0.5,
+   "says": "learned something new. If you did, I hope that you learned something new. If you did, please give it a like, it helps me out a ton."
+  },
+  {
+   "state": "window",
+   "from": 827.9,
+   "to": 832.9,
+   "dur": 5.0,
+   "says": "If you did, I hope that you learned something new. If you did, please give it a like, it helps me out a ton. And"
+  },
+  {
+   "state": "speaker",
+   "from": 832.9,
+   "to": 834.8,
+   "dur": 1.9,
+   "says": "I'll see you on the next one. Thanks, guys."
+  }
+ ],
+ "camera": [
+  {
+   "kind": "zoom-out",
+   "t": 1.8,
+   "dur": 1.2,
+   "from": 4.547,
+   "to": 3.785,
+   "says": "for a job right now that pays up to $325"
+  },
+  {
+   "kind": "punch-in",
+   "t": 11.1,
+   "dur": 1.6,
+   "from": 0.994,
+   "to": 1.113,
+   "says": "because companies are buying AI"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 19.8,
+   "dur": 1.4,
+   "from": 1.081,
+   "to": 1.004,
+   "says": "not just a career that software engineers"
+  },
+  {
+   "kind": "punch-in",
+   "t": 26.0,
+   "dur": 1.5,
+   "from": 1.022,
+   "to": 1.109,
+   "says": "going for this job and landing this job"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 27.6,
+   "dur": 1.0,
+   "from": 1.11,
+   "to": 0.946,
+   "says": "this job as well. So in this"
+  },
+  {
+   "kind": "punch-in",
+   "t": 36.9,
+   "dur": 0.9,
+   "from": 0.782,
+   "to": 1.062,
+   "says": "apply. So let's get into it."
+  },
+  {
+   "kind": "punch-in",
+   "t": 62.5,
+   "dur": 1.8,
+   "from": 0.994,
+   "to": 1.11,
+   "says": "I think I quoted that all the time. You"
+  },
+  {
+   "kind": "punch-in",
+   "t": 78.3,
+   "dur": 1.2,
+   "from": 1.043,
+   "to": 3.447,
+   "says": "So Kevin Bailly, who came out of Palantir"
+  },
+  {
+   "kind": "punch-in",
+   "t": 105.0,
+   "dur": 1.2,
+   "from": 1.004,
+   "to": 1.118,
+   "says": "the tool actually works for them. So a lot"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 118.8,
+   "dur": 1.2,
+   "from": 1.111,
+   "to": 0.994,
+   "says": "consultancies. And of course,"
+  },
+  {
+   "kind": "punch-in",
+   "t": 142.3,
+   "dur": 1.2,
+   "from": 1.001,
+   "to": 1.114,
+   "says": "$230 ,000. So when I"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 156.6,
+   "dur": 1.2,
+   "from": 1.134,
+   "to": 0.994,
+   "says": "my own AI automation agency. And like I"
+  },
+  {
+   "kind": "punch-in",
+   "t": 181.8,
+   "dur": 1.2,
+   "from": 1.009,
+   "to": 1.12,
+   "says": "that it actually worked for them. So even"
+  },
+  {
+   "kind": "punch-in",
+   "t": 183.1,
+   "dur": 1.2,
+   "from": 1.118,
+   "to": 1.208,
+   "says": "So even though it has the word engineer in"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 195.9,
+   "dur": 1.2,
+   "from": 4.547,
+   "to": 1.574,
+   "says": "and it works great in testing. And"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 197.2,
+   "dur": 1.2,
+   "from": 1.574,
+   "to": 1.439,
+   "says": "testing. And then when you turn it on for real,"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 247.1,
+   "dur": 1.2,
+   "from": 4.547,
+   "to": 3.176,
+   "says": "code. And in that same workflow, you can swap"
+  },
+  {
+   "kind": "punch-in",
+   "t": 249.6,
+   "dur": 1.2,
+   "from": 3.176,
+   "to": 4.373,
+   "says": "base URL and API key and pick the model"
+  },
+  {
+   "kind": "punch-in",
+   "t": 250.9,
+   "dur": 1.2,
+   "from": 4.373,
+   "to": 4.547,
+   "says": "and pick the model and nothing else has to change."
+  },
+  {
+   "kind": "zoom-out",
+   "t": 301.2,
+   "dur": 1.5,
+   "from": 1.207,
+   "to": 1.12,
+   "says": "of everything. Even no code automation tools, there's"
+  },
+  {
+   "kind": "punch-in",
+   "t": 322.4,
+   "dur": 1.2,
+   "from": 0.835,
+   "to": 1.062,
+   "says": "And that's exactly why we're building our certified"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 328.5,
+   "dur": 1.2,
+   "from": 1.062,
+   "to": 0.122,
+   "says": "AI automation society dot AI. Now,"
+  },
+  {
+   "kind": "punch-in",
+   "t": 346.8,
+   "dur": 1.6,
+   "from": 1.003,
+   "to": 1.117,
+   "says": "So for most people, this seems to be more of a lateral"
+  },
+  {
+   "kind": "punch-in",
+   "t": 384.1,
+   "dur": 1.3,
+   "from": 1.001,
+   "to": 1.12,
+   "says": "and make the tech work. Now, this job"
+  },
+  {
+   "kind": "punch-in",
+   "t": 438.0,
+   "dur": 1.3,
+   "from": 1.207,
+   "to": 3.672,
+   "says": "So Colin Jarvis, who runs"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 447.8,
+   "dur": 1.3,
+   "from": 1.207,
+   "to": 1.131,
+   "says": "So based on these postings and firsthand accounts that"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 449.2,
+   "dur": 1.2,
+   "from": 1.13,
+   "to": 0.965,
+   "says": "accounts that I found, a typical week might"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 504.1,
+   "dur": 1.4,
+   "from": 1.001,
+   "to": 0.997,
+   "says": "And ideally, you're not just making skills for everything."
+  },
+  {
+   "kind": "punch-in",
+   "t": 599.5,
+   "dur": 1.4,
+   "from": 0.994,
+   "to": 1.123,
+   "says": "the whole vibe coding thing. And keep in mind,"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 601.0,
+   "dur": 1.4,
+   "from": 1.12,
+   "to": 0.994,
+   "says": "And keep in mind, I do not come from a technical"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 661.1,
+   "dur": 1.2,
+   "from": 1.245,
+   "to": 1.205,
+   "says": "If you can't name the number,"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 663.2,
+   "dur": 1.2,
+   "from": 1.197,
+   "to": 1.111,
+   "says": "you probably don't have a project yet. And if you do"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 760.6,
+   "dur": 1.3,
+   "from": 1.112,
+   "to": 1.0,
+   "says": "25 in a year. Just make"
+  },
+  {
+   "kind": "punch-in",
+   "t": 811.4,
+   "dur": 2.6,
+   "from": 2.418,
+   "to": 4.19,
+   "says": "runs in production, prove that it works, and"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 814.1,
+   "dur": 1.7,
+   "from": 4.187,
+   "to": 3.99,
+   "says": "whole team to use it. And our members"
+  },
+  {
+   "kind": "punch-in",
+   "t": 815.9,
+   "dur": 1.5,
+   "from": 3.992,
+   "to": 4.161,
+   "says": "kept asking us how to become that person, whether"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 817.9,
+   "dur": 1.7,
+   "from": 4.161,
+   "to": 4.093,
+   "says": "that's as a job or as their own"
+  },
+  {
+   "kind": "punch-in",
+   "t": 819.8,
+   "dur": 1.2,
+   "from": 4.065,
+   "to": 4.118,
+   "says": "own business. So we built the Certified AI Consultant"
+  },
+  {
+   "kind": "zoom-out",
+   "t": 827.4,
+   "dur": 0.4,
+   "from": 1.11,
+   "to": 0.821,
+   "says": "you learned something new. If you did, I hope that you learned something new. If you did, please give it"
+  },
+  {
+   "kind": "punch-in",
+   "t": 832.9,
+   "dur": 1.2,
+   "from": 0.83,
+   "to": 1.118,
+   "says": "I'll see you on the next one. Thanks, guys."
+  }
+ ],
+ "zoom": [
+  [
+   0.0,
+   4.547
+  ],
+  [
+   0.5,
+   4.547
+  ],
+  [
+   1.0,
+   4.547
+  ],
+  [
+   1.5,
+   4.547
+  ],
+  [
+   2.0,
+   4.547
+  ],
+  [
+   2.5,
+   4.538
+  ],
+  [
+   3.0,
+   3.785
+  ],
+  [
+   3.5,
+   1.835
+  ],
+  [
+   4.0,
+   1.844
+  ],
+  [
+   4.5,
+   1.855
+  ],
+  [
+   5.0,
+   1.855
+  ],
+  [
+   5.5,
+   1.855
+  ],
+  [
+   6.0,
+   1.855
+  ],
+  [
+   6.5,
+   1.854
+  ],
+  [
+   11.0,
+   0.994
+  ],
+  [
+   11.5,
+   0.994
+  ],
+  [
+   12.0,
+   1.006
+  ],
+  [
+   12.5,
+   1.083
+  ],
+  [
+   13.0,
+   1.11
+  ],
+  [
+   13.5,
+   1.11
+  ],
+  [
+   14.0,
+   1.105
+  ],
+  [
+   14.5,
+   1.11
+  ],
+  [
+   15.0,
+   1.11
+  ],
+  [
+   19.5,
+   1.081
+  ],
+  [
+   20.0,
+   1.072
+  ],
+  [
+   20.5,
+   1.081
+  ],
+  [
+   21.0,
+   1.03
+  ],
+  [
+   21.5,
+   0.994
+  ],
+  [
+   22.0,
+   1.004
+  ],
+  [
+   22.5,
+   0.999
+  ],
+  [
+   23.0,
+   1.007
+  ],
+  [
+   23.5,
+   1.004
+  ],
+  [
+   24.0,
+   1.006
+  ],
+  [
+   24.5,
+   1.007
+  ],
+  [
+   25.0,
+   1.014
+  ],
+  [
+   25.5,
+   1.014
+  ],
+  [
+   26.0,
+   1.022
+  ],
+  [
+   26.5,
+   1.014
+  ],
+  [
+   27.0,
+   1.033
+  ],
+  [
+   27.5,
+   1.109
+  ],
+  [
+   28.0,
+   1.11
+  ],
+  [
+   28.5,
+   1.072
+  ],
+  [
+   37.0,
+   0.955
+  ],
+  [
+   37.5,
+   1.061
+  ],
+  [
+   40.0,
+   1.053
+  ],
+  [
+   40.5,
+   1.052
+  ],
+  [
+   41.0,
+   1.044
+  ],
+  [
+   41.5,
+   1.043
+  ],
+  [
+   62.5,
+   0.994
+  ],
+  [
+   63.0,
+   0.994
+  ],
+  [
+   63.5,
+   1.01
+  ],
+  [
+   64.0,
+   1.094
+  ],
+  [
+   64.5,
+   1.113
+  ],
+  [
+   65.0,
+   1.113
+  ],
+  [
+   78.5,
+   1.041
+  ],
+  [
+   79.0,
+   3.456
+  ],
+  [
+   79.5,
+   3.447
+  ],
+  [
+   80.0,
+   3.439
+  ],
+  [
+   80.5,
+   3.441
+  ],
+  [
+   81.0,
+   3.437
+  ],
+  [
+   81.5,
+   3.43
+  ],
+  [
+   82.0,
+   3.43
+  ],
+  [
+   82.5,
+   3.434
+  ],
+  [
+   83.0,
+   3.418
+  ],
+  [
+   89.5,
+   0.994
+  ],
+  [
+   90.0,
+   0.994
+  ],
+  [
+   90.5,
+   0.994
+  ],
+  [
+   91.0,
+   0.994
+  ],
+  [
+   91.5,
+   0.994
+  ],
+  [
+   92.0,
+   0.994
+  ],
+  [
+   92.5,
+   0.994
+  ],
+  [
+   93.0,
+   0.994
+  ],
+  [
+   93.5,
+   0.994
+  ],
+  [
+   94.0,
+   0.994
+  ],
+  [
+   94.5,
+   0.994
+  ],
+  [
+   102.5,
+   0.994
+  ],
+  [
+   103.0,
+   0.994
+  ],
+  [
+   103.5,
+   0.994
+  ],
+  [
+   104.0,
+   0.994
+  ],
+  [
+   104.5,
+   1.002
+  ],
+  [
+   105.0,
+   1.004
+  ],
+  [
+   105.5,
+   1.012
+  ],
+  [
+   106.0,
+   0.994
+  ],
+  [
+   106.5,
+   1.12
+  ],
+  [
+   107.0,
+   1.12
+  ],
+  [
+   107.5,
+   1.119
+  ],
+  [
+   108.0,
+   1.12
+  ],
+  [
+   108.5,
+   1.12
+  ],
+  [
+   109.0,
+   1.12
+  ],
+  [
+   109.5,
+   1.12
+  ],
+  [
+   110.0,
+   1.12
+  ],
+  [
+   110.5,
+   1.12
+  ],
+  [
+   111.0,
+   1.12
+  ],
+  [
+   111.5,
+   1.119
+  ],
+  [
+   112.0,
+   1.119
+  ],
+  [
+   112.5,
+   1.12
+  ],
+  [
+   113.0,
+   1.12
+  ],
+  [
+   113.5,
+   1.12
+  ],
+  [
+   114.0,
+   1.112
+  ],
+  [
+   114.5,
+   1.111
+  ],
+  [
+   115.0,
+   1.111
+  ],
+  [
+   115.5,
+   1.112
+  ],
+  [
+   116.0,
+   1.113
+  ],
+  [
+   116.5,
+   1.111
+  ],
+  [
+   117.0,
+   1.112
+  ],
+  [
+   117.5,
+   1.112
+  ],
+  [
+   118.0,
+   1.113
+  ],
+  [
+   118.5,
+   1.113
+  ],
+  [
+   119.0,
+   1.112
+  ],
+  [
+   119.5,
+   1.112
+  ],
+  [
+   120.0,
+   0.994
+  ],
+  [
+   120.5,
+   0.994
+  ],
+  [
+   121.0,
+   0.994
+  ],
+  [
+   121.5,
+   0.994
+  ],
+  [
+   122.0,
+   1.014
+  ],
+  [
+   122.5,
+   1.014
+  ],
+  [
+   123.0,
+   1.014
+  ],
+  [
+   138.0,
+   1.0
+  ],
+  [
+   138.5,
+   1.0
+  ],
+  [
+   139.0,
+   1.0
+  ],
+  [
+   139.5,
+   0.999
+  ],
+  [
+   140.0,
+   1.0
+  ],
+  [
+   140.5,
+   0.999
+  ],
+  [
+   141.0,
+   0.998
+  ],
+  [
+   141.5,
+   0.999
+  ],
+  [
+   142.0,
+   1.0
+  ],
+  [
+   142.5,
+   0.998
+  ],
+  [
+   143.0,
+   1.0
+  ],
+  [
+   143.5,
+   1.114
+  ],
+  [
+   144.0,
+   1.112
+  ],
+  [
+   144.5,
+   1.115
+  ],
+  [
+   145.0,
+   1.114
+  ],
+  [
+   145.5,
+   1.114
+  ],
+  [
+   146.0,
+   1.115
+  ],
+  [
+   146.5,
+   1.115
+  ],
+  [
+   147.0,
+   1.121
+  ],
+  [
+   147.5,
+   1.12
+  ],
+  [
+   148.0,
+   1.131
+  ],
+  [
+   148.5,
+   1.131
+  ],
+  [
+   149.0,
+   1.132
+  ],
+  [
+   149.5,
+   1.133
+  ],
+  [
+   150.0,
+   1.13
+  ],
+  [
+   150.5,
+   1.133
+  ],
+  [
+   151.0,
+   1.132
+  ],
+  [
+   151.5,
+   1.131
+  ],
+  [
+   152.0,
+   1.13
+  ],
+  [
+   152.5,
+   1.13
+  ],
+  [
+   153.0,
+   1.13
+  ],
+  [
+   153.5,
+   1.13
+  ],
+  [
+   154.0,
+   1.132
+  ],
+  [
+   154.5,
+   1.13
+  ],
+  [
+   155.0,
+   1.13
+  ],
+  [
+   155.5,
+   1.136
+  ],
+  [
+   156.0,
+   1.13
+  ],
+  [
+   156.5,
+   1.132
+  ],
+  [
+   157.0,
+   1.135
+  ],
+  [
+   157.5,
+   1.126
+  ],
+  [
+   158.0,
+   0.994
+  ],
+  [
+   158.5,
+   0.994
+  ],
+  [
+   159.0,
+   0.994
+  ],
+  [
+   159.5,
+   0.994
+  ],
+  [
+   160.0,
+   1.003
+  ],
+  [
+   160.5,
+   1.004
+  ],
+  [
+   161.0,
+   0.994
+  ],
+  [
+   161.5,
+   1.002
+  ],
+  [
+   162.0,
+   0.994
+  ],
+  [
+   162.5,
+   0.994
+  ],
+  [
+   163.0,
+   0.994
+  ],
+  [
+   163.5,
+   0.994
+  ],
+  [
+   164.0,
+   0.994
+  ],
+  [
+   164.5,
+   0.995
+  ],
+  [
+   165.0,
+   0.994
+  ],
+  [
+   165.5,
+   0.994
+  ],
+  [
+   166.0,
+   0.994
+  ],
+  [
+   179.0,
+   0.994
+  ],
+  [
+   179.5,
+   0.994
+  ],
+  [
+   180.0,
+   0.994
+  ],
+  [
+   180.5,
+   0.994
+  ],
+  [
+   181.0,
+   1.0
+  ],
+  [
+   181.5,
+   1.004
+  ],
+  [
+   182.0,
+   1.01
+  ],
+  [
+   182.5,
+   1.008
+  ],
+  [
+   183.0,
+   1.12
+  ],
+  [
+   183.5,
+   1.168
+  ],
+  [
+   184.0,
+   1.216
+  ],
+  [
+   184.5,
+   1.21
+  ],
+  [
+   185.0,
+   1.209
+  ],
+  [
+   185.5,
+   1.207
+  ],
+  [
+   186.0,
+   1.207
+  ],
+  [
+   186.5,
+   1.207
+  ],
+  [
+   187.0,
+   1.207
+  ],
+  [
+   187.5,
+   1.207
+  ],
+  [
+   188.0,
+   1.207
+  ],
+  [
+   193.5,
+   4.547
+  ],
+  [
+   194.0,
+   4.547
+  ],
+  [
+   194.5,
+   4.547
+  ],
+  [
+   195.0,
+   4.547
+  ],
+  [
+   195.5,
+   4.547
+  ],
+  [
+   196.0,
+   4.547
+  ],
+  [
+   196.5,
+   4.547
+  ],
+  [
+   197.0,
+   4.547
+  ],
+  [
+   197.5,
+   1.574
+  ],
+  [
+   198.0,
+   1.574
+  ],
+  [
+   198.5,
+   1.439
+  ],
+  [
+   216.0,
+   4.567
+  ],
+  [
+   216.5,
+   4.567
+  ],
+  [
+   217.0,
+   4.567
+  ],
+  [
+   217.5,
+   4.567
+  ],
+  [
+   218.0,
+   4.567
+  ],
+  [
+   218.5,
+   4.567
+  ],
+  [
+   219.0,
+   4.567
+  ],
+  [
+   219.5,
+   4.567
+  ],
+  [
+   220.0,
+   4.567
+  ],
+  [
+   220.5,
+   4.567
+  ],
+  [
+   221.0,
+   4.567
+  ],
+  [
+   221.5,
+   4.567
+  ],
+  [
+   222.0,
+   4.567
+  ],
+  [
+   222.5,
+   4.567
+  ],
+  [
+   247.5,
+   4.547
+  ],
+  [
+   248.0,
+   4.547
+  ],
+  [
+   248.5,
+   3.176
+  ],
+  [
+   249.0,
+   3.176
+  ],
+  [
+   249.5,
+   3.176
+  ],
+  [
+   250.0,
+   3.176
+  ],
+  [
+   250.5,
+   3.176
+  ],
+  [
+   251.0,
+   4.373
+  ],
+  [
+   251.5,
+   4.373
+  ],
+  [
+   252.0,
+   4.547
+  ],
+  [
+   252.5,
+   4.547
+  ],
+  [
+   261.0,
+   4.547
+  ],
+  [
+   261.5,
+   4.547
+  ],
+  [
+   262.0,
+   4.547
+  ],
+  [
+   262.5,
+   4.547
+  ],
+  [
+   263.0,
+   4.547
+  ],
+  [
+   263.5,
+   4.547
+  ],
+  [
+   277.0,
+   1.207
+  ],
+  [
+   277.5,
+   1.211
+  ],
+  [
+   278.0,
+   1.212
+  ],
+  [
+   278.5,
+   1.207
+  ],
+  [
+   279.0,
+   1.207
+  ],
+  [
+   279.5,
+   1.207
+  ],
+  [
+   280.0,
+   1.207
+  ],
+  [
+   280.5,
+   1.207
+  ],
+  [
+   281.0,
+   1.207
+  ],
+  [
+   281.5,
+   1.207
+  ],
+  [
+   294.5,
+   1.207
+  ],
+  [
+   295.0,
+   1.207
+  ],
+  [
+   295.5,
+   1.207
+  ],
+  [
+   296.0,
+   1.207
+  ],
+  [
+   296.5,
+   1.207
+  ],
+  [
+   297.0,
+   1.207
+  ],
+  [
+   297.5,
+   1.207
+  ],
+  [
+   298.0,
+   1.207
+  ],
+  [
+   298.5,
+   1.207
+  ],
+  [
+   299.0,
+   1.207
+  ],
+  [
+   299.5,
+   1.207
+  ],
+  [
+   300.0,
+   1.207
+  ],
+  [
+   300.5,
+   1.207
+  ],
+  [
+   301.0,
+   1.207
+  ],
+  [
+   301.5,
+   1.207
+  ],
+  [
+   302.0,
+   1.197
+  ],
+  [
+   302.5,
+   1.139
+  ],
+  [
+   303.0,
+   1.11
+  ],
+  [
+   303.5,
+   1.11
+  ],
+  [
+   304.0,
+   1.115
+  ],
+  [
+   304.5,
+   1.11
+  ],
+  [
+   305.0,
+   1.11
+  ],
+  [
+   305.5,
+   1.101
+  ],
+  [
+   306.0,
+   1.101
+  ],
+  [
+   306.5,
+   1.091
+  ],
+  [
+   307.0,
+   1.091
+  ],
+  [
+   307.5,
+   1.092
+  ],
+  [
+   308.0,
+   1.091
+  ],
+  [
+   308.5,
+   1.091
+  ],
+  [
+   309.0,
+   1.087
+  ],
+  [
+   309.5,
+   1.081
+  ],
+  [
+   319.0,
+   1.043
+  ],
+  [
+   319.5,
+   1.033
+  ],
+  [
+   320.0,
+   1.032
+  ],
+  [
+   320.5,
+   1.032
+  ],
+  [
+   321.0,
+   1.023
+  ],
+  [
+   321.5,
+   1.016
+  ],
+  [
+   322.0,
+   1.016
+  ],
+  [
+   322.5,
+   1.057
+  ],
+  [
+   323.0,
+   1.062
+  ],
+  [
+   323.5,
+   1.062
+  ],
+  [
+   324.0,
+   1.062
+  ],
+  [
+   324.5,
+   1.062
+  ],
+  [
+   325.0,
+   1.062
+  ],
+  [
+   325.5,
+   1.062
+  ],
+  [
+   326.0,
+   1.062
+  ],
+  [
+   326.5,
+   1.062
+  ],
+  [
+   327.0,
+   1.062
+  ],
+  [
+   327.5,
+   1.062
+  ],
+  [
+   328.0,
+   1.062
+  ],
+  [
+   328.5,
+   1.062
+  ],
+  [
+   329.0,
+   1.062
+  ],
+  [
+   329.5,
+   1.062
+  ],
+  [
+   330.0,
+   0.994
+  ],
+  [
+   330.5,
+   0.994
+  ],
+  [
+   331.0,
+   0.994
+  ],
+  [
+   331.5,
+   0.994
+  ],
+  [
+   332.0,
+   0.994
+  ],
+  [
+   332.5,
+   0.994
+  ],
+  [
+   339.5,
+   0.994
+  ],
+  [
+   340.0,
+   0.994
+  ],
+  [
+   340.5,
+   0.994
+  ],
+  [
+   341.0,
+   0.994
+  ],
+  [
+   347.0,
+   1.002
+  ],
+  [
+   347.5,
+   1.002
+  ],
+  [
+   348.0,
+   1.052
+  ],
+  [
+   348.5,
+   1.116
+  ],
+  [
+   349.0,
+   1.115
+  ],
+  [
+   349.5,
+   1.106
+  ],
+  [
+   350.0,
+   1.11
+  ],
+  [
+   366.5,
+   1.031
+  ],
+  [
+   367.0,
+   1.021
+  ],
+  [
+   367.5,
+   1.024
+  ],
+  [
+   368.0,
+   1.023
+  ],
+  [
+   368.5,
+   1.014
+  ],
+  [
+   369.0,
+   1.013
+  ],
+  [
+   369.5,
+   1.014
+  ],
+  [
+   370.0,
+   1.008
+  ],
+  [
+   370.5,
+   1.004
+  ],
+  [
+   371.0,
+   0.998
+  ],
+  [
+   371.5,
+   1.004
+  ],
+  [
+   372.0,
+   1.004
+  ],
+  [
+   372.5,
+   0.994
+  ],
+  [
+   373.0,
+   1.003
+  ],
+  [
+   373.5,
+   1.002
+  ],
+  [
+   374.0,
+   1.002
+  ],
+  [
+   374.5,
+   0.994
+  ],
+  [
+   375.0,
+   1.004
+  ],
+  [
+   375.5,
+   1.001
+  ],
+  [
+   376.0,
+   1.001
+  ],
+  [
+   376.5,
+   0.994
+  ],
+  [
+   377.0,
+   1.002
+  ],
+  [
+   377.5,
+   1.001
+  ],
+  [
+   378.0,
+   1.001
+  ],
+  [
+   378.5,
+   0.994
+  ],
+  [
+   379.0,
+   1.003
+  ],
+  [
+   379.5,
+   1.001
+  ],
+  [
+   380.0,
+   1.003
+  ],
+  [
+   380.5,
+   1.002
+  ],
+  [
+   381.0,
+   1.002
+  ],
+  [
+   381.5,
+   0.994
+  ],
+  [
+   382.0,
+   1.001
+  ],
+  [
+   382.5,
+   1.002
+  ],
+  [
+   383.0,
+   1.002
+  ],
+  [
+   383.5,
+   1.002
+  ],
+  [
+   384.0,
+   1.002
+  ],
+  [
+   384.5,
+   1.001
+  ],
+  [
+   385.0,
+   1.003
+  ],
+  [
+   385.5,
+   1.12
+  ],
+  [
+   386.0,
+   1.122
+  ],
+  [
+   386.5,
+   1.125
+  ],
+  [
+   401.0,
+   1.117
+  ],
+  [
+   401.5,
+   1.12
+  ],
+  [
+   402.0,
+   1.116
+  ],
+  [
+   402.5,
+   1.117
+  ],
+  [
+   403.0,
+   1.116
+  ],
+  [
+   403.5,
+   1.119
+  ],
+  [
+   404.0,
+   1.12
+  ],
+  [
+   404.5,
+   1.126
+  ],
+  [
+   405.0,
+   1.117
+  ],
+  [
+   405.5,
+   1.117
+  ],
+  [
+   406.0,
+   1.11
+  ],
+  [
+   406.5,
+   1.11
+  ],
+  [
+   407.0,
+   1.11
+  ],
+  [
+   427.5,
+   1.207
+  ],
+  [
+   428.0,
+   1.214
+  ],
+  [
+   428.5,
+   1.215
+  ],
+  [
+   429.0,
+   1.213
+  ],
+  [
+   429.5,
+   1.207
+  ],
+  [
+   430.0,
+   1.207
+  ],
+  [
+   430.5,
+   1.207
+  ],
+  [
+   431.0,
+   1.207
+  ],
+  [
+   431.5,
+   1.207
+  ],
+  [
+   432.0,
+   1.207
+  ],
+  [
+   432.5,
+   1.207
+  ],
+  [
+   433.0,
+   1.207
+  ],
+  [
+   433.5,
+   1.207
+  ],
+  [
+   434.0,
+   1.207
+  ],
+  [
+   438.0,
+   1.207
+  ],
+  [
+   438.5,
+   3.685
+  ],
+  [
+   439.0,
+   3.676
+  ],
+  [
+   439.5,
+   3.676
+  ],
+  [
+   440.0,
+   3.669
+  ],
+  [
+   440.5,
+   3.665
+  ],
+  [
+   441.0,
+   3.663
+  ],
+  [
+   441.5,
+   3.66
+  ],
+  [
+   447.5,
+   1.207
+  ],
+  [
+   448.0,
+   1.207
+  ],
+  [
+   448.5,
+   1.197
+  ],
+  [
+   449.0,
+   1.152
+  ],
+  [
+   449.5,
+   1.114
+  ],
+  [
+   450.0,
+   1.114
+  ],
+  [
+   490.0,
+   1.0
+  ],
+  [
+   490.5,
+   1.0
+  ],
+  [
+   491.0,
+   1.001
+  ],
+  [
+   491.5,
+   1.0
+  ],
+  [
+   492.0,
+   0.999
+  ],
+  [
+   492.5,
+   0.999
+  ],
+  [
+   493.0,
+   0.999
+  ],
+  [
+   493.5,
+   0.999
+  ],
+  [
+   494.0,
+   0.999
+  ],
+  [
+   494.5,
+   0.998
+  ],
+  [
+   495.0,
+   0.999
+  ],
+  [
+   495.5,
+   0.999
+  ],
+  [
+   496.0,
+   0.999
+  ],
+  [
+   496.5,
+   1.0
+  ],
+  [
+   501.5,
+   1.0
+  ],
+  [
+   502.0,
+   1.0
+  ],
+  [
+   502.5,
+   1.001
+  ],
+  [
+   503.0,
+   1.0
+  ],
+  [
+   503.5,
+   1.0
+  ],
+  [
+   504.0,
+   1.001
+  ],
+  [
+   504.5,
+   1.0
+  ],
+  [
+   505.0,
+   0.999
+  ],
+  [
+   505.5,
+   0.997
+  ],
+  [
+   506.0,
+   1.0
+  ],
+  [
+   506.5,
+   1.001
+  ],
+  [
+   507.0,
+   0.999
+  ],
+  [
+   507.5,
+   1.0
+  ],
+  [
+   508.0,
+   0.994
+  ],
+  [
+   508.5,
+   0.999
+  ],
+  [
+   509.0,
+   0.999
+  ],
+  [
+   509.5,
+   0.994
+  ],
+  [
+   510.0,
+   1.0
+  ],
+  [
+   510.5,
+   0.999
+  ],
+  [
+   520.5,
+   0.994
+  ],
+  [
+   532.5,
+   0.999
+  ],
+  [
+   533.0,
+   0.997
+  ],
+  [
+   533.5,
+   0.998
+  ],
+  [
+   534.0,
+   0.999
+  ],
+  [
+   534.5,
+   0.997
+  ],
+  [
+   535.0,
+   0.996
+  ],
+  [
+   535.5,
+   0.997
+  ],
+  [
+   536.0,
+   0.998
+  ],
+  [
+   536.5,
+   0.997
+  ],
+  [
+   537.0,
+   0.995
+  ],
+  [
+   537.5,
+   0.994
+  ],
+  [
+   569.0,
+   0.994
+  ],
+  [
+   580.5,
+   0.999
+  ],
+  [
+   581.0,
+   1.0
+  ],
+  [
+   581.5,
+   0.999
+  ],
+  [
+   582.0,
+   1.0
+  ],
+  [
+   592.5,
+   0.999
+  ],
+  [
+   593.0,
+   0.996
+  ],
+  [
+   593.5,
+   0.997
+  ],
+  [
+   594.0,
+   0.999
+  ],
+  [
+   594.5,
+   0.998
+  ],
+  [
+   595.0,
+   0.997
+  ],
+  [
+   595.5,
+   0.997
+  ],
+  [
+   596.0,
+   0.998
+  ],
+  [
+   596.5,
+   0.999
+  ],
+  [
+   597.0,
+   0.997
+  ],
+  [
+   597.5,
+   0.998
+  ],
+  [
+   598.0,
+   0.994
+  ],
+  [
+   598.5,
+   0.994
+  ],
+  [
+   599.0,
+   0.994
+  ],
+  [
+   599.5,
+   0.994
+  ],
+  [
+   600.0,
+   0.994
+  ],
+  [
+   600.5,
+   0.994
+  ],
+  [
+   601.0,
+   1.12
+  ],
+  [
+   601.5,
+   1.11
+  ],
+  [
+   602.0,
+   1.023
+  ],
+  [
+   602.5,
+   0.994
+  ],
+  [
+   603.0,
+   0.997
+  ],
+  [
+   603.5,
+   1.008
+  ],
+  [
+   604.0,
+   1.004
+  ],
+  [
+   604.5,
+   1.004
+  ],
+  [
+   605.0,
+   1.004
+  ],
+  [
+   605.5,
+   1.014
+  ],
+  [
+   606.0,
+   1.019
+  ],
+  [
+   606.5,
+   1.01
+  ],
+  [
+   607.0,
+   1.021
+  ],
+  [
+   607.5,
+   1.021
+  ],
+  [
+   608.0,
+   1.025
+  ],
+  [
+   608.5,
+   1.023
+  ],
+  [
+   609.0,
+   1.033
+  ],
+  [
+   609.5,
+   1.026
+  ],
+  [
+   610.0,
+   1.033
+  ],
+  [
+   610.5,
+   1.043
+  ],
+  [
+   611.0,
+   1.034
+  ],
+  [
+   611.5,
+   1.044
+  ],
+  [
+   612.0,
+   1.043
+  ],
+  [
+   612.5,
+   1.043
+  ],
+  [
+   613.0,
+   1.052
+  ],
+  [
+   613.5,
+   1.052
+  ],
+  [
+   614.0,
+   1.052
+  ],
+  [
+   614.5,
+   1.062
+  ],
+  [
+   615.0,
+   1.053
+  ],
+  [
+   615.5,
+   1.054
+  ],
+  [
+   616.0,
+   1.062
+  ],
+  [
+   616.5,
+   1.062
+  ],
+  [
+   617.0,
+   1.072
+  ],
+  [
+   617.5,
+   1.081
+  ],
+  [
+   620.0,
+   1.081
+  ],
+  [
+   620.5,
+   1.086
+  ],
+  [
+   621.0,
+   1.091
+  ],
+  [
+   621.5,
+   1.091
+  ],
+  [
+   622.0,
+   1.091
+  ],
+  [
+   622.5,
+   1.091
+  ],
+  [
+   623.0,
+   1.097
+  ],
+  [
+   623.5,
+   1.101
+  ],
+  [
+   624.0,
+   1.101
+  ],
+  [
+   624.5,
+   1.11
+  ],
+  [
+   625.0,
+   1.11
+  ],
+  [
+   625.5,
+   1.11
+  ],
+  [
+   626.0,
+   1.12
+  ],
+  [
+   647.5,
+   1.198
+  ],
+  [
+   648.0,
+   1.214
+  ],
+  [
+   648.5,
+   1.216
+  ],
+  [
+   649.0,
+   1.211
+  ],
+  [
+   649.5,
+   1.207
+  ],
+  [
+   650.0,
+   1.219
+  ],
+  [
+   650.5,
+   1.218
+  ],
+  [
+   651.0,
+   1.226
+  ],
+  [
+   661.5,
+   1.211
+  ],
+  [
+   662.0,
+   1.205
+  ],
+  [
+   662.5,
+   1.203
+  ],
+  [
+   663.0,
+   1.203
+  ],
+  [
+   663.5,
+   1.197
+  ],
+  [
+   664.0,
+   1.197
+  ],
+  [
+   664.5,
+   1.11
+  ],
+  [
+   665.0,
+   1.12
+  ],
+  [
+   665.5,
+   1.125
+  ],
+  [
+   666.0,
+   1.124
+  ],
+  [
+   666.5,
+   1.123
+  ],
+  [
+   667.0,
+   1.125
+  ],
+  [
+   667.5,
+   1.12
+  ],
+  [
+   668.0,
+   1.11
+  ],
+  [
+   668.5,
+   1.117
+  ],
+  [
+   669.0,
+   1.11
+  ],
+  [
+   669.5,
+   1.11
+  ],
+  [
+   674.5,
+   1.111
+  ],
+  [
+   675.0,
+   1.11
+  ],
+  [
+   675.5,
+   1.11
+  ],
+  [
+   676.0,
+   1.11
+  ],
+  [
+   676.5,
+   1.11
+  ],
+  [
+   677.0,
+   1.111
+  ],
+  [
+   677.5,
+   1.117
+  ],
+  [
+   678.0,
+   1.11
+  ],
+  [
+   678.5,
+   1.11
+  ],
+  [
+   690.5,
+   1.12
+  ],
+  [
+   691.0,
+   1.11
+  ],
+  [
+   691.5,
+   1.12
+  ],
+  [
+   692.0,
+   1.113
+  ],
+  [
+   692.5,
+   1.113
+  ],
+  [
+   693.0,
+   1.11
+  ],
+  [
+   693.5,
+   1.11
+  ],
+  [
+   694.0,
+   1.11
+  ],
+  [
+   694.5,
+   1.11
+  ],
+  [
+   695.0,
+   1.11
+  ],
+  [
+   695.5,
+   1.11
+  ],
+  [
+   696.0,
+   1.113
+  ],
+  [
+   699.0,
+   1.11
+  ],
+  [
+   699.5,
+   1.112
+  ],
+  [
+   700.0,
+   1.112
+  ],
+  [
+   700.5,
+   1.12
+  ],
+  [
+   701.0,
+   1.12
+  ],
+  [
+   701.5,
+   1.12
+  ],
+  [
+   702.0,
+   1.12
+  ],
+  [
+   702.5,
+   1.12
+  ],
+  [
+   703.0,
+   1.12
+  ],
+  [
+   703.5,
+   1.117
+  ],
+  [
+   715.5,
+   1.11
+  ],
+  [
+   716.0,
+   1.108
+  ],
+  [
+   716.5,
+   1.11
+  ],
+  [
+   717.0,
+   1.11
+  ],
+  [
+   717.5,
+   1.12
+  ],
+  [
+   718.0,
+   1.11
+  ],
+  [
+   718.5,
+   1.112
+  ],
+  [
+   719.0,
+   1.12
+  ],
+  [
+   719.5,
+   1.114
+  ],
+  [
+   720.0,
+   1.111
+  ],
+  [
+   720.5,
+   1.11
+  ],
+  [
+   721.0,
+   1.12
+  ],
+  [
+   721.5,
+   1.11
+  ],
+  [
+   722.0,
+   1.11
+  ],
+  [
+   722.5,
+   1.11
+  ],
+  [
+   723.0,
+   1.11
+  ],
+  [
+   723.5,
+   1.114
+  ],
+  [
+   724.0,
+   1.112
+  ],
+  [
+   724.5,
+   1.112
+  ],
+  [
+   725.0,
+   1.111
+  ],
+  [
+   725.5,
+   1.112
+  ],
+  [
+   726.0,
+   1.11
+  ],
+  [
+   726.5,
+   1.117
+  ],
+  [
+   727.0,
+   1.11
+  ],
+  [
+   727.5,
+   1.12
+  ],
+  [
+   728.0,
+   1.12
+  ],
+  [
+   744.5,
+   1.117
+  ],
+  [
+   745.0,
+   1.119
+  ],
+  [
+   745.5,
+   1.119
+  ],
+  [
+   746.0,
+   1.123
+  ],
+  [
+   746.5,
+   1.126
+  ],
+  [
+   747.0,
+   1.12
+  ],
+  [
+   747.5,
+   1.123
+  ],
+  [
+   748.0,
+   1.121
+  ],
+  [
+   748.5,
+   1.12
+  ],
+  [
+   749.0,
+   1.12
+  ],
+  [
+   749.5,
+   1.12
+  ],
+  [
+   750.0,
+   1.11
+  ],
+  [
+   750.5,
+   1.11
+  ],
+  [
+   751.0,
+   1.12
+  ],
+  [
+   751.5,
+   1.113
+  ],
+  [
+   752.0,
+   1.117
+  ],
+  [
+   752.5,
+   1.117
+  ],
+  [
+   753.0,
+   1.11
+  ],
+  [
+   753.5,
+   1.11
+  ],
+  [
+   754.0,
+   1.11
+  ],
+  [
+   754.5,
+   1.11
+  ],
+  [
+   755.0,
+   1.11
+  ],
+  [
+   755.5,
+   1.11
+  ],
+  [
+   756.0,
+   1.11
+  ],
+  [
+   756.5,
+   1.11
+  ],
+  [
+   757.0,
+   1.11
+  ],
+  [
+   757.5,
+   1.11
+  ],
+  [
+   758.0,
+   1.11
+  ],
+  [
+   758.5,
+   1.11
+  ],
+  [
+   759.0,
+   1.12
+  ],
+  [
+   759.5,
+   1.12
+  ],
+  [
+   760.0,
+   1.12
+  ],
+  [
+   760.5,
+   1.112
+  ],
+  [
+   761.0,
+   1.116
+  ],
+  [
+   761.5,
+   1.117
+  ],
+  [
+   762.0,
+   1.0
+  ],
+  [
+   762.5,
+   0.994
+  ],
+  [
+   763.0,
+   0.994
+  ],
+  [
+   763.5,
+   0.994
+  ],
+  [
+   764.0,
+   0.994
+  ],
+  [
+   764.5,
+   0.994
+  ],
+  [
+   765.0,
+   1.001
+  ],
+  [
+   765.5,
+   0.994
+  ],
+  [
+   782.5,
+   1.11
+  ],
+  [
+   783.0,
+   1.115
+  ],
+  [
+   783.5,
+   1.113
+  ],
+  [
+   784.0,
+   1.12
+  ],
+  [
+   784.5,
+   1.116
+  ],
+  [
+   811.5,
+   2.418
+  ],
+  [
+   812.0,
+   2.473
+  ],
+  [
+   812.5,
+   2.556
+  ],
+  [
+   813.0,
+   2.628
+  ],
+  [
+   813.5,
+   2.721
+  ],
+  [
+   814.0,
+   4.19
+  ],
+  [
+   814.5,
+   4.142
+  ],
+  [
+   815.0,
+   4.084
+  ],
+  [
+   815.5,
+   3.971
+  ],
+  [
+   816.0,
+   3.974
+  ],
+  [
+   816.5,
+   4.009
+  ],
+  [
+   817.0,
+   4.126
+  ],
+  [
+   817.5,
+   4.161
+  ],
+  [
+   818.0,
+   4.161
+  ],
+  [
+   818.5,
+   4.151
+  ],
+  [
+   819.0,
+   4.122
+  ],
+  [
+   819.5,
+   4.058
+  ],
+  [
+   820.0,
+   4.093
+  ],
+  [
+   820.5,
+   4.113
+  ],
+  [
+   821.0,
+   4.118
+  ],
+  [
+   821.5,
+   4.122
+  ],
+  [
+   822.0,
+   4.122
+  ],
+  [
+   822.5,
+   4.122
+  ],
+  [
+   823.0,
+   4.113
+  ],
+  [
+   823.5,
+   4.113
+  ],
+  [
+   827.5,
+   1.093
+  ],
+  [
+   833.0,
+   0.946
+  ],
+  [
+   833.5,
+   1.005
+  ],
+  [
+   834.0,
+   1.012
+  ],
+  [
+   834.5,
+   1.119
+  ]
+ ]
+}

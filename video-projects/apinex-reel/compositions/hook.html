@@ -1,0 +1,43 @@
+<!-- COMPONENT: hook — hook title, words slide up one by one. 1080x1920.
+     Use: copy to compositions/, change the id (3 places), edit the text and duration.
+     Include in index.html with data-composition-src. Colors/sizes come from tokens.css. -->
+<template id="hook-template">
+  <div data-hf-id="hf-judr" data-composition-id="hook" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-tq1g" class="tc-wrap">
+      <div data-hf-id="hf-ui6u" class="tc-kicker">AI VIDEO EDITING</div>
+      <div data-hf-id="hf-y1ui" class="tc-title">
+        <span data-hf-id="hf-et0b" class="tc-word">STOP</span>
+        <span data-hf-id="hf-mfhj" class="tc-word tc-accent">EDITING</span>
+        <span data-hf-id="hf-nuau" class="tc-word">MANUALLY</span>
+      </div>
+      <div data-hf-id="hf-029a" class="tc-line"></div>
+    </div>
+
+    <style>
+      [data-composition-id="hook"] { position: absolute; inset: 0; font-family: var(--font-display); color: var(--text); overflow: hidden; }
+      [data-composition-id="hook"] .tc-wrap {
+        position: absolute; left: var(--safe-side); right: var(--safe-side);
+        top: 400px; display: flex; flex-direction: column; align-items: flex-start; gap: 28px;
+      }
+      [data-composition-id="hook"] .tc-kicker { font-family: var(--font-mono); font-size: var(--fs-small); letter-spacing: 6px; color: var(--accent); }
+      [data-composition-id="hook"] .tc-title { display: flex; flex-direction: column; font-size: var(--fs-hook); font-weight: var(--fw-display); line-height: var(--lh-tight); }
+      [data-composition-id="hook"] .tc-word { display: block; }
+      [data-composition-id="hook"] .tc-accent { color: var(--accent); }
+      [data-composition-id="hook"] .tc-line { width: 220px; height: 10px; border-radius: var(--radius-pill); background: var(--accent-2); transform-origin: left center; }
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="hook"]';
+        const tl = gsap.timeline({ paused: true });
+        tl.from(root + " .tc-kicker", { autoAlpha: 0, x: -40, duration: 0.4, ease: "power2.out" }, 0);
+        tl.from(root + " .tc-word", { autoAlpha: 0, y: 120, duration: 0.6, stagger: 0.12, ease: "power4.out" }, 0.15);
+        tl.from(root + " .tc-line", { scaleX: 0, duration: 0.5, ease: "expo.out" }, 0.7);
+        tl.to(root + " .tc-wrap", { autoAlpha: 0, y: -40, duration: 0.35, ease: "power2.in" }, 2.6);
+        tl.set({}, {}, 3);
+        window.__timelines["hook"] = tl;
+      })();
+    </script>
+  </div>
+</template>

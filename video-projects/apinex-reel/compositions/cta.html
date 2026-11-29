@@ -1,0 +1,39 @@
+<!-- COMPONENT: cta — end-screen call to action. 1080x1920. Edit the headline, handle and button text. -->
+<template id="cta-template">
+  <div data-hf-id="hf-qm5d" data-composition-id="cta" data-start="0" data-duration="4" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-466v" class="cta-wrap">
+      <div data-hf-id="hf-slk0" class="cta-line">FOLLOW FOR MORE</div>
+      <div data-hf-id="hf-xqt2" class="cta-handle">@yourhandle</div>
+      <div data-hf-id="hf-qe99" class="cta-btn"><span data-hf-id="hf-yvxo">FOLLOW</span><span data-hf-id="hf-on11" class="cta-arrow">→</span></div>
+    </div>
+
+    <style>
+      [data-composition-id="cta"] { position: absolute; inset: 0; font-family: var(--font-display); color: var(--text); overflow: hidden; }
+      [data-composition-id="cta"] .cta-wrap {
+        position: absolute; left: var(--safe-side); right: var(--safe-side); top: 640px;
+        display: flex; flex-direction: column; align-items: center; gap: 36px; text-align: center;
+      }
+      [data-composition-id="cta"] .cta-line { font-size: var(--fs-title); font-weight: var(--fw-display); line-height: var(--lh-tight); }
+      [data-composition-id="cta"] .cta-handle { font-family: var(--font-mono); font-size: var(--fs-body); color: var(--accent); }
+      [data-composition-id="cta"] .cta-btn {
+        display: flex; gap: 20px; align-items: center; padding: 30px 72px; margin-top: 20px;
+        background: var(--accent); color: var(--bg); border-radius: var(--radius-pill);
+        font-size: var(--fs-body); font-weight: var(--fw-display); letter-spacing: 3px;
+      }
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="cta"]';
+        const tl = gsap.timeline({ paused: true });
+        tl.from(root + " .cta-line", { autoAlpha: 0, y: 80, duration: 0.6, ease: "power4.out" }, 0);
+        tl.from(root + " .cta-handle", { autoAlpha: 0, y: 30, duration: 0.4, ease: "power2.out" }, 0.3);
+        tl.from(root + " .cta-btn", { autoAlpha: 0, scale: 0.7, duration: 0.5, ease: "back.out(1.8)" }, 0.55);
+        tl.to(root + " .cta-btn", { scale: 1.05, duration: 0.7, ease: "sine.inOut", repeat: 3, yoyo: true }, 1.15);
+        tl.set({}, {}, 4);
+        window.__timelines["cta"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,37 @@
+<!-- COMPONENT: badge — rounded dark-green pill with a big figure and two short lines ("15+ | top AI models / for free"). 1080x1920.
+     Measured from references/short-1 beat 2 (6.0-6.2 s): pill + figure appear first, the text lines 0.17 s later; second line in the
+     accent font and highlight colour. Replaces a logo header above a screen-panel (set that panel's HEADER.until to AT).
+     Use: copy to compositions/. Edit FIG, LINE1, LINE2, TOP (centre y in px), AT (seconds inside the clip). -->
+<template id="badge-template">
+  <div data-composition-id="badge" data-start="0" data-duration="1.42" data-width="1080" data-height="1920">
+    <div class="bd-pill"><div class="bd-fig"></div><div class="bd-txt"><b></b><span></span></div></div>
+
+    <style>
+      [data-composition-id="badge"] { position: absolute; inset: 0; overflow: hidden; }
+      [data-composition-id="badge"] .bd-pill { position: absolute; left: 160px; width: 760px; height: 150px; margin-top: -75px; display: flex; align-items: center; gap: 26px; padding: 0 44px;
+        border-radius: 22px; background: linear-gradient(90deg, #1d7a4e, #0e4d31); box-shadow: 0 10px 30px rgba(0,0,0,0.25), inset 0 0 0 2px rgba(255,255,255,0.08); transform-origin: 50% 50%; }
+      [data-composition-id="badge"] .bd-fig { font: 800 96px/1 var(--font-display); color: var(--text); letter-spacing: -2px; }
+      [data-composition-id="badge"] .bd-txt b { display: block; font: 800 40px/1.05 var(--font-display); color: var(--text); }
+      [data-composition-id="badge"] .bd-txt span { display: block; font: 400 42px/1.05 var(--font-accent, inherit); font-style: var(--accent-style, normal); color: var(--highlight); }
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="badge"]';
+        const FIG = "15+", LINE1 = "top AI models", LINE2 = "for free";   // EDIT
+        const TOP = 330, AT = 0, DURATION = 1.42;                          // EDIT
+        const $ = function (c) { return document.querySelector(root + " " + c); };
+        $(".bd-fig").textContent = FIG; $(".bd-txt b").textContent = LINE1; $(".bd-txt span").textContent = LINE2;
+        $(".bd-pill").style.top = TOP + "px";
+        const tl = gsap.timeline({ paused: true });
+        gsap.set($(".bd-pill"), { opacity: 0 }); tl.set($(".bd-pill"), { opacity: 0 }, 0);
+        tl.fromTo($(".bd-pill"), { opacity: 1, scaleX: 0.85 }, { opacity: 1, scaleX: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, AT);
+        gsap.set($(".bd-txt"), { opacity: 0 }); tl.set($(".bd-txt"), { opacity: 0 }, 0);
+        tl.fromTo($(".bd-txt"), { opacity: 0.3, x: -12 }, { opacity: 1, x: 0, duration: 0.12, immediateRender: false }, AT + 0.17);
+        tl.set({}, {}, DURATION);
+        window.__timelines["badge"] = tl;
+      })();
+    </script>
+  </div>
+</template>

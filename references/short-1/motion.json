@@ -1,0 +1,255 @@
+{
+  "note": "events = peaks of on-screen change below the cut threshold (scene score >= 0.015, >= 0.25 s apart); APPROXIMATE: small graphic changes score about as low as speaker movement (0.01-0.02), so counts can include speaker motion and miss small rows; bigChanges = score >= 0.05 (screen switches, scrolls, cards on the same background that the cut threshold misses); regions = average colour of 8%x5% areas per shot frame",
+  "perShot": [
+    {
+      "n": 1,
+      "events": 1,
+      "perSecond": 0.38
+    },
+    {
+      "n": 2,
+      "events": 3,
+      "perSecond": 0.63
+    },
+    {
+      "n": 3,
+      "events": 0,
+      "perSecond": 0
+    },
+    {
+      "n": 4,
+      "events": 5,
+      "perSecond": 0.71
+    },
+    {
+      "n": 5,
+      "events": 2,
+      "perSecond": 1.09
+    },
+    {
+      "n": 6,
+      "events": 4,
+      "perSecond": 1.14
+    },
+    {
+      "n": 7,
+      "events": 2,
+      "perSecond": 0.51
+    },
+    {
+      "n": 8,
+      "events": 3,
+      "perSecond": 1.48
+    }
+  ],
+  "bigChanges": [
+    {
+      "t": 10.1,
+      "score": 0.068
+    },
+    {
+      "t": 10.57,
+      "score": 0.072
+    },
+    {
+      "t": 12.53,
+      "score": 0.298
+    },
+    {
+      "t": 17,
+      "score": 0.07
+    },
+    {
+      "t": 17.77,
+      "score": 0.058
+    },
+    {
+      "t": 19.53,
+      "score": 0.067
+    },
+    {
+      "t": 27.67,
+      "score": 0.05
+    }
+  ],
+  "events": [
+    {
+      "t": 0.03,
+      "score": 0.044
+    },
+    {
+      "t": 2.9,
+      "score": 0.047
+    },
+    {
+      "t": 3.2,
+      "score": 0.018
+    },
+    {
+      "t": 5.13,
+      "score": 0.03
+    },
+    {
+      "t": 10.1,
+      "score": 0.068
+    },
+    {
+      "t": 10.57,
+      "score": 0.072
+    },
+    {
+      "t": 12.53,
+      "score": 0.298
+    },
+    {
+      "t": 13.9,
+      "score": 0.017
+    },
+    {
+      "t": 15.23,
+      "score": 0.017
+    },
+    {
+      "t": 17,
+      "score": 0.07
+    },
+    {
+      "t": 17.77,
+      "score": 0.058
+    },
+    {
+      "t": 18.83,
+      "score": 0.023
+    },
+    {
+      "t": 19.1,
+      "score": 0.02
+    },
+    {
+      "t": 19.53,
+      "score": 0.067
+    },
+    {
+      "t": 20.97,
+      "score": 0.023
+    },
+    {
+      "t": 22.47,
+      "score": 0.023
+    },
+    {
+      "t": 24.87,
+      "score": 0.015
+    },
+    {
+      "t": 26.63,
+      "score": 0.019
+    },
+    {
+      "t": 27.4,
+      "score": 0.016
+    },
+    {
+      "t": 27.67,
+      "score": 0.05
+    }
+  ],
+  "regions": [
+    {
+      "frame": "shot-001.jpg",
+      "topLeft": "#1f9c64",
+      "top": "#1f9a64",
+      "topRight": "#1f9460",
+      "midLeft": "#258158",
+      "center": "#3b6452",
+      "midRight": "#1b8756",
+      "bottomLeft": "#157146",
+      "bottom": "#76554f",
+      "bottomRight": "#1b6a45"
+    },
+    {
+      "frame": "shot-002.jpg",
+      "topLeft": "#209b65",
+      "top": "#1d9862",
+      "topRight": "#1e9460",
+      "midLeft": "#228057",
+      "center": "#604034",
+      "midRight": "#2a7955",
+      "bottomLeft": "#137044",
+      "bottom": "#146c42",
+      "bottomRight": "#186b43"
+    },
+    {
+      "frame": "shot-003.jpg",
+      "topLeft": "#209c64",
+      "top": "#20a066",
+      "topRight": "#1f9461",
+      "midLeft": "#358762",
+      "center": "#3a5e4e",
+      "midRight": "#308a61",
+      "bottomLeft": "#137044",
+      "bottom": "#6f514c",
+      "bottomRight": "#1b6945"
+    },
+    {
+      "frame": "shot-004.jpg",
+      "topLeft": "#209c66",
+      "top": "#209a65",
+      "topRight": "#1f9561",
+      "midLeft": "#238157",
+      "center": "#202927",
+      "midRight": "#2a7b56",
+      "bottomLeft": "#137145",
+      "bottom": "#157046",
+      "bottomRight": "#176942"
+    },
+    {
+      "frame": "shot-005.jpg",
+      "topLeft": "#1f9c64",
+      "top": "#1e9b63",
+      "topRight": "#1f9461",
+      "midLeft": "#358461",
+      "center": "#3b6050",
+      "midRight": "#2f8a61",
+      "bottomLeft": "#157046",
+      "bottom": "#765550",
+      "bottomRight": "#1b6c46"
+    },
+    {
+      "frame": "shot-006.jpg",
+      "topLeft": "#1f9b65",
+      "top": "#21a067",
+      "topRight": "#1e9460",
+      "midLeft": "#2f7959",
+      "center": "#0e121a",
+      "midRight": "#297955",
+      "bottomLeft": "#137044",
+      "bottom": "#146e44",
+      "bottomRight": "#186a44"
+    },
+    {
+      "frame": "shot-007.jpg",
+      "topLeft": "#1f9c64",
+      "top": "#1f9762",
+      "topRight": "#1f9460",
+      "midLeft": "#318962",
+      "center": "#429b74",
+      "midRight": "#198353",
+      "bottomLeft": "#147045",
+      "bottom": "#70534f",
+      "bottomRight": "#186a44"
+    },
+    {
+      "frame": "shot-008.jpg",
+      "topLeft": "#a69a9a",
+      "top": "#51494a",
+      "topRight": "#89807f",
+      "midLeft": "#b7a8a8",
+      "center": "#d6a39c",
+      "midRight": "#948886",
+      "bottomLeft": "#03040d",
+      "bottom": "#0c0e16",
+      "bottomRight": "#000101"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+# Hany Studio
+
+A local website for the whole video production kit: everything in the project, shown instead of listed.
+
+Navigation is on the right: a sidebar that unfolds the open section into its items, an icon rail on mid widths, horizontal bars on phones; search sits in the header. Every page has its own address (`#/projects?project=apinex-reel`), so Back / Forward and bookmarks work. No windows, no pop-ups: the user asked for website navigation, not a desktop.
+
+```sh
+npm run os          # from the project root; opens http://localhost:4321
+```
+First time on a new machine: `npm run setup` (installs the site's packages with the rest of the kit).
+
+## Edit (watch a video live, then ask Claude)
+The site only **shows**: you review here, you ask for changes in the Claude chat. `#/edit?project=<slug>`, made for Claude
+Desktop's browser pane at about 75 % of the screen; everything fits one screen (sidebar collapses to icons on this page).
+- **Program**: the project's `index.html` running in HyperFrames' own `<hyperframes-player>`, served at `/hf/p/<slug>/`. It reloads by itself after every build and keeps its place.
+- **Reference**: the reference video, following the program's clock with an offset (or free); hide it to enlarge the program. Monitors place themselves side by side or stacked, whichever shows them bigger.
+- **Assets**: **This video** (its own compositions in time order; click one to jump to it), **Library** (the reusable components, live), **Other videos** (every composition of the other videos), sounds, music, logos, captures, character animations — each with **copy name**.
+- **Focus** (button or F; Esc leaves): no sidebar, header or timeline — the two videos across the whole window, a scrub bar, and the asset library full width underneath. For narrow windows (about 75 % of the screen or less).
+- **Layer**: the clicked timeline block (component, times, preview, settings). **Words**: the transcript; click to jump, shift-click a phrase.
+- **Timeline**: layers by track, sound effects, voice, spoken words; scrub, click, zoom.
+- **Copy moment** copies the video, time, words and selection for a prompt. The same is written to `studio/state.json` (git-ignored) so "here" / "this" in the chat mean something (skill `studio-context`).
+- Keys: Space play/pause, ← → one frame (shift: one second), Esc clear selection.
+- `reel:build` also writes `plan.json` (the resolved plan: components, settings, every sfx time) for this page.
+
+## Sections
+| section | what you see |
+|---|---|
+| Videos | every video in `video-projects/`: renders (play, compare two versions side by side), compositions playing live, snapshots, assets, brief, beat plan |
+| Components | all 48 components, plus **In videos**: every composition of every video, grouped by video, labelled with the component it is built from (and each component page lists its versions in videos); (`library/components`, `library/longform/components`) rendered live on their defaults; scrub, read the settings, copy the `beats.js` line |
+| Brand | `brand/tokens.css` as swatches, Malinton / Midable specimens, the 1080×1920 canvas with every geometry token drawn over a real frame, the `library/motion.js` curves running, the style guides |
+| Skills | each skill's steps as a flow, what goes in and what comes out (real files from this project), the components, commands and files it uses |
+| Captures | screen recordings with their scripted actions drawn as a timeline; raw vs prepared clip |
+| References | the reference video with its shot cuts as a clickable strip, measured palette, contact / zoom sheets, frames, sound study, analysis and recipe |
+| Sound | sound effects as pads (keys 1–9), music beds and voice studies as waveforms, the sfx map |
+| Character | the pixel presenter running live, its animations, sprite folders (pixel-sharp), the docs |
+| Logos | every logo on a card, the mat, white and the long-form scene |
+| Commands | the production pipeline as a map, what each command does and what it made here |
+| Files | every folder, with pictures instead of names |
+
+Small live thumbnails (asset panel, component and composition grids) open a **hover preview**: a bigger copy beside them that plays from the start and loops while the pointer stays, then closes when it leaves. The sidebar's **Collapse sidebar** row sits right under the logo in both states.
+
+Theme: light, dark or match the system (bottom of the sidebar; remembered in the browser).
+
+The search field in the header (`Ctrl K` or `/`) finds anything by name; its results are a page you can go back from. It finds anything (a component, skill, colour token, render, sound, capture…). Every item has **Copy name**, so you can tell Claude exactly which one you mean.
+
+## How it works
+- `server/indexer.ts` reads the project (read-only) into one JSON tree; `server/plugin.ts` serves it on the Vite dev server:
+  `/api/index`, `/fs/<path>` (with ranges so videos seek; `.env`, `.git`, caches and `node_modules` are blocked), `/api/editor`, `/api/watch` (build events), `/api/state` (the playhead). The site never builds, renders, runs or edits anything.
+- **Live renders**: `/live/component/<name>` and `/live/project/<slug>/<composition>` build a small page with GSAP, `tokens.css` and `motion.js` (from a project's `assets/`), inline the long-form kit the way `reel:build` does, and drive the component's `window.__timelines` timeline with a player the OS controls (play, pause, scrub).
+  Screen recordings are not inside components (house rule), so a `screen-panel` shows its frame and highlights only.
+- Front end: React 19, Vite, Tailwind CSS 4, zustand + the URL hash (routing), WaveSurfer (waveforms; files over 40 MB get a plain player), react-markdown, prism-react-renderer.
+- The look has its own identity ("a light studio with dark monitors"), written down in `DESIGN.md`. Design skills used: `ui-ux-pro-max`, `premium-saas-design`, `frontend-design`.
+- New things appear by themselves: add a component, render, capture or skill, then press **Rescan** at the bottom of the bar.

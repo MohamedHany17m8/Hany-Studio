@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* Hany Studio — "a light studio with dark monitors". The app is light and calm; everything you watch (renders, live components,
+   recordings, code) sits on a near-black monitor panel. Ultramarine is the brand; tally red (the on-air light) only marks
+   what is live or newest. Style guide: os/DESIGN.md. The reel's own brand (green mat, yellow selection, Malinton) appears
+   only where the Brand page shows it as content. */
+
+/* the user's reel fonts: used only on the Brand page to show them */
+@font-face { font-family: "Malinton"; font-weight: 300; src: url("/fs/brand/fonts/Malinton-Light.otf"); font-display: swap; }
+@font-face { font-family: "Malinton"; font-weight: 400; src: url("/fs/brand/fonts/Malinton-Regular.otf"); font-display: swap; }
+@font-face { font-family: "Malinton"; font-weight: 500; src: url("/fs/brand/fonts/Malinton-Medium.otf"); font-display: swap; }
+@font-face { font-family: "Malinton"; font-weight: 600; src: url("/fs/brand/fonts/Malinton-SemiBold.otf"); font-display: swap; }
+@font-face { font-family: "Malinton"; font-weight: 700; src: url("/fs/brand/fonts/Malinton-Bold.otf"); font-display: swap; }
+@font-face { font-family: "Malinton"; font-weight: 800; src: url("/fs/brand/fonts/Malinton-ExtBd.otf"); font-display: swap; }
+@font-face { font-family: "Malinton"; font-weight: 900; src: url("/fs/brand/fonts/Malinton-Black.otf"); font-display: swap; }
+@font-face { font-family: "Midable"; font-weight: 400; src: url("/fs/brand/fonts/Midable.ttf"); font-display: swap; }
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --font-reel: "Malinton", "Geist", sans-serif;
+
+  --color-paper: #f4f5f8;      /* page */
+  --color-surface: #ffffff;    /* cards, nav */
+  --color-sunken: #eceef2;     /* wells, inputs, hovered rows */
+  --color-line: #e4e6ec;       /* hairlines */
+  --color-line-strong: #cfd3dc;
+  --color-fg: #14161b;         /* text */
+  --color-muted: #5d6372;      /* secondary text */
+  --color-faint: #8d92a0;      /* tertiary, counts */
+  --color-brand: #3b3bf0;      /* ultramarine */
+  --color-brand-deep: #2a2ac4;
+  --color-brand-soft: #ebebfe;
+  --color-tally: #f0483e;      /* on-air light: live / newest only */
+  --color-monitor: #0d0f14;    /* behind every video, live render and code block */
+  --color-ok: #14915f;
+  --color-warn: #b7791f;
+  /* the reel brand, shown as content on the Brand page */
+  --color-reel-mat: #129065;
+  --color-reel-sel: #eecd43;
+  --color-reel-hl: #e8d848;
+  --color-lf-aqua: #62ffdf;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 1px 2px rgba(20, 22, 27, 0.04), 0 1px 1px rgba(20, 22, 27, 0.03);
+  --shadow-lift: 0 10px 30px -12px rgba(20, 22, 27, 0.18), 0 2px 6px rgba(20, 22, 27, 0.05);
+}
+
+
+/* dark theme: same roles, night values. [data-theme] is set before first paint by index.html (localStorage "hs-theme":
+   light | dark | system). Media stays on the monitor colour in both themes. */
+:root[data-theme="dark"] {
+  --color-paper: #0e1014; --color-surface: #15181e; --color-sunken: #1c2028; --color-line: #252a33; --color-line-strong: #353b47;
+  --color-fg: #e9ebf1; --color-muted: #a3a9b8; --color-faint: #707788;
+  --color-brand: #6b6bff; --color-brand-deep: #9a9aff; --color-brand-soft: rgba(107, 107, 255, 0.16);
+  --color-monitor: #06070a; --color-ok: #3cc98e;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.02); --shadow-lift: 0 12px 32px -14px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  color-scheme: dark;
+}
+:root[data-theme="dark"] * { scrollbar-color: #3a404c transparent; }
+:root[data-theme="dark"] .checker { background-color: #1a1d24; background-image: linear-gradient(45deg, #22262e 25%, transparent 25%), linear-gradient(-45deg, #22262e 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #22262e 75%), linear-gradient(-45deg, transparent 75%, #22262e 75%); }
+:root[data-theme="dark"] .md { color: #c9cdd8; }
+:root[data-theme="dark"] .pill-reel { background: rgba(232, 200, 72, 0.14); color: #f0d36a; }
+:root[data-theme="dark"] .pill-lf { background: rgba(98, 255, 223, 0.12); color: #6fe8cf; }
+:root[data-theme="dark"] .pill-live { background: rgba(240, 72, 62, 0.16); color: #ff8a82; }
+.pill-reel { background: #fff7d6; color: #7a5c00; } .pill-lf { background: #e3fbf5; color: #0b6b58; } .pill-live { background: #fde8e7; color: #b8271e; }
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--color-paper); color: var(--color-fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow: hidden; font-feature-settings: "ss01", "cv11"; }
+* { scrollbar-width: thin; scrollbar-color: #c9cdd6 transparent; }
+::selection { background: var(--color-brand-soft); color: var(--color-brand-deep); }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+button { cursor: pointer; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* active navigation item: brand tint with a 3 px bar on the inner edge */
+.nav-on { background: var(--color-brand-soft); color: var(--color-brand-deep); position: relative; }
+.nav-on::after { content: ""; position: absolute; right: -10px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--color-brand); }
+
+/* the reel's iOS selection, shown as content on the Brand page */
+.ios-sel { position: relative; background: var(--color-reel-sel); color: #111013; }
+.ios-sel::before, .ios-sel::after { content: ""; position: absolute; width: 3px; top: -3px; bottom: -3px; background: #2f86ff; border-radius: 2px; }
+.ios-sel::before { left: -1px; } .ios-sel::after { right: -1px; }
+.reel-mat {
+  background-color: var(--color-reel-mat);
+  background-image: linear-gradient(rgba(255,255,255,.28) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.28) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+.pixelated { image-rendering: pixelated; }
+.checker { background-color: #f1f2f5; background-image: linear-gradient(45deg, #e6e8ed 25%, transparent 25%), linear-gradient(-45deg, #e6e8ed 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e6e8ed 75%), linear-gradient(-45deg, transparent 75%, #e6e8ed 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0; }
+
+/* markdown */
+.md { font-size: 15px; line-height: 1.65; color: #2a2d35; max-width: 74ch; }
+.md h1 { font-size: 28px; font-weight: 650; line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.02em; color: var(--color-fg); }
+.md h2 { font-size: 20px; font-weight: 650; margin: 32px 0 10px; letter-spacing: -0.01em; color: var(--color-fg); }
+.md h3 { font-size: 16px; font-weight: 650; margin: 24px 0 8px; color: var(--color-fg); }
+.md p, .md ul, .md ol { margin: 0 0 12px; }
+.md ul { list-style: disc; padding-left: 22px; } .md ol { list-style: decimal; padding-left: 22px; }
+.md li { margin: 3px 0; }
+.md a { color: var(--color-brand); text-decoration: underline; text-underline-offset: 3px; }
+.md code { font-family: var(--font-mono); font-size: .86em; background: var(--color-sunken); padding: 1px 5px; border-radius: 5px; color: var(--color-brand-deep); }
+.md pre { background: var(--color-monitor); border-radius: 12px; padding: 14px 16px; overflow: auto; margin: 0 0 14px; }
+.md pre code { background: none; padding: 0; color: #d9dbe4; font-size: 12.5px; }
+.md table { border-collapse: collapse; margin: 0 0 16px; font-size: 13.5px; display: block; overflow-x: auto; }
+.md th, .md td { border: 1px solid var(--color-line); padding: 6px 10px; text-align: left; vertical-align: top; }
+.md th { background: var(--color-sunken); font-weight: 600; }
+.md blockquote { border-left: 3px solid var(--color-brand); padding-left: 14px; color: var(--color-muted); margin: 0 0 12px; }
+.md strong { font-weight: 650; color: var(--color-fg); }
+.md hr { border: 0; border-top: 1px solid var(--color-line); margin: 22px 0; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

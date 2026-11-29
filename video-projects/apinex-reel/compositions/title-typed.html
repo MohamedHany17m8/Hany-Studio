@@ -1,0 +1,88 @@
+<!-- COMPONENT: title-typed — two-line headline: line 1 words rise in one by one, line 2 sits in an iOS-style text selection (yellow box
+     with two selection handles: a dot below the left edge and a dot above the right edge). Measured from references/short-1 at 30 fps:
+       words rise ~16 px while fading 0.3 -> 1 over ~0.13 s (Stop 0.10, Paying 0.27, For 0.43 s) · selection opens from its centre
+       0.29-0.69 s (power2.out; 0.04 -> 1 of its width), handles ride its edges · line 2 fades in inside it from 0.47 s, clipped by it ·
+       box 411x104 px, colour #eecd43 (--select), handles 4 px lines, 16 px white dots with a yellow ring.
+     Use: copy to compositions/. Edit LINE1, LINE2 and TOP (px). Starts at 0 so the first frame already carries the hook visually.
+     Colors/sizes from tokens (--text, --select, --text-dark, --fs-typed, --font-display). Transforms/opacity only. -->
+<template id="title-typed-template">
+  <div data-composition-id="title-typed" data-start="0" data-duration="3.6" data-width="1080" data-height="1920">
+    <div class="tt-wrap">
+      <div class="tt-l1"></div>
+      <div class="tt-sel">
+        <span class="tt-size"></span>
+        <div class="tt-bg"></div>
+        <div class="tt-mask"><div class="tt-inner"><span class="tt-t2"></span></div></div>
+        <i class="tt-h tt-hl"><b></b></i><i class="tt-h tt-hr"><b></b></i>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="title-typed"] { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-display); }
+      [data-composition-id="title-typed"] .tt-wrap { position: absolute; left: 0; right: 0; top: 70px; display: flex; flex-direction: column; align-items: center; }
+      [data-composition-id="title-typed"] .tt-l1 { font-size: var(--fs-typed, 84px); line-height: 1.1; font-weight: var(--fw-display); color: var(--text); letter-spacing: -1.5px; text-shadow: 0 4px 18px rgba(0,0,0,0.25); white-space: nowrap; }
+      [data-composition-id="title-typed"] .ch { display: inline-block; white-space: pre; }
+      [data-composition-id="title-typed"] .tt-sel { position: relative; margin-top: var(--sel-gap, 13px); height: var(--sel-h, 104px); padding: 0 var(--sel-pad, 24px);
+        font-size: var(--fs-sel, 86px); line-height: var(--sel-h, 104px); font-weight: var(--fw-display); letter-spacing: -1.5px; white-space: nowrap; }
+      [data-composition-id="title-typed"] .tt-size { visibility: hidden; }
+      [data-composition-id="title-typed"] .tt-bg { position: absolute; inset: 0; background: var(--select, var(--accent)); transform-origin: 50% 50%; }
+      [data-composition-id="title-typed"] .tt-mask { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 50%; }
+      [data-composition-id="title-typed"] .tt-inner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform-origin: 50% 50%; }
+      [data-composition-id="title-typed"] .tt-t2 { display: inline-block; color: var(--text-dark); transform: translateY(var(--sel-text-y, 10px)); }
+      /* selection handles: 4 px line on the box edge, 12 px past one end, the dot 26 px past the other */
+      [data-composition-id="title-typed"] .tt-h { position: absolute; width: 4px; margin-left: -2px; background: var(--select, var(--accent)); }
+      [data-composition-id="title-typed"] .tt-hl { left: 0; top: -12px; bottom: -26px; }
+      [data-composition-id="title-typed"] .tt-hr { left: 100%; top: -26px; bottom: -12px; }
+      [data-composition-id="title-typed"] .tt-h b { position: absolute; left: 50%; width: 17px; height: 17px; margin-left: -8.5px; border-radius: 50%;
+        background: #fff; box-shadow: 0 0 0 3.5px var(--select, var(--accent)), 0 2px 5px rgba(0,0,0,0.25); }
+      [data-composition-id="title-typed"] .tt-hl b { bottom: -8px; }
+      [data-composition-id="title-typed"] .tt-hr b { top: -8px; }
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="title-typed"]';
+        const LINE1 = "Stop Paying For";                           // EDIT
+        const LINE2 = "API Keys";                                 // EDIT (shown inside the selection)
+        const TOP = 258;                                            // EDIT: px from the top of the frame (keep >= 220 for platform UI if text is vital)
+        const DURATION = 3.6;                                        // keep equal to data-duration
+        const WORD_AT = [0.1, 0.267, 0.433], WORD_GAP = 0.167, WORD_DUR = 0.13, WORD_RISE = 16;
+        const SEL_AT = 0.29, SEL_DUR = 0.4, SEL_FROM = 0.04, HANDLES_AT = 0.31, L2_AT = 0.44, L2_DUR = 0.1;
+        const $ = function (c) { return document.querySelector(root + " " + c); };
+        $(".tt-wrap").style.top = TOP + "px";
+        const l1 = $(".tt-l1");
+        const parts = LINE1.split(" ");
+        const words = parts.map(function (w, i) { const s = document.createElement("span"); s.className = "ch"; s.textContent = w + (i < parts.length - 1 ? " " : ""); l1.appendChild(s); return s; });
+        $(".tt-size").textContent = LINE2; $(".tt-t2").textContent = LINE2;
+
+        const tl = gsap.timeline({ paused: true });
+        words.forEach(function (w, i) {
+          const at = i < WORD_AT.length ? WORD_AT[i] : WORD_AT[WORD_AT.length - 1] + (i - WORD_AT.length + 1) * WORD_GAP;
+          gsap.set(w, { opacity: 0, y: WORD_RISE }); tl.set(w, { opacity: 0, y: WORD_RISE }, 0);
+          tl.fromTo(w, { opacity: 0.3, y: WORD_RISE }, { opacity: 1, y: 0, duration: WORD_DUR, ease: "power2.out", immediateRender: false }, at);
+        });
+
+        // selection: one width share s drives the box, the mask (counter-scaled text so it is clipped, not squeezed) and both handles
+        const sel = $(".tt-sel"), bg = $(".tt-bg"), mask = $(".tt-mask"), inner = $(".tt-inner"), hl = $(".tt-hl"), hr = $(".tt-hr");
+        const S = { s: 0 };
+        const draw = function () {
+          const s = Math.max(S.s, 0.001), half = sel.offsetWidth / 2;
+          gsap.set([bg, mask], { scaleX: s }); gsap.set(inner, { scaleX: 1 / s });
+          gsap.set(hl, { x: (1 - s) * half }); gsap.set(hr, { x: -(1 - s) * half });
+        };
+        draw();
+        gsap.set([bg, hl, hr], { opacity: 0 }); tl.set([bg, hl, hr], { opacity: 0 }, 0);
+        tl.set(S, { s: SEL_FROM, onComplete: draw }, 0);
+        tl.fromTo(bg, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "power2.out", immediateRender: false }, SEL_AT);
+        tl.fromTo(S, { s: SEL_FROM }, { s: 1, duration: SEL_DUR, ease: "power2.out", onUpdate: draw, immediateRender: false }, SEL_AT);
+        tl.fromTo([hl, hr], { opacity: 0 }, { opacity: 1, duration: 0.05, immediateRender: false }, HANDLES_AT);
+        const t2 = $(".tt-t2");
+        gsap.set(t2, { opacity: 0 }); tl.set(t2, { opacity: 0 }, 0);
+        tl.fromTo(t2, { opacity: 0 }, { opacity: 1, duration: L2_DUR, immediateRender: false }, L2_AT);
+        tl.set({}, {}, DURATION);
+        window.__timelines["title-typed"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,9 @@
+# Python packages for the kit, installed into .venv by `npm run setup`.
+# Transcription (scripts/transcribe.py): Whisper "turbo" with word timing. The model (~1.6 GB) downloads on first use.
+openai-whisper==20250625
+stable-ts==2.19.1
+# Character system (library/character), pixel-art-studio skill, measuring scripts
+pillow>=11
+numpy>=2
+# Screen-recording downloads and reference downloads (also found as a system yt-dlp)
+yt-dlp

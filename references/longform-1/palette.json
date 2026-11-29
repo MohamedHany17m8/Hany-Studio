@@ -1,0 +1,43 @@
+{
+  "note": "colors quantized to 16 levels per channel (approximate within ~8 units); share = % of sampled pixels across shot frames",
+  "dominant": [
+    {
+      "hex": "#080808",
+      "share": 10.2
+    },
+    {
+      "hex": "#f8f8f8",
+      "share": 9.8
+    },
+    {
+      "hex": "#080818",
+      "share": 4.8
+    },
+    {
+      "hex": "#889898",
+      "share": 3.1
+    },
+    {
+      "hex": "#989898",
+      "share": 2.8
+    },
+    {
+      "hex": "#686868",
+      "share": 2.7
+    },
+    {
+      "hex": "#a8c8d8",
+      "share": 2.7
+    },
+    {
+      "hex": "#181828",
+      "share": 2.6
+    }
+  ],
+  "saturatedAccents": [
+    {
+      "hex": "#18e868",
+      "share": 0.1
+    }
+  ]
+}

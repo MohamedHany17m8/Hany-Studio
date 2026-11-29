@@ -1,0 +1,42 @@
+<!-- COMPONENT: key-reveal — a "your API key" chip that pops in with a placeholder key and a Copy button that gets pressed. 1080x1920.
+     Use: copy to compositions/. Edit KEY (use a RANDOM PLACEHOLDER, never a real secret), LABEL, TOP (px) and PRESS_AT (second inside the clip when Copy is pressed).
+     The key is shown partly masked. Place it over a screen-panel; geometry follows the card area tokens. Transforms/opacity only. -->
+<template id="key-reveal-template">
+  <div data-hf-id="hf-e512" data-composition-id="key-reveal" data-start="0" data-duration="0.8" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-laiy" class="kr-chip">
+      <div data-hf-id="hf-opyd" class="kr-label">API KEY</div>
+      <div data-hf-id="hf-z85s" class="kr-row"><span data-hf-id="hf-nq8s" class="kr-key"></span><span data-hf-id="hf-rmu9" class="kr-copy">Copy</span></div>
+    </div>
+
+    <style>
+      [data-composition-id="key-reveal"] { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-body); }
+      [data-composition-id="key-reveal"] .kr-chip {
+        position: absolute; left: calc(var(--card-left) + 60px); width: calc(var(--card-w) - 120px); top: 520px; padding: 22px 26px 26px;
+        background: var(--surface); border: 3px solid var(--border); border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,0.45); transform-origin: 50% 50%;
+      }
+      [data-composition-id="key-reveal"] .kr-label { font: 800 20px var(--font-display); letter-spacing: 3px; color: var(--text-dim); margin-bottom: 12px; }
+      [data-composition-id="key-reveal"] .kr-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 16px; border-radius: 12px; background: var(--surface-2); }
+      [data-composition-id="key-reveal"] .kr-key { font: 600 28px var(--font-mono); color: var(--text); letter-spacing: 1px; overflow: hidden; white-space: nowrap; }
+      [data-composition-id="key-reveal"] .kr-copy { flex: none; padding: 12px 26px; border-radius: 10px; font: 800 26px var(--font-display); color: var(--text-dark); background: var(--accent); transform-origin: 50% 50%; }
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="key-reveal"]';
+        const KEY = "sk-apx-a9b15b22••••••••••••0d0c";   // EDIT: RANDOM PLACEHOLDER, never a real key
+        const TOP = 560;                                   // EDIT: px from the top
+        const PRESS_AT = 0.45, DURATION = 0.8;                // EDIT: DURATION equals data-duration
+        document.querySelector(root + " .kr-key").textContent = KEY;
+        document.querySelector(root + " .kr-chip").style.top = TOP + "px";
+        const tl = gsap.timeline({ paused: true });
+        tl.from(root + " .kr-chip", { scale: 0.85, y: 30, opacity: 0, duration: 0.35, ease: "back.out(1.8)" }, 0);
+        tl.to(root + " .kr-copy", { scale: 0.9, duration: 0.08, ease: "power2.out" }, PRESS_AT);
+        tl.to(root + " .kr-copy", { scale: 1.06, duration: 0.14, ease: "power2.out" }, PRESS_AT + 0.08);
+        tl.to(root + " .kr-copy", { scale: 1, duration: 0.12, ease: "power2.out" }, PRESS_AT + 0.22);
+        tl.set({}, {}, DURATION);
+        window.__timelines["key-reveal"] = tl;
+      })();
+    </script>
+  </div>
+</template>
