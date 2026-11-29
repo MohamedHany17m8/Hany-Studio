@@ -1,0 +1,40 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "studio-os",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "os",
+        "run",
+        "start"
+      ],
+      "port": 4321
+    },
+    {
+      "name": "apinex-reel-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "hyperframes",
+        "preview",
+        "video-projects/apinex-reel",
+        "--port",
+        "3002",
+        "--no-open"
+      ],
+      "port": 3002
+    },
+    {
+      "name": "map-reel-studio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "video:studio",
+        "--",
+        "map-animation-reel"
+      ],
+      "port": 3000
+    }
+  ]
+}
