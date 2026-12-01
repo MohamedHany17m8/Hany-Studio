@@ -1,0 +1,126 @@
+{
+ "parent": "hany-studio-explainer",
+ "clip": "c01",
+ "duration": 33.04,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 3.433333333333333,
+   "to": 14.333333333333334
+  },
+  {
+   "reel": 8.72,
+   "from": 14.766666666666667,
+   "to": 23.1
+  },
+  {
+   "reel": 15.387,
+   "from": 23.6,
+   "to": 25.333333333333332
+  },
+  {
+   "reel": 16.773,
+   "from": 25.5,
+   "to": 29.533333333333335
+  },
+  {
+   "reel": 20,
+   "from": 29.766666666666666,
+   "to": 32.8
+  },
+  {
+   "reel": 22.427,
+   "from": 33.166666666666664,
+   "to": 46.43333333333333
+  }
+ ],
+ "crop": {
+  "x": 736,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c01",
+  "status": "pick",
+  "segments": [
+   [
+    1,
+    8,
+    {
+     "dropEnd": 3
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 22,
+   "standalone": 18,
+   "payoff": 16,
+   "emotion": 9,
+   "specifics": 7,
+   "lastLine": 8
+  },
+  "penalties": [],
+  "score": 80,
+  "spikes": [
+   "pain",
+   "reveal"
+  ],
+  "angle": "reveal",
+  "hookLine": "Send a reel link. Get the edit.",
+  "title": "Claude Code edits your video from one reel link",
+  "reason": "The whole promise in 43 s: give Claude Code a reel link, it rebuilds the graphics and adds them to your recording, no code, no Premiere; open source and free. Starts on 'all you do is give it a link', ends on the link in the description.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 1
+   },
+   {
+    "beat": "solution",
+    "at": 2
+   },
+   {
+    "beat": "steps",
+    "at": 3
+   },
+   {
+    "beat": "examples",
+    "at": 5
+   },
+   {
+    "beat": "who",
+    "at": 6
+   },
+   {
+    "beat": "cta",
+    "at": 8
+   }
+  ],
+  "visuals": [
+   "camera full (speaker window / close-up)",
+   "prompt card: 'Here's a reel I love…' (long edit 4.6 s)",
+   "Premiere / After Effects / DaVinci logos struck out",
+   "GitHub card: open source, free"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 3.38,
+    "to": 46.42,
+    "sentences": [
+     1,
+     8
+    ],
+    "words": [
+     8,
+     106
+    ],
+    "text": "كل اللي عليك انك تدي له لينك الفيديو معين او ريل معين ويتجعلك يعمله بحيث انه يبني الموجودة في الفيديو ده وبعد كده تدي له الخاص بك وهو يبدأ يضيف الموجودة اللي بناها والموجودة اللي عملها في الفيديو الجديد وكل ده من غير ما تكتب سطر كود واحد او تدخل على برنامج منتاج كل اللي عليك انك تقول لك لود كود انت عايز ايبس زبطه تدي له الرفرنس وهو هيقوم بكل الشغل ويالبروجيكت اللي كود هيشتغل به هو وكل التولز اللي موجودة فيه هي ادوات مفتوحة المصدر ومجانية بشكل كامل وهتلاقي اللينك بتاع الربوزتري على جيت هوب في الديسكريبشن"
+   }
+  ],
+  "duration": 43,
+  "start": 3.38,
+  "end": 46.42,
+  "text": "كل اللي عليك انك تدي له لينك الفيديو معين او ريل معين ويتجعلك يعمله بحيث انه يبني الموجودة في الفيديو ده وبعد كده تدي له الخاص بك وهو يبدأ يضيف الموجودة اللي بناها والموجودة اللي عملها في الفيديو الجديد وكل ده من غير ما تكتب سطر كود واحد او تدخل على برنامج منتاج كل اللي عليك انك تقول لك لود كود انت عايز ايبس زبطه تدي له الرفرنس وهو هيقوم بكل الشغل ويالبروجيكت اللي كود هيشتغل به هو وكل التولز اللي موجودة فيه هي ادوات مفتوحة المصدر ومجانية بشكل كامل وهتلاقي اللينك بتاع الربوزتري على جيت هوب في الديسكريبشن"
+ }
+}

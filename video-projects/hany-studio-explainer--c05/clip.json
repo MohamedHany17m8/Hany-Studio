@@ -1,0 +1,124 @@
+{
+ "parent": "hany-studio-explainer",
+ "clip": "c05",
+ "duration": 32.05,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 358.73333333333335,
+   "to": 362.96666666666664
+  },
+  {
+   "reel": 3.387,
+   "from": 363.56666666666666,
+   "to": 370.46666666666664
+  },
+  {
+   "reel": 8.907,
+   "from": 371.06666666666666,
+   "to": 375
+  },
+  {
+   "reel": 12.053,
+   "from": 375.96666666666664,
+   "to": 379.06666666666666
+  },
+  {
+   "reel": 14.533,
+   "from": 379.3666666666667,
+   "to": 384.56666666666666
+  },
+  {
+   "reel": 18.693,
+   "from": 385.26666666666665,
+   "to": 394.46666666666664
+  },
+  {
+   "reel": 26.053,
+   "from": 394.6,
+   "to": 396.1666666666667
+  },
+  {
+   "reel": 27.307,
+   "from": 396.3666666666667,
+   "to": 402.3
+  }
+ ],
+ "crop": {
+  "x": 736,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c05",
+  "status": "pick",
+  "segments": [
+   [
+    66,
+    72
+   ]
+  ],
+  "scores": {
+   "hook": 19,
+   "standalone": 15,
+   "payoff": 15,
+   "emotion": 11,
+   "specifics": 8,
+   "lastLine": 8
+  },
+  "penalties": [],
+  "score": 76,
+  "spikes": [
+   "contrarian",
+   "demo"
+  ],
+  "angle": "contrarian",
+  "hookLine": "No timeline. I just tell Claude.",
+  "title": "Why my video editor has no editing tools",
+  "reason": "A contrarian take: the preview tools want you to edit like Premiere; he didn't want that, so the Edit page only shows Claude Code's preview and you talk to it, inside Claude Code Desktop. Ends on 'see the edits'.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 66
+   },
+   {
+    "beat": "solution",
+    "at": 67
+   },
+   {
+    "beat": "where",
+    "at": 70
+   },
+   {
+    "beat": "cta",
+    "at": 72
+   }
+  ],
+  "visuals": [
+   "screen recording 5:59-6:42: the Edit page (pip)",
+   "halves: HyperFrames edit like an app vs just tell Claude",
+   "chips: Inside Claude Code Desktop · No Chrome needed"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 358.84,
+    "to": 402.32,
+    "sentences": [
+     66,
+     72
+    ],
+    "words": [
+     750,
+     838
+    ],
+    "text": "مشكلة البرفيو بتاعت هايبر فريم ان هي متوجهة اكتر ان انت تعمل ادت كأنك في برنامج منتاج انا ما حبيتش الموضوع ده انا عايز البروجيكت بقى ان انا بده انستروجيشنز لكلود كود وهو اللي يقوم بالمنتاج من ايه وزي عادي فانا عملت البيج بتاعت الادت انها بس توريني البرفيو بتاع الكلود كود من غير ايه ادوات للإدتنج جدا ان انت تقدر تفتحها قد داخل كلود كود ديسكتوب ما تضطرش تفتح كوروم ويبقى عندك هنا على الشمال بتاعت كلود كود عادي جدا تكلموا بقى او تبعت له ريكورد وتشوف التعديلات"
+   }
+  ],
+  "duration": 43.5,
+  "start": 358.84,
+  "end": 402.32,
+  "text": "مشكلة البرفيو بتاعت هايبر فريم ان هي متوجهة اكتر ان انت تعمل ادت كأنك في برنامج منتاج انا ما حبيتش الموضوع ده انا عايز البروجيكت بقى ان انا بده انستروجيشنز لكلود كود وهو اللي يقوم بالمنتاج من ايه وزي عادي فانا عملت البيج بتاعت الادت انها بس توريني البرفيو بتاع الكلود كود من غير ايه ادوات للإدتنج جدا ان انت تقدر تفتحها قد داخل كلود كود ديسكتوب ما تضطرش تفتح كوروم ويبقى عندك هنا على الشمال بتاعت كلود كود عادي جدا تكلموا بقى او تبعت له ريكورد وتشوف التعديلات"
+ }
+}

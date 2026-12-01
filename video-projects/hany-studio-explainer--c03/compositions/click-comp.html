@@ -1,0 +1,43 @@
+<!-- COMPONENT: click-comp — an arrow cursor that glides between points and clicks. 1080x1920. Place it above a screen-panel.
+     Use: copy to compositions/. Edit PATH (x, y = pixel position of the cursor TIP on the 1080x1920 canvas, t = seconds inside the clip)
+     and CLICKS (seconds). Look at a snapshot of the screen-panel to read the button position, then set x,y. Transforms only. -->
+<template id="click-comp-template">
+  <div data-composition-id="click-comp" data-start="0" data-duration="2.5" data-width="1080" data-height="1920">
+    <div class="cc-ring"></div>
+    <div class="cc-cursor">
+      <svg width="54" height="64" viewBox="0 0 54 64"><path d="M4 2 L4 50 L16 39 L25 60 L34 56 L25 36 L42 36 Z" fill="#fff" stroke="#0b0f19" stroke-width="4" stroke-linejoin="round"/></svg>
+    </div>
+
+    <style>
+      [data-composition-id="click-comp"] { position: absolute; inset: 0; overflow: hidden; }
+      [data-composition-id="click-comp"] .cc-cursor { position: absolute; left: 0; top: 0; width: 54px; height: 64px; transform-origin: 4px 2px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
+      [data-composition-id="click-comp"] .cc-ring { position: absolute; left: -45px; top: -45px; width: 90px; height: 90px; border-radius: 50%; border: 5px solid var(--accent); opacity: 0; }
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="click-comp"]';
+        const PATH = [{"t":0,"x":860,"y":520},{"t":0.7,"x":560,"y":760}];
+        const CLICKS = [0.85];                                        // EDIT: seconds
+        const DURATION = 2.5;                                          // EDIT: keep equal to data-duration
+        const cur = root + " .cc-cursor", ring = root + " .cc-ring";
+        const tl = gsap.timeline({ paused: true });
+        tl.set(cur, { x: PATH[0].x, y: PATH[0].y }, 0);
+        tl.set(ring, { x: PATH[PATH.length - 1].x, y: PATH[PATH.length - 1].y }, 0);
+        for (let i = 1; i < PATH.length; i++) {
+          tl.to(cur, { x: PATH[i].x, y: PATH[i].y, duration: PATH[i].t - PATH[i - 1].t, ease: "power2.out" }, PATH[i - 1].t);
+        }
+        const last = PATH[PATH.length - 1];
+        CLICKS.forEach(function (c) {
+          tl.to(cur, { scale: 0.82, duration: 0.08, ease: "power2.out" }, c);
+          tl.to(cur, { scale: 1, duration: 0.14, ease: "power2.out" }, c + 0.08);
+          tl.set(ring, { x: last.x, y: last.y }, c);
+          tl.fromTo(ring, { scale: 0.3, opacity: 0.9 }, { scale: 1.7, opacity: 0, duration: 0.45, ease: "power2.out" }, c);
+        });
+        tl.set({}, {}, DURATION);
+        window.__timelines["click-comp"] = tl;
+      })();
+    </script>
+  </div>
+</template>

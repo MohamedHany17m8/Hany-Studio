@@ -15,6 +15,8 @@
     "speaker:frame": "node scripts/speaker-frame.js",
     "reel:preview": "hyperframes preview",
     "reel:check": "node scripts/reel-check.js",
+    "clip:new": "node scripts/clip-new.js",
+    "clip:verify": "node scripts/clip-verify.js",
     "reel:render": "hyperframes render",
     "ref:analyze": "node scripts/analyze-reference.js",
     "capture": "node scripts/capture.js",
@@ -28,7 +30,13 @@
     "video:build": "node scripts/build-reel.js",
     "lf:gallery": "node scripts/lf-gallery.js",
     "motion:lint": "node scripts/motion-lint.js",
-    "video:script": "node scripts/video-script.js"
+    "video:script": "node scripts/video-script.js",
+    "clip:mine": "node scripts/clip-mine.js",
+    "clip:check": "node scripts/clip-check.js",
+    "lib:usage": "node scripts/component-usage.js",
+    "reel:plan": "node scripts/reel-plan.js",
+    "reel:audit": "node scripts/reel-audit.js",
+    "lib:audit": "node scripts/library-audit.js"
   },
   "devDependencies": {
     "gsap": "3.14.2",

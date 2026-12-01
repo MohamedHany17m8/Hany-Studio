@@ -3,6 +3,10 @@ name: add-motion-sfx
 description: Place motion-graphic components and sound effects in a reel using the project library, sfx-map and brand style. Use when adding graphics, sounds or music to a reel.
 ---
 
+> **Sounds:** only the user's eight (whoosh, whip, swell, riser, chime, shutter-modern, mouse-click, switch), chosen by context and varied — `library/sfx/sfx-map.md`; use `sfxAuto: true` and add hand-placed ones only where the context needs it. This overrides any other sound named below.
+
+> **Choosing graphics:** read `library/GRAPHICS-GUIDE.md` first. Every graphic must pass its test (mute test, the speaker's own words/numbers, the real thing before a symbol, nothing he did not say); use components from BOTH libraries in any format; write `// says: "…" → shows: … (component)` above each layer. The structure of a reference (window ↔ graphic alternation, beat rhythm) is kept; its graphics are never copied by slot.
+
 # Add Motion + SFX
 
 ## Graphics

@@ -43,12 +43,17 @@ Thumbs.db
 !examples/showcase/curiosity-reel-1.mp4
 !examples/showcase/ais-live-ad.mp4
 
-# Library sounds: only the CC0 ones are redistributable and committed. Pixabay files (music beds, swell.wav) may not be
+# Library sounds: only the user's eight (library/sfx/sfx-map.md) whose licence allows it are committed (CC0 or made here);
+# retired sounds and any sound without a written licence stay local. Pixabay files (music beds, swell.wav) may not be
 # redistributed as raw files: everyone downloads them once (links in library/music/README.md and library/sfx/sfx-map.md;
 # `npm run setup` lists what is missing). The build skips a missing sound with a warning.
 !library/sfx/whoosh.wav
 !library/sfx/mouse-click.wav
 !library/sfx/switch.wav
+!library/sfx/whip.wav
+!library/sfx/shutter-modern.wav
+!library/sfx/chime.wav
+!library/sfx/riser.wav
 
 # Third-party skill with its own git history: `npm run setup` clones it (scripts/setup.js), it is not copied in here
 .claude/skills/pixel-art-studio/
@@ -101,3 +106,14 @@ library/character/hybrid/inbox/
 
 # Hany Studio: where the user is in the Edit page right now (transient); the edit list studio/edits.json is kept
 video-projects/*/studio/state.json
+
+# Clipping (skill clip-reels): measured signals and the generated transcript views stay local; picks.json is committed
+video-projects/*/clips/signals.json
+video-projects/*/clips/sentences.json
+video-projects/*/clips/transcript.md
+video-projects/*/clips/chunks/
+video-projects/*/clips/state.json
+# reel:plan's draft (regenerated from the transcript and library/catalog.js)
+video-projects/*/plan-draft.json
+video-projects/*/plan-draft.md
+library/usage.json

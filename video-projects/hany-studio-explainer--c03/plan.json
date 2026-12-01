@@ -1,0 +1,561 @@
+{
+  "slug": "hany-studio-explainer--c03",
+  "builtAt": "2026-12-01T15:30:20.721Z",
+  "format": "vertical",
+  "width": 1080,
+  "height": 1920,
+  "duration": 28.83,
+  "reference": "short-1",
+  "audio": "assets/voice.wav",
+  "bed": "soft-air-drift.mp3",
+  "layers": [
+    {
+      "id": "cover-panel",
+      "use": "cover-panel",
+      "start": 0,
+      "dur": 28.83,
+      "track": 2,
+      "set": {
+        "STATES": [
+          {
+            "t": 0,
+            "s": "window",
+            "grow": true
+          }
+        ],
+        "TOTAL": 28.83,
+        "WINDOW": {
+          "x": 108,
+          "y": 1344,
+          "w": 864
+        }
+      }
+    },
+    {
+      "id": "title-typed",
+      "use": "title-typed",
+      "start": 0,
+      "dur": 0.9,
+      "track": 6,
+      "set": {
+        "LINE1": "Fix any edit",
+        "LINE2": "just by talking",
+        "TOP": 172
+      }
+    },
+    {
+      "id": "c-bad",
+      "use": "lf-chips",
+      "start": 0.9,
+      "dur": 0.7,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "x",
+            "label": "Result not right?",
+            "at": 0.05,
+            "neg": true
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "screen-comp",
+      "use": "screen-panel",
+      "start": 0,
+      "dur": 6.2,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen.mp4",
+        "kind": "video",
+        "from": 0
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "click-comp",
+      "use": "cursor-click",
+      "start": 3,
+      "dur": 2.5,
+      "track": 6,
+      "set": {
+        "PATH": [
+          {
+            "t": 0,
+            "x": 860,
+            "y": 520
+          },
+          {
+            "t": 0.7,
+            "x": 560,
+            "y": 760
+          }
+        ],
+        "CLICKS": [
+          0.85
+        ]
+      }
+    },
+    {
+      "id": "c-point",
+      "use": "lf-chips",
+      "start": 1.7,
+      "dur": 3.1,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "mouse-pointer-click",
+            "label": "Point at the exact spot",
+            "at": 0.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "a-claude",
+      "use": "lf-appicon",
+      "start": 4.9,
+      "dur": 2.7,
+      "track": 6,
+      "set": {
+        "ICON": "logo:claude",
+        "LABEL": "Claude Code",
+        "X": "center",
+        "Y": 200,
+        "SIZE": 130,
+        "LAYOUT": "row",
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 0
+      }
+    },
+    {
+      "id": "steps",
+      "use": "lf-loop",
+      "start": 6.2,
+      "dur": 3.8,
+      "track": 5,
+      "set": {
+        "TITLE": "Then *just talk*",
+        "AT": 0.05,
+        "KEEP": true,
+        "STEPS": [
+          {
+            "icon": "logo:claude",
+            "label": "Ask it",
+            "at": 0.05
+          },
+          {
+            "icon": "film",
+            "label": "Match the ref",
+            "at": 0.3
+          },
+          {
+            "icon": "message-square",
+            "label": "By talking",
+            "at": 1.6
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.71,
+        "x": -142,
+        "y": 322
+      }
+    },
+    {
+      "id": "c-notype",
+      "use": "lf-chips",
+      "start": 8.9,
+      "dur": 1,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "type",
+            "label": "Typing",
+            "at": 0.05,
+            "neg": true,
+            "strikeAt": 0.7
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "q-say",
+      "use": "lf-quote",
+      "start": 10,
+      "dur": 3.4,
+      "track": 5,
+      "set": {
+        "ICON": "mic",
+        "KICKER": "What you tell it",
+        "SOURCE": "you, out loud",
+        "LINES": [
+          "The motion should be _slower_",
+          "and a bit _curved_."
+        ],
+        "MARK_AT": 2.3
+      },
+      "fit": {
+        "scale": 0.64,
+        "x": -74.4,
+        "y": 299.4
+      }
+    },
+    {
+      "id": "motion-curve",
+      "use": "motion-curve",
+      "start": 13.4,
+      "dur": 4.3,
+      "track": 5,
+      "set": {
+        "TITLE": "Fast start, slow end",
+        "CURVE": [
+          0.15,
+          0.1,
+          0.1,
+          1
+        ],
+        "TOP": 0,
+        "AT": 0.05,
+        "DRAW": 0.8,
+        "RUN_AT": 0.9,
+        "RUN": 1.6,
+        "START": {
+          "text": "Fast",
+          "at": 2.1
+        },
+        "END": {
+          "text": "Slower",
+          "at": 4
+        }
+      },
+      "fit": {
+        "scale": 0.68,
+        "x": 173,
+        "y": 365
+      }
+    },
+    {
+      "id": "screen-learn",
+      "use": "screen-panel",
+      "start": 17.7,
+      "dur": 5.7,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen.mp4",
+        "kind": "video",
+        "from": 17.7
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "c-learn",
+      "use": "lf-chips",
+      "start": 17.8,
+      "dur": 2.7,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "layers",
+            "label": "It learns the component",
+            "at": 0.5
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "k-adjust",
+      "use": "lf-keyline",
+      "start": 20.6,
+      "dur": 2.4,
+      "track": 6,
+      "set": {
+        "TEXT": "Not like the reference yet? *It adjusts.*",
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 0.95,
+        "x": -372,
+        "y": -297
+      }
+    },
+    {
+      "id": "better",
+      "use": "lf-halves",
+      "start": 23.4,
+      "dur": 5.43,
+      "track": 5,
+      "set": {
+        "TITLE": "Your *ideas*",
+        "AT": 0.05,
+        "ITEMS": [
+          {
+            "icon": "film",
+            "label": "The reference",
+            "at": 0.2
+          },
+          {
+            "icon": "sparkles",
+            "label": "Yours, better",
+            "at": 2.9
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.95,
+        "x": -372,
+        "y": 265
+      }
+    },
+    {
+      "id": "cta-box",
+      "use": "cta-box",
+      "start": 26.7,
+      "dur": 2.13,
+      "track": 8,
+      "set": {
+        "TEXT": "Full video: pinned comment",
+        "Y": 1040,
+        "SIZE": 54
+      }
+    },
+    {
+      "id": "captions",
+      "use": "captions",
+      "start": 0,
+      "dur": 28.83,
+      "track": 7,
+      "set": {
+        "CUTS": [],
+        "Y_STATES": [
+          {
+            "t": 0,
+            "y": 0
+          }
+        ],
+        "DIR": "rtl",
+        "ACCENT": [
+          {
+            "p": "claude code",
+            "color": "highlight"
+          },
+          {
+            "p": "claude",
+            "plain": true
+          }
+        ],
+        "EMPHASIS": [
+          {
+            "p": "بالكلام",
+            "t": 7.8
+          },
+          {
+            "p": "سريعة",
+            "t": 15.5
+          },
+          {
+            "p": "ابطأ",
+            "t": 17.4
+          }
+        ],
+        "HIDE": [
+          {
+            "from": 26.6,
+            "to": 28.83
+          }
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh",
+      "at": 0.02,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 0.93,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 1.73,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whip",
+      "at": 3.3,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 3.85,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 4,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 4.95,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 6.23,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 6.48,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 7.78,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 8.93,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 9.58,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whip",
+      "at": 14.3,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "shutter-modern",
+      "at": 17.75,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 18.28,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 20.65,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 23.45,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 23.58,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "riser",
+      "at": 25.8,
+      "dur": 1,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 26.28,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "chime",
+      "at": 26.8,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    }
+  ],
+  "screens": []
+}

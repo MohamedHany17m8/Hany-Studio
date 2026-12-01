@@ -1,0 +1,13 @@
+{
+  "id": "hany-studio-explainer--c05",
+  "name": "Why my video editor has no editing tools",
+  "createdAt": "2026-12-01T09:23:10.497Z",
+  "format": "vertical",
+  "parent": "hany-studio-explainer",
+  "clip": "c05",
+  "window": [
+    358.84,
+    402.32
+  ],
+  "hookLine": "No timeline. I just tell Claude."
+}

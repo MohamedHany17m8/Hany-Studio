@@ -1,0 +1,13 @@
+{
+  "id": "hany-studio-explainer--c06",
+  "name": "How Claude Code 'sees' motion: every frame in one sheet",
+  "createdAt": "2026-12-01T09:23:32.680Z",
+  "format": "vertical",
+  "parent": "hany-studio-explainer",
+  "clip": "c06",
+  "window": [
+    476.36,
+    506.18
+  ],
+  "hookLine": "How AI sees motion in one image"
+}

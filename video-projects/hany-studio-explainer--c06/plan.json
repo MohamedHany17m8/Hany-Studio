@@ -1,0 +1,560 @@
+{
+  "slug": "hany-studio-explainer--c06",
+  "builtAt": "2026-12-01T15:41:49.054Z",
+  "format": "vertical",
+  "width": 1080,
+  "height": 1920,
+  "duration": 22.72,
+  "reference": "short-1",
+  "audio": "assets/voice.wav",
+  "bed": "soft-air-drift.mp3",
+  "layers": [
+    {
+      "id": "cover-panel",
+      "use": "cover-panel",
+      "start": 0,
+      "dur": 22.72,
+      "track": 2,
+      "set": {
+        "STATES": [
+          {
+            "t": 0,
+            "s": "window",
+            "grow": true
+          }
+        ],
+        "TOTAL": 22.72,
+        "WINDOW": {
+          "x": 108,
+          "y": 1344,
+          "w": 864
+        }
+      }
+    },
+    {
+      "id": "title-typed",
+      "use": "title-typed",
+      "start": 0,
+      "dur": 1,
+      "track": 6,
+      "set": {
+        "LINE1": "How AI sees motion",
+        "LINE2": "in one image",
+        "TOP": 172
+      }
+    },
+    {
+      "id": "tc-ffmpeg",
+      "use": "lf-titlecard",
+      "start": 0.2,
+      "dur": 1.8,
+      "track": 5,
+      "set": {
+        "ICON": "logo:ffmpeg",
+        "KICKER": "The tool",
+        "TITLE": "FFmpeg",
+        "SUB": "cuts, *sound*, screenshots",
+        "AT": 0.05,
+        "LIT_AT": 0.3
+      },
+      "fit": {
+        "scale": 0.74,
+        "x": -170.4,
+        "y": 245.4
+      }
+    },
+    {
+      "id": "a-ffmpeg",
+      "use": "lf-appicon",
+      "start": 1,
+      "dur": 1,
+      "track": 6,
+      "set": {
+        "ICON": "logo:ffmpeg",
+        "LABEL": "FFmpeg",
+        "X": "center",
+        "Y": 200,
+        "SIZE": 130,
+        "LAYOUT": "row",
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 0
+      }
+    },
+    {
+      "id": "screen-cuts",
+      "use": "screen-panel",
+      "start": 2,
+      "dur": 3.5,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen.mp4",
+        "kind": "video",
+        "from": 2
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "c-cut",
+      "use": "lf-chips",
+      "start": 2.1,
+      "dur": 3.3,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "scissors",
+            "label": "Cuts the recording",
+            "at": 0.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "screen-sound",
+      "use": "screen-panel",
+      "start": 5.5,
+      "dur": 2.1,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen-at-852.mp4",
+        "kind": "video"
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "c-sound",
+      "use": "lf-chips",
+      "start": 5.5,
+      "dur": 2,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "volume-2",
+            "label": "Handles the sound",
+            "at": 0.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "t-ffmpeg",
+      "use": "lf-terminal",
+      "start": 7.6,
+      "dur": 2.7,
+      "track": 5,
+      "set": {
+        "CMD": "ffmpeg -i reel.mp4 -vf \"fps=30,tile=8x6\" sheet.jpg",
+        "LINES": [],
+        "HIGHLIGHT": null,
+        "OUTPUT": {
+          "text": "sheet.jpg: every frame, one image",
+          "at": 2.1
+        },
+        "ACCENT": "#8f8fff",
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 0.54,
+        "x": 21.6,
+        "y": 353.4
+      }
+    },
+    {
+      "id": "sheet",
+      "use": "screen-panel",
+      "start": 10.3,
+      "dur": 6.7,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/images/frame-sheet.jpg",
+        "kind": "image"
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "c-shots",
+      "use": "lf-chips",
+      "start": 7.6,
+      "dur": 5.5,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "image",
+            "label": "A screenshot of every frame",
+            "at": 0.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "c-sheet",
+      "use": "lf-chips",
+      "start": 13.2,
+      "dur": 0.8,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "image",
+            "label": "One sheet",
+            "at": 0.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.15,
+        "x": -564,
+        "y": -409
+      }
+    },
+    {
+      "id": "a-claude",
+      "use": "lf-appicon",
+      "start": 14.1,
+      "dur": 2.8,
+      "track": 6,
+      "set": {
+        "ICON": "logo:claude",
+        "LABEL": "Claude Code",
+        "X": "center",
+        "Y": 200,
+        "SIZE": 130,
+        "LAYOUT": "row",
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 0
+      }
+    },
+    {
+      "id": "flow",
+      "use": "lf-flow",
+      "start": 17,
+      "dur": 2.4,
+      "track": 5,
+      "set": {
+        "LEFT": {
+          "icon": "layers",
+          "label": "Every frame"
+        },
+        "RIGHT": {
+          "icon": "image",
+          "label": "One image"
+        },
+        "LINK": {
+          "icon": "minimize-2",
+          "label": "compacted",
+          "at": 0.8,
+          "slide": true
+        }
+      },
+      "fit": {
+        "scale": 0.62,
+        "x": -55.2,
+        "y": 310.2
+      }
+    },
+    {
+      "id": "screen-motion",
+      "use": "screen-panel",
+      "start": 19.4,
+      "dur": 3.32,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen.mp4",
+        "kind": "video",
+        "from": 19.2
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "k-sees",
+      "use": "lf-keyline",
+      "start": 19.4,
+      "dur": 1.2,
+      "track": 6,
+      "set": {
+        "TEXT": "Claude Code *sees the motion*",
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.05,
+        "x": -468,
+        "y": -353
+      }
+    },
+    {
+      "id": "cta-box",
+      "use": "cta-box",
+      "start": 20.6,
+      "dur": 2.12,
+      "track": 8,
+      "set": {
+        "TEXT": "Full video: pinned comment",
+        "Y": 1040,
+        "SIZE": 54
+      }
+    },
+    {
+      "id": "captions",
+      "use": "captions",
+      "start": 0,
+      "dur": 22.72,
+      "track": 7,
+      "set": {
+        "CUTS": [],
+        "Y_STATES": [
+          {
+            "t": 0,
+            "y": 0
+          }
+        ],
+        "DIR": "rtl",
+        "ACCENT": [
+          {
+            "p": "claude code",
+            "color": "highlight"
+          },
+          {
+            "p": "ffmpeg",
+            "color": "highlight"
+          },
+          {
+            "p": "screenshot",
+            "plain": true
+          },
+          {
+            "p": "screenshots",
+            "plain": true
+          },
+          {
+            "p": "sheet",
+            "plain": true
+          },
+          {
+            "p": "reference",
+            "plain": true
+          },
+          {
+            "p": "component",
+            "plain": true
+          },
+          {
+            "p": "record",
+            "plain": true
+          },
+          {
+            "p": "frame",
+            "plain": true
+          },
+          {
+            "p": "compacted",
+            "plain": true
+          }
+        ],
+        "EMPHASIS": [
+          {
+            "p": "صورة واحدة",
+            "t": 18.5
+          }
+        ],
+        "HIDE": [
+          {
+            "from": 20.5,
+            "to": 22.72
+          }
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh",
+      "at": 0.02,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 0.25,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 0.5,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 1.05,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "shutter-modern",
+      "at": 2.05,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "whip",
+      "at": 3,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 3.4,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 5.53,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 7.63,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "shutter-modern",
+      "at": 10.35,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "whip",
+      "at": 11.4,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 11.6,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whip",
+      "at": 13.2,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 13.4,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 14.15,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whip",
+      "at": 17.05,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 17.8,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "shutter-modern",
+      "at": 19.45,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "riser",
+      "at": 19.7,
+      "dur": 1,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 19.9,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "chime",
+      "at": 20.7,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    }
+  ],
+  "screens": []
+}

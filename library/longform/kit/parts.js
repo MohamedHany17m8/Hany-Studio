@@ -12,7 +12,8 @@
   // card with a lit layer (hidden until K.light); o.plain = no lit layer
   K.card = (parent, x, y, w, h, o) => { const c = K.el(parent, "card", null, { left: px(x), top: px(y), width: px(w), height: px(h) }); c._lit = o && o.plain ? null : K.el(c, "lit", null, { opacity: 0 }); return c; };
   // icon tile: grey "off" tile with a teal "on" tile on top (hidden until K.light); { off, on }
-  K.tile = (parent, icon, x, y, s) => { const box = { left: px(x), top: px(y), width: px(s), height: px(s) }; const off = K.el(parent, "tile off", K.icon(icon), box); const on = K.el(parent, "tile on", K.icon(icon), Object.assign({ opacity: 0 }, box)); return { off, on }; };
+  // a brand logo (kit isLogo) sits on a white plate with a light frame, an app-tile logo (isTileLogo) fills the plate; off = greyed
+  K.tile = (parent, icon, x, y, s) => { const box = { left: px(x), top: px(y), width: px(s), height: px(s) }; const lg = K.isLogo && K.isLogo(icon) ? " logo" + (K.isTileLogo(icon) ? " full" : "") : ""; const off = K.el(parent, "tile off" + lg, K.icon(icon), box); const on = K.el(parent, "tile on" + lg, K.icon(icon), Object.assign({ opacity: 0 }, box)); return { off, on }; };
   // a tile that is lit from the start (teal), no off state
   K.tileOn = (parent, icon, x, y, s) => { const t = K.tile(parent, icon, x, y, s); t.off.style.opacity = 0; t.on.style.opacity = 1; return t; };
   // light a card + tile + labels at `at`: the lit layer fades in, the teal tile pops in, labels brighten from 0.35 to 1
@@ -66,7 +67,9 @@
     tl.fromTo(head, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.1, ease: "back.out(2)", immediateRender: false }, n.at + dl + 0.32 * K.PACE);
   };
   // pill chip HTML: icon in a round badge + label; o: { neg, plain, tag, strike }
-  K.chipHTML = (icon, label, o) => { o = o || {}; return `<span class="ci${o.plain ? " plain" : ""}${o.neg ? " neg" : ""}">${K.icon(icon || "sparkle")}</span>` + (o.strike ? `<span style="text-decoration:line-through;text-decoration-color:var(--lf-red);text-decoration-thickness:3px;color:var(--lf-dim)">${K.md(label)}</span>` : K.md(label)) + (o.tag ? `<span style="margin-left:10px;padding:4px 12px;border-radius:8px;font-size:18px;letter-spacing:2px;background:rgba(95,227,192,.12);color:var(--lf-accent)">${K.esc(o.tag)}</span>` : ""); };
+  // a brand logo gets a white rounded-square plate with a frame (the user, 2026-12-01: "a square logo inside a round circle
+  // looks bad"), never the round icon badge
+  K.chipHTML = (icon, label, o) => { o = o || {}; const lg = K.isLogo && K.isLogo(icon); return `<span class="ci${lg ? " logo" + (K.isTileLogo && K.isTileLogo(icon) ? " full" : "") : o.plain ? " plain" : ""}${o.neg && !lg ? " neg" : ""}">${K.icon(icon || "sparkle")}</span>` + (o.strike ? `<span style="text-decoration:line-through;text-decoration-color:var(--lf-red);text-decoration-thickness:3px;color:var(--lf-dim)">${K.md(label)}</span>` : K.md(label)) + (o.tag ? `<span style="margin-left:10px;padding:4px 12px;border-radius:8px;font-size:18px;letter-spacing:2px;background:color-mix(in srgb, var(--lf-accent) 12%, transparent);color:var(--lf-accent)">${K.esc(o.tag)}</span>` : ""); };
   // the dark gradient the reference lays under an overlay so it reads over the speaker (measured 2026-11-25 on 89.5-91.4,
   // 109.9-111.4 and 78.4-79.8 s by dividing a frame with the overlay by the frame before it):
   //   "bottom" (chips, key lines): black 0 at y 600 -> 62% at the bottom edge, nearly linear;
@@ -93,6 +96,13 @@
     K.hideAt0(tl, ln, { scaleX: 0 });
     tl.fromTo(ln, { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, at);
     return ln;
+  };
+  // shrink one line of text until it fits maxW px (the user, 2026-11-29: "everything sized perfectly inside its card"). Runs
+  // now and again once the fonts are loaded (widths change when the real font arrives).
+  K.fit = (el, maxW, minPx) => {
+    if (!el) return;
+    const go = () => { let fs = parseFloat(getComputedStyle(el).fontSize) || 30, n = 0; while (el.scrollWidth > maxW && fs > (minPx || 16) && n++ < 80) { fs -= 1; el.style.fontSize = fs + "px"; } };
+    go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
   };
   K.chip = (parent, icon, label, css, o) => K.el(parent, "chip" + (o && o.neg ? " neg" : ""), K.chipHTML(icon, label, o), css);
   // macOS-style window dots (+ optional text after them)

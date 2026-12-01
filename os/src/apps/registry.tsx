@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { AudioLines, Clapperboard, Scissors, FileText, Film, FolderTree, Gamepad2, Hexagon, House, MonitorPlay, Palette, Shapes, Sparkles, SquareTerminal } from "lucide-react";
+import { AudioLines, Clapperboard, ListVideo, Scissors, FileText, Film, FolderTree, Gamepad2, Hexagon, House, MonitorPlay, Palette, Shapes, Sparkles, SquareTerminal } from "lucide-react";
 import type { Page } from "../lib/store";
 
 export interface PageDef { id: Page; name: string; icon: any; blurb: string; C: React.LazyExoticComponent<React.ComponentType<any>>; nav?: boolean }
@@ -7,6 +7,7 @@ export interface PageDef { id: Page; name: string; icon: any; blurb: string; C: 
 export const PAGES: PageDef[] = [
   { id: "home", name: "Overview", icon: House, blurb: "The whole project at a glance", C: lazy(() => import("./Home")), nav: true },
   { id: "edit", name: "Edit", icon: Scissors, blurb: "Watch a video live next to its reference and ask for changes", C: lazy(() => import("./Edit")), nav: true },
+  { id: "clips", name: "Clips", icon: ListVideo, blurb: "Moments of a long video picked to become vertical reels", C: lazy(() => import("./Clips")), nav: true },
   { id: "projects", name: "Videos", icon: Clapperboard, blurb: "Every video, its renders, compositions and assets", C: lazy(() => import("./Projects")), nav: true },
   { id: "library", name: "Components", icon: Shapes, blurb: "Every component, rendered live", C: lazy(() => import("./Library")), nav: true },
   { id: "brand", name: "Brand", icon: Palette, blurb: "Colours, type, geometry and motion curves", C: lazy(() => import("./Brand")), nav: true },

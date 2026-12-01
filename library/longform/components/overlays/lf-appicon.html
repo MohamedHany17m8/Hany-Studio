@@ -1,7 +1,7 @@
 <!-- COMPONENT: lf-appicon (library/longform/components/overlays) — an app / product icon tile that pops in beside the speaker when the
      product is named, with its name under it ("Claude Code").
      Reference: references/longform-1 at 104 s, 301.5 s, 715.5 s (comp/f-110.jpg). Over the speaker: track 6-8.
-     Use: { use: "lf-appicon", start, dur, track: 6, set: { ICON, LABEL, COLOR, X, Y, AT, UNTIL } }   Kit: library/longform/kit/. -->
+     Use: { use: "lf-appicon", start, dur, track: 6, set: { ICON, LABEL, COLOR, X, Y, SIZE, LAYOUT, AT, UNTIL } }   Kit: library/longform/kit/. -->
 <template id="lf-appicon-template">
   <div data-composition-id="lf-appicon" data-start="0" data-duration="4" data-width="1920" data-height="1080">
     <div class="lf"></div>
@@ -16,10 +16,11 @@
         const ICON = "sparkle";                 // kit icon name
         const LABEL = "Claude Code";
         const COLOR = "#e8754a";                // icon colour on the dark tile
-        const X = 1460, Y = 300;                // tile position (px)
+        const X = 1460, Y = 300;                // tile position (px); X "center" centres a "row" on the canvas
         const SIZE = 190;                       // tile size (px); reference: 190 (one tool), 110 (two tools beside the head, 306 s)
         const AT = 0.05;
         const UNTIL = null;                     // fades out here (null = stay)
+        const LAYOUT = "stack";                 // "stack": label under the tile; "row": label beside it (a reel's strip row)
         const DURATION = 4;
         // ---------- kit ----------
         /*INLINE:library/longform/kit/icons.js*/
@@ -30,10 +31,17 @@
 
         // measured on the reference (Palantir, 40.57 s): a 190 px dark tile (radius 44, fill lighter at the top, hairline), a 110 px
         // line icon, the label bold under it. The tile pops in (overshoot, blur clearing), the label focuses in 0.2 s later.
-        const w = K.el(R, "", null, { position: "absolute", left: px(X), top: px(Y), width: px(SIZE) });
-        const tile = K.el(w, "", K.icon(ICON, `width:${SIZE * 0.55}px;height:${SIZE * 0.55}px;` + "stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"),
-          { width: px(SIZE), height: px(SIZE), borderRadius: px(SIZE * 0.23), background: "linear-gradient(180deg, #2a2b2d, #1b1c1e)", border: "1.5px solid rgba(255,255,255,.09)", display: "flex", alignItems: "center", justifyContent: "center", color: COLOR, boxShadow: "0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06)" });
-        const lab = K.el(w, "", K.esc(LABEL), { marginTop: px(SIZE * 0.095), marginLeft: px((SIZE - 500) / 2), textAlign: "center", fontSize: px(Math.max(22, SIZE * 0.158)), fontWeight: 700, width: "500px", whiteSpace: "nowrap", textShadow: "0 2px 10px rgba(0,0,0,.5)" });   // one line, centred under the tile
+        const ROW = LAYOUT === "row";
+        const w = K.el(R, "", null, ROW ? { position: "absolute", left: X === "center" ? 0 : px(X), width: X === "center" ? "1920px" : "auto", justifyContent: "center", top: px(Y), display: "flex", alignItems: "center", gap: px(SIZE * 0.2) } : { position: "absolute", left: px(X), top: px(Y), width: px(SIZE) });
+        // a real brand logo in its own colours (kit BRANDS): on a white plate, big (80 % of the tile) with a light frame; a logo
+        // that is itself an app tile (Premiere, After Effects…) fills the whole plate (kit isTileLogo); a line icon on the dark tile
+        const LOGO = K.isLogo(ICON), TILE = LOGO && K.isTileLogo(ICON);
+        const tile = K.el(w, "", K.icon(ICON, TILE ? `width:100%;height:100%;object-fit:cover;background:none;padding:0` : LOGO ? `width:${SIZE * 0.8}px;height:${SIZE * 0.8}px;object-fit:contain;background:none;padding:0` : `width:${SIZE * 0.55}px;height:${SIZE * 0.55}px;` + "stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"),
+          { width: px(SIZE), height: px(SIZE), flex: "none", overflow: "hidden", borderRadius: px(SIZE * 0.23), background: TILE ? "none" : LOGO ? "#ffffff" : "linear-gradient(180deg, var(--lf-chip-top), var(--lf-chip-bot))",
+            border: LOGO ? "none" : "1.5px solid rgba(255,255,255,.09)", display: "flex", alignItems: "center", justifyContent: "center", color: COLOR,
+            boxShadow: LOGO ? `0 0 0 ${Math.max(3, Math.round(SIZE * 0.03))}px rgba(255,255,255,.34), 0 20px 50px rgba(0,0,0,.45)` : "0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06)" });
+        const lab = K.el(w, "", K.esc(LABEL), ROW ? { fontSize: px(Math.max(30, SIZE * 0.36)), fontWeight: 700, whiteSpace: "nowrap", textShadow: "0 2px 10px rgba(0,0,0,.5)" }
+          : { marginTop: px(SIZE * 0.095), marginLeft: px((SIZE - 500) / 2), textAlign: "center", fontSize: px(Math.max(22, SIZE * 0.158)), fontWeight: 700, width: "500px", whiteSpace: "nowrap", textShadow: "0 2px 10px rgba(0,0,0,.5)" });   // one line, centred under the tile
         K.popIn(tl, tile, AT, { s: 0.75, blur: 12, d: 0.17 });
         K.reveal(tl, lab, AT + 0.2, { y: 8, blur: 6, d: 0.15 });
         if (UNTIL) K.out(tl, w, UNTIL);

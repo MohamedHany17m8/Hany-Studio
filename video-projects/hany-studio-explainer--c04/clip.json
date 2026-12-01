@@ -1,0 +1,137 @@
+{
+ "parent": "hany-studio-explainer",
+ "clip": "c04",
+ "duration": 22.88,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 208.8,
+   "to": 211.16666666666666
+  },
+  {
+   "reel": 1.893,
+   "from": 211.56666666666666,
+   "to": 216.76666666666668
+  },
+  {
+   "reel": 6.053,
+   "from": 217.76666666666668,
+   "to": 218.5
+  },
+  {
+   "reel": 6.64,
+   "from": 218.76666666666668,
+   "to": 219.4
+  },
+  {
+   "reel": 7.147,
+   "from": 219.63333333333333,
+   "to": 222.36666666666667
+  },
+  {
+   "reel": 9.333,
+   "from": 222.83333333333334,
+   "to": 226.46666666666667
+  },
+  {
+   "reel": 12.24,
+   "from": 226.73333333333332,
+   "to": 230.2
+  },
+  {
+   "reel": 15.013,
+   "from": 231.06666666666666,
+   "to": 233.6
+  },
+  {
+   "reel": 17.04,
+   "from": 234.33333333333334,
+   "to": 241.63333333333333
+  }
+ ],
+ "crop": {
+  "x": 736,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c04",
+  "status": "pick",
+  "segments": [
+   [
+    38,
+    44,
+    {
+     "dropEnd": 5
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 20,
+   "standalone": 12,
+   "payoff": 15,
+   "emotion": 11,
+   "specifics": 10,
+   "lastLine": 8
+  },
+  "penalties": [
+   {
+    "type": "context_dependent",
+    "pts": 5
+   }
+  ],
+  "score": 71,
+  "spikes": [
+   "big_number",
+   "demo"
+  ],
+  "angle": "list",
+  "hookLine": "2 videos in, 108 components out",
+  "title": "I gave Claude Code 2 videos. It built 108 components",
+  "reason": "Numbers carry it (2 videos, 48, 18, 108 components) with the library on screen; weaker alone because 'components' needs one line of setup: the hook title and the first graphic must say what a component is.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 38
+   },
+   {
+    "beat": "number",
+    "at": 41
+   },
+   {
+    "beat": "examples",
+    "at": 43
+   },
+   {
+    "beat": "cta",
+    "at": 44
+   }
+  ],
+  "visuals": [
+   "screen recording 3:29-4:02: the component library (pip)",
+   "number-roll: 48",
+   "chips: 18 in the reel · 108 in the long video"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 208.76,
+    "to": 241.64,
+    "sentences": [
+     38,
+     44
+    ],
+    "words": [
+     456,
+     510
+    ],
+    "text": "انا حتى دلوقتي اديت كلود كود فيديوهين البروجيكتين واحد ريل وواحد لونج فورم فيديو كان ربع ساعة اعمل لي بالضبط 48 كمبوننت الو دخلت علي كل فيديو عملنا له جنراتي مثل الريل ده هتلاقي معنا 18 كمبوننت وفيديو ده عملنا اعمل اناليسيز وطلع لي 108 كمبوننت الو دول كل الكمبوننت الو دول تقدر تستخدمها بعدين"
+   }
+  ],
+  "duration": 32.9,
+  "start": 208.76,
+  "end": 241.64,
+  "text": "انا حتى دلوقتي اديت كلود كود فيديوهين البروجيكتين واحد ريل وواحد لونج فورم فيديو كان ربع ساعة اعمل لي بالضبط 48 كمبوننت الو دخلت علي كل فيديو عملنا له جنراتي مثل الريل ده هتلاقي معنا 18 كمبوننت وفيديو ده عملنا اعمل اناليسيز وطلع لي 108 كمبوننت الو دول كل الكمبوننت الو دول تقدر تستخدمها بعدين"
+ }
+}

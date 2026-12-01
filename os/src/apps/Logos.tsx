@@ -12,17 +12,28 @@ export default function Logos() {
     <Scroll>
       <Header title="Logos" sub="Vector logos used in screen-panel headers, price cards and long-form icon tiles. Click a name to copy it." />
       <div className="mt-5"><Tabs value={bg} onChange={setBg} tabs={[{ id: "dark", label: "On a card" }, { id: "mat", label: "On the mat" }, { id: "light", label: "On white" }, { id: "lf", label: "Long-form scene" }]} /></div>
-      <div className="mt-6 grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))" }}>
-        {ix.logos.map((l) => {
-          const name = l.name.replace(".svg", "");
-          return (
-            <div key={l.path} className="rounded-2xl overflow-hidden border border-line">
-              <div className={cx("aspect-[4/3] grid place-items-center p-8", cls)}><img src={fsUrl(l.path)} className="max-w-[70%] max-h-[70%]" alt={name} /></div>
-              <div className="flex items-center gap-2 px-3 py-2.5 bg-surface"><span className="font-semibold text-[15px] flex-1">{name}</span><CopyBtn text={`logo:${name}`} label="" small /></div>
-            </div>
-          );
-        })}
-      </div>
+      {([["brand", "Brand logos", "Full colour, on a white plate: logo tiles, chips and cards in every video. In beats.js: logo:<name>. Add one: drop its SVG in library/logos/brands/ (it is picked up by the next build)."],
+        ["screen", "Screen logos", "Flat marks for screen-panel headers and price cards (reels). In beats.js: h.logo(\"<name>\")."]] as const).map(([g, title, note]) => {
+        const items = ix.logos.filter((l) => (l.group || "screen") === g);
+        return items.length > 0 && <section key={g} className="mt-6">
+          <H2>{title} <span className="font-mono text-[13px] text-faint">{items.length}</span></H2>
+          <p className="text-[13px] text-muted -mt-1 mb-3">{note}</p>
+          <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))" }}>
+            {items.map((l) => {
+              const name = l.name.replace(".svg", "");
+              return (
+                <div key={l.path} className="rounded-2xl overflow-hidden border border-line">
+                  <div className={cx("aspect-[4/3] grid place-items-center p-8", cls)}>
+                    {g === "brand" ? <div className="w-[46%] aspect-square rounded-[22%] bg-white grid place-items-center shadow-[0_0_0_3px_rgba(255,255,255,0.3)]"><img src={fsUrl(l.path)} className="w-[78%] h-[78%] object-contain" alt={name} /></div>
+                      : <img src={fsUrl(l.path)} className="max-w-[70%] max-h-[70%]" alt={name} />}
+                  </div>
+                  <div className="flex items-center gap-2 px-3 py-2.5 bg-surface"><span className="font-semibold text-[15px] flex-1">{name}</span><CopyBtn text={g === "brand" ? `logo:${name}` : name} label="" small /></div>
+                </div>
+              );
+            })}
+          </div>
+        </section>;
+      })}
       <H2>Sources and licences</H2>
       <div className="rounded-xl border border-line p-5 bg-surface"><Markdown path={ix.docs.logosReadme} /></div>
     </Scroll>

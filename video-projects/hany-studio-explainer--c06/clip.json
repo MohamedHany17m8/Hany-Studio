@@ -1,0 +1,122 @@
+{
+ "parent": "hany-studio-explainer",
+ "clip": "c06",
+ "duration": 22.72,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 476.3666666666667,
+   "to": 479.43333333333334
+  },
+  {
+   "reel": 2.453,
+   "from": 479.6,
+   "to": 481.3333333333333
+  },
+  {
+   "reel": 3.84,
+   "from": 481.5,
+   "to": 484.96666666666664
+  },
+  {
+   "reel": 6.613,
+   "from": 485.2,
+   "to": 493.76666666666665
+  },
+  {
+   "reel": 13.467,
+   "from": 494,
+   "to": 499.3666666666667
+  },
+  {
+   "reel": 17.76,
+   "from": 499.5,
+   "to": 502.8333333333333
+  },
+  {
+   "reel": 20.427,
+   "from": 503.3,
+   "to": 506.1666666666667
+  }
+ ],
+ "crop": {
+  "x": 736,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c06",
+  "status": "pick",
+  "segments": [
+   [
+    84,
+    90,
+    {
+     "dropStart": 7,
+     "dropEnd": 13
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 17,
+   "standalone": 16,
+   "payoff": 16,
+   "emotion": 7,
+   "specifics": 9,
+   "lastLine": 8
+  },
+  "penalties": [],
+  "score": 73,
+  "spikes": [
+   "reveal"
+  ],
+  "angle": "reveal",
+  "hookLine": "How AI sees motion in one image",
+  "title": "How Claude Code 'sees' motion: every frame in one sheet",
+  "reason": "A surprising technical reveal: FFmpeg puts every frame of the reference into one contact sheet so Claude Code can see how a motion moves. Ends on the question it answers ('how the component's motion works').",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 84
+   },
+   {
+    "beat": "solution",
+    "at": 86
+   },
+   {
+    "beat": "examples",
+    "at": 88
+   },
+   {
+    "beat": "cta",
+    "at": 90
+   }
+  ],
+  "visuals": [
+   "camera full",
+   "FFmpeg logo + chips: Cuts the recording · Handles the sound · Screenshots every frame",
+   "the frame sheet image (assets/images/frame-sheet.jpg)"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 476.36,
+    "to": 506.18,
+    "sentences": [
+     84,
+     90
+    ],
+    "words": [
+     984,
+     1047
+    ],
+    "text": "FFM Big وهذه الطول مسؤولة أن تقطع الـ Record الذي تبعثه وهي تتحكم في الصوت وأنها تأخذ Screenshot من الـ Reference بحيث أنها تأخذ Screenshot لكل frame موجود فيه Reference وضعه في Sheet معين بحيث Claude Code عندما يرى هذا الشيط هذا الشيط يبقى مجموعة من الـ Screenshots compacted داخل صورة واحدة بحيث أن Claude Code يقدر يشوف الموشن بتاعة الـ Component عاملة كيف؟"
+   }
+  ],
+  "duration": 29.8,
+  "start": 476.36,
+  "end": 506.18,
+  "text": "FFM Big وهذه الطول مسؤولة أن تقطع الـ Record الذي تبعثه وهي تتحكم في الصوت وأنها تأخذ Screenshot من الـ Reference بحيث أنها تأخذ Screenshot لكل frame موجود فيه Reference وضعه في Sheet معين بحيث Claude Code عندما يرى هذا الشيط هذا الشيط يبقى مجموعة من الـ Screenshots compacted داخل صورة واحدة بحيث أن Claude Code يقدر يشوف الموشن بتاعة الـ Component عاملة كيف؟"
+ }
+}

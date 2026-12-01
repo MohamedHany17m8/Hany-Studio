@@ -16,31 +16,39 @@
 @font-face { font-family: "Malinton"; font-weight: 900; src: url("fonts/Malinton-Black.otf"), local("Malinton Trial Version Black"); font-display: block; }
 @font-face { font-family: "Midable"; font-weight: 400; src: url("fonts/Midable.ttf"), local("Midable"); font-display: block; }
 
-:root, [data-style="green-pop"] {
-  /* colour (pixel samples of the reference) */
-  --bg: #128a62;                 /* speaker-beat green */
-  --bg-cover-top: #168b65;       /* graphic-only beats: gradient top */
-  --bg-cover-bottom: #0f6445;    /* graphic-only beats: gradient bottom */
-  --grid: rgba(255, 255, 255, 0.08);
-  --mat: #129065;                /* cutting-mat background behind the speaker window */
-  --mat-minor: rgba(255, 255, 255, 0.10);
-  --mat-major: rgba(255, 255, 255, 0.42);
-  --mat-ink: rgba(255, 255, 255, 0.72);   /* ruler numbers, protractor arcs, labels */
-  --surface: #111013;            /* card fill */
-  --surface-2: #1a191d;
-  --border: #ffffff;             /* card / window outlines and handles */
+/* Brand palette since 2026-12-01 (the user): Hany Studio — the colours of the Hany Studio site (os/DESIGN.md: ultramarine
+   #3b3bf0, tally red #f0483e, monitor #0d0f14) and of the Hany Studio long-form video (dark #0e1014 / #15181e, accent
+   #8f8fff / #6b6bff). Reels keep their structure (mat, cards with white outlines and handles, selections) in these colours.
+   The first reel's green / yellow look stays available as data-style="green-pop" (apinex-reel keeps its own copy). */
+:root, [data-style="hany"] {
+  /* colour */
+  --bg: #12141c;                 /* speaker-beat background */
+  --bg-cover-top: #1b1e33;       /* graphic-only beats: gradient top (a hint of the ultramarine glow) */
+  --bg-cover-bottom: #0b0c12;    /* graphic-only beats: gradient bottom */
+  --grid: rgba(143, 143, 255, 0.08);
+  --mat: #121420;                /* cutting-mat background behind the speaker window */
+  --mat-minor: rgba(143, 143, 255, 0.10);
+  --mat-major: rgba(165, 165, 255, 0.36);
+  --mat-ink: rgba(205, 205, 255, 0.66);   /* ruler numbers, protractor arcs, labels */
+  --surface: #15181e;            /* card fill (the long-form card) */
+  --surface-2: #191b2e;          /* lit card */
+  --border: #e9ebf1;             /* card / window outlines and handles */
   --text: #ffffff;
   --text-dark: #0b0f19;
-  --text-dim: #9a9aa3;
-  --accent: #e8d848;             /* yellow: highlight boxes, emphasis */
-  --highlight: #e8d848;          /* emphasised caption word */
-  --select: #eecd43;             /* iOS-style selection behind the title's second line */
-  --cta-blue: #1f6fd1;           /* blue iOS-style selection behind the CTA label */
-  --cta-handle: #2f86ff;
+  --text-dim: #a3a9b8;
+  --accent: #8f8fff;             /* highlight boxes, active rows */
+  --highlight: #a5a5ff;          /* emphasised caption word */
+  --select: #8f8fff;             /* iOS-style selection behind the title's second line (dark text on it) */
+  --cta-blue: #3b3bf0;           /* the site's ultramarine: selection behind the CTA label */
+  --cta-handle: #6b6bff;
+  --negative: #f0483e;           /* struck-out / rejected items (tally red) */
+  --tag-fg: #b9b9ff; --tag-border: #4b4be6; --tag-bg: #191b2e;   /* small tags (FREE, WHEN) and number bars */
+  --badge-1: #3b3bf0; --badge-2: #2a2ac4;                        /* badge pill gradient */
 
   /* type */
   --font-display: "Malinton", "Inter", system-ui, sans-serif;            /* 800 = ExtraBold */
   --font-accent: "Midable", Impact, "Arial Narrow", sans-serif;          /* product / model names in captions (1.2 em) */
+  --font-arabic: "Malinton", "Cairo", "Segoe UI", sans-serif;            /* Arabic captions: Latin words in Malinton, Arabic in Cairo 800 (Google Fonts, OFL) */
   --accent-style: normal;
   --font-body: "Inter", system-ui, sans-serif;                           /* browser chrome text */
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;         /* model ids, keys, ruler numbers */
@@ -73,7 +81,7 @@
   --gcard-h-header: 832px;
 }
 
-/* ---------- Long-form (horizontal, brand/longform.md): component library library/longform/ (kit/base.css + components) ----------
+/* ---------- Long-form (horizontal, brand/longform.md) — colours: the Hany Studio palette (2026-12-01; the reference aqua is history): component library library/longform/ (kit/base.css + components) ----------
    Measured frame by frame on references/longform-1 (2026-11-25, 30 fps, pixel samples): an aqua accent (not green), a near-black
    scene lighter in the upper middle with a faint 96 px grid, bars in an aqua -> deep teal gradient with a glow, pill chips with
    aqua icon circles, gold handwritten notes, a yellow marker for quotes. */
@@ -81,38 +89,63 @@
   --lf-font: "Inter", system-ui, sans-serif;
   --lf-hand: "Instrument Serif", Georgia, serif;          /* handwritten notes ("10x+", "which half?") */
   --lf-mono: "JetBrains Mono", ui-monospace, monospace;
-  --lf-bg: #111514;                                       /* scene mid tone */
-  --lf-bg-2: #1a1e1d;                                     /* scene centre (upper middle) */
-  --lf-bg-edge: #060a09;                                  /* scene corners */
-  --lf-glow: rgba(24, 150, 124, 0.20);                    /* teal glow, low centre-right */
+  --lf-bg: #0e1014;                                       /* scene mid tone */
+  --lf-bg-2: #15181e;                                     /* scene centre (upper middle) */
+  --lf-bg-edge: #06070a;                                  /* scene corners */
+  --lf-glow: rgba(107, 107, 255, 0.16);                    /* teal glow, low centre-right */
   --lf-grid: rgba(255, 255, 255, 0.017);                  /* the 96 px background grid (every scene) */
-  --lf-card: #1c1e1f;
-  --lf-card-lit: #1b2624;
-  --lf-chip-top: #2a2e2d;                                 /* pill chip fill, top -> bottom */
-  --lf-chip-bot: #1c201f;
-  --lf-chip-border: rgba(255, 255, 255, 0.09);
-  --lf-tile-off: #232627;
-  --lf-border: rgba(255, 255, 255, 0.08);
-  --lf-lit-border: rgba(98, 255, 223, 0.70);
-  --lf-lit-glow: rgba(60, 222, 192, 0.28);
-  --lf-lit-shadow: rgba(60, 222, 192, 0.26);
-  --lf-text: #f2f4f4;
-  --lf-num: #e9ecea;
-  --lf-dim: #9ea2a4;                                      /* subtitles, inactive labels */
-  --lf-faint: #4c5251;
+  --lf-card: #15181e;
+  --lf-card-lit: #191b2e;
+  --lf-chip-top: #1c2028;                                 /* pill chip fill, top -> bottom */
+  --lf-chip-bot: #15181e;
+  --lf-chip-border: rgba(255, 255, 255, 0.08);
+  --lf-tile-off: #1c2028;
+  --lf-border: #252a33;
+  --lf-lit-border: rgba(107, 107, 255, 0.85);
+  --lf-lit-glow: rgba(107, 107, 255, 0.30);
+  --lf-lit-shadow: rgba(107, 107, 255, 0.28);
+  --lf-text: #e9ebf1;
+  --lf-num: #e9ebf1;
+  --lf-dim: #a3a9b8;                                      /* subtitles, inactive labels */
+  --lf-faint: #707788;
   --lf-ghost: rgba(255, 255, 255, 0.07);                  /* words not spoken yet (blurred) */
-  --lf-axis: #3b4345;                                     /* chart baselines */
-  --lf-accent: #62ffdf;                                   /* aqua accent words, values, FDE */
-  --lf-accent-glow: rgba(94, 255, 224, 0.45);             /* glow around accent text */
-  --lf-teal-1: #67fcdc;                                   /* icon circles / tiles, top -> bottom */
-  --lf-teal-2: #24b499;
-  --lf-bar-1: #86fce2;                                    /* highlighted bar: top, middle, base */
-  --lf-bar-2: #2cc2a7;
-  --lf-bar-3: #126555;
-  --lf-bar-glow: rgba(64, 230, 196, 0.30);
-  --lf-red: #c63a4e;                                      /* negative chips (red icon circle) */
-  --lf-red-1: #e2586b;
-  --lf-note: #eec551;                                     /* handwritten notes and their arrows (gold) */
-  --lf-mark: #f2c43a;                                     /* quote marker underline */
-  --lf-mark-fill: rgba(242, 196, 58, 0.16);
+  --lf-axis: #353b47;                                     /* chart baselines */
+  --lf-accent: #8f8fff;                                   /* aqua accent words, values, FDE */
+  --lf-accent-glow: rgba(107, 107, 255, 0.45);             /* glow around accent text */
+  --lf-teal-1: #8a8aff;                                   /* icon circles / tiles, top -> bottom */
+  --lf-teal-2: #4b4be6;
+  --lf-bar-1: #a5a5ff;                                    /* highlighted bar: top, middle, base */
+  --lf-bar-2: #6b6bff;
+  --lf-bar-3: #2a2ac4;
+  --lf-bar-glow: rgba(107, 107, 255, 0.30);
+  --lf-red: #f0483e;                                      /* negative chips (red icon circle) */
+  --lf-red-1: #ff6b62;
+  --lf-note: #9a9aff;                                     /* handwritten notes and their arrows (gold) */
+  --lf-mark: #6b6bff;                                     /* quote marker underline */
+  --lf-mark-fill: rgba(107, 107, 255, 0.18);
+}
+
+/* the first reel's look (references/short-1), on request: <html data-style="green-pop"> */
+[data-style="green-pop"] {
+  /* colour (pixel samples of the reference) */
+  --bg: #128a62;                 /* speaker-beat green */
+  --bg-cover-top: #168b65;       /* graphic-only beats: gradient top */
+  --bg-cover-bottom: #0f6445;    /* graphic-only beats: gradient bottom */
+  --grid: rgba(255, 255, 255, 0.08);
+  --mat: #129065;                /* cutting-mat background behind the speaker window */
+  --mat-minor: rgba(255, 255, 255, 0.10);
+  --mat-major: rgba(255, 255, 255, 0.42);
+  --mat-ink: rgba(255, 255, 255, 0.72);   /* ruler numbers, protractor arcs, labels */
+  --surface: #111013;            /* card fill */
+  --surface-2: #1a191d;
+  --border: #ffffff;             /* card / window outlines and handles */
+  --text: #ffffff;
+  --text-dark: #0b0f19;
+  --text-dim: #9a9aa3;
+  --accent: #e8d848;             /* yellow: highlight boxes, emphasis */
+  --highlight: #e8d848;          /* emphasised caption word */
+  --select: #eecd43;             /* iOS-style selection behind the title's second line */
+  --cta-blue: #1f6fd1;           /* blue iOS-style selection behind the CTA label */
+  --cta-handle: #2f86ff;
+  --tag-fg: #3ddc84; --tag-border: #2f9e5f; --tag-bg: #10301f; --badge-1: #1d7a4e; --badge-2: #0e4d31; --negative: #f0483e;
 }

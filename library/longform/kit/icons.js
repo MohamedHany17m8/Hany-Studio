@@ -81,6 +81,32 @@
     "play": p("M6 3 20 12 6 21z"),
     "terminal": p("m4 17 6-6-6-6") + p("M12 19h8"),
     "lightbulb":p("M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5") + p("M9 18h6") + p("M10 22h4"),
+    // added 2026-11-29 (hany-studio-explainer): video-editing ideas
+    "mouse-pointer-click": p("M14 4.1 12 6") + p("m5.1 8-2.9-.8") + p("m6 12-1.9 2") + p("M7.2 2.2 8 5.1") + p("M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"),
+    "film": rect(3, 3, 18, 18, 2) + p("M7 3v18") + p("M3 7.5h4") + p("M3 12h18") + p("M3 16.5h4") + p("M17 3v18") + p("M17 7.5h4") + p("M17 16.5h4"),
+    "video": p("m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5") + rect(2, 6, 14, 12, 2),
+    "image": rect(3, 3, 18, 18, 2) + c(9, 9, 2) + p("m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"),
+    "music": p("M9 18V5l12-2v13") + c(6, 18, 3) + c(18, 16, 3),
+    "volume-2": p("M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z") + p("M16 9a5 5 0 0 1 0 6") + p("M19.364 18.364a9 9 0 0 0 0-12.728"),
+    "scissors": c(6, 6, 3) + p("M8.12 8.12 12 12") + p("M20 4 8.12 15.88") + c(6, 18, 3) + p("M14.8 14.8 20 20"),
+    "eye": p("M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0") + c(12, 12, 3),
+    "layout-dashboard": rect(3, 3, 7, 9, 1) + rect(14, 3, 7, 5, 1) + rect(14, 12, 7, 9, 1) + rect(3, 16, 7, 5, 1),
+    "folder": p("M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"),
+    "download": p("M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4") + p("m7 10 5 5 5-5") + p("M12 15V3"),
+    "captions": rect(3, 5, 18, 14, 2) + p("M7 15h4M15 15h2M7 11h2M13 11h4"),
+    "wand-sparkles": p("m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72") + p("m14 7 3 3") + p("M5 6v4") + p("M19 14v4") + p("M10 2v2") + p("M7 8H3") + p("M21 16h-4") + p("M11 3H9"),
+    "type": p("M4 7V4h16v3") + p("M9 20h6") + p("M12 4v16"),
+    "thumbs-up": p("M7 10v12") + p("M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"),
+    "bell": p("M10.268 21a2 2 0 0 0 3.464 0") + p("M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"),
+    "list-checks": p("m3 17 2 2 4-4") + p("m3 7 2 2 4-4") + p("M13 6h8") + p("M13 12h8") + p("M13 18h8"),
+    "timer": p("M10 2h4") + p("M12 14l3-3") + c(12, 14, 8),
+    "repeat": p("m17 2 4 4-4 4") + p("M3 11v-1a4 4 0 0 1 4-4h14") + p("m7 22-4-4 4-4") + p("M21 13v1a4 4 0 0 1-4 4H3"),
+    "heart": p("M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"),
+    "smile": c(12, 12, 10) + p("M8 14s1.5 2 4 2 4-2 4-2") + p("M9 9h.01") + p("M15 9h.01"),
+    "smartphone": rect(5, 2, 14, 20, 2) + p("M12 18h.01"),
+    "palette": p("M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z") + c(13.5, 6.5, 0.5) + c(17.5, 10.5, 0.5) + c(6.5, 12.5, 0.5) + c(8.5, 7.5, 0.5),
+    "copy": rect(8, 8, 14, 14, 2) + p("M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"),
+    "gauge": p("m12 14 4-4") + p("M3.34 19a10 10 0 1 1 17.32 0"),
   };
   // older kit names -> the Lucide icon the reference uses for the same idea
   const ALIAS = { doc: "file-text", up: "trending-up", down: "trending-down", home: "house", cube: "box", building: "building-2", chart: "chart-column",
@@ -92,14 +118,23 @@
     anthropic: { fill: "currentColor", d: "M13.7 3.5h3.6L24 20.5h-3.7zM6.7 3.5h3.8l6.7 17h-3.7l-1.4-3.6H5.1l-1.4 3.6H0zm-.4 10.3h4.6L8.6 7.9z", rule: "evenodd" },
     palantir: { fill: "currentColor", d: "M12 1.6a7.4 7.4 0 110 14.8 7.4 7.4 0 010-14.8zm0 2.7a4.7 4.7 0 100 9.4 4.7 4.7 0 000-9.4zM3.9 17.1l8.1 3.7 8.1-3.7v2.5L12 23.3l-8.1-3.7z", rule: "evenodd" },
   };
+  // real full-colour logos (2026-11-29, the user: "logos must have their original colours"): library/logos/brands/*.svg
+  // (devicon MIT, lobehub MIT, Wikimedia Commons; sources in library/logos/README.md), copied by reel:build to
+  // assets/logos/brands/. Shown as an <img> on a white plate, never re-coloured or outlined. Add a logo: drop its SVG there
+  // and add its name here.
+  const BRANDS = ["aftereffects", "anthropic", "antigravity", "chrome", "claude", "codex", "davinci", "elevenlabs", "ffmpeg", "figma", "git", "github", "html5", "javascript", "nodejs", "npm", "openai", "palantir", "playwright", "premierepro", "python", "react", "youtube"];
+  const BRAND_ALIAS = { premiere: "premierepro", node: "nodejs", "after-effects": "aftereffects", chatgpt: "openai", whisper: "openai" };
   K.icons = I;
   K.logos = L;
-  K.iconNames = Object.keys(I).concat(Object.keys(ALIAS), Object.keys(L).map((n) => "logo:" + n));
+  K.brands = BRANDS;
+  K.iconNames = Object.keys(I).concat(Object.keys(ALIAS), Object.keys(L).map((n) => "logo:" + n), BRANDS.map((n) => "logo:" + n), Object.keys(BRAND_ALIAS).map((n) => "logo:" + n));
   K.missingIcons = [];
   // style: optional inline style for the <svg> (size / colour / stroke) when the CSS context does not set it
   K.icon = (n, style) => {
     const st = style ? ` style="${style}"` : "";
     if (n && n.startsWith("logo:")) {
+      const b = BRAND_ALIAS[n.slice(5)] || n.slice(5);
+      if (BRANDS.includes(b)) return `<img class="logo" alt="" src="assets/logos/brands/${b}.svg"${st} />`;
       const g = L[n.slice(5)];
       if (g) return `<svg viewBox="0 0 24 24" class="logo"${st}><path d="${g.d}" fill="${g.fill}" stroke="none"${g.rule ? ` fill-rule="${g.rule}"` : ""}/></svg>`;
     }
@@ -107,5 +142,9 @@
     if (!k && n && !K.missingIcons.includes(n)) K.missingIcons.push(n);
     return `<svg viewBox="0 0 24 24"${st}>${I[k] || I.sparkles}</svg>`;
   };
-  K.isLogo = (n) => !!(n && n.startsWith("logo:") && L[n.slice(5)]);
+  // logos that ARE an app tile already (a square with its own background): shown filling the whole rounded plate, never as a
+  // small square on a white plate (the user, 2026-12-01: "a square logo inside a rounded shape")
+  const TILE_LOGOS = ["aftereffects", "premierepro", "npm", "javascript", "codex"];
+  K.isTileLogo = (n) => !!(n && n.startsWith("logo:") && TILE_LOGOS.includes(BRAND_ALIAS[n.slice(5)] || n.slice(5)));
+  K.isLogo = (n) => !!(n && n.startsWith("logo:") && (L[n.slice(5)] || BRANDS.includes(BRAND_ALIAS[n.slice(5)] || n.slice(5))));
 })();

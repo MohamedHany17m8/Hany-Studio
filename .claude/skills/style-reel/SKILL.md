@@ -3,6 +3,11 @@ name: style-reel
 description: Turn the user's finished talking-head recording into a complete reel in the house style (the apinex-reel standard) — scaffold, transcribe, speaker cut-out, screen recordings, beats, build, checks, render, verify. Use whenever the user gives a recording and asks to style it, edit it, make a reel/short from it, or "do what we did before".
 ---
 
+> **Sounds:** only the user's eight (whoosh, whip, swell, riser, chime, shutter-modern, mouse-click, switch), chosen by context and varied — `library/sfx/sfx-map.md`; use `sfxAuto: true` and add hand-placed ones only where the context needs it. This overrides any other sound named below.
+
+> **Choosing graphics:** read `library/GRAPHICS-GUIDE.md` first. Every graphic must pass its test (mute test, the speaker's own words/numbers, the real thing before a symbol, nothing he did not say); use components from BOTH libraries in any format; write `// says: "…" → shows: … (component)` above each layer. The structure of a reference (window ↔ graphic alternation, beat rhythm) is kept; its graphics are never copied by slot.
+> **Selection and layout (the user, 2026-12-01):** run `npm run reel:plan -- <slug>` (components proposed from `library/catalog.js` by what is said — use all that fit, the user never names them), build on the split layout of `brand/reel-direction.md` §4 (`R.split`, `R.card()`, `R.strip()`, `R.logo()`: strip on top, the screen recording or one stage graphic under it, captions in the middle, the speaker window the whole reel, overlays never on the screen card), and `npm run reel:audit -- <slug>` must pass before the user sees it.
+
 # Style a Reel (recording in → finished reel out)
 
 The user gives a recording; you do every step below without being asked for each one. The quality bar is the finished

@@ -41,11 +41,13 @@
         const root = '[data-composition-id="cta-box"]';
         const M = window.HFMotion;
         const TEXT = "“Pinned Comment”", Y = 1494, AT = 0, DURATION = 3;   // EDIT: Y = box centre (reference top 1442)
+        const SIZE = 70;                                                // EDIT: label size in px (longer labels: 52-60)
         const OPEN_FROM = 0.13, OPEN_DUR = 0.36, HANDLES_AT = 0.07, TEXT_AT = 0.13, TEXT_DUR = 0.07;
         const $ = function (c) { return document.querySelector(root + " " + c); };
         $(".cb-size").textContent = TEXT; $(".cb-t").textContent = TEXT;
         $(".cb-wrap").style.top = (Y - 103 / 2) + "px";
         const sel = $(".cb-sel"), bg = $(".cb-bg"), mask = $(".cb-mask"), inner = $(".cb-inner"), hl = $(".cb-hl"), hr = $(".cb-hr"), t = $(".cb-t");
+        if (SIZE !== 70) { sel.style.fontSize = SIZE + "px"; sel.style.setProperty("--cb-pad", Math.round(SIZE * 0.7) + "px"); }
         const tl = gsap.timeline({ paused: true });
         gsap.set([sel, hl, hr, t], { opacity: 0 }); tl.set([sel, hl, hr, t], { opacity: 0 }, 0);
         tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "power2.out", immediateRender: false }, AT);

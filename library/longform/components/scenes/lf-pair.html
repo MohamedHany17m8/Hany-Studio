@@ -57,7 +57,7 @@
         const w = 780, h = 635, y = 254;
         ITEMS.forEach((k, i) => {
           const hl = k.hl != null ? k.hl : i === ITEMS.length - 1;
-          const c = K.el(R, "", null, { position: "absolute", left: px(i ? 1012 : 128), top: px(y), width: px(w), height: px(h), borderRadius: "22px", background: "linear-gradient(180deg, #262829, #1c1e1f)", border: hl ? "1.5px solid rgba(98,255,223,.16)" : "1.5px solid rgba(255,255,255,.07)", boxShadow: "0 24px 60px rgba(0,0,0,.4)" });
+          const c = K.el(R, "", null, { position: "absolute", left: px(i ? 1012 : 128), top: px(y), width: px(w), height: px(h), borderRadius: "22px", background: "linear-gradient(180deg, #262829, #1c1e1f)", border: hl ? "1.5px solid color-mix(in srgb, var(--lf-accent) 16%, transparent)" : "1.5px solid rgba(255,255,255,.07)", boxShadow: "0 24px 60px rgba(0,0,0,.4)" });
           K.reveal(tl, c, AT + 0.04 + i * 0.06, { y: 16, blur: 8, d: 0.25 });
           const grad = hl ? "linear-gradient(180deg, #c6fff2 0%, #6ff2d8 45%, #3fcfba 100%)" : "linear-gradient(180deg, #b9bbbf 0%, #8d9094 55%, #6d7074 100%)";
           const n = K.el(c, "lbl num", K.esc(k.value), { top: "170px", fontSize: "212px", lineHeight: "1", letterSpacing: "-6px", paddingRight: "20px", background: grad, webkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" });

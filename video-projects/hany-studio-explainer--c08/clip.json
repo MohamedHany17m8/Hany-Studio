@@ -1,0 +1,128 @@
+{
+ "parent": "hany-studio-explainer",
+ "clip": "c08",
+ "duration": 22,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 907.1,
+   "to": 908.4666666666667
+  },
+  {
+   "reel": 1.093,
+   "from": 909.2333333333333,
+   "to": 911.0666666666667
+  },
+  {
+   "reel": 2.56,
+   "from": 911.3333333333334,
+   "to": 913.1666666666666
+  },
+  {
+   "reel": 4.027,
+   "from": 913.7333333333333,
+   "to": 924.1333333333333
+  },
+  {
+   "reel": 12.347,
+   "from": 924.2666666666667,
+   "to": 926.3666666666667
+  },
+  {
+   "reel": 14.027,
+   "from": 927.3333333333334,
+   "to": 933.4666666666667
+  },
+  {
+   "reel": 18.933,
+   "from": 933.9666666666667,
+   "to": 936.4333333333333
+  },
+  {
+   "reel": 20.907,
+   "from": 936.8666666666667,
+   "to": 938.2333333333333
+  }
+ ],
+ "crop": {
+  "x": 736,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c08",
+  "status": "pick",
+  "segments": [
+   [
+    157,
+    164,
+    {
+     "dropStart": 5,
+     "dropEnd": 5
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 21,
+   "standalone": 19,
+   "payoff": 16,
+   "emotion": 8,
+   "specifics": 8,
+   "lastLine": 10
+  },
+  "penalties": [],
+  "score": 82,
+  "spikes": [
+   "contrarian",
+   "pain"
+  ],
+  "angle": "contrarian",
+  "hookLine": "Copy any edit. Zero editing skills.",
+  "title": "You don't need to be a video editor anymore",
+  "reason": "Speaks to the widest audience: copy any edit you like without motion-graphics, Premiere, After Effects or DaVinci skills; give the reference, say what you want. Ends on a quotable line: you don't have to be a pro video editor.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 157
+   },
+   {
+    "beat": "examples",
+    "at": 159
+   },
+   {
+    "beat": "steps",
+    "at": 160
+   },
+   {
+    "beat": "cta",
+    "at": 164
+   }
+  ],
+  "visuals": [
+   "camera full",
+   "Premiere / After Effects / DaVinci Resolve logos struck out",
+   "photo: editor at a desk (assets/images/editor-desk.jpg)"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 907.1,
+    "to": 938.25,
+    "sentences": [
+     157,
+     164
+    ],
+    "words": [
+     1933,
+     1995
+    ],
+    "text": "أنت في أي وقت تقدر تكوبي حاجة معينة من غير ما إبعى عندك خبرة في Motion Graphics والمونتاج والبرامج الإحترافية زي Premiere أو After Effects أو DaVinci Resolve أنت مجرد بس ما هتدي الـ Reference أنت حبيت الـ Edit بتاعه وتبدأ أن أنت تتكلم كله وتقوله بالضبط أنت عايز إيه هو هيفهم الدنيا عاملة إزاي مش لازم أن أنت تكون Video Editor محترق"
+   }
+  ],
+  "duration": 31.1,
+  "start": 907.1,
+  "end": 938.25,
+  "text": "أنت في أي وقت تقدر تكوبي حاجة معينة من غير ما إبعى عندك خبرة في Motion Graphics والمونتاج والبرامج الإحترافية زي Premiere أو After Effects أو DaVinci Resolve أنت مجرد بس ما هتدي الـ Reference أنت حبيت الـ Edit بتاعه وتبدأ أن أنت تتكلم كله وتقوله بالضبط أنت عايز إيه هو هيفهم الدنيا عاملة إزاي مش لازم أن أنت تكون Video Editor محترق"
+ }
+}

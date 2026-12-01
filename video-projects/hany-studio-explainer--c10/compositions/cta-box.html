@@ -1,0 +1,63 @@
+<!-- COMPONENT: cta-box — iOS-style text selection in blue behind a short label ("Pinned Comment") on the close-up, the same
+     selection as title-typed's yellow one. Measured frame by frame on references/short-1 beat 8 (27.4-27.9 s, 30 fps):
+       box 824x103 px (x 128-952, top 1442), semi-transparent blue; opens from its centre: ~13% of its width on the first frame,
+       full after ~0.36 s (power3.out) · selection handles (4 px line + dot: dot below the left edge, dot above the right edge)
+       from +0.07 s · label (~70 px, white, Malinton 800) fades in clipped by the box from +0.13 s.
+     Captions above it carry the lead-in in the accent font ("check the"). 1080x1920.
+     Use: copy to compositions/. Edit TEXT, Y (box centre), PAD (px each side of the text), AT (seconds inside the clip).
+     Motion from library/motion.js (HFMotion.openX). Transforms/opacity only. -->
+<template id="cta-box-template">
+  <div data-composition-id="cta-box" data-start="0" data-duration="1.18" data-width="1080" data-height="1920">
+    <div class="cb-wrap">
+      <div class="cb-sel">
+        <span class="cb-size"></span>
+        <div class="cb-bg"></div>
+        <div class="cb-mask"><div class="cb-inner"><span class="cb-t"></span></div></div>
+        <i class="cb-h cb-hl"><b></b></i><i class="cb-h cb-hr"><b></b></i>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="cta-box"] { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-display); }
+      [data-composition-id="cta-box"] .cb-wrap { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+      [data-composition-id="cta-box"] .cb-sel { position: relative; height: 103px; padding: 0 var(--cb-pad, 50px); font: 800 70px/103px var(--font-display); letter-spacing: -1px; white-space: nowrap; }
+      [data-composition-id="cta-box"] .cb-size { visibility: hidden; }
+      [data-composition-id="cta-box"] .cb-bg { position: absolute; inset: 0; background: var(--cta-blue, #1f6fd1); opacity: 0.86; transform-origin: 50% 50%; }
+      [data-composition-id="cta-box"] .cb-mask { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 50%; }
+      [data-composition-id="cta-box"] .cb-inner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform-origin: 50% 50%; }
+      [data-composition-id="cta-box"] .cb-t { color: #fff; text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35); }
+      /* selection handles: 4 px line on the box edge, 12 px past one end, the dot 26 px past the other */
+      [data-composition-id="cta-box"] .cb-h { position: absolute; width: 4px; margin-left: -2px; background: var(--cta-handle, #2f86ff); }
+      [data-composition-id="cta-box"] .cb-hl { left: 0; top: -12px; bottom: -26px; }
+      [data-composition-id="cta-box"] .cb-hr { left: 100%; top: -26px; bottom: -12px; }
+      [data-composition-id="cta-box"] .cb-h b { position: absolute; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--cta-handle, #2f86ff); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
+      [data-composition-id="cta-box"] .cb-hl b { bottom: -8px; }
+      [data-composition-id="cta-box"] .cb-hr b { top: -8px; }
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="cta-box"]';
+        const M = window.HFMotion;
+        const TEXT = "Full video: pinned comment", Y = 1040, AT = 0, DURATION = 1.18;   // EDIT: Y = box centre (reference top 1442)
+        const SIZE = 54;                                                // EDIT: label size in px (longer labels: 52-60)
+        const OPEN_FROM = 0.13, OPEN_DUR = 0.36, HANDLES_AT = 0.07, TEXT_AT = 0.13, TEXT_DUR = 0.07;
+        const $ = function (c) { return document.querySelector(root + " " + c); };
+        $(".cb-size").textContent = TEXT; $(".cb-t").textContent = TEXT;
+        $(".cb-wrap").style.top = (Y - 103 / 2) + "px";
+        const sel = $(".cb-sel"), bg = $(".cb-bg"), mask = $(".cb-mask"), inner = $(".cb-inner"), hl = $(".cb-hl"), hr = $(".cb-hr"), t = $(".cb-t");
+        if (SIZE !== 70) { sel.style.fontSize = SIZE + "px"; sel.style.setProperty("--cb-pad", Math.round(SIZE * 0.7) + "px"); }
+        const tl = gsap.timeline({ paused: true });
+        gsap.set([sel, hl, hr, t], { opacity: 0 }); tl.set([sel, hl, hr, t], { opacity: 0 }, 0);
+        tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "power2.out", immediateRender: false }, AT);
+        M.openX(tl, { at: AT, from: OPEN_FROM, dur: OPEN_DUR, ease: "power3.out", width: function () { return sel.offsetWidth; },
+          fill: [bg, mask], counter: inner, left: hl, right: hr });
+        tl.fromTo([hl, hr], { opacity: 0 }, { opacity: 1, duration: 0.05, immediateRender: false }, AT + HANDLES_AT);
+        tl.fromTo(t, { opacity: 0 }, { opacity: 1, duration: TEXT_DUR, immediateRender: false }, AT + TEXT_AT);
+        tl.set({}, {}, DURATION);
+        window.__timelines["cta-box"] = tl;
+      })();
+    </script>
+  </div>
+</template>

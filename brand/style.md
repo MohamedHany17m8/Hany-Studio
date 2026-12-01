@@ -1,5 +1,9 @@
 # House Style
 
+> **Colours since 2026-12-01: the Hany Studio palette** (`brand/tokens.css`: dark #12141c / #15181e, ultramarine #3b3bf0 →
+> #8f8fff accents and selections, red #f0483e for struck-out items). The green / yellow values below describe the first
+> reel (apinex-reel, `data-style="green-pop"`). **Direction** of every reel and clip: `brand/reel-direction.md`.
+
 The standard every reel is held to. It is the style of the first finished reel, `video-projects/apinex-reel`
 (built from the reference `references/short-1`, matched to it frame by frame and approved by the user).
 Values live in `brand/tokens.css` (look) and `library/motion.js` (motion); the components implement them.
@@ -63,6 +67,9 @@ Not every script has 8 beats: keep the alternation (speaker window ↔ graphic o
 - Transforms and opacity only. Times follow the words in `transcript.json` (graphics land on the word that names them).
 
 ## Sound (measured against references/short-1, 2026-11-23; values in `library/sound.js`)
+- **The palette (the user, 2026-12-01): only whoosh, whip, swell, riser, chime, shutter-modern, mouse-click, switch**, each for
+  its context and varied (`library/sfx/sfx-map.md`; `sfxAuto: true` in beats.js places them from the layers). Any older rule
+  below naming another sound is superseded.
 - **Voice** (`sound.voice`): the user's take has L/R ~0.17 ms apart (two mics), which dulls it when summed, so ONE channel
   is used; EQ −6 dB at 450 Hz, +2 dB at 2.2 kHz, −4 dB at 4.5 kHz, +4 dB shelf from 7.5 kHz (matches the reference
   spectrum within ~3 dB per band); −15 LUFS. Built into `assets/voice.wav` by `reel:build`, used as the source audio.

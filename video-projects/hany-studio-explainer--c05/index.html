@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Why my video editor has no editing tools</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Cairo:wght@700;800;900&display=block"
+    />
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      [data-composition-id="main"] { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      [data-composition-id="main"] .layer { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- House style (brand/style.md, brand/tokens.css). Malinton/Midable come from assets/fonts via tokens.css. -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-style="hany"
+      data-start="0"
+      data-duration="32.05"
+      data-width="1080"
+      data-height="1920"
+    >
+      <video id="source" class="layer" data-start="0" data-duration="32.05" data-track-index="0" src="assets/source.mp4" muted playsinline></video>
+      <audio id="source-audio" data-start="0" data-duration="32.05" data-track-index="1" src="assets/voice.wav" data-volume="1"></audio>
+
+      <!-- Screen recordings (top level, never inside a component): written by scripts/lib/screen-media.js. If a cover-panel layer is added, they go right after it. -->
+
+      <!-- Layers: written by npm run reel:build from beats.js (everything between the LAYERS markers is replaced). -->
+      <!-- LAYERS-START -->
+      <div id="cover-panel" class="layer" data-composition-id="cover-panel" data-composition-src="compositions/cover-panel.html" data-start="0" data-duration="32.05" data-track-index="2" data-width="1080" data-height="1920"></div>
+
+      <!-- SCREEN-MEDIA-START -->
+      <div id="sm-screen-open" class="sm-clip" data-screen-media="screen-open" data-rect="96,437,888,483" style="position:absolute;left:96px;top:437px;width:888px;height:483px;overflow:hidden;background:#111;opacity:0;transform-origin:-5px -72px;"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;"><video id="sm-screen-open-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/screen.mp4" muted playsinline data-start="0" data-duration="1.7" data-media-start="0" data-track-index="4"></video></div></div>
+      <div id="sm-screen-edit" class="sm-clip" data-screen-media="screen-edit" data-rect="96,437,888,483" style="position:absolute;left:96px;top:437px;width:888px;height:483px;overflow:hidden;background:#111;opacity:0;transform-origin:-5px -72px;"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;"><video id="sm-screen-edit-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/screen.mp4" muted playsinline data-start="15.6" data-duration="6" data-media-start="15.6" data-track-index="4"></video></div></div>
+      <div id="sm-screen-desktop" class="sm-clip" data-screen-media="screen-desktop" data-rect="96,437,888,483" style="position:absolute;left:96px;top:437px;width:888px;height:483px;overflow:hidden;background:#111;opacity:0;transform-origin:-5px -72px;"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;"><video id="sm-screen-desktop-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/screen.mp4" muted playsinline data-start="21.6" data-duration="7.8" data-media-start="21.6" data-track-index="4"></video></div></div>
+      <!-- SCREEN-MEDIA-END -->
+      <!-- SPEAKER-CUT-START -->
+      <video id="speaker-cut-0" class="layer speaker-cut" style="transform-origin:0 0;" data-popout="108,1184,864,160" src="assets/speaker/win4-0-32.05-64-612-918.webm" muted playsinline data-start="0" data-duration="32.05" data-media-start="0" data-track-index="3"></video>
+      <!-- SPEAKER-CUT-END -->
+
+      <div id="title-typed" class="layer" data-composition-id="title-typed" data-composition-src="compositions/title-typed.html" data-start="0" data-duration="1.7" data-track-index="6" data-width="1080" data-height="1920"></div>
+
+      <div id="screen-open" class="layer" data-composition-id="screen-open" data-composition-src="compositions/screen-open.html" data-start="0" data-duration="1.7" data-track-index="5" data-width="1080" data-height="1920"></div>
+
+      <div id="w-hf" class="layer" data-composition-id="w-hf" data-composition-src="compositions/w-hf.html" data-start="1.7" data-duration="2.3" data-track-index="5" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-324px,199px) scale(0.9);width:1920px;height:1080px;"></div>
+
+      <div id="two-ways" class="layer" data-composition-id="two-ways" data-composition-src="compositions/two-ways.html" data-start="4" data-duration="9.2" data-track-index="5" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-372px,265px) scale(0.95);width:1920px;height:1080px;"></div>
+
+      <div id="c-notme" class="layer" data-composition-id="c-notme" data-composition-src="compositions/c-notme.html" data-start="6.7" data-duration="2.8" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-564px,-409px) scale(1.15);width:1920px;height:1080px;"></div>
+
+      <div id="a-claude" class="layer" data-composition-id="a-claude" data-composition-src="compositions/a-claude.html" data-start="9.6" data-duration="3.5" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-420px,0px) scale(1);width:1920px;height:1080px;"></div>
+
+      <div id="t-edit" class="layer" data-composition-id="t-edit" data-composition-src="compositions/t-edit.html" data-start="13.2" data-duration="2.4" data-track-index="5" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-170.4px,245.4px) scale(0.74);width:1920px;height:1080px;"></div>
+
+      <div id="screen-edit" class="layer" data-composition-id="screen-edit" data-composition-src="compositions/screen-edit.html" data-start="15.6" data-duration="6" data-track-index="5" data-width="1080" data-height="1920"></div>
+
+      <div id="u-edit" class="layer" data-composition-id="u-edit" data-composition-src="compositions/u-edit.html" data-start="15.7" data-duration="3.5" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-420px,-240px) scale(1);width:1920px;height:1080px;"></div>
+
+      <div id="c-tools" class="layer" data-composition-id="c-tools" data-composition-src="compositions/c-tools.html" data-start="19.3" data-duration="2.2" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-564px,-409px) scale(1.15);width:1920px;height:1080px;"></div>
+
+      <div id="screen-desktop" class="layer" data-composition-id="screen-desktop" data-composition-src="compositions/screen-desktop.html" data-start="21.6" data-duration="7.8" data-track-index="5" data-width="1080" data-height="1920"></div>
+
+      <div id="c-desktop" class="layer" data-composition-id="c-desktop" data-composition-src="compositions/c-desktop.html" data-start="21.7" data-duration="4.8" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-372px,-297px) scale(0.95);width:1920px;height:1080px;"></div>
+
+      <div id="click-chat" class="layer" data-composition-id="click-chat" data-composition-src="compositions/click-chat.html" data-start="26.6" data-duration="2.6" data-track-index="6" data-width="1080" data-height="1920"></div>
+
+      <div id="c-left" class="layer" data-composition-id="c-left" data-composition-src="compositions/c-left.html" data-start="26.6" data-duration="2.7" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-420px,-325px) scale(1);width:1920px;height:1080px;"></div>
+
+      <div id="talk" class="layer" data-composition-id="talk" data-composition-src="compositions/talk.html" data-start="29.4" data-duration="2.65" data-track-index="5" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-74px,300px) scale(0.64);width:1920px;height:1080px;"></div>
+
+      <div id="k-talk" class="layer" data-composition-id="k-talk" data-composition-src="compositions/k-talk.html" data-start="29.4" data-duration="1.3" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-468px,-353px) scale(1.05);width:1920px;height:1080px;"></div>
+
+      <div id="cta-box" class="layer" data-composition-id="cta-box" data-composition-src="compositions/cta-box.html" data-start="30.7" data-duration="1.35" data-track-index="8" data-width="1080" data-height="1920"></div>
+
+      <div id="captions" class="layer" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="32.05" data-track-index="7" data-width="1080" data-height="1920"></div>
+      <!-- LAYERS-END -->
+
+      <!-- MUSIC goes on track 9 and SFX on tracks 10+ (written by npm run reel:build from beats.js, see .claude/skills/add-motion-sfx). -->
+      <!-- SFX-START -->
+      <audio id="fx-mix" data-start="0" data-duration="32.05" data-track-index="9" src="assets/sfx/fx-mix.wav" data-volume="1"></audio>
+      <!-- SFX-END -->
+
+      <script src="assets/gsap.min.js"></script>
+      <script src="assets/motion.js"></script>
+      <script>
+        (function () {
+          window.__timelines = window.__timelines || {};
+          const tl = gsap.timeline({ paused: true });
+
+          // FRAMING PLAN — the single-take source is "segmented" visually, never cut. Each row is a framing state
+          // for #source from time t (seconds): scale (1 = full frame), x / y in px (translate), origin = zoom anchor,
+          // dur = move time (0 = hard cut), ease. Transforms only. Fill from the recipe's framing table.
+          const FRAMING = [{"t":0,"scale":0.9193,"x":59,"y":791,"origin":"0 0","dur":0}];
+          FRAMING.forEach(function (f) {
+            const to = { scale: f.scale, x: f.x, y: f.y, transformOrigin: f.origin };
+            if (!f.dur) tl.set("#source, .speaker-cut", to, f.t);
+            else tl.to("#source, .speaker-cut", Object.assign({ duration: f.dur, ease: f.ease || "power3.inOut" }, to), f.t);
+          });
+
+          // Scene-level transitions go here. Sub-compositions animate themselves.
+          // SCREEN-MEDIA-START
+          tl.set("#sm-screen-open", { opacity: 0 }, 0); tl.set("#sm-screen-open", { opacity: 1 }, 0); tl.set("#sm-screen-open", { opacity: 0 }, 1.7);
+          tl.fromTo("#sm-screen-open", { scale: 0.62 }, { scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 0);
+          tl.set("#sm-screen-open .sm-stage", {"scale":0.83774,"x":-456.57,"y":-134.04}, 0);
+          tl.set("#sm-screen-edit", { opacity: 0 }, 0); tl.set("#sm-screen-edit", { opacity: 1 }, 15.6); tl.set("#sm-screen-edit", { opacity: 0 }, 21.6);
+          tl.fromTo("#sm-screen-edit", { scale: 0.62 }, { scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 15.6);
+          tl.set("#sm-screen-edit .sm-stage", {"scale":0.83774,"x":-456.57,"y":-134.04}, 15.6);
+          HFMotion.camera(tl, document.querySelector("#sm-screen-edit .sm-stage"), {"scale":0.83774,"x":-456.57,"y":-134.04}, {"scale":1.23333,"x":-666,"y":-271.33}, 0.6, 16.1);
+          tl.set("#sm-screen-desktop", { opacity: 0 }, 0); tl.set("#sm-screen-desktop", { opacity: 1 }, 21.6); tl.set("#sm-screen-desktop", { opacity: 0 }, 29.4);
+          tl.fromTo("#sm-screen-desktop", { scale: 0.62 }, { scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 21.6);
+          tl.set("#sm-screen-desktop .sm-stage", {"scale":0.49333,"x":0,"y":0}, 21.6);
+          HFMotion.camera(tl, document.querySelector("#sm-screen-desktop .sm-stage"), {"scale":0.49333,"x":0,"y":0}, {"scale":0.90612,"x":0,"y":-199.35}, 0.6, 26.8);
+          // SCREEN-MEDIA-END
+          tl.set({}, {}, 32.05);
+          window.__timelines["main"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

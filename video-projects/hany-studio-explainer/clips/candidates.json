@@ -1,0 +1,673 @@
+{
+ "slug": "hany-studio-explainer",
+ "duration": 1398.74,
+ "sentences": 231,
+ "windows": 742,
+ "chapters": [
+  {
+   "t": 0,
+   "title": "Opening / hook",
+   "soft": false
+  },
+  {
+   "t": 48.2,
+   "title": "How it works",
+   "soft": false
+  },
+  {
+   "t": 250.2,
+   "title": "What's inside",
+   "soft": false
+  },
+  {
+   "t": 700.2,
+   "title": "References & the plan",
+   "soft": false
+  },
+  {
+   "t": 933.6,
+   "title": "Pixel presenter & setup",
+   "soft": false
+  },
+  {
+   "t": 1285,
+   "title": "Outro (estimate)",
+   "soft": true
+  }
+ ],
+ "media": {
+  "voice": "assets/voice.wav",
+  "camera": "assets/broll/speaker.mp4",
+  "screen": "assets/broll/screen.mp4"
+ },
+ "candidates": [
+  {
+   "id": "k01",
+   "sentences": [
+    4,
+    9
+   ],
+   "start": 23.66,
+   "end": 58.52,
+   "dur": 34.9,
+   "hint": 0.35,
+   "chapter": "Opening / hook",
+   "crossesChapter": false,
+   "modes": [
+    "full"
+   ],
+   "graphics": [
+    "chips: Premiere · After Effects · DaVinci",
+    "photo: ",
+    "keyline: You talk. Claude Code does the editing.",
+    "promo: Open source · 100% free · Hany Studio on GitHub · Link in the description",
+    "chips: Open source · Completely free",
+    "chapters: How it works · What's inside · References & the plan · Pixel presenter & setup",
+    "titlecard: The engine · HyperFrames · Videos written in HTML + GSAP"
+   ],
+   "firstLine": "وكل ده من غير ما تكتب"
+  },
+  {
+   "id": "k02",
+   "sentences": [
+    12,
+    21
+   ],
+   "start": 73.26,
+   "end": 117.2,
+   "dur": 43.9,
+   "hint": 0.85,
+   "chapter": "How it works",
+   "crossesChapter": false,
+   "modes": [
+    "hide",
+    "pip"
+   ],
+   "graphics": [
+    "chips: Captions · Cards · Panels",
+    "keyline: It analyses the reference and extracts every component",
+    "appicon: "
+   ],
+   "firstLine": "فريم باي فريم من الرفرنس"
+  },
+  {
+   "id": "k03",
+   "sentences": [
+    21,
+    24
+   ],
+   "start": 115.08,
+   "end": 140.16,
+   "dur": 25.1,
+   "hint": 0.48,
+   "chapter": "How it works",
+   "crossesChapter": false,
+   "modes": [
+    "pip"
+   ],
+   "graphics": [
+    "keyline: Longer reference = more screenshots = more time",
+    "chips: Point at the moment · Say what's wrong · Claude fixes it"
+   ],
+   "firstLine": "هنا كنت شغل باوبوس 5 .5"
+  },
+  {
+   "id": "k04",
+   "sentences": [
+    32,
+    38
+   ],
+   "start": 176.62,
+   "end": 211.06,
+   "dur": 34.4,
+   "hint": 0.52,
+   "chapter": "How it works",
+   "crossesChapter": false,
+   "modes": [
+    "pip"
+   ],
+   "graphics": [
+    "keyline: Everything lands in your library",
+    "chips: Reels · vertical · Long-form · horizontal",
+    "statchip: Videos I gave Claude Code"
+   ],
+   "firstLine": "اول الرفرنس تقدر تستخدمها بعدين يعني انت كل ما هتدي البروجيكت ده ريفرنس اكتر وتعملك اناليس اكتر"
+  },
+  {
+   "id": "k05",
+   "sentences": [
+    37,
+    43
+   ],
+   "start": 207.24,
+   "end": 234.76,
+   "dur": 27.5,
+   "hint": 1.12,
+   "chapter": "How it works",
+   "crossesChapter": false,
+   "modes": [
+    "pip"
+   ],
+   "graphics": [
+    "statchip: Videos I gave Claude Code",
+    "statchip: Components it built",
+    "chips: 18 in the reel · 108 in the long video"
+   ],
+   "firstLine": "باللونج فورم فيديوز"
+  },
+  {
+   "id": "k06",
+   "sentences": [
+    49,
+    53
+   ],
+   "start": 268.92,
+   "end": 303.6,
+   "dur": 34.7,
+   "hint": 0.65,
+   "chapter": "What's inside",
+   "crossesChapter": false,
+   "modes": [
+    "full",
+    "hide",
+    "pip"
+   ],
+   "graphics": [
+    "cards: The brain that runs the tools · Claude Code · Codex · Antigravity",
+    "appicon: ",
+    "keyline: Every skill is explained in the UI"
+   ],
+   "firstLine": "احنا عايزين نعمله او لو عايزين نضيف طول احسن بدل طول معينة نبقى فاهمين احنا بنعمل ايه بالضبط"
+  },
+  {
+   "id": "k07",
+   "sentences": [
+    53,
+    61
+   ],
+   "start": 298.79,
+   "end": 336.92,
+   "dur": 38.1,
+   "hint": 0.26,
+   "chapter": "What's inside",
+   "crossesChapter": false,
+   "modes": [
+    "pip"
+   ],
+   "graphics": [
+    "keyline: Every skill is explained in the UI",
+    "chips: add-motion-sfx · Its instructions",
+    "keyline: No need to dig through the folders"
+   ],
+   "firstLine": "كل موديل فيهم مشروحة هنا في الUI بتاعت البروجيكت"
+  },
+  {
+   "id": "k08",
+   "sentences": [
+    60,
+    66
+   ],
+   "start": 330.48,
+   "end": 369.28,
+   "dur": 38.8,
+   "hint": 0.54,
+   "chapter": "What's inside",
+   "crossesChapter": false,
+   "modes": [
+    "pip",
+    "hide"
+   ],
+   "graphics": [
+    "keyline: No need to dig through the folders",
+    "halves: Two ways to review a video · HyperFrames: edit like an app · Hany Studio: just tell Claude",
+    "keyline: I give instructions, Claude Code does the edit"
+   ],
+   "firstLine": "من الخانة دي من غير ما تدخل على الفولدرز"
+  },
+  {
+   "id": "k09",
+   "sentences": [
+    68,
+    72
+   ],
+   "start": 376.1,
+   "end": 402.17,
+   "dur": 26.1,
+   "hint": 0.58,
+   "chapter": "What's inside",
+   "crossesChapter": false,
+   "modes": [
+    "pip"
+   ],
+   "graphics": [
+    "keyline: The Edit page: Claude Code's preview, no editing tools",
+    "chips: Inside Claude Code Desktop · No Chrome needed"
+   ],
+   "firstLine": "من ايه وزي عادي فانا عملت البيج بتاعت الادت انها بس توريني البرفيو بتاع الكلود"
+  },
+  {
+   "id": "k10",
+   "sentences": [
+    74,
+    78
+   ],
+   "start": 408.16,
+   "end": 434.48,
+   "dur": 26.3,
+   "hint": 0.37,
+   "chapter": "What's inside",
+   "crossesChapter": false,
+   "modes": [
+    "pip"
+   ],
+   "graphics": [
+    "keyline: Stop on any moment",
+    "chips: Copy the moment · Copy the component"
+   ],
+   "firstLine": "وطبعا هيبق عندك هنا وعندك هنا ان انت لو حبيت"
+  },
+  {
+   "id": "k11",
+   "sentences": [
+    78,
+    80
+   ],
+   "start": 428.96,
+   "end": 455.58,
+   "dur": 26.6,
+   "hint": 0.62,
+   "chapter": "What's inside",
+   "crossesChapter": false,
+   "modes": [
+    "pip"
+   ],
+   "graphics": [
+    "chips: Copy the moment · Copy the component",
+    "chips: Colours · Text · Motion"
+   ],
+   "firstLine": "أريده مثل هذا المعينة أريده عند التوقيت المعين فأنا كل الذي أقوم بإمكانه الـ Copy للمومنت"
+  },
+  {
+   "id": "k12",
+   "sentences": [
+    82,
+    88
+   ],
+   "start": 459.94,
+   "end": 499.38,
+   "dur": 39.4,
+   "hint": 0.53,
+   "chapter": "What's inside",
+   "crossesChapter": false,
+   "modes": [
+    "pip",
+    "full"
+   ],
+   "graphics": [
+    "promo: Updates · Pull new versions from GitHub · git pull",
+    "appicon: ",
+    "chips: Cuts the recording · Handles the sound · Screenshots every frame",
+    "photo: ",
+    "keyline: Claude Code sees the motion in one picture"
+   ],
+   "firstLine": "Process بتاعت الـ Project مختلفة شوائياً Hyperframes بالنسبة لي هي كده أسهل وطبعاً"
+  },
+  {
+   "id": "k13",
+   "sentences": [
+    87,
+    94
+   ],
+   "start": 494.06,
+   "end": 531.26,
+   "dur": 37.2,
+   "hint": 0.44,
+   "chapter": "What's inside",
+   "crossesChapter": false,
+   "modes": [
+    "full",
+    "hide"
+   ],
+   "graphics": [
+    "appicon: ",
+    "chips: Open source · Captions · The time of every word",
+    "photo: ",
+    "doc: transcript.json · so every graphic lands on its word · 0:08.4 · “…give it the link…” · 0:25.9 · “…not one line of code…” · a graphic lands e"
+   ],
+   "firstLine": "معين بحيث Claude Code عندما يرى هذا الشيط"
+  },
+  {
+   "id": "k14",
+   "sentences": [
+    96,
+    101
+   ],
+   "start": 538.28,
+   "end": 568.6,
+   "dur": 30.3,
+   "hint": 0.55,
+   "chapter": "What's inside",
+   "crossesChapter": false,
+   "modes": [
+    "full"
+   ],
+   "graphics": [
+    "appicon: ",
+    "chips: Opens any website · Screen-records it",
+    "appicon: ",
+    "photo: ",
+    "prompt: Rebuild this reference · Here's a reference: youtube.com/watch?v=… Download it, do a reverse-engineering analysis and build every component "
+   ],
+   "firstLine": "ويضعها في أنهى توقيت بالظبط داخل الفيديو اللي أنت هتعمله معانا أداة برضو PlayWrite كل"
+  },
+  {
+   "id": "k15",
+   "sentences": [
+    104,
+    108
+   ],
+   "start": 583.34,
+   "end": 616.62,
+   "dur": 33.3,
+   "hint": 0.77,
+   "chapter": "What's inside",
+   "crossesChapter": false,
+   "modes": [
+    "hide",
+    "pip"
+   ],
+   "graphics": [
+    "titlecard: The interface · Hany Studio · sees every file in the project",
+    "keyline: Built with React, it reads the whole project",
+    "keyline: The brand: colours from your references",
+    "keyline: Your references' style becomes your style"
+   ],
+   "firstLine": "ريكورد اللي أنا عايزة عمله دلوقتي الوجهة بتاعة الـ Project"
+  },
+  {
+   "id": "k16",
+   "sentences": [
+    112,
+    115
+   ],
+   "start": 629.48,
+   "end": 658.14,
+   "dur": 28.7,
+   "hint": 0.46,
+   "chapter": "What's inside",
+   "crossesChapter": false,
+   "modes": [
+    "pip"
+   ],
+   "graphics": [
+    "chips: Download the font · Tell Claude its name · Say where to use it",
+    "keyline: Slow start, fast end, or the other way round",
+    "keyline: Every rule lives in a style guide"
+   ],
+   "firstLine": "طبعا انت هتقدر تضيف خطوط زي ما انت عايز جوا الـ Project وكل اللي عليك أن انت تحمل الخط"
+  },
+  {
+   "id": "k17",
+   "sentences": [
+    124,
+    127
+   ],
+   "start": 702.6,
+   "end": 729.84,
+   "dur": 27.2,
+   "hint": 0.53,
+   "chapter": "References & the plan",
+   "crossesChapter": false,
+   "modes": [
+    "pip"
+   ],
+   "graphics": [
+    "chips: 1 reel · 1 long-form video",
+    "keyline: Every frame, one contact sheet"
+   ],
+   "firstLine": "بين كل الـ References اللي انا عملتها هنا كان Reel واحدة"
+  },
+  {
+   "id": "k18",
+   "sentences": [
+    131,
+    134
+   ],
+   "start": 753.28,
+   "end": 778.38,
+   "dur": 25.1,
+   "hint": 0.26,
+   "chapter": "References & the plan",
+   "crossesChapter": false,
+   "modes": [
+    "pip",
+    "hide"
+   ],
+   "graphics": [
+    "stat: ",
+    "chips: Motion graphic · B-roll · Sound effect · Zoom"
+   ],
+   "firstLine": "اللي هو من 10 دقايق الربع ساعة الصح ان"
+  },
+  {
+   "id": "k19",
+   "sentences": [
+    151,
+    155
+   ],
+   "start": 869.6,
+   "end": 898.62,
+   "dur": 29,
+   "hint": 0.6,
+   "chapter": "References & the plan",
+   "crossesChapter": false,
+   "modes": [
+    "pip",
+    "hide"
+   ],
+   "graphics": [
+    "keyline: Every sound effect, ready to play",
+    "bars: More references, a bigger library · 1 reference · 18 · 2 references · 48 · next…",
+    "keyline: Pick your favourite motion graphics: that's your style"
+   ],
+   "firstLine": "الـ Sound دي كل الـ Sound Effects التي تعمل لها Download في الفيديو هنا"
+  },
+  {
+   "id": "k20",
+   "sentences": [
+    166,
+    169
+   ],
+   "start": 947.86,
+   "end": 975.74,
+   "dur": 27.9,
+   "hint": 0.91,
+   "chapter": "Pixel presenter & setup",
+   "crossesChapter": false,
+   "modes": [
+    "full",
+    "pip"
+   ],
+   "graphics": [
+    "keyline: A pixel-art you presents the video",
+    "keyline: Claude Code generates every frame it moves in"
+   ],
+   "firstLine": "معك مثلاً Record Voice أو أنت عملت Generation لـ Voice معين على 11 Labs مثلاً"
+  },
+  {
+   "id": "k21",
+   "sentences": [
+    170,
+    173
+   ],
+   "start": 976.43,
+   "end": 1006.16,
+   "dur": 29.7,
+   "hint": 0.42,
+   "chapter": "Pixel presenter & setup",
+   "crossesChapter": false,
+   "modes": [
+    "pip"
+   ],
+   "graphics": [
+    "appicon: ",
+    "keyline: Every expression in one sheet"
+   ],
+   "firstLine": "الـ Animation ده كان Animation Series طبعاً كان شكله مش"
+  },
+  {
+   "id": "k22",
+   "sentences": [
+    174,
+    177
+   ],
+   "start": 1006.16,
+   "end": 1036.8,
+   "dur": 30.6,
+   "hint": 0.25,
+   "chapter": "Pixel presenter & setup",
+   "crossesChapter": false,
+   "modes": [
+    "pip",
+    "hide"
+   ],
+   "graphics": [
+    "keyline: Give it a recording, it adds your character",
+    "loop: Your pixel presenter in 3 steps · Generate the sheet · Add a normal photo of you · Claude builds the character"
+   ],
+   "firstLine": "الحركات بتاعتك وهو يبني الـ Character بتاعك ويضيفه في الفيديو اللي أنت عايز تعمله Generation كل اللي عليك أن تتدي له Record معين ده طبعاً"
+  },
+  {
+   "id": "k23",
+   "sentences": [
+    177,
+    180
+   ],
+   "start": 1035.54,
+   "end": 1066.84,
+   "dur": 31.3,
+   "hint": 1.21,
+   "chapter": "Pixel presenter & setup",
+   "crossesChapter": false,
+   "modes": [
+    "hide",
+    "pip"
+   ],
+   "graphics": [
+    "loop: Your pixel presenter in 3 steps · Generate the sheet · Add a normal photo of you · Claude builds the character",
+    "keyline: Lip sync: the mouth follows every word"
+   ],
+   "firstLine": "اللي أنت عايز نعمل لها Generation"
+  },
+  {
+   "id": "k24",
+   "sentences": [
+    184,
+    189
+   ],
+   "start": 1097.86,
+   "end": 1134.52,
+   "dur": 36.7,
+   "hint": 0.42,
+   "chapter": "Pixel presenter & setup",
+   "crossesChapter": false,
+   "modes": [
+    "pip"
+   ],
+   "graphics": [
+    "keyline: Logos and images: all in the library",
+    "chips: Copy its name · Paste it into the chat · Say when it appears"
+   ],
+   "firstLine": "الفيديوهات اللي بتعملها Generation هيبقى فيه Logo"
+  },
+  {
+   "id": "k25",
+   "sentences": [
+    189,
+    193
+   ],
+   "start": 1130.24,
+   "end": 1157.14,
+   "dur": 26.9,
+   "hint": 0.53,
+   "chapter": "Pixel presenter & setup",
+   "crossesChapter": false,
+   "modes": [
+    "pip"
+   ],
+   "graphics": [
+    "titlecard: Get it free · Hany Studio on GitHub · open source, link in the description",
+    "promo: GitHub repository · MohamedHany17m8 / Hany-Studio · Link in the description",
+    "keyline: Everything is in the README",
+    "keyline: Tell Claude Code: install it and set everything up"
+   ],
+   "firstLine": "تقدر تاخد كوبي للـ Component دي وتضيفها في الـ"
+  },
+  {
+   "id": "k26",
+   "sentences": [
+    195,
+    200
+   ],
+   "start": 1164.32,
+   "end": 1194.4,
+   "dur": 30.1,
+   "hint": 0.3,
+   "chapter": "Pixel presenter & setup",
+   "crossesChapter": false,
+   "modes": [
+    "pip"
+   ],
+   "graphics": [
+    "keyline: Set it up, give it a reference link: done",
+    "keyline: It adds the same components to your video"
+   ],
+   "firstLine": "لـ Cloud Code ده ستطب لكل الـ Dependencies والـ Tools اللي موجودة بحيث أقدر أستخدم الـ Project"
+  },
+  {
+   "id": "k27",
+   "sentences": [
+    205,
+    209
+   ],
+   "start": 1234.08,
+   "end": 1269.64,
+   "dur": 35.6,
+   "hint": 0.59,
+   "chapter": "Pixel presenter & setup",
+   "crossesChapter": false,
+   "modes": [
+    "pip",
+    "hide"
+   ],
+   "graphics": [
+    "keyline: It copies the reference's plan, not only its components",
+    "loop: From A to Z, without filming · Script · AI voice · Pixel you · Final video"
+   ],
+   "firstLine": "أنت هتـ Copy الـ Moment زي ما أنا قلتلك هتـ Copy الـ Components اللي أنت عايز تضيفه"
+  },
+  {
+   "id": "k28",
+   "sentences": [
+    209,
+    211
+   ],
+   "start": 1263.54,
+   "end": 1290.74,
+   "dur": 27.2,
+   "hint": 0.36,
+   "chapter": "Pixel presenter & setup",
+   "crossesChapter": false,
+   "modes": [
+    "hide",
+    "full"
+   ],
+   "graphics": [
+    "keyline: From A to Z, with no effort",
+    "photo: ",
+    "chips: More sound design · Step-by-step videos · A reference to a finished video"
+   ],
+   "firstLine": "الـ Audio على 11 Labs وهو يقوم بكل حاجة يعمل الـ Pixel Art الخاص بك"
+  }
+ ]
+}

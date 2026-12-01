@@ -1,0 +1,123 @@
+{
+ "parent": "hany-studio-explainer",
+ "clip": "c10",
+ "duration": 21.28,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 1253.4,
+   "to": 1255.3666666666666
+  },
+  {
+   "reel": 1.573,
+   "from": 1256.0333333333333,
+   "to": 1263.0666666666666
+  },
+  {
+   "reel": 7.2,
+   "from": 1263.4666666666667,
+   "to": 1269.6333333333334
+  },
+  {
+   "reel": 12.133,
+   "from": 1269.8333333333333,
+   "to": 1270.3666666666666
+  },
+  {
+   "reel": 12.56,
+   "from": 1270.9666666666667,
+   "to": 1277.8666666666666
+  },
+  {
+   "reel": 18.08,
+   "from": 1278.6333333333334,
+   "to": 1279.2333333333333
+  },
+  {
+   "reel": 18.56,
+   "from": 1280.7,
+   "to": 1284.1
+  }
+ ],
+ "crop": {
+  "x": 736,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c10",
+  "status": "pick",
+  "segments": [
+   [
+    208,
+    211,
+    {
+     "dropStart": 2,
+     "dropEnd": 15
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 20,
+   "standalone": 15,
+   "payoff": 17,
+   "emotion": 7,
+   "specifics": 8,
+   "lastLine": 10
+  },
+  "penalties": [],
+  "score": 77,
+  "spikes": [
+   "reveal",
+   "how_to"
+  ],
+  "angle": "how-to",
+  "hookLine": "A full video without recording anything",
+  "title": "From script to finished video without a camera or a mic",
+  "reason": "The end-to-end promise: Claude Code writes the script from the reference, ElevenLabs voices it, the pixel you presents it, from A to Z with no effort. Related to c09 but a different promise (no recording at all vs no camera).",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 208
+   },
+   {
+    "beat": "steps",
+    "at": 209
+   },
+   {
+    "beat": "who",
+    "at": 210
+   },
+   {
+    "beat": "cta",
+    "at": 211
+   }
+  ],
+  "visuals": [
+   "loop: Script → AI voice → Pixel you → Final video",
+   "ElevenLabs logo",
+   "camera close-up on 'from A to Z'"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 1253.44,
+    "to": 1284.1,
+    "sentences": [
+     208,
+     211
+    ],
+    "words": [
+     2716,
+     2783
+    ],
+    "text": "ممكن كمان ما تعملش Record قبل ما الـ Cloud Code يعمل Analysis للـ Reference وتقول له يديك الـ Script جاهز وانت تعمل Generation الـ Audio على 11 Labs وهو يقوم بكل حاجة يعمل الـ Pixel Art الخاص بك يعني لو أنت مش عايز تعمل أي حاجة خلص أن أنت تتصور أو أنت حتى تـ Record device هو الموضوع تقدر تقدر تعمله From A to Z بدون أي مجهود"
+   }
+  ],
+  "duration": 30.7,
+  "start": 1253.44,
+  "end": 1284.1,
+  "text": "ممكن كمان ما تعملش Record قبل ما الـ Cloud Code يعمل Analysis للـ Reference وتقول له يديك الـ Script جاهز وانت تعمل Generation الـ Audio على 11 Labs وهو يقوم بكل حاجة يعمل الـ Pixel Art الخاص بك يعني لو أنت مش عايز تعمل أي حاجة خلص أن أنت تتصور أو أنت حتى تـ Record device هو الموضوع تقدر تقدر تعمله From A to Z بدون أي مجهود"
+ }
+}

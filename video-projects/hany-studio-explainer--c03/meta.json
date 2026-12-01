@@ -1,0 +1,13 @@
+{
+  "id": "hany-studio-explainer--c03",
+  "name": "Don't like the result? Just tell Claude what's wrong",
+  "createdAt": "2026-12-01T09:22:24.634Z",
+  "format": "vertical",
+  "parent": "hany-studio-explainer",
+  "clip": "c03",
+  "window": [
+    132.7,
+    173.48
+  ],
+  "hookLine": "Fix any edit just by talking"
+}

@@ -33,7 +33,8 @@ const cached = (out, key) => {
 const stamp = (f) => { const s = fs.statSync(f); return `${s.size}-${s.mtimeMs}`; };
 
 function voiceTrack(proj, D, S) {
-  const src = path.join(proj, "assets", "source.mp4"), out = path.join(proj, "assets", "voice.wav");
+  // reels: the take (assets/source.mp4); long-form: the narration extracted by video:new (assets/narration.wav)
+  const take = path.join(proj, "assets", "source.mp4"), src = fs.existsSync(take) ? take : path.join(proj, "assets", "narration.wav"), out = path.join(proj, "assets", "voice.wav");
   const key = JSON.stringify({ v: S.voice, D, src: stamp(src) });
   if (cached(out, key)) return { out, note: "voice: cached" };
   // L/R coherence on 20 s from 2 s in
@@ -84,16 +85,25 @@ function fxMix(proj, bedFile, items, D) {
   const out = path.join(proj, "assets", "sfx", "fx-mix.wav");
   const key = JSON.stringify({ D, bed: bedFile && stamp(bedFile), items: items.map((x) => [x.file, stamp(x.file), x.at, x.dur, x.volume]) });
   if (cached(out, key)) return { out, note: "fx mix: cached" };
-  const inputs = [], parts = [];
+  // one input per distinct sound file (asplit for its uses) and the filter graph in a file: a long video has 150+ sounds,
+  // and one input per sound made the command longer than Windows allows (32 KB; ffmpeg then failed with no message)
+  const inputs = [], parts = [], files = [...new Set(items.map((x) => x.file))];
   if (bedFile) { inputs.push("-i", bedFile); parts.push(`[0:a]aformat=channel_layouts=stereo,apad,atrim=0:${D}[b]`); }
+  const base = bedFile ? 1 : 0;
+  files.forEach((f, j) => {
+    inputs.push("-i", f);
+    const uses = items.map((x, i) => (x.file === f ? i : -1)).filter((i) => i >= 0);
+    parts.push(`[${base + j}:a]aformat=channel_layouts=stereo:sample_rates=${SR},asplit=${uses.length}${uses.map((i) => `[u${i}]`).join("")}`);
+  });
   items.forEach((x, i) => {
-    const k = i + (bedFile ? 1 : 0), ms = Math.round(x.at * 1000);
-    inputs.push("-i", x.file);
-    parts.push(`[${k}:a]aformat=channel_layouts=stereo:sample_rates=${SR},atrim=0:${x.dur},volume=${x.volume},adelay=${ms}|${ms},apad,atrim=0:${D}[s${i}]`);
+    const ms = Math.round(x.at * 1000);
+    parts.push(`[u${i}]atrim=0:${x.dur},volume=${x.volume},adelay=${ms}|${ms},apad,atrim=0:${D}[s${i}]`);
   });
   const labels = (bedFile ? ["[b]"] : []).concat(items.map((_, i) => `[s${i}]`));
   parts.push(`${labels.join("")}amix=inputs=${labels.length}:normalize=0:duration=longest[o]`);
-  ff(["-y", ...inputs, "-filter_complex", parts.join(";"), "-map", "[o]", "-t", String(D), "-ar", String(SR), "-c:a", "pcm_s16le", out]);
+  const graph = path.join(proj, "assets", "sfx", "fx-mix.filter.txt");
+  fs.writeFileSync(graph, parts.join(";\n"));
+  ff(["-y", ...inputs, "-/filter_complex", graph, "-map", "[o]", "-t", String(D), "-ar", String(SR), "-c:a", "pcm_s16le", out]);
   fs.writeFileSync(out + ".json", key);
   return { out, note: `fx mix: ${bedFile ? "bed + " : ""}${items.length} sfx` };
 }

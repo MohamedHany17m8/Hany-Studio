@@ -2,7 +2,7 @@
 // Pages read their selection with useParam; links call go(page, params).
 import { create } from "zustand";
 
-export type Page = "home" | "search" | "edit" | "projects" | "library" | "brand" | "skills" | "captures" | "references" | "sound" | "character" | "logos" | "scripts" | "files" | "file";
+export type Page = "home" | "search" | "edit" | "clips" | "projects" | "library" | "brand" | "skills" | "captures" | "references" | "sound" | "character" | "logos" | "scripts" | "files" | "file";
 export type AppId = Page | "viewer";
 export interface Route { page: Page; params: Record<string, string> }
 

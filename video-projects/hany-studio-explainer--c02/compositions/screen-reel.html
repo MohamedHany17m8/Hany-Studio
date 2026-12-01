@@ -1,0 +1,168 @@
+<!-- COMPONENT: screen-reel — framed browser card that shows a screen recording or screenshot, with camera moves, highlight boxes,
+     an optional logo header, overlays and a cursor on the card corner. 1080x1920. Measured from references/short-1 beats 2, 4, 5, 6.
+     MEDIA IS NOT INSIDE THIS COMPONENT. Never put a <video> (or <img> screenshot) in a composition: HyperFrames times a nested
+     video differently in preview and in render, so it renders black/empty. The recording goes on the MAIN timeline with
+     scripts/lib/screen-media.js (screenMedia + writeScreenMedia), using the same TOP, H, SRC, FOCUS and ENTRANCE as this panel;
+     the view area here is transparent and only draws the frame, highlights, overlay and cursor on top of it.
+     npm run reel:guard -- <slug> fails the build if media ends up inside a composition.
+     All coordinates in FOCUS / HIGHLIGHTS / OVERLAY are SOURCE pixels of the media (SRC = its native size, e.g. 1280x944 captures).
+       FOCUS:      camera keyframes { t, x, y, w, dur, ease } = show the source region starting at (x, y), w px wide (height follows the view).
+                   dur 0 = cut. Use it to crop to the readable part and to "scroll"/zoom to the next point.
+       HIGHLIGHTS: yellow boxes { t, x, y, w, h, until } drawn on the spoken word (take t from the transcript).
+       OVERLAY:    extra HTML placed in source pixels (e.g. a key row on a screenshot); SWAPS: [{ t, hide, show }] CSS selectors toggled at t.
+       HEADER:     { logo, text, at } logo + name typed above the card (needs TOP >= 440). null = none.
+       ENTRANCE:   "corner" (dragged out of its top-left corner, opaque, cursor on the bottom-right), "bar" (thin bar widens), "none" (already there on the cut). -->
+<template id="screen-reel-template">
+  <div data-composition-id="screen-reel" data-start="0" data-duration="2.7" data-width="1080" data-height="1920">
+    <div class="sp-head"><div class="sp-logo"></div><div class="sp-name"></div></div>
+    <div class="sp-card">
+      <div class="sp-bar">
+        <span class="sp-dots"><i></i><i></i><i></i></span>
+        <svg class="sp-ic sp-side" width="22" height="17" viewBox="0 0 22 17"><rect x="1" y="1" width="20" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="8" y1="1.5" x2="8" y2="15.5" stroke="currentColor" stroke-width="1.8"/></svg>
+        <svg class="sp-ic sp-back" width="11" height="18" viewBox="0 0 11 18"><path d="M9 2 L2.5 9 L9 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="sp-url"><svg class="sp-lock" width="13" height="16" viewBox="0 0 13 16"><path d="M3.5 7 V4.8 a3 3 0 0 1 6 0 V7" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="1" y="6.5" width="11" height="8.5" rx="2" fill="currentColor"/></svg><span class="sp-url-t">example.com</span></div>
+        <svg class="sp-ic sp-share" width="18" height="22" viewBox="0 0 18 22"><path d="M9 14 V2.5 M5 6 L9 2 L13 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9 H3 a1.5 1.5 0 0 0 -1.5 1.5 V19 a1.5 1.5 0 0 0 1.5 1.5 H15 a1.5 1.5 0 0 0 1.5 -1.5 V10.5 a1.5 1.5 0 0 0 -1.5 -1.5 H12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="sp-ic sp-plus" width="18" height="18" viewBox="0 0 18 18"><path d="M9 2 V16 M2 9 H16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <svg class="sp-ic sp-tabs" width="20" height="20" viewBox="0 0 20 20"><rect x="1.5" y="5.5" width="13" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 5.5 V4 a2.5 2.5 0 0 1 2.5 -2.5 H16 a2.5 2.5 0 0 1 2.5 2.5 V12 a2.5 2.5 0 0 1 -2.5 2.5 H14.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </div>
+      <div class="sp-view">
+        <div class="sp-stage">
+                    <div class="sp-over"></div>
+          <div class="sp-hls"></div>
+        </div>
+      </div>
+      <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
+      <i class="h p tm"></i><i class="h p bm"></i><i class="h v lm"></i><i class="h v rm"></i>
+      <div class="sp-cursor"><svg width="40" height="48" viewBox="0 0 54 64"><path d="M4 2 L4 50 L16 39 L25 60 L34 56 L25 36 L42 36 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    </div>
+
+    <style>
+      [data-composition-id="screen-reel"] { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-body); }
+      [data-composition-id="screen-reel"] .sp-head { position: absolute; left: 0; right: 0; display: none; align-items: center; justify-content: center; gap: 18px; }
+      /* header (reference beat 2 at 3.2 s): 105 px app icon with its own rounded tile (no outline), name 85 px (286 px wide for "APInex"), 30 px gap,
+         centred 107 px above the card */
+      [data-composition-id="screen-reel"] .sp-head { gap: 27px; }
+      [data-composition-id="screen-reel"] .sp-logo { width: 105px; height: 105px; border-radius: 23px; background: transparent center / cover no-repeat; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+      [data-composition-id="screen-reel"] .sp-logo.tile { background-color: #fff; background-size: 70%; }
+      [data-composition-id="screen-reel"] .sp-name { font: 800 var(--fs-head, 85px)/1 var(--font-display); color: var(--text); letter-spacing: -2px; white-space: pre; text-shadow: 0 4px 18px rgba(0,0,0,0.2); transform: translateY(10px); }
+      [data-composition-id="screen-reel"] .sp-name span { display: inline-block; }
+      [data-composition-id="screen-reel"] .sp-card {
+        /* geometry measured on every browser card of references/short-1: outer x 91-988 (898 px), 5 px white border.
+           scripts/lib/screen-media.js uses the same numbers (BROWSER) to place the recording under the view. */
+        position: absolute; left: 91px; top: var(--card-top); width: 898px; height: var(--card-h);
+        background: transparent; border: 5px solid var(--border); border-radius: 6px; transform-origin: 0 0;
+      }
+      /* Safari-style toolbar, 67 px (measured at 3.2 s): traffic lights, sidebar, back, centred 497x41 address field with a lock,
+         share / new tab / tabs on the right. Positions in px from the card's outer edges. */
+      [data-composition-id="screen-reel"] .sp-bar { position: absolute; left: 0; right: 0; top: 0; height: 67px; background: #f5f4f7; border-bottom: 1px solid #d9d8dc; border-radius: 2px 2px 0 0; color: #727277; }
+      [data-composition-id="screen-reel"] .sp-dots { position: absolute; left: 23px; top: 25px; display: flex; gap: 10px; }
+      [data-composition-id="screen-reel"] .sp-dots i { width: 16px; height: 16px; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.15); }
+      [data-composition-id="screen-reel"] .sp-dots i:nth-child(2) { background: #febc2e; }
+      [data-composition-id="screen-reel"] .sp-dots i:nth-child(3) { background: #28c840; }
+      [data-composition-id="screen-reel"] .sp-ic { position: absolute; top: 50%; }
+      [data-composition-id="screen-reel"] .sp-side { left: 121px; margin-top: -9px; }
+      [data-composition-id="screen-reel"] .sp-back { left: 166px; margin-top: -9px; }
+      [data-composition-id="screen-reel"] .sp-share { right: 110px; margin-top: -12px; }
+      [data-composition-id="screen-reel"] .sp-plus { right: 68px; margin-top: -9px; }
+      [data-composition-id="screen-reel"] .sp-tabs { right: 25px; margin-top: -10px; }
+      [data-composition-id="screen-reel"] .sp-url { position: absolute; left: 195px; right: 196px; top: 12px; height: 41px; display: flex; align-items: center; justify-content: center; gap: 9px;
+        border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px #e2e1e5, 0 1px 2px rgba(0,0,0,0.05); font: 500 22px var(--font-body); color: #141318; white-space: nowrap; }
+      [data-composition-id="screen-reel"] .sp-lock { color: #727277; margin-top: -2px; }
+      [data-composition-id="screen-reel"] .sp-view { position: absolute; left: 0; right: 0; top: 67px; bottom: 0; overflow: hidden; background: transparent; }
+      [data-composition-id="screen-reel"] .sp-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+      [data-composition-id="screen-reel"] .sp-media { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; }
+      [data-composition-id="screen-reel"] .sp-ph { display: flex; align-items: center; justify-content: center; font: 600 40px var(--font-mono); color: var(--text-dim); background: var(--surface-2); }
+      [data-composition-id="screen-reel"] .sp-over, [data-composition-id="screen-reel"] .sp-hls { position: absolute; inset: 0; }
+      /* highlight box (reference 3.4 s / 11.9 s): opens from the centre of the word, half-faded first frame, full in ~0.2 s;
+         side borders and corner squares keep their size (HFMotion.openX) */
+      [data-composition-id="screen-reel"] .sp-hl { position: absolute; opacity: 0; }
+      [data-composition-id="screen-reel"] .sp-hl .f { position: absolute; inset: 0; border-top: 3px solid var(--accent); border-bottom: 3px solid var(--accent); background: rgba(232, 216, 72, 0.10); transform-origin: 50% 50%; }
+      [data-composition-id="screen-reel"] .sp-hl .e { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+      [data-composition-id="screen-reel"] .sp-hl .el { left: 0; } [data-composition-id="screen-reel"] .sp-hl .er { right: 0; }
+      [data-composition-id="screen-reel"] .sp-hl b { position: absolute; width: 9px; height: 9px; background: var(--accent); }
+      [data-composition-id="screen-reel"] .sp-hl b:nth-child(1) { left: -6px; top: -6px; } [data-composition-id="screen-reel"] .sp-hl b:nth-child(2) { right: -6px; top: -6px; }
+      [data-composition-id="screen-reel"] .sp-hl b:nth-child(3) { left: -6px; bottom: -6px; } [data-composition-id="screen-reel"] .sp-hl b:nth-child(4) { right: -6px; bottom: -6px; }
+      [data-composition-id="screen-reel"] .h { position: absolute; background: #fff; box-shadow: 0 0 0 2px rgba(0,0,0,0.25); width: 18px; height: 18px; border-radius: 50%; }
+      [data-composition-id="screen-reel"] .tl { left: -11px; top: -11px; } [data-composition-id="screen-reel"] .tr { right: -11px; top: -11px; }
+      [data-composition-id="screen-reel"] .bl { left: -11px; bottom: -11px; } [data-composition-id="screen-reel"] .br { right: -11px; bottom: -11px; }
+      [data-composition-id="screen-reel"] .h.p { width: 44px; height: 13px; border-radius: 999px; left: 50%; margin-left: -22px; }
+      [data-composition-id="screen-reel"] .tm { top: -8px; } [data-composition-id="screen-reel"] .bm { bottom: -8px; }
+      [data-composition-id="screen-reel"] .h.v { width: 13px; height: 44px; border-radius: 999px; top: 50%; margin-top: -22px; }
+      [data-composition-id="screen-reel"] .lm { left: -8px; } [data-composition-id="screen-reel"] .rm { right: -8px; }
+      [data-composition-id="screen-reel"] .sp-cursor { position: absolute; right: -30px; bottom: -40px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35)); }
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="screen-reel"]';
+        const URL_TEXT = "localhost:4321/#/projects";                       // EDIT: text in the address bar
+        const TOP = 365, H = 560;                             // EDIT: card top and height (tokens --card-*, --gcard-*)
+        const SRC = {"w":1920,"h":1080};                       // EDIT: native size of the media
+        const FOCUS = [{"t":0,"x":545,"y":160,"w":1060}];         // EDIT: camera keyframes in source px
+        const HIGHLIGHTS = [];                                 // EDIT: [{ t, x, y, w, h, until }]
+        const OVERLAY = "";                                    // EDIT: HTML in source px (absolute positions)
+        const SWAPS = [];                                      // EDIT: [{ t, hide: ".a", show: ".b" }]
+        const HEADER = null;                                   // EDIT: { logo: "assets/logos/x.svg", text: "Name", at: 0.1 }
+        const ENTRANCE = "corner", CURSOR = true;
+        const DURATION = 2.7;                                    // EDIT: keep equal to data-duration
+
+        const $ = function (c) { return document.querySelector(root + " " + c); };
+        $(".sp-url-t").textContent = URL_TEXT;
+        const card = $(".sp-card");
+        card.style.top = TOP + "px"; card.style.height = H + "px";
+        if (!CURSOR) $(".sp-cursor").style.display = "none";
+        const viewW = 898 - 10, viewH = H - 10 - 67;           // card 898 wide, border 5, toolbar 67 (keep in step with screen-media.js)
+        const stage = $(".sp-stage");
+        stage.style.width = SRC.w + "px"; stage.style.height = SRC.h + "px";
+        $(".sp-over").innerHTML = OVERLAY;
+        const hlEls = HIGHLIGHTS.map(function (h) {
+          const d = document.createElement("div");
+          d.className = "sp-hl"; d.innerHTML = '<b></b><b></b><b></b><b></b><div class="f"></div><i class="e el"></i><i class="e er"></i>';
+          d.style.left = h.x + "px"; d.style.top = h.y + "px"; d.style.width = h.w + "px"; d.style.height = h.h + "px";
+          $(".sp-hls").appendChild(d);
+          return d;
+        });
+        const cam = function (f) { const s = viewW / f.w; return { scale: s, x: -f.x * s, y: -Math.min(f.y, Math.max(0, SRC.h - viewH / s)) * s }; };
+
+        const tl = gsap.timeline({ paused: true });
+        // header: logo pops, name typed letter by letter (reference beat 2: ~0.35 s)
+        if (HEADER) {
+          const head = $(".sp-head");
+          head.style.display = "flex"; head.style.top = (TOP - 107 - 52) + "px";   // header centre 107 px above the card
+          $(".sp-logo").style.backgroundImage = "url('" + HEADER.logo + "')";
+          if (HEADER.tile) $(".sp-logo").classList.add("tile");   // white tile behind a bare mark (e.g. provider logos)
+          HEADER.text.split("").forEach(function (c) { const s = document.createElement("span"); s.textContent = c; $(".sp-name").appendChild(s); });
+          tl.from($(".sp-logo"), { scale: 0.4, opacity: 0, duration: 0.18, ease: "back.out(2)" }, HEADER.at);
+          tl.from($(".sp-name").children, { opacity: 0, duration: 0.03, stagger: 0.045 }, HEADER.at + 0.12);
+          if (HEADER.until) tl.to(head, { opacity: 0, duration: 0.15, ease: "power2.out" }, HEADER.until);   // e.g. a badge takes its place
+        }
+        // entrance (opaque: the reference never fades a card in)
+        if (ENTRANCE === "corner") tl.fromTo(card, { scale: 0.62 }, { scale: 1, duration: 0.3, ease: "power2.out" }, 0);
+        else if (ENTRANCE === "bar") tl.fromTo(card, { scaleX: 0.08, transformOrigin: "50% 50%" }, { scaleX: 1, duration: 0.25, ease: "power3.out" }, 0);
+        // camera: the reference curve (HFMotion.camera, no motion blur); the recording under this panel and the overlay here
+        // move with the same curve, so highlight boxes stay on their words
+        tl.set(stage, cam(FOCUS[0]), 0);
+        for (let i = 1; i < FOCUS.length; i++) {
+          const f = FOCUS[i];
+          HFMotion.camera(tl, stage, cam(FOCUS[i - 1]), cam(f), f.dur || HFMotion.dur.camera, f.t, { ease: f.ease });   // never a cut
+        }
+        // highlight boxes: open from the centre of the word (reference), half-faded on the first frame
+        HIGHLIGHTS.forEach(function (h, i) {
+          const d = hlEls[i], q = function (s) { return d.querySelectorAll(s); };
+          gsap.set(d, { opacity: 0 }); tl.set(d, { opacity: 0 }, 0);
+          tl.fromTo(d, { opacity: 0.5 }, { opacity: 1, duration: 0.07, immediateRender: false }, h.t);
+          HFMotion.openX(tl, { at: h.t, from: 0.12, dur: HFMotion.dur.open, width: function () { return h.w; },
+            fill: d.querySelector(".f"), left: [d.querySelector(".el"), q("b")[0], q("b")[2]], right: [d.querySelector(".er"), q("b")[1], q("b")[3]] });
+          if (h.until) tl.to(d, { opacity: 0, duration: 0.12, ease: "power2.out" }, h.until);
+        });
+        SWAPS.forEach(function (s) {   // cross-fade, eased
+          if (s.hide) tl.to(root + " " + s.hide, { opacity: 0, duration: 0.15, ease: "power2.out" }, s.t);
+          if (s.show) tl.fromTo(root + " " + s.show, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, s.t);
+        });
+        tl.set({}, {}, DURATION);
+        window.__timelines["screen-reel"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,130 @@
+{
+ "parent": "hany-studio-explainer",
+ "clip": "c07",
+ "duration": 26.96,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 746.1666666666666,
+   "to": 746.6666666666666
+  },
+  {
+   "reel": 0.4,
+   "from": 746.8333333333334,
+   "to": 752.5333333333333
+  },
+  {
+   "reel": 4.96,
+   "from": 752.8,
+   "to": 755.3666666666667
+  },
+  {
+   "reel": 7.013,
+   "from": 756.1333333333333,
+   "to": 757.1666666666666
+  },
+  {
+   "reel": 7.84,
+   "from": 757.9333333333333,
+   "to": 763.9333333333333
+  },
+  {
+   "reel": 12.64,
+   "from": 764.3,
+   "to": 769.9333333333333
+  },
+  {
+   "reel": 17.147,
+   "from": 770.5,
+   "to": 779.6333333333333
+  },
+  {
+   "reel": 24.453,
+   "from": 780.1333333333333,
+   "to": 783.1666666666666
+  },
+  {
+   "reel": 26.88,
+   "from": 783.4,
+   "to": 783.5
+  }
+ ],
+ "crop": {
+  "x": 736,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c07",
+  "status": "pick",
+  "segments": [
+   [
+    130,
+    136
+   ]
+  ],
+  "scores": {
+   "hook": 21,
+   "standalone": 16,
+   "payoff": 17,
+   "emotion": 7,
+   "specifics": 9,
+   "lastLine": 6
+  },
+  "penalties": [],
+  "score": 76,
+  "spikes": [
+   "how_to",
+   "big_number",
+   "quotable"
+  ],
+  "angle": "how-to",
+  "hookLine": "The 7-second rule for YouTube",
+  "title": "The 7-second rule every YouTube video should follow",
+  "reason": "The most useful idea in the video for any creator: in a 10-15 min video, never talk more than 7 s without a B-roll, zoom or graphic; then what the plan adds and when. Stands alone for people who never heard of the project.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 130
+   },
+   {
+    "beat": "number",
+    "at": 133
+   },
+   {
+    "beat": "examples",
+    "at": 134
+   },
+   {
+    "beat": "cta",
+    "at": 136
+   }
+  ],
+  "visuals": [
+   "number: 7 s (long edit stat at 757.6)",
+   "chips: Motion graphic · B-roll · Sound effect · Zoom",
+   "screen recording 12:51-13:03: the edit plan (pip)"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 746.12,
+    "to": 783.5,
+    "sentences": [
+     130,
+     136
+    ],
+    "words": [
+     1593,
+     1677
+    ],
+    "text": "الشخص بياخد وقت معين ان هو يتكلم يعني مثلا في الفيديوهات اللي هي القصيارة بتاعت اليوتيوب اللي هو من 10 دقايق الربع ساعة الصح ان ان الشخص يتكلم بدون اي B -roll او بدون اي Zoom او Motion Graphic لمدة لا تتجاوز السبع ثواني هنا الـ Plan دي مهمتها انها تبدأ تـ Analyze الـ الاخراج بتاع الفيديو و الـ Direction بتاع الفيديو عمل ازاي امتى بنضيف Motion Graphic امتى بنضيف B -roll امتى بنضيف Sound Effect معين امتى بنضيف Zoom In Zoom Out Animation Text"
+   }
+  ],
+  "duration": 37.4,
+  "start": 746.12,
+  "end": 783.5,
+  "text": "الشخص بياخد وقت معين ان هو يتكلم يعني مثلا في الفيديوهات اللي هي القصيارة بتاعت اليوتيوب اللي هو من 10 دقايق الربع ساعة الصح ان ان الشخص يتكلم بدون اي B -roll او بدون اي Zoom او Motion Graphic لمدة لا تتجاوز السبع ثواني هنا الـ Plan دي مهمتها انها تبدأ تـ Analyze الـ الاخراج بتاع الفيديو و الـ Direction بتاع الفيديو عمل ازاي امتى بنضيف Motion Graphic امتى بنضيف B -roll امتى بنضيف Sound Effect معين امتى بنضيف Zoom In Zoom Out Animation Text"
+ }
+}

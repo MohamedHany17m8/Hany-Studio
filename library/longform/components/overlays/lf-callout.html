@@ -1,0 +1,69 @@
+<!-- COMPONENT: lf-callout (library/longform/components/overlays) — points the viewer at one part of a screen recording: the rest
+     of the frame dims, an accent box opens from its centre around the target, a label pill (icon + text) pops beside it.
+     Several boxes can follow one another (BOXES rows, each on its word); the box glides from one to the next (resized, not
+     stretched). Made for screen-recording walkthroughs (hany-studio-explainer, 2026-11-29). Over the recording: track 6-8.
+     Use: { use: "lf-callout", start, dur, track: 6, set: { BOXES: [{ x, y, w, h, label, icon, at, side }], DIM, UNTIL } }
+     Boxes are screen px (after any zoom of the recording). side = where the label sits: top | bottom | left | right.
+     Kit: library/longform/kit/. -->
+<template id="lf-callout-template">
+  <div data-composition-id="lf-callout" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-callout"]';
+        // ---------- settings (beats.js set) ----------
+        const BOXES = [{ x: 620, y: 300, w: 680, h: 360, label: "This panel", icon: "mouse-pointer-click", at: 0.3, side: "top" }];   // demo
+        const DIM = 0.55;                       // darkness outside the box (0 = none)
+        const ACCENT = "var(--lf-accent)";               // box and pill colour (house accent)
+        const UNTIL = null;                     // everything fades out here (null = stay)
+        const DURATION = 5;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+        const B0 = BOXES[0];
+        // the dim: a huge box-shadow around a transparent hole that follows the box (only transforms / opacity move)
+        const hole = K.el(R, "", null, { position: "absolute", left: "0px", top: "0px", width: "100px", height: "100px", borderRadius: "18px", boxShadow: `0 0 0 4000px rgba(4,6,10,${DIM})` });
+        const box = K.el(R, "", null, { position: "absolute", left: "0px", top: "0px", width: "100px", height: "100px", borderRadius: "18px", border: `4px solid ${ACCENT}`, boxShadow: `0 0 28px ${ACCENT}66, inset 0 0 18px ${ACCENT}33` });
+        // hole + box are drawn at their true size (a scaled box would scale its 4 px line too): moves tween the rectangle
+        const boxGeo = (b) => ({ left: px(b.x), top: px(b.y), width: px(b.w), height: px(b.h) });
+        const holeGeo = (b) => ({ left: px(b.x), top: px(b.y), width: px(b.w), height: px(b.h) });
+        // first box opens from its centre
+        const c0 = { x: B0.x + B0.w * 0.4, y: B0.y + B0.h * 0.4, w: B0.w * 0.2, h: B0.h * 0.2 };
+        if (DIM > 0) {
+          gsap.set(hole, Object.assign(holeGeo(B0), { opacity: 0 })); tl.set(hole, { opacity: 0 }, 0);   // motion-ok: hidden start state
+          tl.fromTo(hole, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, Math.max(0, B0.at - 0.1));
+        } else hole.style.display = "none";
+        gsap.set(box, Object.assign(boxGeo(c0), { opacity: 0 })); tl.set(box, Object.assign(boxGeo(c0), { opacity: 0 }), 0);   // motion-ok: hidden start state
+        tl.fromTo(box, Object.assign(boxGeo(c0), { opacity: 0 }), Object.assign(boxGeo(B0), { opacity: 1, duration: 0.3, ease: "power3.out", immediateRender: false }), B0.at);
+        // label pills, one per box
+        const pills = BOXES.map((b) => {
+          const p = K.el(R, "", `<span style="flex:none;width:40px;height:40px;border-radius:50%;background:${ACCENT};display:flex;align-items:center;justify-content:center">${K.icon(b.icon || "sparkles", "width:24px;height:24px;stroke:#062019;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round")}</span><span>${K.md ? K.md(b.label || "") : K.esc(b.label || "")}</span>`,
+            { position: "absolute", height: "64px", padding: "0 26px 0 12px", borderRadius: "32px", display: "flex", alignItems: "center", gap: "14px", background: "rgba(12,14,18,.94)", border: `2px solid ${ACCENT}`, boxShadow: "0 12px 34px rgba(0,0,0,.5)", fontSize: "30px", fontWeight: 700, color: "#fff", whiteSpace: "nowrap" });
+          const side = b.side || "top", pw = p.offsetWidth || 360;
+          const pos = side === "bottom" ? { left: b.x, top: b.y + b.h + 18 } : side === "left" ? { left: b.x - pw - 22, top: b.y + b.h / 2 - 32 } : side === "right" ? { left: b.x + b.w + 22, top: b.y + b.h / 2 - 32 } : { left: b.x, top: b.y - 82 };
+          p.style.left = px(Math.max(30, Math.min(1890 - pw, pos.left))); p.style.top = px(Math.max(30, Math.min(960, pos.top)));
+          return p;
+        });
+        BOXES.forEach((b, i) => {
+          if (i > 0) {
+            const a = BOXES[i - 1];
+            tl.fromTo(box, boxGeo(a), Object.assign(boxGeo(b), { duration: 0.45, ease: "power3.out", immediateRender: false }), b.at);
+            if (DIM > 0) tl.fromTo(hole, holeGeo(a), Object.assign(holeGeo(b), { duration: 0.45, ease: "power3.out", immediateRender: false }), b.at);
+            K.out(tl, pills[i - 1], b.at - 0.05, 0.2);
+          }
+          K.popIn(tl, pills[i], b.at + 0.18, { s: 0.85, blur: 8, d: 0.16 });
+        });
+        if (UNTIL != null) { K.out(tl, box, UNTIL); K.out(tl, pills[pills.length - 1], UNTIL); if (DIM > 0) K.out(tl, hole, UNTIL); }
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-callout"] = tl;
+      })();
+    </script>
+  </div>
+</template>

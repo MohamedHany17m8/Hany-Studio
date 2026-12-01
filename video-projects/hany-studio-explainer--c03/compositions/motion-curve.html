@@ -1,0 +1,72 @@
+<!-- COMPONENT: motion-curve — an easing curve on a graph: the curve draws itself, a dot runs along it on that same curve
+     (fast start, slow end), and the start / end labels appear where the motion is fast and where it is slow. 1080x1920.
+     Means: "this is how the motion moves" — use when the speaker describes a motion's speed or feel ("faster at the start,
+     slower at the end", "make it smoother"). Not for data or progress (use number-roll / lf-bars / lf-ring).
+     Use: copy to compositions/. Edit TITLE, CURVE (cubic-bezier of the motion he describes), START / END labels and their
+     times (seconds inside the clip), TOP. Defaults render the house ease-out curve. -->
+<template id="motion-curve-template">
+  <div data-composition-id="motion-curve" data-start="0" data-duration="4.3" data-width="1080" data-height="1920">
+    <div class="mc-card">
+      <div class="mc-title"></div>
+      <svg class="mc-graph" viewBox="0 0 800 560" aria-hidden="true">
+        <line x1="60" y1="500" x2="760" y2="500" class="mc-axis" /><line x1="60" y1="500" x2="60" y2="40" class="mc-axis" />
+        <text x="760" y="540" class="mc-axt" text-anchor="end">time</text><text x="40" y="44" class="mc-axt" text-anchor="end" transform="rotate(-90 40 44)">distance</text>
+        <path class="mc-path" fill="none" />
+        <circle class="mc-dot" r="16" />
+      </svg>
+      <div class="mc-lbl mc-start"><b></b></div>
+      <div class="mc-lbl mc-end"><b></b></div>
+    </div>
+
+    <style>
+      [data-composition-id="motion-curve"] { position: absolute; inset: 0; overflow: hidden; }
+      [data-composition-id="motion-curve"] .mc-card { position: absolute; left: 91px; width: 898px; height: 820px; border-radius: 22px; background: var(--surface, #141416); border: 5px solid #fff; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+      [data-composition-id="motion-curve"] .mc-title { position: absolute; left: 44px; right: 44px; top: 36px; font: 800 52px/1.1 var(--font-display); color: var(--text, #fff); letter-spacing: -0.5px; }
+      [data-composition-id="motion-curve"] .mc-graph { position: absolute; left: 49px; top: 170px; width: 800px; height: 560px; }
+      [data-composition-id="motion-curve"] .mc-axis { stroke: rgba(255,255,255,0.28); stroke-width: 3; }
+      [data-composition-id="motion-curve"] .mc-axt { fill: rgba(255,255,255,0.45); font: 600 24px var(--font-body, sans-serif); }
+      [data-composition-id="motion-curve"] .mc-path { stroke: var(--accent, #e8d848); stroke-width: 9; stroke-linecap: round; }
+      [data-composition-id="motion-curve"] .mc-dot { fill: #fff; stroke: var(--accent, #e8d848); stroke-width: 6; }
+      [data-composition-id="motion-curve"] .mc-lbl { position: absolute; padding: 10px 22px; border-radius: 999px; background: #1f1f22; border: 2px solid rgba(255,255,255,0.14); font: 800 34px var(--font-display); color: #fff; white-space: nowrap; }
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="motion-curve"]';
+        const TITLE = "Fast start, slow end";            // EDIT
+        const CURVE = [0.15,0.1,0.1,1];               // EDIT: cubic-bezier of the motion (x1, y1, x2, y2)
+        const START = {"text":"Fast","at":2.1};         // EDIT: label at the start of the curve
+        const END = {"text":"Slower","at":4};           // EDIT: label at the end of the curve
+        const TOP = 0, AT = 0.05, DRAW = 0.8, RUN_AT = 0.9, RUN = 1.6;   // EDIT: card top; when the curve draws and the dot runs
+        const DURATION = 4.3;                              // EDIT: keep equal to data-duration
+        const M = window.HFMotion, $ = function (c) { return document.querySelector(root + " " + c); };
+        const X0 = 60, Y0 = 500, W = 700, H = 460, P = CURVE;
+        const pt = function (t) { const u = 1 - t; return { x: X0 + W * (3 * u * u * t * P[0] + 3 * u * t * t * P[2] + t * t * t), y: Y0 - H * (3 * u * u * t * P[1] + 3 * u * t * t * P[3] + t * t * t) }; };
+        $(".mc-card").style.top = TOP + "px"; $(".mc-title").textContent = TITLE;
+        const path = $(".mc-path"), dot = $(".mc-dot");
+        path.setAttribute("d", `M ${X0} ${Y0} C ${X0 + W * P[0]} ${Y0 - H * P[1]}, ${X0 + W * P[2]} ${Y0 - H * P[3]}, ${X0 + W} ${Y0 - H}`);
+        const len = path.getTotalLength();
+        path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
+        // labels sit beside the start (low left) and the end (high right) of the curve, in card px
+        const s = $(".mc-start"), e = $(".mc-end");
+        s.querySelector("b").textContent = START.text; e.querySelector("b").textContent = END.text;
+        s.style.left = "120px"; s.style.top = "560px"; e.style.right = "60px"; e.style.top = "150px";
+
+        const tl = gsap.timeline({ paused: true });
+        const card = $(".mc-card");
+        gsap.set(card, { opacity: 0 }); tl.set(card, { opacity: 0 }, 0);
+        tl.fromTo(card, { opacity: 0.3, y: M ? M.rise.row : 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, AT);
+        tl.fromTo(path, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: DRAW, ease: "power2.out", immediateRender: false }, AT + 0.15);
+        // the dot runs along the curve: its progress follows the same curve, so it moves fast first and lands softly
+        const prog = { t: 0 }, place = function () { const q = pt(prog.t); dot.setAttribute("cx", q.x); dot.setAttribute("cy", q.y); };
+        place(); gsap.set(dot, { opacity: 0 }); tl.set(dot, { opacity: 0 }, 0);
+        tl.fromTo(dot, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out", immediateRender: false }, RUN_AT);
+        tl.fromTo(prog, { t: 0 }, { t: 1, duration: RUN, ease: M ? M.bezier(P[0], P[1], P[2], P[3]) : "power3.out", onUpdate: place, immediateRender: false }, RUN_AT);
+        [[s, START.at], [e, END.at]].forEach(function (x) { gsap.set(x[0], { opacity: 0 }); tl.set(x[0], { opacity: 0 }, 0); tl.fromTo(x[0], { opacity: 0.3, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out", immediateRender: false }, x[1]); });
+        tl.set({}, {}, DURATION);
+        window.__timelines["motion-curve"] = tl;
+      })();
+    </script>
+  </div>
+</template>

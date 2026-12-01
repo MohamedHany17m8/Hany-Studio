@@ -22,6 +22,20 @@ Desktop's browser pane at about 75 % of the screen; everything fits one screen (
 - Keys: Space play/pause, ← → one frame (shift: one second), Esc clear selection.
 - `reel:build` also writes `plan.json` (the resolved plan: components, settings, every sfx time) for this page.
 
+## Clips (the reels cut out of a long video)
+`#/clips?project=<long video>` (skill `clip-reels`, `brand/clipping-plan.md`; back end `server/clips.ts`). Laid out like the Edit
+page and sized for two thirds of a 1920 px screen with no page scroll:
+- **List**: the picks, then the maybes (dropped ones folded), each with its score, start in the long video, length and state
+  (not built / preview / built / rendered).
+- **Preview**: the clip's reel build running live in HyperFrames' player, with its timeline under it (click a block to jump).
+  **Speed** 1× / 1.25× / 1.5× / 2× in the control row (remembered between visits). A newly selected clip starts at 0:00.
+- **Render**: the clip's newest MP4 (`renders/`, by date) plays in a window of the same size beside the live preview;
+  **Show / Hide render** in the control row (remembered); the ⤢ button opens it over the whole window (Esc closes; real
+  full screen too where the browser allows it, Claude's browser pane does not).
+- **Details**: the hook line and post title, **Approve / Maybe / Reject** (keys A / M / R; ↑ ↓ clips, Space play) saved to
+  `video-projects/<slug>/clips/state.json`, why the moment was picked, and **what each graphic shows** next to the words
+  spoken when it appears (click to jump). **Copy** puts a message for Claude on the clipboard (render the approved ones).
+
 ## Sections
 | section | what you see |
 |---|---|

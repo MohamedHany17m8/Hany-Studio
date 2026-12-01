@@ -1,0 +1,567 @@
+{
+  "slug": "hany-studio-explainer--c10",
+  "builtAt": "2026-12-01T15:54:05.758Z",
+  "format": "vertical",
+  "width": 1080,
+  "height": 1920,
+  "duration": 21.28,
+  "reference": "short-1",
+  "audio": "assets/voice.wav",
+  "bed": "soft-air-drift.mp3",
+  "layers": [
+    {
+      "id": "cover-panel",
+      "use": "cover-panel",
+      "start": 0,
+      "dur": 21.28,
+      "track": 2,
+      "set": {
+        "STATES": [
+          {
+            "t": 0,
+            "s": "window",
+            "grow": true
+          }
+        ],
+        "TOTAL": 21.28,
+        "WINDOW": {
+          "x": 108,
+          "y": 1344,
+          "w": 864
+        }
+      }
+    },
+    {
+      "id": "title-typed",
+      "use": "title-typed",
+      "start": 0,
+      "dur": 1,
+      "track": 6,
+      "set": {
+        "LINE1": "A full video",
+        "LINE2": "without recording",
+        "TOP": 172
+      }
+    },
+    {
+      "id": "screen-reel",
+      "use": "screen-panel",
+      "start": 0,
+      "dur": 2,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen.mp4",
+        "kind": "video",
+        "from": 0
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "c-rec",
+      "use": "lf-chips",
+      "start": 1,
+      "dur": 1,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "mic",
+            "label": "Recording",
+            "at": 0.05,
+            "neg": true,
+            "strikeAt": 0.4
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.15,
+        "x": -564,
+        "y": -409
+      }
+    },
+    {
+      "id": "screen-analysis",
+      "use": "screen-panel",
+      "start": 2,
+      "dur": 2.4,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen-at-800.mp4",
+        "kind": "video"
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "a-claude",
+      "use": "lf-appicon",
+      "start": 2.4,
+      "dur": 2,
+      "track": 6,
+      "set": {
+        "ICON": "logo:claude",
+        "LABEL": "Claude Code",
+        "X": "center",
+        "Y": 200,
+        "SIZE": 130,
+        "LAYOUT": "row",
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 0
+      }
+    },
+    {
+      "id": "steps",
+      "use": "lf-loop",
+      "start": 4.4,
+      "dur": 6.2,
+      "track": 5,
+      "set": {
+        "TITLE": "No camera, *no mic*",
+        "AT": 0.05,
+        "KEEP": true,
+        "STEPS": [
+          {
+            "icon": "file-text",
+            "label": "Script",
+            "at": 0.5
+          },
+          {
+            "icon": "logo:elevenlabs",
+            "label": "AI voice",
+            "at": 3.2
+          },
+          {
+            "icon": "smile",
+            "label": "Pixel you",
+            "at": 5.9
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.71,
+        "x": -142,
+        "y": 322
+      }
+    },
+    {
+      "id": "c-script",
+      "use": "lf-chips",
+      "start": 4.5,
+      "dur": 1.8,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "file-text",
+            "label": "A ready script",
+            "at": 0.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "a-eleven",
+      "use": "lf-appicon",
+      "start": 6.4,
+      "dur": 1.8,
+      "track": 6,
+      "set": {
+        "ICON": "logo:elevenlabs",
+        "LABEL": "ElevenLabs",
+        "X": "center",
+        "Y": 200,
+        "SIZE": 130,
+        "LAYOUT": "row",
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 0
+      }
+    },
+    {
+      "id": "k-all",
+      "use": "lf-keyline",
+      "start": 8.3,
+      "dur": 2.2,
+      "track": 6,
+      "set": {
+        "TEXT": "It does *everything*",
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.05,
+        "x": -468,
+        "y": -353
+      }
+    },
+    {
+      "id": "screen-pixel",
+      "use": "screen-panel",
+      "start": 10.6,
+      "dur": 4,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen-at-960.mp4",
+        "kind": "video"
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "c-twin",
+      "use": "lf-chips",
+      "start": 10.6,
+      "dur": 3.9,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "smile",
+            "label": "Your pixel twin",
+            "at": 0.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.15,
+        "x": -564,
+        "y": -409
+      }
+    },
+    {
+      "id": "ph-camera",
+      "use": "lf-photo",
+      "start": 14.6,
+      "dur": 4,
+      "track": 5,
+      "set": {
+        "SRC": "assets/images/ring-light.jpg",
+        "X": 580,
+        "Y": 405,
+        "W": 760,
+        "H": 440,
+        "CAPTION": "No *filming*",
+        "ICON": "video",
+        "TILT": -2,
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 0
+      }
+    },
+    {
+      "id": "c-none",
+      "use": "lf-chips",
+      "start": 14.7,
+      "dur": 3.8,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "video",
+            "label": "Filming",
+            "at": 0.4,
+            "neg": true,
+            "strikeAt": 0.9
+          },
+          {
+            "icon": "mic",
+            "label": "Recording",
+            "at": 1.8,
+            "neg": true,
+            "strikeAt": 2.3
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "w-az",
+      "use": "lf-word",
+      "start": 18.6,
+      "dur": 1.5,
+      "track": 5,
+      "set": {
+        "KICKER": "WITH NO EFFORT",
+        "FROM": null,
+        "BIG": "From A to Z",
+        "BIG_SCALE": 1.1,
+        "AT": 0.6
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 145
+      }
+    },
+    {
+      "id": "screen-done",
+      "use": "screen-panel",
+      "start": 20.1,
+      "dur": 1.18,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen.mp4",
+        "kind": "video",
+        "from": 19.9
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "cta-box",
+      "use": "cta-box",
+      "start": 20.1,
+      "dur": 1.18,
+      "track": 8,
+      "set": {
+        "TEXT": "Full video: pinned comment",
+        "Y": 1040,
+        "SIZE": 54
+      }
+    },
+    {
+      "id": "captions",
+      "use": "captions",
+      "start": 0,
+      "dur": 21.28,
+      "track": 7,
+      "set": {
+        "CUTS": [],
+        "Y_STATES": [
+          {
+            "t": 0,
+            "y": 0
+          }
+        ],
+        "DIR": "rtl",
+        "ACCENT": [
+          {
+            "p": "claude code",
+            "color": "highlight"
+          },
+          {
+            "p": "eleven labs",
+            "color": "text"
+          },
+          {
+            "p": "pixel art",
+            "color": "highlight"
+          },
+          {
+            "p": "from a to z",
+            "color": "highlight"
+          },
+          {
+            "p": "record",
+            "plain": true
+          },
+          {
+            "p": "script",
+            "plain": true
+          },
+          {
+            "p": "audio",
+            "plain": true
+          },
+          {
+            "p": "analysis",
+            "plain": true
+          },
+          {
+            "p": "reference",
+            "plain": true
+          }
+        ],
+        "EMPHASIS": [],
+        "HIDE": [
+          {
+            "from": 20,
+            "to": 21.28
+          }
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh",
+      "at": 0.02,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 0.4,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 1.03,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 1.38,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "shutter-modern",
+      "at": 2.05,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 2.45,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 4.45,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 4.88,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 6.45,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 7.58,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 8.35,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 10.28,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 10.63,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whip",
+      "at": 11.4,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "shutter-modern",
+      "at": 14.65,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 15.08,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 15.58,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 16.48,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 16.98,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "riser",
+      "at": 19.2,
+      "dur": 1,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "chime",
+      "at": 20.2,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    }
+  ],
+  "screens": []
+}

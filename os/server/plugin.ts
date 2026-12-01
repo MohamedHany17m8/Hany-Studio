@@ -7,6 +7,7 @@
 //   /live/project/<slug>/<composition>   a built composition of a video project, same player
 //   /hf/runtime.js /hf/player.js          the HyperFrames runtime and <hyperframes-player> (node_modules/hyperframes)
 //   /hf/p/<slug>/<path>                   a video project served for the player (runtime injected into index.html)
+//   /api/clips /api/clips/state          the Clips page (clips.ts): moments picked in a long video, the user's decisions
 //   /api/editor /api/state /api/watch     the Edit page (editor.ts). The site never builds, renders or edits anything.
 import fs from "node:fs";
 import path from "node:path";
@@ -14,6 +15,7 @@ import type { Plugin } from "vite";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { BLOCKED, createIndexer } from "./indexer";
 import { createEditor } from "./editor";
+import { createClips } from "./clips";
 
 const MIME: Record<string, string> = {
   ".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime", ".wav": "audio/wav", ".mp3": "audio/mpeg", ".m4a": "audio/mp4",
@@ -29,6 +31,7 @@ const body = (req: IncomingMessage) => new Promise<any>((res, rej) => { let d = 
 export function studioOs(root: string): Plugin {
   const ix = createIndexer(root);
   const ed = createEditor(root);
+  const cl = createClips(root);
   const safe = (p: string) => {
     const clean = decodeURIComponent(p).replace(/\\/g, "/").replace(/^\/+/, "");
     const abs = path.resolve(root, clean);
@@ -126,6 +129,9 @@ export function studioOs(root: string): Plugin {
             }
             return serveFile(req, res, file);
           }
+          // ---------- Clips page ----------
+          if (p === "/api/clips") return send(res, 200, JSON.stringify(cl.clipsData(url.searchParams.get("slug") || "")), "application/json; charset=utf-8");
+          if (p === "/api/clips/state" && req.method === "POST") { const b = await body(req); return send(res, 200, JSON.stringify({ ok: true, decisions: cl.saveState(b.slug, b.decisions || {}) }), "application/json"); }
           // ---------- Edit page ----------
           if (p === "/api/editor") return send(res, 200, JSON.stringify(ed.editorData(url.searchParams.get("slug") || "")), "application/json; charset=utf-8");
           if (p === "/api/state" && req.method === "POST") { const b = await body(req); ed.saveState(b.slug, b.state || {}); return send(res, 200, '{"ok":true}', "application/json"); }

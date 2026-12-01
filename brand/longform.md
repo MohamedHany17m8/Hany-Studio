@@ -33,6 +33,39 @@ standard" once the first long-form video is finished and approved; until then th
 - Camera (`SHOTS`): wide | medium | close | board (the iMac screen), moved with the house camera curve. No motion blur.
 - Review: 30-second parts (`npm run video:build -- <slug> --part N`, render, show, fix), the whole video last.
 
+## Presenter: the user's own camera + screen recording (hany-studio-explainer, user's review 2026-11-29)
+When the user records themself AND their screen in one take, both go on the main timeline (`h.longform({ presenter,
+screenSpans })`, `scripts/lib/presenter-video.js`). The user's rules, every one of them asked for in the review:
+- **The screen recording is always shown whole**, the Claude Code app on the left included: no zoom in, no zoom out, no pan,
+  no outline/spotlight boxes on it (`lf-callout` was rejected for this).
+- **The camera window sits on the left, above Claude Code's prompt box** (x 40 y 604, 440x248, rounded, accent hairline);
+  on the right it hid Hany Studio's navigation.
+- **The camera window is never resized or zoomed as a transition.** A change of place (full camera <-> window) fades the
+  window out, moves it while invisible and fades it in; a full-screen graphic fades over both videos, nothing scales.
+- **Full-screen graphics only when the screen is idle** (nothing explained on it). Measure the screen's activity (pixels
+  changing per second) and, while it is busy, use small overlays beside the content (stat chips at the top, chips and key
+  lines at x 560 along the bottom), never a graphic that hides what is being shown.
+- **Camera zooms YES, shake NO** (the user wants the zooms; removing them was wrong). Punch-ins +8 % over 1.2 s and back out
+  over 1.2 s, ease-out, no slow creep; every punch-in is back out before its stretch ends (nothing ever snaps to base under a
+  fade). The zoom layer is GPU-composited with sub-pixel positions (`will-change: transform`, `force3D`, and a 0.01 deg
+  rotation so the browser does not round it to whole pixels): without these the live preview stepped back and forth at the
+  slow end of each zoom. Proof method: record the Studio preview playing a zoom (Playwright recordVideo) and track an edge
+  frame by frame; it must move one way only (and the same in a render).
+- **Photos (B-roll stills) stay 3 s at most** and never sit on the face (left, x 110); the engine clamps them.
+- **Real logos in their own colours** (`library/logos/brands/`, `logo:<name>` in the kit), never outlined or re-coloured.
+- **Colours and type**: a video about a product wears that product's palette (Hany Studio's dark theme: surfaces #0e1014 /
+  #15181e, ultramarine #6b6bff), set with `beats.js theme`; the text font is Malinton (the font of the reels the user
+  analysed), not the reference's teal and Inter.
+- **Every text fits its card** (`K.fit` shrinks a line that would spill out).
+- **Sound**: a sound for everything that appears (`sfxAuto`, `library/sound.js auto`): the switch sound for pop-ups (the hard
+  pop was rejected), a soft swoosh for window changes, ticks for items, a whip for scenes, a shutter for photos; no music bed unless asked.
+- **The last frames**: the renderer can drop a camera video's final ~0.3 s (black at the very end). `reel:verify` checks the
+  last 0.5 s; fix without re-rendering by holding the last good frame:
+  `ffmpeg -i raw.mp4 -vf "trim=end_frame=N,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop=K" -c:v libx264 -crf 16 -c:a copy out.mp4`.
+- **The end**: a subscribe graphic over the camera (`lf-subscribe`), never a zoom-out to a small window or an end card.
+  It shows the user's REAL channel: Mohamad Hany, @Therealhany, their profile picture (`AVATAR`); never an invented
+  channel name or line.
+
 ## Motion and look (measured frame by frame on references/longform-1, 2026-11-25)
 The motion rule applies to everything (skill `motion-standard`: ease-out, nothing pops on or off, `motion:lint`).
 - Colours: the accent is aqua `#62ffdf` (not green); bars `#86fce2 -> #2cc2a7 -> #126555` with an outer glow, a light inner

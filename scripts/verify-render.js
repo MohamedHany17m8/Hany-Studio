@@ -36,6 +36,27 @@ for (const m of idx.matchAll(/<div\b[^>]*\bid="sm-([^"]+)"[^>]*\bdata-rect="([^"
   const tag = "<video" + m[4];
   items.push({ id: m[1], crop: { x, y, w, h }, start: Number(attr(tag, "data-start")), dur: Number(attr(tag, "data-duration")), ms: Number(attr(tag, "data-media-start") || 0), src: path.join(dir, attr(tag, "src")) });
 }
+// long-form camera presenter (scripts/lib/presenter-video.js): the camera and the screen recording are checked only where the
+// FRAMES rows show them (camera: full / window; screen: pip / screen), on the area they fill there
+{
+  const pv = idx.match(/window\.__pv = (\{[^\n]*\});/);
+  const sp = (idx.match(/<video\b[^>]*\bid="pv-speaker-m"[^>]*>/) || [])[0], sc = (idx.match(/<video\b[^>]*\bid="pv-screen-m"[^>]*>/) || [])[0];
+  if (pv && sp) {
+    const P = JSON.parse(pv[1]), rows = P.frames, D = Number(attr(sp, "data-duration"));
+    const FRm = {}; for (const m in P.show) FRm[m] = Object.assign({ o: P.show[m].cam, scr: P.show[m].scr }, P.show[m].rect ? P.rect[P.show[m].rect] : {});
+    const spans = (want) => rows.map((r, i) => ({ m: r.mode, a: r.t, b: i + 1 < rows.length ? rows[i + 1].t : D })).map((s) => ({ m: s.m, a: s.a, b: Math.min(s.b, D) })).filter((s) => want(s.m) && s.b - s.a > 1.5);
+    const add = (id, tag, list, crop) => {
+      if (!tag || !list.length) return;
+      // 6 moments spread over the spans (0.8 s in, past the window move), each checked with its own crop
+      const total = list.reduce((n, s) => n + (s.b - s.a - 1), 0), ts = [];
+      for (let k = 0; k < 6; k++) { let need = (total * (k + 0.5)) / 6; for (const s of list) { const len = s.b - s.a - 1; if (need <= len) { ts.push({ t: s.a + 0.8 + need, m: s.m }); break; } need -= len; } }
+      items.push({ id, presenter: true, samples: ts.map((x) => ({ t: +x.t.toFixed(2), crop: crop(x.m) })), ms: Number(attr(tag, "data-media-start") || 0), src: path.join(dir, attr(tag, "src")), start: 0, dur: D });
+    };
+    const winCrop = (m) => { const f = FRm[m]; return f && f.w < 1900 ? { x: Math.round(f.x + 6), y: Math.round(f.y + 6), w: Math.round(f.w - 12), h: Math.round(f.h - 12) } : null; };
+    add("pv-speaker", sp, spans((m) => FRm[m] && FRm[m].o > 0), winCrop);
+    add("pv-screen", sc, spans((m) => FRm[m] && FRm[m].scr > 0), () => ({ x: 520, y: 0, w: 1400, h: 1080 }));
+  }
+}
 const srcTag = (idx.match(/<video\b[^>]*\bid="source"[^>]*>/) || [])[0];
 // a video that exists in index.html but was not found by the patterns above must not pass silently
 const allVideos = (idx.match(/<video\b/g) || []).length;
@@ -52,8 +73,8 @@ if (srcTag) items.push({ id: "source", crop: null, start: Number(attr(srcTag, "d
 let fail = 0;
 for (const it of items) {
   const a = it.start + Math.min(0.35, it.dur / 3), b = it.start + it.dur - 0.05;
-  const ts = Array.from({ length: 6 }, (_, k) => +(a + ((b - a) * k) / 5).toFixed(3));
-  const rend = ts.map((t) => grab(out, t, it.crop));
+  const ts = it.samples ? it.samples.map((s) => s.t) : Array.from({ length: 6 }, (_, k) => +(a + ((b - a) * k) / 5).toFixed(3));
+  const rend = ts.map((t, k) => grab(out, t, it.samples ? it.samples[k].crop : it.crop));
   const srcf = it.src ? ts.map((t) => grab(it.src, it.ms + (t - it.start), null)) : [];
   const problems = [];
   if (rend.some((x) => !x)) problems.push("could not read frames");
@@ -74,6 +95,18 @@ for (const it of items) {
   }
   if (problems.length) fail++;
   console.log(`  ${problems.length ? "✗" : "✓"} ${it.id} ${it.start}-${(it.start + it.dur).toFixed(2)}s  ${problems.join("; ") || it.info}`);
+}
+// the very end: the last 0.5 s must not go black where the camera is (hany-studio-explainer 2026-11-29: the renderer dropped the
+// camera's last 10 frames, 0.33 s of black at the very end, which the in-span samples missed). Fix without a re-render: hold
+// the last good frame (ffmpeg trim=end_frame=N,tpad=stop_mode=clone:stop=K), see brand/longform.md.
+{
+  const sp = items.find((x) => x.id === "pv-speaker" || x.id === "source");
+  if (sp) {
+    const D = sp.start + sp.dur, ts = [0.45, 0.3, 0.15, 0.05].map((d) => +(D - d).toFixed(3));
+    const dark = ts.filter((t) => { const b = grab(out, t, { x: 560, y: 140, w: 800, h: 600 }); return b && stats(b).mean < 12; });
+    if (dark.length) { fail++; console.log(`  ✗ last frames: the camera is BLACK at ${dark.join(", ")} s (the end of the video)`); }
+    else console.log("  ✓ last frames: the camera is on screen to the end");
+  }
 }
 console.log(fail ? `reel:verify failed (${fail} video(s)).` : `reel:verify passed (${items.length} video(s) on screen and moving where the source moves).`);
 process.exit(fail ? 1 : 0);

@@ -1,0 +1,424 @@
+{
+  "slug": "hany-studio-explainer--c04",
+  "builtAt": "2026-12-01T15:33:31.018Z",
+  "format": "vertical",
+  "width": 1080,
+  "height": 1920,
+  "duration": 22.88,
+  "reference": "short-1",
+  "audio": "assets/voice.wav",
+  "bed": "soft-air-drift.mp3",
+  "layers": [
+    {
+      "id": "cover-panel",
+      "use": "cover-panel",
+      "start": 0,
+      "dur": 22.88,
+      "track": 2,
+      "set": {
+        "STATES": [
+          {
+            "t": 0,
+            "s": "window",
+            "grow": true
+          }
+        ],
+        "TOTAL": 22.88,
+        "WINDOW": {
+          "x": 108,
+          "y": 1344,
+          "w": 864
+        }
+      }
+    },
+    {
+      "id": "title-typed",
+      "use": "title-typed",
+      "start": 0,
+      "dur": 0.8,
+      "track": 6,
+      "set": {
+        "LINE1": "2 videos in,",
+        "LINE2": "108 components out",
+        "TOP": 172
+      }
+    },
+    {
+      "id": "screen-comps",
+      "use": "screen-panel",
+      "start": 0,
+      "dur": 1.9,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen.mp4",
+        "kind": "video",
+        "from": 0
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "a-claude",
+      "use": "lf-appicon",
+      "start": 0.8,
+      "dur": 1.1,
+      "track": 6,
+      "set": {
+        "ICON": "logo:claude",
+        "LABEL": "Claude Code",
+        "X": "center",
+        "Y": 200,
+        "SIZE": 130,
+        "LAYOUT": "row",
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 0
+      }
+    },
+    {
+      "id": "two-videos",
+      "use": "lf-cards",
+      "start": 1.9,
+      "dur": 4.1,
+      "track": 5,
+      "set": {
+        "TITLE": "The *2 videos*",
+        "CARDS": [
+          {
+            "icon": "smartphone",
+            "label": "A reel",
+            "at": 1.5
+          },
+          {
+            "icon": "monitor",
+            "label": "A 15-minute video",
+            "at": 2.6
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.85,
+        "x": -276,
+        "y": 215
+      }
+    },
+    {
+      "id": "number-roll",
+      "use": "number-roll",
+      "start": 6,
+      "dur": 3.2,
+      "track": 5,
+      "set": {
+        "VALUE": 48,
+        "TAG": "components built",
+        "SUB": "from 2 videos",
+        "REFILL": "",
+        "BADGE": "",
+        "LIKE": "",
+        "CHIPS": [],
+        "TOP": 420,
+        "H": 400,
+        "TAG_AT": 0.1,
+        "ROLL_START": 0.8,
+        "REFILL_AT": 99
+      }
+    },
+    {
+      "id": "screen-reel",
+      "use": "screen-panel",
+      "start": 9.2,
+      "dur": 6.8,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen.mp4",
+        "kind": "video",
+        "from": 9.2
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "u-reel",
+      "use": "lf-urlpill",
+      "start": 9.3,
+      "dur": 4.4,
+      "track": 6,
+      "set": {
+        "URL": "Hany Studio · Free API Keys",
+        "ICON": "smartphone",
+        "X": 660,
+        "Y": 470,
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": -240
+      }
+    },
+    {
+      "id": "c-18",
+      "use": "lf-chips",
+      "start": 13.8,
+      "dur": 2.1,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "smartphone",
+            "label": "18 in the reel",
+            "at": 0.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.15,
+        "x": -564,
+        "y": -409
+      }
+    },
+    {
+      "id": "bars",
+      "use": "lf-bars",
+      "start": 16,
+      "dur": 4,
+      "track": 5,
+      "set": {
+        "TITLE": "Components *in each video*",
+        "MAX": 110,
+        "BARS": [
+          {
+            "label": "The reel",
+            "value": 18,
+            "text": "18",
+            "at": 0.2
+          },
+          {
+            "label": "The long video",
+            "value": 108,
+            "text": "108",
+            "at": 3.2,
+            "hl": true
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.62,
+        "x": -55.2,
+        "y": 310.2
+      }
+    },
+    {
+      "id": "screen-lf",
+      "use": "screen-panel",
+      "start": 20,
+      "dur": 2.88,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen.mp4",
+        "kind": "video",
+        "from": 19.85
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "k-reuse",
+      "use": "lf-keyline",
+      "start": 20,
+      "dur": 1.3,
+      "track": 6,
+      "set": {
+        "TEXT": "Use them all *later*, in any video",
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": -325
+      }
+    },
+    {
+      "id": "cta-box",
+      "use": "cta-box",
+      "start": 21.3,
+      "dur": 1.58,
+      "track": 8,
+      "set": {
+        "TEXT": "Full video: pinned comment",
+        "Y": 1040,
+        "SIZE": 54
+      }
+    },
+    {
+      "id": "captions",
+      "use": "captions",
+      "start": 0,
+      "dur": 22.88,
+      "track": 7,
+      "set": {
+        "CUTS": [],
+        "Y_STATES": [
+          {
+            "t": 0,
+            "y": 0
+          }
+        ],
+        "DIR": "rtl",
+        "ACCENT": [
+          {
+            "p": "claude code",
+            "color": "highlight"
+          },
+          {
+            "p": "claude",
+            "plain": true
+          },
+          {
+            "p": "generation",
+            "plain": true
+          }
+        ],
+        "EMPHASIS": [
+          "48",
+          "18",
+          "108",
+          {
+            "p": "فيديوهين",
+            "t": 1.9
+          }
+        ],
+        "HIDE": [
+          {
+            "from": 21.2,
+            "to": 22.88
+          }
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh",
+      "at": 0.02,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 0.85,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 1.95,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 3.38,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 4.48,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "riser",
+      "at": 5.9,
+      "dur": 1,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "chime",
+      "at": 7.6,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "shutter-modern",
+      "at": 9.25,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 11.6,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whip",
+      "at": 13.4,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 13.83,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 16.2,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "chime",
+      "at": 19.2,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "shutter-modern",
+      "at": 20.05,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "riser",
+      "at": 20.4,
+      "dur": 1,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "chime",
+      "at": 21.4,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    }
+  ],
+  "screens": []
+}

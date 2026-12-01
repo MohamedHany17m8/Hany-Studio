@@ -3,7 +3,9 @@
      builds up to MAX_WORDS. A new line starts when the line is full, after a word ending in , or . , after a pause longer than GAP,
      and at every CUT. The line stays until the next line (at most LINGER s). Only EMPHASIS words are yellow; no per-word karaoke color.
      Case: lowercase, except acronyms (API, AI, GLM), numbers and ACCENT phrases (plain: true = keep case, normal font). Punctuation is stripped.
-     Use: copy to compositions/, fill WORDS (npm run reel:captions -- <slug>), then edit CUTS, Y_STATES, ACCENT, EMPHASIS, HIDE. -->
+     Use: copy to compositions/, fill WORDS (npm run reel:captions -- <slug>), then edit CUTS, Y_STATES, ACCENT, EMPHASIS, HIDE.
+     Arabic (DIR "auto" or "rtl"): lines read right to left in --font-arabic (Arabic glyphs in Cairo 800, Latin in Malinton);
+     English terms inside an Arabic line keep their left-to-right order as one group; ACCENT / EMPHASIS match Arabic words too. -->
 <template id="captions-template">
   <div data-composition-id="captions" data-start="0" data-duration="10" data-width="1080" data-height="1920">
     <div class="cp-stage"></div>
@@ -19,6 +21,8 @@
         text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
       }
       [data-composition-id="captions"] .cp-word { display: inline-block; }
+      [data-composition-id="captions"] .cp-line.cp-rtl { direction: rtl; font-family: var(--font-arabic, var(--font-display)); letter-spacing: 0; }
+      [data-composition-id="captions"] .cp-ltr { display: inline-flex; direction: ltr; gap: 0 0.26em; align-items: baseline; }
       [data-composition-id="captions"] .cp-accent { font-family: var(--font-accent, inherit); font-weight: 400; font-style: var(--accent-style, normal); font-size: 1.2em; letter-spacing: 0.5px; }   /* reference: accent words ~11-14% larger than before */
     </style>
 
@@ -34,6 +38,7 @@
         const ACCENT = [];                    // e.g. [{ p: "gpt-6 luna", color: "highlight" }, { p: "deepseek v4", color: "text" }]
         const EMPHASIS = [];                  // words/phrases in --highlight: "hundreds", "3 million", or { p: "free", t: 5.7 } for one occurrence
         const HIDE = [];                      // [{ from, to }] seconds with no captions (e.g. first second of the CTA close-up)
+        const DIR = "auto";                   // "auto" (right to left when most words are Arabic) | "rtl" | "ltr"
         const FADE = (window.HFMotion ? HFMotion.dur.word : 0.1), RISE = (window.HFMotion ? HFMotion.rise.word : 9), GHOST = 0.35, GAP = 0.3, LINGER = 1.2; // word rise (reference: ~9 px over ~0.1 s from half-faded), start opacity, pause that starts a line, max hold
         // REPLACE with real transcript words: { w: text, s: start seconds, e: end seconds }
         const WORDS = [
@@ -46,12 +51,14 @@
         const HIGHLIGHT = css.getPropertyValue("--highlight").trim() || "#e8d848";
         const TEXT = "#ffffff";
         const stage = document.querySelector(root + " .cp-stage");
-        const norm = function (w) { return w.toLowerCase().replace(/[^a-z0-9.\-]/g, "").replace(/[.\-]+$/, ""); };
-        const clean = function (w) { return w.replace(/[,.!?;:"]+$/g, "").replace(/^["]+/, ""); };
+        const AR = /[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/;
+        const norm = function (w) { return w.toLowerCase().replace(/[^\p{L}\p{N}.\-]/gu, "").replace(/[.\-]+$/, ""); };
+        const clean = function (w) { return w.replace(/[,.!?;:"،؟؛]+$/g, "").replace(/^["]+/, ""); };
         const caseOf = function (w) { const c = clean(w); return (/^[A-Z0-9][A-Z0-9.\-]+$/.test(c) || /\d/.test(c)) ? c : c.toLowerCase(); };
         const yAt = function (t) { let y = 0; Y_STATES.forEach(function (s) { if (s.t <= t + 0.001) y = s.y; }); return y; };
         const hidden = function (t) { return HIDE.some(function (h) { return t >= h.from - 0.001 && t < h.to; }); };
         const nextCut = function (t) { let c = Infinity; CUTS.forEach(function (x) { if (x > t + 0.001 && x < c) c = x; }); return c; };
+        const nextHide = function (t) { let c = Infinity; HIDE.forEach(function (h) { if (h.from > t + 0.001 && h.from < c) c = h.from; }); return c; };
 
         // 1) tokens: merge ACCENT / EMPHASIS phrases into single tokens
         const phrases = ACCENT.map(function (a) { return { words: a.p.split(" "), kind: a.plain ? "plain" : "accent", color: a.color || "highlight" }; })
@@ -67,11 +74,11 @@
           if (hit) {
             const ws = WORDS.slice(i, i + hit.words.length);
             const text = hit.kind !== "emph" ? ws.map(function (w) { return clean(w.w); }).join(" ") : ws.map(function (w) { return caseOf(w.w); }).join(" ");
-            toks.push({ text: text, s: ws[0].s, e: ws[ws.length - 1].e, kind: hit.kind, color: hit.color, brk: /[,.!?]$/.test(ws[ws.length - 1].w) });
+            toks.push({ text: text, s: ws[0].s, e: ws[ws.length - 1].e, kind: hit.kind, color: hit.color, brk: /[,.!?،؟]$/.test(ws[ws.length - 1].w) });
             i += hit.words.length;
           } else {
             const w = WORDS[i];
-            toks.push({ text: caseOf(w.w), s: w.s, e: w.e, kind: "word", brk: /[,.!?]$/.test(w.w) });
+            toks.push({ text: caseOf(w.w), s: w.s, e: w.e, kind: "word", brk: /[,.!?،؟]$/.test(w.w) });
             i++;
           }
         }
@@ -89,14 +96,16 @@
         });
 
         // 3) timeline
+        const arabic = WORDS.filter(function (w) { return AR.test(w.w); }).length;
+        const RTL = DIR === "rtl" || (DIR === "auto" && arabic > WORDS.length / 2);
         const tl = gsap.timeline({ paused: true });
         lines.forEach(function (ln, li) {
           const line = document.createElement("div");
-          line.className = "cp-line";
+          line.className = "cp-line" + (RTL ? " cp-rtl" : "");
           stage.appendChild(line);
           const start = ln.toks[0].s;
           const next = lines[li + 1] ? lines[li + 1].toks[0].s : Infinity;
-          const end = Math.min(ln.toks[ln.toks.length - 1].e + LINGER, next, nextCut(start), DURATION);
+          const end = Math.min(ln.toks[ln.toks.length - 1].e + LINGER, next, nextCut(start), nextHide(start), DURATION);   // never lingers into a HIDE span
           tl.set(stage, { y: yAt(start) }, start);
           gsap.set(line, { visibility: "visible", opacity: 0 }); tl.set(line, { opacity: 0 }, 0);
           tl.fromTo(line, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "power2.out", immediateRender: false }, start);   // the words rise in on their own
@@ -105,7 +114,12 @@
             span.className = "cp-word" + (t.kind === "accent" ? " cp-accent" : "");
             span.textContent = t.text;
             span.style.color = (t.kind === "emph" || (t.kind === "accent" && t.color === "highlight")) ? HIGHLIGHT : TEXT;
-            line.appendChild(span);
+            // right-to-left lines: consecutive English words stay in their own left-to-right group
+            if (RTL && !AR.test(t.text)) {
+              let g = line.lastElementChild;
+              if (!g || !g.classList.contains("cp-ltr")) { g = document.createElement("span"); g.className = "cp-ltr"; line.appendChild(g); }
+              g.appendChild(span);
+            } else line.appendChild(span);
             gsap.set(span, { opacity: 0 }); tl.set(span, { opacity: 0 }, 0);
             tl.fromTo(span, { opacity: GHOST, y: RISE }, { opacity: 1, y: 0, duration: FADE, ease: "power2.out" }, t.s);
           });

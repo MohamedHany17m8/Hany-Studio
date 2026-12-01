@@ -8,7 +8,7 @@ export interface Skill { name: string; description: string; path: string; body: 
 export interface Capture { name: string; video: string | null; original: string | null; poster: string | null; meta: Record<string, any> | null; files: FileEntry[] }
 export interface Reference { name: string; meta: any; palette: any; cuts: any; video: string | null; sheets: FileEntry[]; frames: FileEntry[]; comp: FileEntry[]; audio: FileEntry[]; docs: FileEntry[]; data: FileEntry[]; files: FileEntry[] }
 export interface Composition extends FileEntry { id: string; use: string | null; inBuild: boolean; start: number | null; dur: number | null; track: number | null }
-export interface Project { name: string; title: string; format: "vertical" | "horizontal"; meta: any; brief: string | null; renders: FileEntry[]; renderImages: FileEntry[]; snapshots: FileEntry[]; compositions: Composition[]; assets: FileEntry[]; docs: FileEntry[]; data: FileEntry[]; components: string[]; layerCount: number; size: number }
+export interface Project { clips?: boolean; name: string; title: string; format: "vertical" | "horizontal"; meta: any; brief: string | null; renders: FileEntry[]; renderImages: FileEntry[]; snapshots: FileEntry[]; compositions: Composition[]; assets: FileEntry[]; docs: FileEntry[]; data: FileEntry[]; components: string[]; layerCount: number; size: number }
 export interface Token { name: string; value: string; note: string; group: string; family: string }
 export interface ScriptInfo { name: string; cmd: string; file: string | null; header: string; lines: number }
 export interface Index {
@@ -18,7 +18,7 @@ export interface Index {
   skills: Skill[]; captures: Capture[]; references: Reference[]; projects: Project[];
   sound: { sfx: FileEntry[]; music: FileEntry[]; study: FileEntry[]; map: string; musicReadme: string; soundJs: string };
   character: { groups: { name: string; files: FileEntry[] }[]; docs: string[]; looks: FileEntry[]; code: FileEntry[]; individualCount: number };
-  logos: FileEntry[]; templates: { name: string; files: FileEntry[] }[];
+  logos: (FileEntry & { group?: "brand" | "screen" })[]; templates: { name: string; files: FileEntry[] }[];
   scripts: { npm: ScriptInfo[]; python: ScriptInfo[]; libs: FileEntry[] };
   git: { branch: string; commits: { hash: string; subject: string; when: string }[]; changed: number };
 }

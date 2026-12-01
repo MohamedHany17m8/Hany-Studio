@@ -1,0 +1,100 @@
+{
+ "parent": "hany-studio-explainer",
+ "clip": "c09",
+ "duration": 26.48,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 941.7,
+   "to": 955.5333333333333
+  },
+  {
+   "reel": 11.067,
+   "from": 956.2333333333333,
+   "to": 971.0666666666667
+  },
+  {
+   "reel": 22.933,
+   "from": 971.4333333333333,
+   "to": 975.8666666666667
+  }
+ ],
+ "crop": {
+  "x": 736,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c09",
+  "status": "pick",
+  "segments": [
+   [
+    165,
+    169
+   ]
+  ],
+  "scores": {
+   "hook": 22,
+   "standalone": 18,
+   "payoff": 16,
+   "emotion": 11,
+   "specifics": 8,
+   "lastLine": 8
+  },
+  "penalties": [],
+  "score": 83,
+  "spikes": [
+   "pain",
+   "reveal",
+   "demo"
+  ],
+  "angle": "reveal",
+  "hookLine": "Don't want to film yourself?",
+  "title": "Make videos without ever filming yourself",
+  "reason": "Strong pain hook (filming yourself), a clear answer (your voice or an ElevenLabs voice + a pixel-art you that moves and talks), and the character itself on screen. Starts on the clean hook \"لو أنت مش عايز تصور\" (the false start \"أنا لو\" before it is cut).",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 165
+   },
+   {
+    "beat": "steps",
+    "at": 166
+   },
+   {
+    "beat": "solution",
+    "at": 168
+   },
+   {
+    "beat": "cta",
+    "at": 169
+   }
+  ],
+  "visuals": [
+   "photo: ring light / camera setup",
+   "chips: Record your voice · Or an ElevenLabs voice",
+   "screen recording 16:00-16:15: the pixel character (pip)"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 941.92,
+    "to": 975.89,
+    "sentences": [
+     165,
+     169
+    ],
+    "words": [
+     2001,
+     2075
+    ],
+    "text": "أنت مش عايز تصور فيديو أنت بتتكلم فيه قدام الكاميرا أو معك مثلاً Record Voice أو أنت عملت Generation لـ Voice معين على 11 Labs مثلاً مش لازم أن أنت تصور فيديو في الـ Setup وكذا ممكن أن أنت تعمل Pixel Art Character زي اللي أنتوا شايفين هدينا عملتها لنفسي بتبدأ بقى أن أنت تعمل Generation لكل Frame الكاركتر دي بتتحرك فيه أو تتكلم فيه هو Load Code هيساعدك ده مثال الكاركتر اللي أنا عملته"
+   }
+  ],
+  "duration": 34,
+  "start": 941.92,
+  "end": 975.89,
+  "text": "أنت مش عايز تصور فيديو أنت بتتكلم فيه قدام الكاميرا أو معك مثلاً Record Voice أو أنت عملت Generation لـ Voice معين على 11 Labs مثلاً مش لازم أن أنت تصور فيديو في الـ Setup وكذا ممكن أن أنت تعمل Pixel Art Character زي اللي أنتوا شايفين هدينا عملتها لنفسي بتبدأ بقى أن أنت تعمل Generation لكل Frame الكاركتر دي بتتحرك فيه أو تتكلم فيه هو Load Code هيساعدك ده مثال الكاركتر اللي أنا عملته"
+ }
+}

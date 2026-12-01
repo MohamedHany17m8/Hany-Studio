@@ -1,0 +1,59 @@
+<!-- COMPONENT: lf-photo (library/longform/components/overlays) — a B-roll still (a photo, a product shot, a page picture from the
+     internet) in a rounded card that pops in with focus blur, drifts slowly while on screen (Ken Burns push-in, eased) and
+     carries an optional caption pill. Over the speaker or as a full-screen picture (FULL). Images live in the video's
+     assets/images/ (copy them with beats.js `copy`), never assets/broll (screen recordings go on the main timeline).
+     Use: { use: "lf-photo", start, dur, track: 6, set: { SRC, X, Y, W, H, CAPTION, ICON, AT, UNTIL, FULL, TILT } }
+     Kit: library/longform/kit/. -->
+<template id="lf-photo-template">
+  <div data-composition-id="lf-photo" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+    <div class="lf"></div>
+    <style>
+/*INLINE:library/longform/kit/base.css*/
+    </style>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="lf-photo"]';
+        // ---------- settings (beats.js set) ----------
+        const SRC = "";                         // image path in the video folder (assets/images/x.jpg); empty = a demo gradient
+        const X = 1160, Y = 170, W = 640, H = 420;   // card position and size (px)
+        const FIT = "cover";                    // cover | contain (logos, screenshots with text)
+        const BG = "#101216";                   // card fill behind a contained image
+        const CAPTION = null;                   // caption pill under the card (markup *mint*), null = none
+        const ICON = null;                      // icon / logo in the caption pill
+        const TILT = 0;                         // card rotation (deg), e.g. -3 for a dropped-photo look
+        const FULL = false;                     // true: the picture fills the frame (a full-screen B-roll), no card
+        const AT = 0.1;
+        const UNTIL = null;                     // fades out here (null = stay)
+        const SCRIM = false;                    // dark side gradient under the card
+        const DURATION = 5;
+        // ---------- kit ----------
+        /*INLINE:library/longform/kit/icons.js*/
+        /*INLINE:library/longform/kit/text.js*/
+        /*INLINE:library/longform/kit/motion.js*/
+        /*INLINE:library/longform/kit/parts.js*/
+        const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
+        if (SCRIM) K.scrim(R, tl, X > 960 ? "right" : "left", AT, UNTIL);
+        const box = FULL ? { x: 0, y: 0, w: 1920, h: 1080 } : { x: X, y: Y, w: W, h: H };
+        const card = K.el(R, "", null, { position: "absolute", left: px(box.x), top: px(box.y), width: px(box.w), height: px(box.h), borderRadius: FULL ? "0px" : "26px", overflow: "hidden", background: BG,
+          border: FULL ? "none" : "2px solid rgba(255,255,255,.14)", boxShadow: FULL ? "none" : "0 30px 70px rgba(0,0,0,.55)", transform: `rotate(${TILT}deg)` });
+        const img = K.el(card, "", SRC ? `<img src="${SRC}" style="width:100%;height:100%;object-fit:${FIT};display:block" />` : "",
+          { position: "absolute", inset: "0", background: SRC ? "transparent" : "linear-gradient(135deg,#123c36,#0b0d12 60%,#2a1f4a)", transformOrigin: "50% 50%" });
+        if (FULL) K.fade(tl, card, AT, 0.4); else K.popIn(tl, card, AT, { s: 0.86, blur: 14, d: 0.2 });
+        // slow eased push-in over the whole time on screen (Ken Burns), no linear drift
+        const end = UNTIL != null ? UNTIL : DURATION;
+        tl.fromTo(img, { scale: 1.0 }, { scale: 1.08, duration: Math.max(0.5, end - AT), ease: "power1.out", immediateRender: false }, AT);
+        let cap = null;
+        if (CAPTION) {
+          cap = K.el(R, "", (ICON ? `<span style="flex:none;width:40px;height:40px;border-radius:50%;background:var(--lf-accent,var(--lf-accent));display:flex;align-items:center;justify-content:center">${K.icon(ICON, "width:24px;height:24px;stroke:#062019;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round")}</span>` : "") + `<span>${K.md(CAPTION)}</span>`,
+            { position: "absolute", left: px(FULL ? 80 : box.x + 20), top: px(FULL ? 860 : box.y + box.h - 34), height: "64px", padding: ICON ? "0 26px 0 12px" : "0 26px", borderRadius: "32px", display: "flex", alignItems: "center", gap: "14px",
+              background: "rgba(12,14,18,.94)", border: "2px solid color-mix(in srgb, var(--lf-accent) 60%, transparent)", boxShadow: "0 12px 34px rgba(0,0,0,.5)", fontSize: "30px", fontWeight: 700, color: "#fff", whiteSpace: "nowrap" });
+          K.popIn(tl, cap, AT + 0.3, { s: 0.85, blur: 8, d: 0.16 });
+        }
+        if (UNTIL != null) { K.out(tl, card, UNTIL, 0.3); if (cap) K.out(tl, cap, UNTIL - 0.05, 0.25); }
+        tl.set({}, {}, DURATION);
+        window.__timelines["lf-photo"] = tl;
+      })();
+    </script>
+  </div>
+</template>

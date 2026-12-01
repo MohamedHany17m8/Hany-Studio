@@ -16,6 +16,7 @@
         const TEXT = "The same work, for a *real company with real stakes*";
         const AT = 0.05;                     // bar rises in, words follow
         const UNTIL = null;                  // fades out here (null = stay)
+        const X = null;                      // null = centred on the frame; a number = the bar's left edge (left of a camera window)
         const Y = 880;                       // bar top (measured)
         const SCRIM = "bottom";              // the dark gradient under the bar (reference 110.7 s), null = none
         const DURATION = 5;
@@ -27,7 +28,7 @@
         const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
 
         K.scrim(R, tl, SCRIM, AT, UNTIL);
-        const wrap = K.el(R, "", null, { position: "absolute", left: 0, right: 0, top: px(Y), display: "flex", justifyContent: "center" });
+        const wrap = K.el(R, "", null, { position: "absolute", left: X == null ? 0 : px(X), right: X == null ? 0 : "auto", top: px(Y), display: "flex", justifyContent: X == null ? "center" : "flex-start" });
         const b = K.el(wrap, "", K.md(TEXT, true), { position: "relative", padding: "20px 42px", borderRadius: "16px", background: "rgba(22,24,25,.8)", border: "1.5px solid rgba(255,255,255,.08)", fontSize: "38px", fontWeight: 700, letterSpacing: "-0.5px", boxShadow: "0 10px 30px rgba(0,0,0,.35)" });
         K.popIn(tl, b, AT, { s: 0.92, blur: 8, d: 0.17 });
         K.words(tl, b, AT + 0.08, { stagger: 0.04, d: 0.18 });

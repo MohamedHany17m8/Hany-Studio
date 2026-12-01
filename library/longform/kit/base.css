@@ -34,8 +34,12 @@
 /* pill chip with a round icon (kit/parts.js chip), measured on the reference chips: 68 px pill, fill lighter at the top, hairline
    border, a 48 px aqua icon circle with a soft glow, white 30 px label; .shine = the light that runs along the top edge once */
 .lf .chip { position: absolute; display: flex; align-items: center; gap: 16px; height: 68px; padding: 0 30px 0 10px; border-radius: 999px; background: linear-gradient(180deg, var(--lf-chip-top), var(--lf-chip-bot)); border: 1.5px solid var(--lf-chip-border); font-weight: 700; font-size: 30px; letter-spacing: -0.3px; white-space: nowrap; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
-.lf .chip .ci { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, var(--lf-teal-1), var(--lf-teal-2)); box-shadow: 0 0 18px rgba(80, 240, 210, 0.32); color: #fff; flex: none; }
+.lf .chip .ci { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, var(--lf-teal-1), var(--lf-teal-2)); box-shadow: 0 0 18px color-mix(in srgb, var(--lf-accent) 32%, transparent); color: #fff; flex: none; }
 .lf .chip .ci.plain { background: rgba(255, 255, 255, 0.08); box-shadow: none; }
+.lf .chip .ci.logo { width: 60px; height: 60px; border-radius: 15px; background: #ffffff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.32), 0 6px 18px rgba(0, 0, 0, 0.4); overflow: hidden; }
+.lf .chip .ci.logo img, .lf .chip .ci.logo svg { width: 78%; height: 78%; object-fit: contain; }
+.lf .chip .ci.logo.full { background: none; }
+.lf .chip .ci.logo.full img { width: 100%; height: 100%; object-fit: cover; }
 .lf .chip.neg { border-color: rgba(229, 72, 77, .42); }
 .lf .chip.neg .ci, .lf .chip .ci.neg { background: linear-gradient(180deg, var(--lf-red-1), var(--lf-red)); box-shadow: 0 0 16px rgba(220, 70, 90, 0.3); }
 .lf .chip .ci svg { width: 54%; height: 54%; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -50,3 +54,15 @@
 
 /* macOS window dots (kit/parts.js windowDots) */
 .lf .dots i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+
+/* real brand logos (kit/icons.js BRANDS): full colour on a white plate, never outlined or re-coloured (2026-11-29) */
+.lf img.logo { display: block; object-fit: contain; background: #fff; border-radius: 24%; padding: 12%; box-sizing: border-box; }
+.lf svg.logo, .lf svg.logo * { stroke: none !important; }
+.lf .chip .ci img.logo { width: 78%; height: 78%; padding: 0; background: none; }
+.lf .chip .ci.full img.logo, .lf .tile.logo.full img.logo { width: 100%; height: 100%; padding: 0; background: none; border-radius: 0; }
+.lf .tile img.logo, .lf .tile.on img.logo { width: 60%; height: 60%; }
+.lf .tile.logo, .lf .tile.on.logo { background: #ffffff; border: none; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.34), 0 10px 30px rgba(0, 0, 0, 0.45); overflow: hidden; }
+.lf .tile.logo img.logo { width: 80%; height: 80%; object-fit: contain; padding: 0; }
+.lf .tile.logo.full { background: none; }
+.lf .tile.logo.full img.logo { width: 100%; height: 100%; object-fit: cover; }
+.lf .tile.off.logo { filter: grayscale(1) brightness(0.7); }

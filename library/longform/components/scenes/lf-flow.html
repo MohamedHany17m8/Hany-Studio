@@ -111,7 +111,7 @@
             chipEls.push(ch);
           });
           // fixed (reference 74.87 s): the zigzag goes and the chips' borders turn teal
-          if (CHIPS.fixedAt != null) chipEls.forEach((ch) => { const g = K.el(ch, "", null, { position: "absolute", inset: "-1.5px", borderRadius: "18px", border: "1.5px solid var(--lf-lit-border)", boxShadow: "0 0 18px rgba(60,222,192,.18)" }); K.hideAt0(tl, g, { opacity: 0 }); tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, CHIPS.fixedAt); });
+          if (CHIPS.fixedAt != null) chipEls.forEach((ch) => { const g = K.el(ch, "", null, { position: "absolute", inset: "-1.5px", borderRadius: "18px", border: "1.5px solid var(--lf-lit-border)", boxShadow: "0 0 18px color-mix(in srgb, var(--lf-accent) 18%, transparent)" }); K.hideAt0(tl, g, { opacity: 0 }); tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, CHIPS.fixedAt); });
           if (CHIPS.brokenAt != null) {
             const pts = Array.from({ length: 30 }, (_, i) => `${1268 + i * 20.3} ${i % 2 ? 772 : 795}`).join(" L");
             const zz = K.el(R, "", `<svg width="1920" height="1080" style="position:absolute;left:0;top:0;overflow:visible"><path d="M${pts}" style="stroke:#e5484d;stroke-width:3.5;fill:none;stroke-linejoin:round;stroke-linecap:round"/></svg>`, { position: "absolute", left: 0, top: 0 });
@@ -122,7 +122,7 @@
         // pills: hl = teal border + glow + aqua icon (reference "What they actually need"); strike / strikeAt = struck through in red
         PILLS.forEach((k, i) => {
           const p = K.chip(R, k.icon || "target", k.label, { left: px(k.x || 640 + i * 640), top: px(k.y || 140), height: "80px", fontSize: "32px" }, { plain: !k.hl });
-          if (k.hl) { p.style.borderColor = "var(--lf-lit-border)"; p.style.boxShadow = "0 0 30px rgba(60,222,192,.25), 0 12px 34px rgba(0,0,0,.4)"; }
+          if (k.hl) { p.style.borderColor = "var(--lf-lit-border)"; p.style.boxShadow = "0 0 30px color-mix(in srgb, var(--lf-accent) 25%, transparent), 0 12px 34px rgba(0,0,0,.4)"; }
           K.popIn(tl, p, k.at, { s: 0.85, blur: 8, d: 0.15 });
           if (k.strike) strike(p, k.at + 0.2);
           if (k.strikeAt != null) strike(p, k.strikeAt);

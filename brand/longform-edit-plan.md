@@ -136,6 +136,15 @@ The full set: `library/longform/kit/icons.js` (Lucide names; older kit names map
 6. Build and review in 30-second parts against the reference's moments of the same type (snapshots side by side).
 7. Every correction the user makes goes into this file, the library or the skill, so it is never asked twice.
 
+## 7. The user's corrections (2026-11-29, hany-studio-explainer): they override the reference where they differ
+- A full-screen graphic never hides the screen while the user is explaining something on it: check the screen's activity;
+  while it is busy, the point goes in a small overlay (stat chip, chips, key line) beside the content.
+- No zoom on the screen recording, ever; no outline boxes on it. The camera window never resizes or zooms as a transition.
+- Camera zooms are wanted, but must never shake in the preview or the render: soft punch-ins (+8 % / 1.2 s), always zoomed back out before a graphic, GPU layer with no pixel rounding (scripts/lib/presenter-video.js).
+- A photo is a 2-3 s accent, never held over the face.
+- A sound for every element that appears (switch for pop-ups, whip for scenes, shutter for photos; the hard pop was rejected); no music unless asked.
+- The end is a subscribe graphic over the speaker, never a zoom-out.
+
 ## Limits of this extraction
 - Overlays over the speaker are timed from frames (they are too small for the state detector); their counts come from the
   scene map.

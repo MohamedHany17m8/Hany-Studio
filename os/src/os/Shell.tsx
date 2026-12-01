@@ -19,6 +19,7 @@ interface Sub { param: string; def: string; items: Child[] }
 function subnav(ix: Index, p: Page): Sub | null {
   switch (p) {
     case "edit": return { param: "project", def: ix.projects.find((x) => x.compositions.length)?.name || "apinex-reel", items: ix.projects.filter((x) => x.compositions.length).map((x) => ({ value: x.name, label: x.title, sub: x.format === "vertical" ? "9:16" : "16:9" })) };
+    case "clips": return { param: "project", def: ix.projects.find((x) => x.clips)?.name || "hany-studio-explainer", items: ix.projects.filter((x) => x.clips).map((x) => ({ value: x.name, label: x.title, sub: "clips" })) };
     case "projects": return { param: "project", def: "apinex-reel", items: ix.projects.map((x) => ({ value: x.name, label: x.title, sub: x.format === "vertical" ? "9:16" : "16:9" })) };
     case "library": return { param: "filter", def: "all", items: [
       { value: "all", label: "All", sub: String(ix.components.length) }, { value: "reel", label: "Reel", sub: String(ix.components.filter((c) => c.family === "reel").length) },
@@ -240,7 +241,7 @@ export function Shell() {
   const [vw, setVw] = useState(window.innerWidth);
   const [pref, setPref] = useState<string>(() => { try { return localStorage.getItem("hs-nav") || "auto"; } catch { return "auto"; } });
   useEffect(() => { const r = () => setVw(window.innerWidth); window.addEventListener("resize", r); return () => window.removeEventListener("resize", r); }, []);
-  const full = vw >= 720 && (pref === "open" || (pref === "auto" && vw >= 1024 && route.page !== "edit"));
+  const full = vw >= 720 && (pref === "open" || (pref === "auto" && vw >= 1024 && route.page !== "edit" && route.page !== "clips"));
   // focus mode (Edit page): no sidebar and no header, the videos and the library get the whole window
   const focus = route.page === "edit" && route.params.mode === "focus";
   const toggleNav = () => { const n = full ? "closed" : "open"; setPref(n); try { localStorage.setItem("hs-nav", n); } catch { /* private window */ } };

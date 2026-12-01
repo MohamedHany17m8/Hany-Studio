@@ -1,0 +1,1327 @@
+{
+ "slug": "hany-studio-explainer",
+ "checkedAt": "2026-12-01T10:38:53.561Z",
+ "ok": true,
+ "errors": [],
+ "warnings": [
+  "c08: crosses a chapter boundary"
+ ],
+ "picks": [
+  {
+   "id": "c01",
+   "status": "pick",
+   "segments": [
+    [
+     1,
+     8,
+     {
+      "dropEnd": 3
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 22,
+    "standalone": 18,
+    "payoff": 16,
+    "emotion": 9,
+    "specifics": 7,
+    "lastLine": 8
+   },
+   "penalties": [],
+   "score": 80,
+   "spikes": [
+    "pain",
+    "reveal"
+   ],
+   "angle": "reveal",
+   "hookLine": "Send a reel link. Get the edit.",
+   "title": "Claude Code edits your video from one reel link",
+   "reason": "The whole promise in 43 s: give Claude Code a reel link, it rebuilds the graphics and adds them to your recording, no code, no Premiere; open source and free. Starts on 'all you do is give it a link', ends on the link in the description.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 1
+    },
+    {
+     "beat": "solution",
+     "at": 2
+    },
+    {
+     "beat": "steps",
+     "at": 3
+    },
+    {
+     "beat": "examples",
+     "at": 5
+    },
+    {
+     "beat": "who",
+     "at": 6
+    },
+    {
+     "beat": "cta",
+     "at": 8
+    }
+   ],
+   "visuals": [
+    "camera full (speaker window / close-up)",
+    "prompt card: 'Here's a reel I love…' (long edit 4.6 s)",
+    "Premiere / After Effects / DaVinci logos struck out",
+    "GitHub card: open source, free"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 3.38,
+     "to": 46.42,
+     "sentences": [
+      1,
+      8
+     ],
+     "words": [
+      8,
+      106
+     ],
+     "text": "كل اللي عليك انك تدي له لينك الفيديو معين او ريل معين ويتجعلك يعمله بحيث انه يبني الموجودة في الفيديو ده وبعد كده تدي له الخاص بك وهو يبدأ يضيف الموجودة اللي بناها والموجودة اللي عملها في الفيديو الجديد وكل ده من غير ما تكتب سطر كود واحد او تدخل على برنامج منتاج كل اللي عليك انك تقول لك لود كود انت عايز ايبس زبطه تدي له الرفرنس وهو هيقوم بكل الشغل ويالبروجيكت اللي كود هيشتغل به هو وكل التولز اللي موجودة فيه هي ادوات مفتوحة المصدر ومجانية بشكل كامل وهتلاقي اللينك بتاع الربوزتري على جيت هوب في الديسكريبشن"
+    }
+   ],
+   "duration": 43,
+   "start": 3.38,
+   "end": 46.42,
+   "text": "كل اللي عليك انك تدي له لينك الفيديو معين او ريل معين ويتجعلك يعمله بحيث انه يبني الموجودة في الفيديو ده وبعد كده تدي له الخاص بك وهو يبدأ يضيف الموجودة اللي بناها والموجودة اللي عملها في الفيديو الجديد وكل ده من غير ما تكتب سطر كود واحد او تدخل على برنامج منتاج كل اللي عليك انك تقول لك لود كود انت عايز ايبس زبطه تدي له الرفرنس وهو هيقوم بكل الشغل ويالبروجيكت اللي كود هيشتغل به هو وكل التولز اللي موجودة فيه هي ادوات مفتوحة المصدر ومجانية بشكل كامل وهتلاقي اللينك بتاع الربوزتري على جيت هوب في الديسكريبشن"
+  },
+  {
+   "id": "c02",
+   "status": "pick",
+   "segments": [
+    [
+     11,
+     18,
+     {
+      "dropStart": 12,
+      "dropEnd": 9
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 19,
+    "standalone": 17,
+    "payoff": 16,
+    "emotion": 9,
+    "specifics": 8,
+    "lastLine": 8
+   },
+   "penalties": [],
+   "score": 77,
+   "spikes": [
+    "reveal",
+    "demo"
+   ],
+   "angle": "reveal",
+   "hookLine": "It copies a reel frame by frame",
+   "title": "How Claude Code copies any reel's motion graphics",
+   "reason": "How it works in one breath: give it the reference, it screenshots it frame by frame, rebuilds every graphic as HTML and saves each as a component; the screen shows a real reel's captions, cards and panels.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 11
+    },
+    {
+     "beat": "solution",
+     "at": 13
+    },
+    {
+     "beat": "examples",
+     "at": 15
+    },
+    {
+     "beat": "steps",
+     "at": 17
+    },
+    {
+     "beat": "cta",
+     "at": 18
+    }
+   ],
+   "visuals": [
+    "screen recording 1:14-1:49: the reel's compositions list (pip)",
+    "flow: reference → Claude Code → components",
+    "chips: Captions · Cards · Panels"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 69.58,
+     "to": 108.38,
+     "sentences": [
+      11,
+      18
+     ],
+     "words": [
+      153,
+      244
+     ],
+     "text": "انت بتدي له الرفرنس وكله كود بيبدأ اخد سكرينشوت فريم باي فريم من الرفرنس بحيث يعرف الجرافيكت دي شكلها عامل ازاي وهو يبدأ يبني HTML لكل موشن جرافيكت موجودة في الفيديو ويخزنها ككومبون انت بحيث ان هو يستخدمها في الفيديو اللي انت هتخليه يعمله فكمسال ده ريال انا كنت ادعيه الكلود كود الرفرنس بتاعه بدأ يجيب لي كل الكمبوزيشن اللي موجودة فيه سواء بقيت كابشنز او كاردز او بانيلز او او اي نوع من انواع الموشن جرافيكت هو بدأ يعمل اناليسيز للرفرنس ويبني الاكستراكت ويبني كل كومبون انت موجود فيه الرفرنس ده"
+    }
+   ],
+   "duration": 38.8,
+   "start": 69.58,
+   "end": 108.38,
+   "text": "انت بتدي له الرفرنس وكله كود بيبدأ اخد سكرينشوت فريم باي فريم من الرفرنس بحيث يعرف الجرافيكت دي شكلها عامل ازاي وهو يبدأ يبني HTML لكل موشن جرافيكت موجودة في الفيديو ويخزنها ككومبون انت بحيث ان هو يستخدمها في الفيديو اللي انت هتخليه يعمله فكمسال ده ريال انا كنت ادعيه الكلود كود الرفرنس بتاعه بدأ يجيب لي كل الكمبوزيشن اللي موجودة فيه سواء بقيت كابشنز او كاردز او بانيلز او او اي نوع من انواع الموشن جرافيكت هو بدأ يعمل اناليسيز للرفرنس ويبني الاكستراكت ويبني كل كومبون انت موجود فيه الرفرنس ده"
+  },
+  {
+   "id": "c03",
+   "status": "pick",
+   "segments": [
+    [
+     24,
+     25
+    ],
+    [
+     26,
+     31,
+     {
+      "dropEnd": 7
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 18,
+    "standalone": 17,
+    "payoff": 15,
+    "emotion": 8,
+    "specifics": 7,
+    "lastLine": 8
+   },
+   "penalties": [],
+   "score": 73,
+   "spikes": [
+    "how_to",
+    "pain"
+   ],
+   "angle": "how-to",
+   "hookLine": "Fix any edit just by talking",
+   "title": "Don't like the result? Just tell Claude what's wrong",
+   "reason": "A pain every editor knows (the result isn't right) solved by pointing at the moment and saying it; concrete example: the motion should start fast and land slow; ends on 'you can even make it better than the reference'. Tightened: the 3 s pause after 'مش محتاج تكتب' is cut.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 24
+    },
+    {
+     "beat": "steps",
+     "at": 26
+    },
+    {
+     "beat": "examples",
+     "at": 28
+    },
+    {
+     "beat": "who",
+     "at": 30
+    },
+    {
+     "beat": "cta",
+     "at": 31
+    }
+   ],
+   "visuals": [
+    "screen recording 2:13-2:55 (pip)",
+    "chips: Point at the moment · Say what's wrong · Claude fixes it",
+    "motion curve: fast start, slow finish"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 132.7,
+     "to": 145.75,
+     "sentences": [
+      24,
+      25
+     ],
+     "words": [
+      300,
+      331
+     ],
+     "text": "لما بتلاقي نتيجة مش كويسة بتحدد المكان المعين اللي فيه الكمبوزيشن ده والكمبوننت ده وتخلي كلود كود يحاول يحاول يحاكي الرفرنس بشكل اكبر وانت بتوضح له بالكلام بس حتى مش محتاج تكتب"
+    },
+    {
+     "from": 148.52,
+     "to": 173.48,
+     "sentences": [
+      26,
+      31
+     ],
+     "words": [
+      332,
+      388
+     ],
+     "text": "يتعدل فيه مثلا الموشن محتاجة تبقى ابطأ محتاجة تبقى كيرفت شوية بحيث ان في البداية تبقى سريعة في نهاية الموشن تبقى ابطأ كل ده انت بتبدأ تفهمه الكمبوزيشن حتى لوه مش بالمال زي الرفرنس يبدأ يعدل عليه وطبعا انت اللي عندك افكار اكتر ان انت عايز تخلي الكمبوننت يبقى احسن من الرفرنس ممكن طبعا تعمل الموضوع ده"
+    }
+   ],
+   "duration": 38,
+   "start": 132.7,
+   "end": 173.48,
+   "text": "لما بتلاقي نتيجة مش كويسة بتحدد المكان المعين اللي فيه الكمبوزيشن ده والكمبوننت ده وتخلي كلود كود يحاول يحاول يحاكي الرفرنس بشكل اكبر وانت بتوضح له بالكلام بس حتى مش محتاج تكتب … يتعدل فيه مثلا الموشن محتاجة تبقى ابطأ محتاجة تبقى كيرفت شوية بحيث ان في البداية تبقى سريعة في نهاية الموشن تبقى ابطأ كل ده انت بتبدأ تفهمه الكمبوزيشن حتى لوه مش بالمال زي الرفرنس يبدأ يعدل عليه وطبعا انت اللي عندك افكار اكتر ان انت عايز تخلي الكمبوننت يبقى احسن من الرفرنس ممكن طبعا تعمل الموضوع ده"
+  },
+  {
+   "id": "c04",
+   "status": "pick",
+   "segments": [
+    [
+     38,
+     44,
+     {
+      "dropEnd": 5
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 20,
+    "standalone": 12,
+    "payoff": 15,
+    "emotion": 11,
+    "specifics": 10,
+    "lastLine": 8
+   },
+   "penalties": [
+    {
+     "type": "context_dependent",
+     "pts": 5
+    }
+   ],
+   "score": 71,
+   "spikes": [
+    "big_number",
+    "demo"
+   ],
+   "angle": "list",
+   "hookLine": "2 videos in, 108 components out",
+   "title": "I gave Claude Code 2 videos. It built 108 components",
+   "reason": "Numbers carry it (2 videos, 48, 18, 108 components) with the library on screen; weaker alone because 'components' needs one line of setup: the hook title and the first graphic must say what a component is.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 38
+    },
+    {
+     "beat": "number",
+     "at": 41
+    },
+    {
+     "beat": "examples",
+     "at": 43
+    },
+    {
+     "beat": "cta",
+     "at": 44
+    }
+   ],
+   "visuals": [
+    "screen recording 3:29-4:02: the component library (pip)",
+    "number-roll: 48",
+    "chips: 18 in the reel · 108 in the long video"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 208.76,
+     "to": 241.64,
+     "sentences": [
+      38,
+      44
+     ],
+     "words": [
+      456,
+      510
+     ],
+     "text": "انا حتى دلوقتي اديت كلود كود فيديوهين البروجيكتين واحد ريل وواحد لونج فورم فيديو كان ربع ساعة اعمل لي بالضبط 48 كمبوننت الو دخلت علي كل فيديو عملنا له جنراتي مثل الريل ده هتلاقي معنا 18 كمبوننت وفيديو ده عملنا اعمل اناليسيز وطلع لي 108 كمبوننت الو دول كل الكمبوننت الو دول تقدر تستخدمها بعدين"
+    }
+   ],
+   "duration": 32.9,
+   "start": 208.76,
+   "end": 241.64,
+   "text": "انا حتى دلوقتي اديت كلود كود فيديوهين البروجيكتين واحد ريل وواحد لونج فورم فيديو كان ربع ساعة اعمل لي بالضبط 48 كمبوننت الو دخلت علي كل فيديو عملنا له جنراتي مثل الريل ده هتلاقي معنا 18 كمبوننت وفيديو ده عملنا اعمل اناليسيز وطلع لي 108 كمبوننت الو دول كل الكمبوننت الو دول تقدر تستخدمها بعدين"
+  },
+  {
+   "id": "c05",
+   "status": "pick",
+   "segments": [
+    [
+     66,
+     72
+    ]
+   ],
+   "scores": {
+    "hook": 19,
+    "standalone": 15,
+    "payoff": 15,
+    "emotion": 11,
+    "specifics": 8,
+    "lastLine": 8
+   },
+   "penalties": [],
+   "score": 76,
+   "spikes": [
+    "contrarian",
+    "demo"
+   ],
+   "angle": "contrarian",
+   "hookLine": "No timeline. I just tell Claude.",
+   "title": "Why my video editor has no editing tools",
+   "reason": "A contrarian take: the preview tools want you to edit like Premiere; he didn't want that, so the Edit page only shows Claude Code's preview and you talk to it, inside Claude Code Desktop. Ends on 'see the edits'.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 66
+    },
+    {
+     "beat": "solution",
+     "at": 67
+    },
+    {
+     "beat": "where",
+     "at": 70
+    },
+    {
+     "beat": "cta",
+     "at": 72
+    }
+   ],
+   "visuals": [
+    "screen recording 5:59-6:42: the Edit page (pip)",
+    "halves: HyperFrames edit like an app vs just tell Claude",
+    "chips: Inside Claude Code Desktop · No Chrome needed"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 358.84,
+     "to": 402.32,
+     "sentences": [
+      66,
+      72
+     ],
+     "words": [
+      750,
+      838
+     ],
+     "text": "مشكلة البرفيو بتاعت هايبر فريم ان هي متوجهة اكتر ان انت تعمل ادت كأنك في برنامج منتاج انا ما حبيتش الموضوع ده انا عايز البروجيكت بقى ان انا بده انستروجيشنز لكلود كود وهو اللي يقوم بالمنتاج من ايه وزي عادي فانا عملت البيج بتاعت الادت انها بس توريني البرفيو بتاع الكلود كود من غير ايه ادوات للإدتنج جدا ان انت تقدر تفتحها قد داخل كلود كود ديسكتوب ما تضطرش تفتح كوروم ويبقى عندك هنا على الشمال بتاعت كلود كود عادي جدا تكلموا بقى او تبعت له ريكورد وتشوف التعديلات"
+    }
+   ],
+   "duration": 43.5,
+   "start": 358.84,
+   "end": 402.32,
+   "text": "مشكلة البرفيو بتاعت هايبر فريم ان هي متوجهة اكتر ان انت تعمل ادت كأنك في برنامج منتاج انا ما حبيتش الموضوع ده انا عايز البروجيكت بقى ان انا بده انستروجيشنز لكلود كود وهو اللي يقوم بالمنتاج من ايه وزي عادي فانا عملت البيج بتاعت الادت انها بس توريني البرفيو بتاع الكلود كود من غير ايه ادوات للإدتنج جدا ان انت تقدر تفتحها قد داخل كلود كود ديسكتوب ما تضطرش تفتح كوروم ويبقى عندك هنا على الشمال بتاعت كلود كود عادي جدا تكلموا بقى او تبعت له ريكورد وتشوف التعديلات"
+  },
+  {
+   "id": "c06",
+   "status": "pick",
+   "segments": [
+    [
+     84,
+     90,
+     {
+      "dropStart": 7,
+      "dropEnd": 13
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 17,
+    "standalone": 16,
+    "payoff": 16,
+    "emotion": 7,
+    "specifics": 9,
+    "lastLine": 8
+   },
+   "penalties": [],
+   "score": 73,
+   "spikes": [
+    "reveal"
+   ],
+   "angle": "reveal",
+   "hookLine": "How AI sees motion in one image",
+   "title": "How Claude Code 'sees' motion: every frame in one sheet",
+   "reason": "A surprising technical reveal: FFmpeg puts every frame of the reference into one contact sheet so Claude Code can see how a motion moves. Ends on the question it answers ('how the component's motion works').",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 84
+    },
+    {
+     "beat": "solution",
+     "at": 86
+    },
+    {
+     "beat": "examples",
+     "at": 88
+    },
+    {
+     "beat": "cta",
+     "at": 90
+    }
+   ],
+   "visuals": [
+    "camera full",
+    "FFmpeg logo + chips: Cuts the recording · Handles the sound · Screenshots every frame",
+    "the frame sheet image (assets/images/frame-sheet.jpg)"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 476.36,
+     "to": 506.18,
+     "sentences": [
+      84,
+      90
+     ],
+     "words": [
+      984,
+      1047
+     ],
+     "text": "FFM Big وهذه الطول مسؤولة أن تقطع الـ Record الذي تبعثه وهي تتحكم في الصوت وأنها تأخذ Screenshot من الـ Reference بحيث أنها تأخذ Screenshot لكل frame موجود فيه Reference وضعه في Sheet معين بحيث Claude Code عندما يرى هذا الشيط هذا الشيط يبقى مجموعة من الـ Screenshots compacted داخل صورة واحدة بحيث أن Claude Code يقدر يشوف الموشن بتاعة الـ Component عاملة كيف؟"
+    }
+   ],
+   "duration": 29.8,
+   "start": 476.36,
+   "end": 506.18,
+   "text": "FFM Big وهذه الطول مسؤولة أن تقطع الـ Record الذي تبعثه وهي تتحكم في الصوت وأنها تأخذ Screenshot من الـ Reference بحيث أنها تأخذ Screenshot لكل frame موجود فيه Reference وضعه في Sheet معين بحيث Claude Code عندما يرى هذا الشيط هذا الشيط يبقى مجموعة من الـ Screenshots compacted داخل صورة واحدة بحيث أن Claude Code يقدر يشوف الموشن بتاعة الـ Component عاملة كيف؟"
+  },
+  {
+   "id": "c07",
+   "status": "pick",
+   "segments": [
+    [
+     130,
+     136
+    ]
+   ],
+   "scores": {
+    "hook": 21,
+    "standalone": 16,
+    "payoff": 17,
+    "emotion": 7,
+    "specifics": 9,
+    "lastLine": 6
+   },
+   "penalties": [],
+   "score": 76,
+   "spikes": [
+    "how_to",
+    "big_number",
+    "quotable"
+   ],
+   "angle": "how-to",
+   "hookLine": "The 7-second rule for YouTube",
+   "title": "The 7-second rule every YouTube video should follow",
+   "reason": "The most useful idea in the video for any creator: in a 10-15 min video, never talk more than 7 s without a B-roll, zoom or graphic; then what the plan adds and when. Stands alone for people who never heard of the project.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 130
+    },
+    {
+     "beat": "number",
+     "at": 133
+    },
+    {
+     "beat": "examples",
+     "at": 134
+    },
+    {
+     "beat": "cta",
+     "at": 136
+    }
+   ],
+   "visuals": [
+    "number: 7 s (long edit stat at 757.6)",
+    "chips: Motion graphic · B-roll · Sound effect · Zoom",
+    "screen recording 12:51-13:03: the edit plan (pip)"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 746.12,
+     "to": 783.5,
+     "sentences": [
+      130,
+      136
+     ],
+     "words": [
+      1593,
+      1677
+     ],
+     "text": "الشخص بياخد وقت معين ان هو يتكلم يعني مثلا في الفيديوهات اللي هي القصيارة بتاعت اليوتيوب اللي هو من 10 دقايق الربع ساعة الصح ان ان الشخص يتكلم بدون اي B -roll او بدون اي Zoom او Motion Graphic لمدة لا تتجاوز السبع ثواني هنا الـ Plan دي مهمتها انها تبدأ تـ Analyze الـ الاخراج بتاع الفيديو و الـ Direction بتاع الفيديو عمل ازاي امتى بنضيف Motion Graphic امتى بنضيف B -roll امتى بنضيف Sound Effect معين امتى بنضيف Zoom In Zoom Out Animation Text"
+    }
+   ],
+   "duration": 37.4,
+   "start": 746.12,
+   "end": 783.5,
+   "text": "الشخص بياخد وقت معين ان هو يتكلم يعني مثلا في الفيديوهات اللي هي القصيارة بتاعت اليوتيوب اللي هو من 10 دقايق الربع ساعة الصح ان ان الشخص يتكلم بدون اي B -roll او بدون اي Zoom او Motion Graphic لمدة لا تتجاوز السبع ثواني هنا الـ Plan دي مهمتها انها تبدأ تـ Analyze الـ الاخراج بتاع الفيديو و الـ Direction بتاع الفيديو عمل ازاي امتى بنضيف Motion Graphic امتى بنضيف B -roll امتى بنضيف Sound Effect معين امتى بنضيف Zoom In Zoom Out Animation Text"
+  },
+  {
+   "id": "c08",
+   "status": "pick",
+   "segments": [
+    [
+     157,
+     164,
+     {
+      "dropStart": 5,
+      "dropEnd": 5
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 21,
+    "standalone": 19,
+    "payoff": 16,
+    "emotion": 8,
+    "specifics": 8,
+    "lastLine": 10
+   },
+   "penalties": [],
+   "score": 82,
+   "spikes": [
+    "contrarian",
+    "pain"
+   ],
+   "angle": "contrarian",
+   "hookLine": "Copy any edit. Zero editing skills.",
+   "title": "You don't need to be a video editor anymore",
+   "reason": "Speaks to the widest audience: copy any edit you like without motion-graphics, Premiere, After Effects or DaVinci skills; give the reference, say what you want. Ends on a quotable line: you don't have to be a pro video editor.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 157
+    },
+    {
+     "beat": "examples",
+     "at": 159
+    },
+    {
+     "beat": "steps",
+     "at": 160
+    },
+    {
+     "beat": "cta",
+     "at": 164
+    }
+   ],
+   "visuals": [
+    "camera full",
+    "Premiere / After Effects / DaVinci Resolve logos struck out",
+    "photo: editor at a desk (assets/images/editor-desk.jpg)"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 907.1,
+     "to": 938.25,
+     "sentences": [
+      157,
+      164
+     ],
+     "words": [
+      1933,
+      1995
+     ],
+     "text": "أنت في أي وقت تقدر تكوبي حاجة معينة من غير ما إبعى عندك خبرة في Motion Graphics والمونتاج والبرامج الإحترافية زي Premiere أو After Effects أو DaVinci Resolve أنت مجرد بس ما هتدي الـ Reference أنت حبيت الـ Edit بتاعه وتبدأ أن أنت تتكلم كله وتقوله بالضبط أنت عايز إيه هو هيفهم الدنيا عاملة إزاي مش لازم أن أنت تكون Video Editor محترق"
+    }
+   ],
+   "duration": 31.1,
+   "start": 907.1,
+   "end": 938.25,
+   "text": "أنت في أي وقت تقدر تكوبي حاجة معينة من غير ما إبعى عندك خبرة في Motion Graphics والمونتاج والبرامج الإحترافية زي Premiere أو After Effects أو DaVinci Resolve أنت مجرد بس ما هتدي الـ Reference أنت حبيت الـ Edit بتاعه وتبدأ أن أنت تتكلم كله وتقوله بالضبط أنت عايز إيه هو هيفهم الدنيا عاملة إزاي مش لازم أن أنت تكون Video Editor محترق"
+  },
+  {
+   "id": "c09",
+   "status": "pick",
+   "segments": [
+    [
+     165,
+     169
+    ]
+   ],
+   "scores": {
+    "hook": 22,
+    "standalone": 18,
+    "payoff": 16,
+    "emotion": 11,
+    "specifics": 8,
+    "lastLine": 8
+   },
+   "penalties": [],
+   "score": 83,
+   "spikes": [
+    "pain",
+    "reveal",
+    "demo"
+   ],
+   "angle": "reveal",
+   "hookLine": "Don't want to film yourself?",
+   "title": "Make videos without ever filming yourself",
+   "reason": "Strong pain hook (filming yourself), a clear answer (your voice or an ElevenLabs voice + a pixel-art you that moves and talks), and the character itself on screen. Starts on the clean hook \"لو أنت مش عايز تصور\" (the false start \"أنا لو\" before it is cut).",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 165
+    },
+    {
+     "beat": "steps",
+     "at": 166
+    },
+    {
+     "beat": "solution",
+     "at": 168
+    },
+    {
+     "beat": "cta",
+     "at": 169
+    }
+   ],
+   "visuals": [
+    "photo: ring light / camera setup",
+    "chips: Record your voice · Or an ElevenLabs voice",
+    "screen recording 16:00-16:15: the pixel character (pip)"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 941.92,
+     "to": 975.89,
+     "sentences": [
+      165,
+      169
+     ],
+     "words": [
+      2001,
+      2075
+     ],
+     "text": "أنت مش عايز تصور فيديو أنت بتتكلم فيه قدام الكاميرا أو معك مثلاً Record Voice أو أنت عملت Generation لـ Voice معين على 11 Labs مثلاً مش لازم أن أنت تصور فيديو في الـ Setup وكذا ممكن أن أنت تعمل Pixel Art Character زي اللي أنتوا شايفين هدينا عملتها لنفسي بتبدأ بقى أن أنت تعمل Generation لكل Frame الكاركتر دي بتتحرك فيه أو تتكلم فيه هو Load Code هيساعدك ده مثال الكاركتر اللي أنا عملته"
+    }
+   ],
+   "duration": 34,
+   "start": 941.92,
+   "end": 975.89,
+   "text": "أنت مش عايز تصور فيديو أنت بتتكلم فيه قدام الكاميرا أو معك مثلاً Record Voice أو أنت عملت Generation لـ Voice معين على 11 Labs مثلاً مش لازم أن أنت تصور فيديو في الـ Setup وكذا ممكن أن أنت تعمل Pixel Art Character زي اللي أنتوا شايفين هدينا عملتها لنفسي بتبدأ بقى أن أنت تعمل Generation لكل Frame الكاركتر دي بتتحرك فيه أو تتكلم فيه هو Load Code هيساعدك ده مثال الكاركتر اللي أنا عملته"
+  },
+  {
+   "id": "c10",
+   "status": "pick",
+   "segments": [
+    [
+     208,
+     211,
+     {
+      "dropStart": 2,
+      "dropEnd": 15
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 20,
+    "standalone": 15,
+    "payoff": 17,
+    "emotion": 7,
+    "specifics": 8,
+    "lastLine": 10
+   },
+   "penalties": [],
+   "score": 77,
+   "spikes": [
+    "reveal",
+    "how_to"
+   ],
+   "angle": "how-to",
+   "hookLine": "A full video without recording anything",
+   "title": "From script to finished video without a camera or a mic",
+   "reason": "The end-to-end promise: Claude Code writes the script from the reference, ElevenLabs voices it, the pixel you presents it, from A to Z with no effort. Related to c09 but a different promise (no recording at all vs no camera).",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 208
+    },
+    {
+     "beat": "steps",
+     "at": 209
+    },
+    {
+     "beat": "who",
+     "at": 210
+    },
+    {
+     "beat": "cta",
+     "at": 211
+    }
+   ],
+   "visuals": [
+    "loop: Script → AI voice → Pixel you → Final video",
+    "ElevenLabs logo",
+    "camera close-up on 'from A to Z'"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 1253.44,
+     "to": 1284.1,
+     "sentences": [
+      208,
+      211
+     ],
+     "words": [
+      2716,
+      2783
+     ],
+     "text": "ممكن كمان ما تعملش Record قبل ما الـ Cloud Code يعمل Analysis للـ Reference وتقول له يديك الـ Script جاهز وانت تعمل Generation الـ Audio على 11 Labs وهو يقوم بكل حاجة يعمل الـ Pixel Art الخاص بك يعني لو أنت مش عايز تعمل أي حاجة خلص أن أنت تتصور أو أنت حتى تـ Record device هو الموضوع تقدر تقدر تعمله From A to Z بدون أي مجهود"
+    }
+   ],
+   "duration": 30.7,
+   "start": 1253.44,
+   "end": 1284.1,
+   "text": "ممكن كمان ما تعملش Record قبل ما الـ Cloud Code يعمل Analysis للـ Reference وتقول له يديك الـ Script جاهز وانت تعمل Generation الـ Audio على 11 Labs وهو يقوم بكل حاجة يعمل الـ Pixel Art الخاص بك يعني لو أنت مش عايز تعمل أي حاجة خلص أن أنت تتصور أو أنت حتى تـ Record device هو الموضوع تقدر تقدر تعمله From A to Z بدون أي مجهود"
+  },
+  {
+   "id": "c11",
+   "status": "maybe",
+   "segments": [
+    [
+     77,
+     81
+    ]
+   ],
+   "scores": {
+    "hook": 15,
+    "standalone": 13,
+    "payoff": 14,
+    "emotion": 9,
+    "specifics": 8,
+    "lastLine": 7
+   },
+   "penalties": [],
+   "score": 66,
+   "spikes": [
+    "demo",
+    "how_to"
+   ],
+   "angle": "demo",
+   "hookLine": "Copy a moment, paste it, done",
+   "title": "Change any part of your video with copy and paste",
+   "reason": "A clear demo of Copy moment / Copy component and asking for colours, text, motion changes; the hook depends on the screen ('here you can look at all the components'), and it overlaps the idea of c05.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 77
+    },
+    {
+     "beat": "steps",
+     "at": 78
+    },
+    {
+     "beat": "examples",
+     "at": 80
+    },
+    {
+     "beat": "cta",
+     "at": 81
+    }
+   ],
+   "visuals": [
+    "screen recording 7:02-7:39: Edit page, Copy moment (pip)",
+    "chips: Colours · Text · Motion"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 422.54,
+     "to": 459.67,
+     "sentences": [
+      77,
+      81
+     ],
+     "words": [
+      863,
+      943
+     ],
+     "text": "وهنا عندك تستطيع تبص على كل الـ Components الموجودة هنا مثلاً أنا لو أريده مثل هذا المعينة أريده عند التوقيت المعين فأنا كل الذي أقوم بإمكانه الـ Copy للمومنت أضعها هنا وأخذ الـ Copy للـ Components الذي أريده أقوم بإمكانه الـ Copy وأقول لـ Cloude Code أن أريده أن أضيفه الـ Components هنا بالشكل الفلاني وعيز مثلاً الـ Colors بتاعت الـ Components دي تبقى كذا عيز الـ Text بقى كذا عيز الـ Motion تغير فيها كذا وهكذا فهمني فدي الـ Editing"
+    }
+   ],
+   "duration": 37.1,
+   "start": 422.54,
+   "end": 459.67,
+   "text": "وهنا عندك تستطيع تبص على كل الـ Components الموجودة هنا مثلاً أنا لو أريده مثل هذا المعينة أريده عند التوقيت المعين فأنا كل الذي أقوم بإمكانه الـ Copy للمومنت أضعها هنا وأخذ الـ Copy للـ Components الذي أريده أقوم بإمكانه الـ Copy وأقول لـ Cloude Code أن أريده أن أضيفه الـ Components هنا بالشكل الفلاني وعيز مثلاً الـ Colors بتاعت الـ Components دي تبقى كذا عيز الـ Text بقى كذا عيز الـ Motion تغير فيها كذا وهكذا فهمني فدي الـ Editing"
+  },
+  {
+   "id": "c12",
+   "status": "maybe",
+   "segments": [
+    [
+     90,
+     96,
+     {
+      "dropStart": 13,
+      "dropEnd": 5
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 14,
+    "standalone": 15,
+    "payoff": 14,
+    "emotion": 7,
+    "specifics": 8,
+    "lastLine": 8
+   },
+   "penalties": [],
+   "score": 66,
+   "spikes": [
+    "reveal"
+   ],
+   "angle": "reveal",
+   "hookLine": "How graphics land on every word",
+   "title": "How every graphic lands exactly on its word",
+   "reason": "Whisper gives the time of every word, so each graphic lands on the word that names it. Useful, but the opening ('and there's Whisper') is a weak hook.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 90
+    },
+    {
+     "beat": "solution",
+     "at": 92
+    },
+    {
+     "beat": "cta",
+     "at": 96
+    }
+   ],
+   "visuals": [
+    "Whisper / OpenAI logo",
+    "doc card: transcript.json with word times"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 508.46,
+     "to": 541.88,
+     "sentences": [
+      90,
+      96
+     ],
+     "words": [
+      1055,
+      1125
+     ],
+     "text": "وهناك Whisper وهذا Language Model خاص بـ OpenAI وهو Open Source كل الفكرة أنه هو بـ Generate Captions الخاصة بالـ Reference اللي أنت بتبعثه بحيث أنه يعرف التوقيت اللي تقالت فيه كل كلمة موجودة في الـ Reference يضيف الـ Component أو الـ Motion Graphic يبقى عارف هو هيحط Component بتعبر عن أيه بالظبط فهيقدر يحدد هو يحط فيها كلام عاملة كيف؟ ويضعها في أنهى توقيت بالظبط داخل الفيديو اللي أنت هتعمله"
+    }
+   ],
+   "duration": 33.4,
+   "start": 508.46,
+   "end": 541.88,
+   "text": "وهناك Whisper وهذا Language Model خاص بـ OpenAI وهو Open Source كل الفكرة أنه هو بـ Generate Captions الخاصة بالـ Reference اللي أنت بتبعثه بحيث أنه يعرف التوقيت اللي تقالت فيه كل كلمة موجودة في الـ Reference يضيف الـ Component أو الـ Motion Graphic يبقى عارف هو هيحط Component بتعبر عن أيه بالظبط فهيقدر يحدد هو يحط فيها كلام عاملة كيف؟ ويضعها في أنهى توقيت بالظبط داخل الفيديو اللي أنت هتعمله"
+  },
+  {
+   "id": "c13",
+   "status": "maybe",
+   "segments": [
+    [
+     101,
+     104,
+     {
+      "dropStart": 5,
+      "dropEnd": 5
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 19,
+    "standalone": 13,
+    "payoff": 15,
+    "emotion": 6,
+    "specifics": 7,
+    "lastLine": 8
+   },
+   "penalties": [],
+   "score": 68,
+   "spikes": [
+    "how_to"
+   ],
+   "angle": "how-to",
+   "hookLine": "Just paste a YouTube link",
+   "title": "Paste any YouTube link and get its motion graphics",
+   "reason": "Paste a link, Claude Code downloads it, reverse-engineers it and builds every component. Strong but 26 s and the same promise as c01: build one of the two.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 101
+    },
+    {
+     "beat": "steps",
+     "at": 103
+    },
+    {
+     "beat": "cta",
+     "at": 104
+    }
+   ],
+   "visuals": [
+    "yt-dlp / YouTube logo",
+    "prompt card: 'Here's a reference… build every component'"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 559.56,
+     "to": 584.54,
+     "sentences": [
+      101,
+      104
+     ],
+     "words": [
+      1162,
+      1228
+     ],
+     "text": "الأداة الثانية اللي معانا هي YTDLB دي كل فكرتها أن أنت عندك Reference من أي مكان سواء يوتيوب أو أي حتى ثانية كل اللي عليك تجيب اللينك لـ Claude Code من غير ما تحمل الفيديو نفسه وتقول له ده الـ Reference أنا عايزك تحمله وتعمله Analysis Reverse Engineering Analysis وتبني كل الـ Components اللي موجودة فيه بحيث أن أنا أستخدمها في الفيديو ريكورد اللي أنا عايزة عمله"
+    }
+   ],
+   "duration": 25,
+   "start": 559.56,
+   "end": 584.54,
+   "text": "الأداة الثانية اللي معانا هي YTDLB دي كل فكرتها أن أنت عندك Reference من أي مكان سواء يوتيوب أو أي حتى ثانية كل اللي عليك تجيب اللينك لـ Claude Code من غير ما تحمل الفيديو نفسه وتقول له ده الـ Reference أنا عايزك تحمله وتعمله Analysis Reverse Engineering Analysis وتبني كل الـ Components اللي موجودة فيه بحيث أن أنا أستخدمها في الفيديو ريكورد اللي أنا عايزة عمله"
+  },
+  {
+   "id": "c14",
+   "status": "maybe",
+   "segments": [
+    [
+     112,
+     114
+    ]
+   ],
+   "scores": {
+    "hook": 15,
+    "standalone": 15,
+    "payoff": 12,
+    "emotion": 7,
+    "specifics": 7,
+    "lastLine": 6
+   },
+   "penalties": [],
+   "score": 62,
+   "spikes": [
+    "how_to"
+   ],
+   "angle": "how-to",
+   "hookLine": "Add any font by naming it",
+   "title": "Add your own font and motion style by just asking",
+   "reason": "A small how-to (download a font, tell Claude its name and where to use it; choose the motion profile). Complete but a low payoff.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 112
+    },
+    {
+     "beat": "steps",
+     "at": 113
+    },
+    {
+     "beat": "cta",
+     "at": 114
+    }
+   ],
+   "visuals": [
+    "screen recording 10:29-10:55: Brand > Type and motion profiles (pip)"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 629.5,
+     "to": 655.33,
+     "sentences": [
+      112,
+      114
+     ],
+     "words": [
+      1334,
+      1401
+     ],
+     "text": "طبعا انت هتقدر تضيف خطوط زي ما انت عايز جوا الـ Project وكل اللي عليك أن انت تحمل الخط وتعمله Institution وتقول لك لتكود ان اسم الخط كذا عايزك تستخدمه في المكان الفلاني وإحنا طبعا عرفنا ازاي نحدد المكان المعين في الفيديو اللي احنا عايزين نضيفه تحدد الـ Profile بتاع الـ Motion Graphics انت عايزه يبقى عامل ازاي هل انت عايزه يبطي بطيء وينتهي سريع او العكس وهكذا"
+    }
+   ],
+   "duration": 25.8,
+   "start": 629.5,
+   "end": 655.33,
+   "text": "طبعا انت هتقدر تضيف خطوط زي ما انت عايز جوا الـ Project وكل اللي عليك أن انت تحمل الخط وتعمله Institution وتقول لك لتكود ان اسم الخط كذا عايزك تستخدمه في المكان الفلاني وإحنا طبعا عرفنا ازاي نحدد المكان المعين في الفيديو اللي احنا عايزين نضيفه تحدد الـ Profile بتاع الـ Motion Graphics انت عايزه يبقى عامل ازاي هل انت عايزه يبطي بطيء وينتهي سريع او العكس وهكذا"
+  },
+  {
+   "id": "c15",
+   "status": "maybe",
+   "segments": [
+    [
+     176,
+     180
+    ]
+   ],
+   "scores": {
+    "hook": 16,
+    "standalone": 12,
+    "payoff": 14,
+    "emotion": 8,
+    "specifics": 8,
+    "lastLine": 8
+   },
+   "penalties": [],
+   "score": 66,
+   "spikes": [
+    "how_to"
+   ],
+   "angle": "how-to",
+   "hookLine": "Your pixel twin in 3 steps",
+   "title": "Make your own pixel-art presenter in 3 steps",
+   "reason": "The how-to behind c09: generate the sheet, add a normal photo, Claude builds the character. Starts mid-thought ('you give these images to Claude Code'); better as the sequel to c09.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 176
+    },
+    {
+     "beat": "steps",
+     "at": 178
+    },
+    {
+     "beat": "cta",
+     "at": 180
+    }
+   ],
+   "visuals": [
+    "loop: Generate the sheet · Add a photo · Claude builds the character",
+    "screen recording 17:26-17:46: the sheet (pip)"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 1026.44,
+     "to": 1066.99,
+     "sentences": [
+      176,
+      180
+     ],
+     "words": [
+      2177,
+      2280
+     ],
+     "text": "يبقى sheet بالشكل ده كده أنت كل اللي عليك تدي الصور دي لـ Cloud Code أو تسأل Cloud Code جوال Project A الصور اللي أنت عايز نعمل لها Generation الشيط اللي أنت عايزه هيبقى شكل عامل إزاي أنت تعمل جينيريشن بقى لك Load Code أو أي Image Generation موضل تخليه يبني لك الشيط ترفع له صورة عادية لك وانت قاعد في الـ Setup ويتدي الشيط لـ Load Code جوال Project وهو يبدأ يضيفها وانت تدي له الـ Record و الـ Reference وقال له أنه يريد أن الـ Character ديه الـ Pixel RT هي اللي تقوم بالفيديو بالكامل بدون ما أنا أعطيك Record متصور حيّاً"
+    }
+   ],
+   "duration": 40.5,
+   "start": 1026.44,
+   "end": 1066.99,
+   "text": "يبقى sheet بالشكل ده كده أنت كل اللي عليك تدي الصور دي لـ Cloud Code أو تسأل Cloud Code جوال Project A الصور اللي أنت عايز نعمل لها Generation الشيط اللي أنت عايزه هيبقى شكل عامل إزاي أنت تعمل جينيريشن بقى لك Load Code أو أي Image Generation موضل تخليه يبني لك الشيط ترفع له صورة عادية لك وانت قاعد في الـ Setup ويتدي الشيط لـ Load Code جوال Project وهو يبدأ يضيفها وانت تدي له الـ Record و الـ Reference وقال له أنه يريد أن الـ Character ديه الـ Pixel RT هي اللي تقوم بالفيديو بالكامل بدون ما أنا أعطيك Record متصور حيّاً"
+  },
+  {
+   "id": "c16",
+   "status": "maybe",
+   "segments": [
+    [
+     193,
+     200
+    ]
+   ],
+   "scores": {
+    "hook": 15,
+    "standalone": 15,
+    "payoff": 15,
+    "emotion": 8,
+    "specifics": 7,
+    "lastLine": 8
+   },
+   "penalties": [],
+   "score": 68,
+   "spikes": [
+    "how_to"
+   ],
+   "angle": "how-to",
+   "hookLine": "Set it up with one message",
+   "title": "Install Hany Studio by asking Claude Code",
+   "reason": "Setup in two sentences: give Claude Code the GitHub link, tell it to install everything, then give it a reference link. A good call-to-action clip, less of a hook.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 193
+    },
+    {
+     "beat": "steps",
+     "at": 194
+    },
+    {
+     "beat": "cta",
+     "at": 200
+    }
+   ],
+   "visuals": [
+    "screen recording 19:12-19:54: the GitHub README (pip)",
+    "GitHub card"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 1152.14,
+     "to": 1194.55,
+     "sentences": [
+      193,
+      200
+     ],
+     "words": [
+      2475,
+      2578
+     ],
+     "text": "أنت كل اللي عليك أن تأخذ الـ Link بتعريبه وتتديه لـ Cloud Code في فولدر معين وتقول لـ Cloud Code install الـ Project ده هنا وتبدأ أن تقول لـ Cloud Code ده ستطب لكل الـ Dependencies والـ Tools اللي موجودة بحيث أقدر أستخدم الـ Project الـ Project جاهز فيه كل حاجة بشكل كامل أنت كل اللي عليك تقول لـ Cloud Code يـ Setup الـ Project وتدي له Link لأي رفرنس معين وهو بشكل تلقائي هيبدأ يضيف نفس الـ Components اللي موجودة في الفيديو ده وأنا عرفتك الـ Process بتمشي ازاي من أول ما تدي له الـ Reference لحد ما تـ Produce الفيديو الخاص بك"
+    }
+   ],
+   "duration": 42.4,
+   "start": 1152.14,
+   "end": 1194.55,
+   "text": "أنت كل اللي عليك أن تأخذ الـ Link بتعريبه وتتديه لـ Cloud Code في فولدر معين وتقول لـ Cloud Code install الـ Project ده هنا وتبدأ أن تقول لـ Cloud Code ده ستطب لكل الـ Dependencies والـ Tools اللي موجودة بحيث أقدر أستخدم الـ Project الـ Project جاهز فيه كل حاجة بشكل كامل أنت كل اللي عليك تقول لـ Cloud Code يـ Setup الـ Project وتدي له Link لأي رفرنس معين وهو بشكل تلقائي هيبدأ يضيف نفس الـ Components اللي موجودة في الفيديو ده وأنا عرفتك الـ Process بتمشي ازاي من أول ما تدي له الـ Reference لحد ما تـ Produce الفيديو الخاص بك"
+  },
+  {
+   "id": "c17",
+   "status": "drop",
+   "segments": [
+    [
+     50,
+     52
+    ]
+   ],
+   "scores": {
+    "hook": 12,
+    "standalone": 13,
+    "payoff": 12,
+    "emotion": 8,
+    "specifics": 6,
+    "lastLine": 7
+   },
+   "penalties": [
+    {
+     "type": "context_dependent",
+     "pts": 5
+    }
+   ],
+   "score": 53,
+   "spikes": [],
+   "angle": "list",
+   "hookLine": "The brain behind the editing",
+   "title": "Claude Code, Codex or Antigravity?",
+   "reason": "Claude Code is the brain, Codex or Antigravity also work, Opus 5.5 gives good results: 21 s with no payoff.",
+   "cuts": [
+    {
+     "from": 276.08,
+     "to": 297.15,
+     "sentences": [
+      50,
+      52
+     ],
+     "words": [
+      581,
+      623
+     ],
+     "text": "فطبعا القلود كود هو العقل اللي بتحكم في البروجيكت كله وهلا بيحرك الطولز ممكن تستخدم كودكس ممكن تستخدم اي اي جنتك سيستم تاني زي جوجل انتجرافيت مثلا بس انا هنا بستخدم القلود كود تحديدا موديل أوبوس 5 .5 وبيطلع معي نتايق كويسة جدا"
+    }
+   ],
+   "duration": 21.1,
+   "start": 276.08,
+   "end": 297.15,
+   "text": "فطبعا القلود كود هو العقل اللي بتحكم في البروجيكت كله وهلا بيحرك الطولز ممكن تستخدم كودكس ممكن تستخدم اي اي جنتك سيستم تاني زي جوجل انتجرافيت مثلا بس انا هنا بستخدم القلود كود تحديدا موديل أوبوس 5 .5 وبيطلع معي نتايق كويسة جدا"
+  },
+  {
+   "id": "c18",
+   "status": "drop",
+   "segments": [
+    [
+     53,
+     62
+    ]
+   ],
+   "scores": {
+    "hook": 10,
+    "standalone": 10,
+    "payoff": 10,
+    "emotion": 7,
+    "specifics": 7,
+    "lastLine": 6
+   },
+   "penalties": [],
+   "score": 50,
+   "spikes": [
+    "demo"
+   ],
+   "angle": "demo",
+   "hookLine": "Every skill explained in one page",
+   "title": "Every skill explained inside the app",
+   "reason": "A UI tour of the Skills page; no tension or payoff for someone who doesn't use the project.",
+   "cuts": [
+    {
+     "from": 298.71,
+     "to": 341.64,
+     "sentences": [
+      53,
+      62
+     ],
+     "words": [
+      624,
+      707
+     ],
+     "text": "كل موديل فيهم مشروحة هنا في الUI بتاعت البروجيكت لو دخلت على كل موديل منهم هتعرف بالضبط هي بتعمل ايه والانستراكشنز اللي موجودة فيها هنا مثلا اد موشن ساوند افكتس هنا دي كل الانستراكشنز الخاصة بالسكيل دي ازاي بتضيف الساوند افكتس للفيديو هنا انت تقدر تعرف بالضبط كل موديل من دي بتعمل ايه من الخانة دي من غير ما تدخل على الفولدرز اللي جوه البروجيكت ذات نفسها ودي ميزة موجودة في الUI دي بحيث ان هتسهل عليك الموضوع اكتر ما تضطرش ان انت تخش"
+    }
+   ],
+   "duration": 42.9,
+   "start": 298.71,
+   "end": 341.64,
+   "text": "كل موديل فيهم مشروحة هنا في الUI بتاعت البروجيكت لو دخلت على كل موديل منهم هتعرف بالضبط هي بتعمل ايه والانستراكشنز اللي موجودة فيها هنا مثلا اد موشن ساوند افكتس هنا دي كل الانستراكشنز الخاصة بالسكيل دي ازاي بتضيف الساوند افكتس للفيديو هنا انت تقدر تعرف بالضبط كل موديل من دي بتعمل ايه من الخانة دي من غير ما تدخل على الفولدرز اللي جوه البروجيكت ذات نفسها ودي ميزة موجودة في الUI دي بحيث ان هتسهل عليك الموضوع اكتر ما تضطرش ان انت تخش"
+  },
+  {
+   "id": "c19",
+   "status": "drop",
+   "segments": [
+    [
+     106,
+     109
+    ]
+   ],
+   "scores": {
+    "hook": 12,
+    "standalone": 12,
+    "payoff": 11,
+    "emotion": 8,
+    "specifics": 6,
+    "lastLine": 3
+   },
+   "penalties": [],
+   "score": 52,
+   "spikes": [],
+   "angle": "reveal",
+   "hookLine": "Your references become your style",
+   "title": "How your references become your brand",
+   "reason": "Hany Studio reads the project; the brand colours come from the references. Interesting, but ends mid-idea and needs the long video.",
+   "cuts": [
+    {
+     "from": 590.14,
+     "to": 625.16,
+     "sentences": [
+      106,
+      109
+     ],
+     "words": [
+      1239,
+      1325
+     ],
+     "text": "معمولة بـ React هي أخذ Access على كل الفيديو والفولدر اللي موجودة في الـ Project سواء Sound Effects أو Brand Styles هنا دي الـ Brand Style دي الألوان البلد الخاصة بالـ References اللي انا ادناها للـ Project بحيث أنه يبقى عارف لما يجي يبني فيديو خاص بك بناء على الـ References اللي أنت تدهله يبدأ يحاكي الـ Style بتاع الـ References بشكل عام حتى لو أنت تديته Components مش من نفس الـ References بس لما يجي يضيفها في الفيديو يعرف يضيفها بشكل يكون لايق أكثر على الفيديو"
+    }
+   ],
+   "duration": 35,
+   "start": 590.14,
+   "end": 625.16,
+   "text": "معمولة بـ React هي أخذ Access على كل الفيديو والفولدر اللي موجودة في الـ Project سواء Sound Effects أو Brand Styles هنا دي الـ Brand Style دي الألوان البلد الخاصة بالـ References اللي انا ادناها للـ Project بحيث أنه يبقى عارف لما يجي يبني فيديو خاص بك بناء على الـ References اللي أنت تدهله يبدأ يحاكي الـ Style بتاع الـ References بشكل عام حتى لو أنت تديته Components مش من نفس الـ References بس لما يجي يضيفها في الفيديو يعرف يضيفها بشكل يكون لايق أكثر على الفيديو"
+  }
+ ]
+}

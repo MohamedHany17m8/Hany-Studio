@@ -1,0 +1,13 @@
+{
+  "id": "hany-studio-explainer--c01",
+  "name": "Claude Code edits your video from one reel link",
+  "createdAt": "2026-12-01T09:21:36.223Z",
+  "format": "vertical",
+  "parent": "hany-studio-explainer",
+  "clip": "c01",
+  "window": [
+    3.38,
+    46.42
+  ],
+  "hookLine": "Send a reel link. Get the edit."
+}

@@ -1,0 +1,559 @@
+{
+  "slug": "hany-studio-explainer--c02",
+  "builtAt": "2026-12-01T15:26:47.131Z",
+  "format": "vertical",
+  "width": 1080,
+  "height": 1920,
+  "duration": 29.07,
+  "reference": "short-1",
+  "audio": "assets/voice.wav",
+  "bed": "soft-air-drift.mp3",
+  "layers": [
+    {
+      "id": "cover-panel",
+      "use": "cover-panel",
+      "start": 0,
+      "dur": 29.07,
+      "track": 2,
+      "set": {
+        "STATES": [
+          {
+            "t": 0,
+            "s": "window",
+            "grow": true
+          }
+        ],
+        "TOTAL": 29.07,
+        "WINDOW": {
+          "x": 108,
+          "y": 1344,
+          "w": 864
+        }
+      }
+    },
+    {
+      "id": "title-typed",
+      "use": "title-typed",
+      "start": 0,
+      "dur": 1,
+      "track": 6,
+      "set": {
+        "LINE1": "It copies a reel",
+        "LINE2": "frame by frame",
+        "TOP": 172
+      }
+    },
+    {
+      "id": "screen-reel",
+      "use": "screen-panel",
+      "start": 0,
+      "dur": 2.7,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen.mp4",
+        "kind": "video",
+        "from": 0
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "a-claude",
+      "use": "lf-appicon",
+      "start": 1,
+      "dur": 1.7,
+      "track": 6,
+      "set": {
+        "ICON": "logo:claude",
+        "LABEL": "Claude Code",
+        "X": "center",
+        "Y": 200,
+        "SIZE": 130,
+        "LAYOUT": "row",
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 0
+      }
+    },
+    {
+      "id": "w-fbf",
+      "use": "lf-word",
+      "start": 2.7,
+      "dur": 1.4,
+      "track": 5,
+      "set": {
+        "KICKER": "SCREENSHOTS",
+        "FROM": null,
+        "BIG": "Frame by frame",
+        "BIG_SCALE": 1.1,
+        "AT": 0.1
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 145
+      }
+    },
+    {
+      "id": "ph-sheet",
+      "use": "lf-photo",
+      "start": 4.1,
+      "dur": 1.9,
+      "track": 5,
+      "set": {
+        "SRC": "assets/images/frame-sheet.jpg",
+        "X": 420,
+        "Y": 405,
+        "W": 1080,
+        "H": 420,
+        "FIT": "contain",
+        "BG": "#15181e",
+        "CAPTION": "Every frame, *one sheet*",
+        "ICON": "image",
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 0
+      }
+    },
+    {
+      "id": "c-sheet",
+      "use": "lf-chips",
+      "start": 4.2,
+      "dur": 1.7,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "image",
+            "label": "How each graphic looks",
+            "at": 0.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "flow",
+      "use": "lf-flow",
+      "start": 6,
+      "dur": 3.8,
+      "track": 5,
+      "set": {
+        "LEFT": {
+          "icon": "film",
+          "label": "The reel"
+        },
+        "RIGHT": {
+          "icon": "layers",
+          "label": "Components"
+        },
+        "MID": {
+          "icon": "logo:claude",
+          "label": "Claude Code",
+          "at": 0.2
+        },
+        "LINK": {
+          "icon": "code",
+          "label": "HTML",
+          "at": 0.9,
+          "slide": true
+        }
+      },
+      "fit": {
+        "scale": 0.62,
+        "x": -55.2,
+        "y": 310.2
+      }
+    },
+    {
+      "id": "c-html",
+      "use": "lf-chips",
+      "start": 6.8,
+      "dur": 2.9,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "code",
+            "label": "HTML for every graphic",
+            "at": 0.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "doc-comp",
+      "use": "lf-doc",
+      "start": 9.8,
+      "dur": 3.9,
+      "track": 5,
+      "set": {
+        "ICON": "layers",
+        "KICKER": "One graphic, one component",
+        "SUB": "an HTML file in your library",
+        "LINES": [
+          {
+            "label": "Built",
+            "text": "the graphic, in HTML",
+            "at": 0.3
+          },
+          {
+            "label": "Saved",
+            "text": "as a component",
+            "at": 0.5
+          },
+          {
+            "label": "Reused",
+            "text": "in the video you ask for",
+            "at": 1.8
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.68,
+        "x": -112.8,
+        "y": 307.8
+      }
+    },
+    {
+      "id": "c-saved",
+      "use": "lf-chips",
+      "start": 10.3,
+      "dur": 3.3,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "layers",
+            "label": "Saved as components",
+            "at": 0.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "ph-reel",
+      "use": "lf-photo",
+      "start": 13.7,
+      "dur": 3.3,
+      "track": 5,
+      "set": {
+        "SRC": "assets/images/apinex-frame.jpg",
+        "X": 830,
+        "Y": 380,
+        "W": 260,
+        "H": 462,
+        "FIT": "cover",
+        "CAPTION": "*This* reel",
+        "ICON": "smartphone",
+        "TILT": 3,
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 0
+      }
+    },
+    {
+      "id": "u-reel",
+      "use": "lf-urlpill",
+      "start": 13.8,
+      "dur": 3.1,
+      "track": 6,
+      "set": {
+        "URL": "Hany Studio · Free API Keys",
+        "ICON": "film",
+        "X": 660,
+        "Y": 470,
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": -240
+      }
+    },
+    {
+      "id": "screen-comps",
+      "use": "screen-panel",
+      "start": 17,
+      "dur": 12.07,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen.mp4",
+        "kind": "video",
+        "from": 17
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "c-kinds",
+      "use": "lf-chips",
+      "start": 19.6,
+      "dur": 4.3,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "captions",
+            "label": "Captions",
+            "at": 0.1
+          },
+          {
+            "icon": "layout-dashboard",
+            "label": "Cards",
+            "at": 1.2
+          },
+          {
+            "icon": "monitor",
+            "label": "Panels",
+            "at": 2
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 0.95,
+        "x": -372,
+        "y": -297
+      }
+    },
+    {
+      "id": "k-built",
+      "use": "lf-keyline",
+      "start": 24,
+      "dur": 3.4,
+      "track": 6,
+      "set": {
+        "TEXT": "It analyses the reel, *builds every component*",
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 0.95,
+        "x": -372,
+        "y": -297
+      }
+    },
+    {
+      "id": "cta-box",
+      "use": "cta-box",
+      "start": 27.4,
+      "dur": 1.67,
+      "track": 8,
+      "set": {
+        "TEXT": "Full video: pinned comment",
+        "Y": 1040,
+        "SIZE": 54
+      }
+    },
+    {
+      "id": "captions",
+      "use": "captions",
+      "start": 0,
+      "dur": 29.07,
+      "track": 7,
+      "set": {
+        "CUTS": [],
+        "Y_STATES": [
+          {
+            "t": 0,
+            "y": 0
+          }
+        ],
+        "DIR": "rtl",
+        "ACCENT": [
+          {
+            "p": "claude code",
+            "color": "highlight"
+          },
+          {
+            "p": "claude",
+            "plain": true
+          },
+          {
+            "p": "html",
+            "plain": true
+          }
+        ],
+        "EMPHASIS": [
+          {
+            "p": "فريم باي فريم",
+            "t": 2.8
+          },
+          {
+            "p": "كابشنز",
+            "t": 19.7
+          },
+          {
+            "p": "كاردز",
+            "t": 20.8
+          },
+          {
+            "p": "بانيلز",
+            "t": 21.6
+          }
+        ],
+        "HIDE": [
+          {
+            "from": 27.3,
+            "to": 29.07
+          }
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh",
+      "at": 0.02,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 1.05,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 2.8,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "shutter-modern",
+      "at": 4.15,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "whip",
+      "at": 6.05,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 6.2,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 6.83,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 10.33,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "shutter-modern",
+      "at": 13.75,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "shutter-modern",
+      "at": 17.05,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "whip",
+      "at": 19.4,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 19.68,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 20.78,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 21.58,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whip",
+      "at": 24,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "riser",
+      "at": 26.5,
+      "dur": 1,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "chime",
+      "at": 27.5,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    }
+  ],
+  "screens": []
+}

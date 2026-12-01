@@ -77,6 +77,7 @@ export function createEditor(root: string) {
     add(path.join(dir, "index.html"), "build");
     add(path.join(dir, "compositions"), "build");
     add(path.join(dir, "beats.js"), "beats");
+    add(path.join(dir, "clips"), "clips");
     return () => { watchers.forEach((w) => w.close()); if (timer) clearTimeout(timer); };
   }
 

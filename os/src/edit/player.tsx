@@ -22,6 +22,10 @@ export const ProgramPlayer = forwardRef<PlayerApi, { slug: string; version: numb
     const [ok, setOk] = useState(false);
     const keep = useRef(0);   // time to return to after a reload
     useEffect(() => { loadPlayer().then(() => setOk(true)).catch(() => setOk(false)); }, []);
+    // a different video starts at its beginning; only a rebuild of the same video keeps its place (the user, 2026-12-01: a clip
+    // opened at the previous clip's time)
+    const readySlug = useRef<string | null>(null);
+    useEffect(() => { keep.current = 0; onTime(0); }, [slug]);
     useImperativeHandle(ref, () => ({
       play: () => el.current?.play(), pause: () => el.current?.pause(),
       toggle: () => { const p = el.current; if (!p) return; p.paused ? p.play() : p.pause(); },
@@ -30,13 +34,15 @@ export const ProgramPlayer = forwardRef<PlayerApi, { slug: string; version: numb
     }), []);
     useEffect(() => {
       const p = el.current; if (!p) return;
-      const tu = (e: any) => { const t = e.detail?.currentTime ?? p.currentTime; keep.current = t; onTime(t); };
+      const tu = (e: any) => { const t = e.detail?.currentTime ?? p.currentTime; if (readySlug.current === slug) keep.current = t; onTime(t); };
       const st = () => onState({ playing: !p.paused, duration: p.duration || 0, ready: true });
-      const ready = () => { st(); p.seek(keep.current);   // always: before its first seek the runtime shows every layer at once
+      const ready = () => {
+        if (readySlug.current !== slug) { keep.current = 0; readySlug.current = slug; }
+        st(); p.seek(keep.current); onTime(keep.current);   // always seek: before its first seek the runtime shows every layer at once
       };
       p.addEventListener("timeupdate", tu); p.addEventListener("play", st); p.addEventListener("pause", st); p.addEventListener("ended", st); p.addEventListener("ready", ready);
       return () => { p.removeEventListener("timeupdate", tu); p.removeEventListener("play", st); p.removeEventListener("pause", st); p.removeEventListener("ended", st); p.removeEventListener("ready", ready); };
-    }, [ok, version]);
+    }, [ok, version, slug]);
     useEffect(() => { if (el.current) el.current.muted = muted; }, [muted, ok]);
     useEffect(() => { el.current?.setAttribute("playback-rate", String(rate)); }, [rate, ok]);
     return (

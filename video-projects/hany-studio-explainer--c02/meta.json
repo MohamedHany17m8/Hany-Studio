@@ -1,0 +1,13 @@
+{
+  "id": "hany-studio-explainer--c02",
+  "name": "How Claude Code copies any reel's motion graphics",
+  "createdAt": "2026-12-01T09:21:59.537Z",
+  "format": "vertical",
+  "parent": "hany-studio-explainer",
+  "clip": "c02",
+  "window": [
+    69.58,
+    108.38
+  ],
+  "hookLine": "It copies a reel frame by frame"
+}

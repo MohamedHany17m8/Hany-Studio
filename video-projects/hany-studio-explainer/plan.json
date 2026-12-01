@@ -1,0 +1,3861 @@
+{
+  "slug": "hany-studio-explainer",
+  "builtAt": "2026-12-01T16:25:44.349Z",
+  "format": "horizontal",
+  "width": 1920,
+  "height": 1080,
+  "duration": 1398.74,
+  "reference": null,
+  "audio": "assets/voice.wav",
+  "bed": null,
+  "layers": [
+    {
+      "id": "lf-backdrop",
+      "use": "lf-backdrop",
+      "start": 0,
+      "dur": 1398.74,
+      "track": 0,
+      "set": {
+        "DURATION": 1398.74
+      }
+    },
+    {
+      "id": "s-hook-prompt",
+      "use": "lf-prompt",
+      "start": 4.6,
+      "dur": 9,
+      "track": 5,
+      "set": {
+        "APP": "Claude Code",
+        "TITLE": "Make my video like this one",
+        "TEXT": "Here's a reel I love: youtube.com/shorts/… Rebuild every motion graphic in it as components, then edit MY recording the same way.",
+        "AT": 0.4,
+        "CPS": 22,
+        "DURATION": 9
+      }
+    },
+    {
+      "id": "s-ch-1",
+      "use": "lf-chapters",
+      "start": 48.2,
+      "dur": 2.8,
+      "track": 5,
+      "set": {
+        "WINDOW": "Hany Studio · AI video editing with Claude Code",
+        "STEPS": [
+          {
+            "icon": "lightbulb",
+            "label": "How it works"
+          },
+          {
+            "icon": "layers",
+            "label": "What's inside"
+          },
+          {
+            "icon": "film",
+            "label": "References & the plan"
+          },
+          {
+            "icon": "smile",
+            "label": "Pixel presenter & setup"
+          }
+        ],
+        "CURRENT": 0,
+        "AT": 0.5,
+        "DURATION": 2.8
+      }
+    },
+    {
+      "id": "s-hf-title",
+      "use": "lf-titlecard",
+      "start": 54.2,
+      "dur": 7.8,
+      "track": 5,
+      "set": {
+        "ICON": "code",
+        "KICKER": "The engine",
+        "TITLE": "HyperFrames",
+        "SUB": "Videos written in *HTML + GSAP*",
+        "AT": 0.2,
+        "LIT_AT": 0.5,
+        "DURATION": 7.8
+      }
+    },
+    {
+      "id": "s-flow-ref",
+      "use": "lf-flow",
+      "start": 62.2,
+      "dur": 12.8,
+      "track": 5,
+      "set": {
+        "LEFT": {
+          "icon": "film",
+          "label": "The reference"
+        },
+        "RIGHT": {
+          "icon": "layers",
+          "label": "Your components",
+          "sub": "one HTML file each"
+        },
+        "MID": {
+          "icon": "logo:claude",
+          "label": "Claude Code",
+          "at": 1
+        },
+        "LINK": {
+          "icon": "image",
+          "label": "Frame by frame",
+          "at": 10.08,
+          "slide": true
+        },
+        "DURATION": 12.8
+      }
+    },
+    {
+      "id": "s-ch-2",
+      "use": "lf-chapters",
+      "start": 250.2,
+      "dur": 2.8,
+      "track": 5,
+      "set": {
+        "WINDOW": "Hany Studio · AI video editing with Claude Code",
+        "STEPS": [
+          {
+            "icon": "lightbulb",
+            "label": "How it works"
+          },
+          {
+            "icon": "layers",
+            "label": "What's inside"
+          },
+          {
+            "icon": "film",
+            "label": "References & the plan"
+          },
+          {
+            "icon": "smile",
+            "label": "Pixel presenter & setup"
+          }
+        ],
+        "CURRENT": 1,
+        "AT": 0.5,
+        "DURATION": 2.8
+      }
+    },
+    {
+      "id": "s-cards-brain",
+      "use": "lf-cards",
+      "start": 276.8,
+      "dur": 13.6,
+      "track": 5,
+      "set": {
+        "TITLE": "The *brain* that runs the tools",
+        "CARDS": [
+          {
+            "icon": "logo:claude",
+            "label": "Claude Code",
+            "at": 1.1
+          },
+          {
+            "icon": "logo:codex",
+            "label": "Codex",
+            "at": 6.1
+          },
+          {
+            "icon": "logo:antigravity",
+            "label": "Antigravity",
+            "at": 11.02
+          }
+        ],
+        "H": 420,
+        "DURATION": 13.6
+      }
+    },
+    {
+      "id": "s-halves-review",
+      "use": "lf-halves",
+      "start": 343.2,
+      "dur": 15.4,
+      "track": 5,
+      "set": {
+        "TITLE": "Two ways to *review* a video",
+        "ITEMS": [
+          {
+            "icon": "film",
+            "label": "HyperFrames: edit like an app",
+            "at": 0.76
+          },
+          {
+            "icon": "message-square",
+            "label": "Hany Studio: just tell Claude",
+            "at": 9.4
+          }
+        ],
+        "DURATION": 15.4
+      }
+    },
+    {
+      "id": "s-doc-words",
+      "use": "lf-doc",
+      "start": 527.6,
+      "dur": 10.4,
+      "track": 5,
+      "set": {
+        "ICON": "file-text",
+        "KICKER": "transcript.json",
+        "SUB": "so every graphic lands *on its word*",
+        "LINES": [
+          {
+            "label": "0:08.4",
+            "text": "“…give it the link…”",
+            "at": 0.8
+          },
+          {
+            "label": "0:25.9",
+            "text": "“…not one line of code…”",
+            "at": 3
+          },
+          {
+            "label": "→",
+            "text": "a graphic lands exactly here",
+            "at": 5.8
+          }
+        ],
+        "DURATION": 10.4
+      }
+    },
+    {
+      "id": "s-prompt-ref",
+      "use": "lf-prompt",
+      "start": 566.4,
+      "dur": 17.6,
+      "track": 5,
+      "set": {
+        "APP": "Claude Code",
+        "TITLE": "Rebuild this reference",
+        "TEXT": "Here's a reference: youtube.com/watch?v=… Download it, do a reverse-engineering analysis and build every component in it, so I can use them in my own recording.",
+        "AT": 0.4,
+        "CPS": 15,
+        "DURATION": 17.6
+      }
+    },
+    {
+      "id": "s-hs-title",
+      "use": "lf-titlecard",
+      "start": 584.2,
+      "dur": 2.8,
+      "track": 5,
+      "set": {
+        "ICON": "layout-dashboard",
+        "KICKER": "The interface",
+        "TITLE": "Hany Studio",
+        "SUB": "sees *every file* in the project",
+        "AT": 0.1,
+        "LIT_AT": 2.7,
+        "DURATION": 2.8
+      }
+    },
+    {
+      "id": "s-ch-3",
+      "use": "lf-chapters",
+      "start": 700.2,
+      "dur": 2.8,
+      "track": 5,
+      "set": {
+        "WINDOW": "Hany Studio · AI video editing with Claude Code",
+        "STEPS": [
+          {
+            "icon": "lightbulb",
+            "label": "How it works"
+          },
+          {
+            "icon": "layers",
+            "label": "What's inside"
+          },
+          {
+            "icon": "film",
+            "label": "References & the plan"
+          },
+          {
+            "icon": "smile",
+            "label": "Pixel presenter & setup"
+          }
+        ],
+        "CURRENT": 2,
+        "AT": 0.5,
+        "DURATION": 2.8
+      }
+    },
+    {
+      "id": "s-stat-7",
+      "use": "lf-stat",
+      "start": 757.6,
+      "dur": 10.8,
+      "track": 5,
+      "set": {
+        "ICON": "timer",
+        "COUNT": [
+          0,
+          7
+        ],
+        "SUFFIX": " s",
+        "LABEL": "the most a speaker talks *with nothing new on screen*",
+        "LABEL_AT": 6.78,
+        "SOURCE": "YouTube videos of 10-15 min",
+        "DURATION": 10.8
+      }
+    },
+    {
+      "id": "s-title-director",
+      "use": "lf-titlecard",
+      "start": 782.6,
+      "dur": 12.4,
+      "track": 5,
+      "set": {
+        "ICON": "film",
+        "KICKER": "The edit plan",
+        "TITLE": "The director",
+        "SUB": "knows *what to add, and when*",
+        "AT": 0.2,
+        "LIT_AT": 4.42,
+        "DURATION": 12.4
+      }
+    },
+    {
+      "id": "s-bars-lib",
+      "use": "lf-bars",
+      "start": 878.4,
+      "dur": 12,
+      "track": 5,
+      "set": {
+        "TITLE": "More references, *a bigger library*",
+        "MAX": 110,
+        "BARS": [
+          {
+            "label": "1 reference",
+            "value": 18,
+            "text": "18",
+            "at": 1
+          },
+          {
+            "label": "2 references",
+            "value": 48,
+            "text": "48",
+            "at": 4.74
+          },
+          {
+            "label": "next…",
+            "value": 108,
+            "text": "∞",
+            "at": 8.2,
+            "hl": true
+          }
+        ],
+        "DURATION": 12
+      }
+    },
+    {
+      "id": "s-ch-4",
+      "use": "lf-chapters",
+      "start": 933.6,
+      "dur": 2.8,
+      "track": 5,
+      "set": {
+        "WINDOW": "Hany Studio · AI video editing with Claude Code",
+        "STEPS": [
+          {
+            "icon": "lightbulb",
+            "label": "How it works"
+          },
+          {
+            "icon": "layers",
+            "label": "What's inside"
+          },
+          {
+            "icon": "film",
+            "label": "References & the plan"
+          },
+          {
+            "icon": "smile",
+            "label": "Pixel presenter & setup"
+          }
+        ],
+        "CURRENT": 3,
+        "AT": 0.5,
+        "DURATION": 2.8
+      }
+    },
+    {
+      "id": "s-loop-pixel",
+      "use": "lf-loop",
+      "start": 1036,
+      "dur": 12.6,
+      "track": 5,
+      "set": {
+        "TITLE": "Your pixel presenter in *3 steps*",
+        "STEPS": [
+          {
+            "icon": "image",
+            "label": "Generate the sheet",
+            "at": 1.6
+          },
+          {
+            "icon": "user-round",
+            "label": "Add a normal photo of you",
+            "at": 5.6
+          },
+          {
+            "icon": "wand-sparkles",
+            "label": "Claude builds the character",
+            "at": 9
+          }
+        ],
+        "KEEP": true,
+        "DURATION": 12.6
+      }
+    },
+    {
+      "id": "s-get-title",
+      "use": "lf-titlecard",
+      "start": 1136.4,
+      "dur": 2.6,
+      "track": 5,
+      "set": {
+        "ICON": "download",
+        "KICKER": "Get it free",
+        "TITLE": "Hany Studio on GitHub",
+        "SUB": "*open source*, link in the description",
+        "AT": 0.1,
+        "LIT_AT": 1,
+        "DURATION": 2.6
+      }
+    },
+    {
+      "id": "s-loop-az",
+      "use": "lf-loop",
+      "start": 1256.2,
+      "dur": 24.2,
+      "track": 5,
+      "set": {
+        "TITLE": "From A to Z, *without filming*",
+        "STEPS": [
+          {
+            "icon": "file-text",
+            "label": "Script",
+            "at": 3.94
+          },
+          {
+            "icon": "logo:elevenlabs",
+            "label": "AI voice",
+            "at": 7.88
+          },
+          {
+            "icon": "smile",
+            "label": "Pixel you",
+            "at": 11.88
+          },
+          {
+            "icon": "film",
+            "label": "Final video",
+            "at": 20.4
+          }
+        ],
+        "KEEP": true,
+        "DURATION": 24.2
+      }
+    },
+    {
+      "id": "s-title-course",
+      "use": "lf-titlecard",
+      "start": 1336.6,
+      "dur": 10.4,
+      "track": 5,
+      "set": {
+        "ICON": "graduation-cap",
+        "KICKER": "Coming up",
+        "TITLE": "A full course",
+        "SUB": "*1-2 hours*: reels, long-form, motion & sound",
+        "AT": 0.2,
+        "LIT_AT": 4.28,
+        "DURATION": 10.4
+      }
+    },
+    {
+      "id": "o-a-claude",
+      "use": "lf-appicon",
+      "start": 0.4,
+      "dur": 4.3,
+      "track": 6,
+      "set": {
+        "ICON": "logo:claude",
+        "LABEL": "Claude Code",
+        "AT": 0.05,
+        "UNTIL": 3.7,
+        "COLOR": "#ffffff",
+        "X": 1380,
+        "Y": 260,
+        "DURATION": 4.3
+      }
+    },
+    {
+      "id": "o-c-hook",
+      "use": "lf-chips",
+      "start": 14,
+      "dur": 12.9,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "video",
+            "label": "Your recording",
+            "at": 2.02
+          },
+          {
+            "icon": "layers",
+            "label": "Its components",
+            "at": 5.16
+          },
+          {
+            "icon": "code",
+            "label": "Zero lines of code",
+            "at": 11.56
+          }
+        ],
+        "UNTIL": 12.3,
+        "DURATION": 12.9
+      }
+    },
+    {
+      "id": "o-ph-edit",
+      "use": "lf-photo",
+      "start": 27,
+      "dur": 3.3,
+      "track": 6,
+      "set": {
+        "SRC": "assets/images/editor-timeline.jpg",
+        "AT": 0.05,
+        "UNTIL": 2.7,
+        "X": 110,
+        "Y": 170,
+        "W": 600,
+        "H": 400,
+        "TILT": -2.5,
+        "CAPTION": "Hours on a timeline",
+        "ICON": "clock",
+        "DURATION": 3.3
+      }
+    },
+    {
+      "id": "o-k-talk",
+      "use": "lf-keyline",
+      "start": 31.6,
+      "dur": 5.7,
+      "track": 6,
+      "set": {
+        "TEXT": "You *talk*. Claude Code does *the editing*.",
+        "AT": 0.05,
+        "UNTIL": 5.1,
+        "DURATION": 5.7
+      }
+    },
+    {
+      "id": "o-c-free",
+      "use": "lf-chips",
+      "start": 40.4,
+      "dur": 7.5,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "code",
+            "label": "Open source",
+            "at": 0.26
+          },
+          {
+            "icon": "heart",
+            "label": "Completely free",
+            "at": 1.12
+          }
+        ],
+        "UNTIL": 6.9,
+        "X": 120,
+        "DURATION": 7.5
+      }
+    },
+    {
+      "id": "o-c-kinds",
+      "use": "lf-chips",
+      "start": 93.8,
+      "dur": 6.3,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "captions",
+            "label": "Captions",
+            "at": 1.9
+          },
+          {
+            "icon": "layout-dashboard",
+            "label": "Cards",
+            "at": 3.28
+          },
+          {
+            "icon": "monitor",
+            "label": "Panels",
+            "at": 4.22
+          }
+        ],
+        "UNTIL": 5.7,
+        "X": 560,
+        "DURATION": 6.3
+      }
+    },
+    {
+      "id": "o-k-analysis",
+      "use": "lf-keyline",
+      "start": 100.4,
+      "dur": 8.5,
+      "track": 6,
+      "set": {
+        "TEXT": "It *analyses* the reference and *extracts* every component",
+        "AT": 0.05,
+        "UNTIL": 7.9,
+        "X": 560,
+        "DURATION": 8.5
+      }
+    },
+    {
+      "id": "o-a-opus",
+      "use": "lf-appicon",
+      "start": 110.8,
+      "dur": 7.5,
+      "track": 6,
+      "set": {
+        "ICON": "logo:claude",
+        "LABEL": "Opus 5.5",
+        "AT": 0.05,
+        "UNTIL": 6.9,
+        "COLOR": "#ffffff",
+        "X": 1300,
+        "Y": 300,
+        "DURATION": 7.5
+      }
+    },
+    {
+      "id": "o-k-longer",
+      "use": "lf-keyline",
+      "start": 118.6,
+      "dur": 10.3,
+      "track": 6,
+      "set": {
+        "TEXT": "Longer reference = *more screenshots* = more time",
+        "AT": 0.05,
+        "UNTIL": 9.7,
+        "X": 560,
+        "DURATION": 10.3
+      }
+    },
+    {
+      "id": "o-c-fix",
+      "use": "lf-chips",
+      "start": 132.6,
+      "dur": 9.7,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "mouse-pointer-click",
+            "label": "Point at the moment",
+            "at": 1.82
+          },
+          {
+            "icon": "message-square",
+            "label": "Say what's wrong",
+            "at": 4.9
+          },
+          {
+            "icon": "wand-sparkles",
+            "label": "Claude fixes it",
+            "at": 8.94
+          }
+        ],
+        "UNTIL": 9.1,
+        "X": 560,
+        "DURATION": 9.7
+      }
+    },
+    {
+      "id": "o-k-curve",
+      "use": "lf-keyline",
+      "start": 150.6,
+      "dur": 10.5,
+      "track": 6,
+      "set": {
+        "TEXT": "Motion: *fast start*, slow finish",
+        "AT": 0.05,
+        "UNTIL": 9.9,
+        "X": 560,
+        "DURATION": 10.5
+      }
+    },
+    {
+      "id": "o-k-better",
+      "use": "lf-keyline",
+      "start": 168.2,
+      "dur": 10.5,
+      "track": 6,
+      "set": {
+        "TEXT": "Your ideas can make it *better than the reference*",
+        "AT": 0.05,
+        "UNTIL": 9.9,
+        "X": 560,
+        "DURATION": 10.5
+      }
+    },
+    {
+      "id": "o-k-lib",
+      "use": "lf-keyline",
+      "start": 186,
+      "dur": 11.3,
+      "track": 6,
+      "set": {
+        "TEXT": "Everything lands in *your library*",
+        "AT": 0.05,
+        "UNTIL": 10.7,
+        "X": 560,
+        "DURATION": 11.3
+      }
+    },
+    {
+      "id": "o-c-formats",
+      "use": "lf-chips",
+      "start": 198,
+      "dur": 10.9,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "smartphone",
+            "label": "Reels · vertical",
+            "at": 4.48
+          },
+          {
+            "icon": "monitor",
+            "label": "Long-form · horizontal",
+            "at": 9.24
+          }
+        ],
+        "UNTIL": 10.3,
+        "X": 560,
+        "DURATION": 10.9
+      }
+    },
+    {
+      "id": "o-st-refs",
+      "use": "lf-statchip",
+      "start": 210.6,
+      "dur": 8.1,
+      "track": 6,
+      "set": {
+        "ICON": "film",
+        "KICKER": "Videos I gave Claude Code",
+        "VALUE": 2,
+        "SUFFIX": "",
+        "X": 560,
+        "Y": 120,
+        "W": 620,
+        "AT": 1.02,
+        "UNTIL": 7.5,
+        "SCRIM": null,
+        "DURATION": 8.1
+      }
+    },
+    {
+      "id": "o-c-per",
+      "use": "lf-chips",
+      "start": 227.6,
+      "dur": 11.1,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "smartphone",
+            "label": "18 in the reel",
+            "at": 1.2
+          },
+          {
+            "icon": "monitor",
+            "label": "108 in the long video",
+            "at": 9.26
+          }
+        ],
+        "UNTIL": 10.5,
+        "X": 560,
+        "DURATION": 11.1
+      }
+    },
+    {
+      "id": "o-k-reuse",
+      "use": "lf-keyline",
+      "start": 239,
+      "dur": 10.7,
+      "track": 6,
+      "set": {
+        "TEXT": "Built once, *reused in every video*",
+        "AT": 0.05,
+        "UNTIL": 10.1,
+        "X": 560,
+        "DURATION": 10.7
+      }
+    },
+    {
+      "id": "o-k-know",
+      "use": "lf-keyline",
+      "start": 254,
+      "dur": 12.3,
+      "track": 6,
+      "set": {
+        "TEXT": "Know every tool, so you can *improve the project*",
+        "AT": 0.05,
+        "UNTIL": 11.7,
+        "DURATION": 12.3
+      }
+    },
+    {
+      "id": "o-a-opus2",
+      "use": "lf-appicon",
+      "start": 290.6,
+      "dur": 7.3,
+      "track": 6,
+      "set": {
+        "ICON": "logo:claude",
+        "LABEL": "Opus 5.5",
+        "AT": 3.14,
+        "UNTIL": 6.7,
+        "COLOR": "#ffffff",
+        "X": 1380,
+        "Y": 260,
+        "DURATION": 7.3
+      }
+    },
+    {
+      "id": "o-k-skills",
+      "use": "lf-keyline",
+      "start": 300.4,
+      "dur": 11.5,
+      "track": 6,
+      "set": {
+        "TEXT": "Every skill is *explained in the UI*",
+        "AT": 0.05,
+        "UNTIL": 10.9,
+        "X": 560,
+        "DURATION": 11.5
+      }
+    },
+    {
+      "id": "o-c-sfx",
+      "use": "lf-chips",
+      "start": 313.2,
+      "dur": 14.1,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "volume-2",
+            "label": "add-motion-sfx",
+            "at": 0.4
+          },
+          {
+            "icon": "file-text",
+            "label": "Its instructions",
+            "at": 3.4
+          }
+        ],
+        "UNTIL": 13.5,
+        "X": 560,
+        "DURATION": 14.1
+      }
+    },
+    {
+      "id": "o-k-folders",
+      "use": "lf-keyline",
+      "start": 331.2,
+      "dur": 11.3,
+      "track": 6,
+      "set": {
+        "TEXT": "No need to dig through *the folders*",
+        "AT": 0.05,
+        "UNTIL": 10.7,
+        "X": 560,
+        "DURATION": 11.3
+      }
+    },
+    {
+      "id": "o-k-noedit",
+      "use": "lf-keyline",
+      "start": 362.6,
+      "dur": 13.3,
+      "track": 6,
+      "set": {
+        "TEXT": "I give *instructions*, Claude Code does the edit",
+        "AT": 0.05,
+        "UNTIL": 12.7,
+        "X": 560,
+        "DURATION": 13.3
+      }
+    },
+    {
+      "id": "o-k-preview",
+      "use": "lf-keyline",
+      "start": 377,
+      "dur": 11.9,
+      "track": 6,
+      "set": {
+        "TEXT": "The Edit page: *Claude Code's preview*, no editing tools",
+        "AT": 0.05,
+        "UNTIL": 11.3,
+        "X": 560,
+        "DURATION": 11.9
+      }
+    },
+    {
+      "id": "o-c-desk",
+      "use": "lf-chips",
+      "start": 389.6,
+      "dur": 12.3,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "logo:claude",
+            "label": "Inside Claude Code Desktop",
+            "at": 1.86
+          },
+          {
+            "icon": "logo:chrome",
+            "label": "No Chrome needed",
+            "at": 4.28,
+            "neg": true,
+            "strikeAt": 5.05
+          }
+        ],
+        "UNTIL": 11.7,
+        "X": 560,
+        "DURATION": 12.3
+      }
+    },
+    {
+      "id": "o-k-stop",
+      "use": "lf-keyline",
+      "start": 409,
+      "dur": 10.9,
+      "track": 6,
+      "set": {
+        "TEXT": "Stop on *any moment*",
+        "AT": 0.05,
+        "UNTIL": 10.3,
+        "X": 560,
+        "DURATION": 10.9
+      }
+    },
+    {
+      "id": "o-c-copy",
+      "use": "lf-chips",
+      "start": 431.6,
+      "dur": 13.7,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "mouse-pointer-click",
+            "label": "Copy the moment",
+            "at": 1.98
+          },
+          {
+            "icon": "layers",
+            "label": "Copy the component",
+            "at": 9.74
+          }
+        ],
+        "UNTIL": 13.1,
+        "X": 560,
+        "DURATION": 13.7
+      }
+    },
+    {
+      "id": "o-c-change",
+      "use": "lf-chips",
+      "start": 447.6,
+      "dur": 9.7,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "palette",
+            "label": "Colours",
+            "at": 0.46
+          },
+          {
+            "icon": "type",
+            "label": "Text",
+            "at": 3.26
+          },
+          {
+            "icon": "gauge",
+            "label": "Motion",
+            "at": 4.84
+          }
+        ],
+        "UNTIL": 9.1,
+        "X": 560,
+        "DURATION": 9.7
+      }
+    },
+    {
+      "id": "o-p-updates",
+      "use": "lf-promo",
+      "start": 463.4,
+      "dur": 7.6,
+      "track": 6,
+      "set": {
+        "LOGO": "logo:github",
+        "KICKER": "Updates",
+        "TITLE": "Pull new versions from GitHub",
+        "LINK": {
+          "text": "git pull",
+          "at": 4.8
+        },
+        "X": 560,
+        "Y": 140,
+        "AT": 0.2,
+        "UNTIL": 7,
+        "DURATION": 7.6
+      }
+    },
+    {
+      "id": "o-a-ffmpeg",
+      "use": "lf-appicon",
+      "start": 474.4,
+      "dur": 15.5,
+      "track": 6,
+      "set": {
+        "ICON": "logo:ffmpeg",
+        "LABEL": "FFmpeg",
+        "AT": 1.74,
+        "UNTIL": 14.9,
+        "COLOR": "#ffffff",
+        "X": 1380,
+        "Y": 220,
+        "DURATION": 15.5
+      }
+    },
+    {
+      "id": "o-ph-sheet",
+      "use": "lf-photo",
+      "start": 490.2,
+      "dur": 3.3,
+      "track": 6,
+      "set": {
+        "SRC": "assets/images/frame-sheet.jpg",
+        "AT": 0.05,
+        "UNTIL": 2.7,
+        "X": 110,
+        "Y": 200,
+        "W": 720,
+        "H": 315,
+        "TILT": -1.5,
+        "FIT": "contain",
+        "CAPTION": "One sheet = *every frame*",
+        "ICON": "image",
+        "DURATION": 3.3
+      }
+    },
+    {
+      "id": "o-k-sheet",
+      "use": "lf-keyline",
+      "start": 493.6,
+      "dur": 12.5,
+      "track": 6,
+      "set": {
+        "TEXT": "Claude Code *sees the motion* in one picture",
+        "AT": 0.05,
+        "UNTIL": 11.9,
+        "DURATION": 12.5
+      }
+    },
+    {
+      "id": "o-a-whisper",
+      "use": "lf-appicon",
+      "start": 506.2,
+      "dur": 21.3,
+      "track": 6,
+      "set": {
+        "ICON": "logo:openai",
+        "LABEL": "Whisper",
+        "AT": 3.1,
+        "UNTIL": 20.7,
+        "COLOR": "#ffffff",
+        "X": 1380,
+        "Y": 220,
+        "DURATION": 21.3
+      }
+    },
+    {
+      "id": "o-a-pw",
+      "use": "lf-appicon",
+      "start": 538.2,
+      "dur": 13.1,
+      "track": 6,
+      "set": {
+        "ICON": "logo:playwright",
+        "LABEL": "Playwright",
+        "AT": 4.58,
+        "UNTIL": 12.5,
+        "COLOR": "#ffffff",
+        "X": 1380,
+        "Y": 220,
+        "DURATION": 13.1
+      }
+    },
+    {
+      "id": "o-a-ytdlp",
+      "use": "lf-appicon",
+      "start": 551.4,
+      "dur": 14.9,
+      "track": 6,
+      "set": {
+        "ICON": "logo:youtube",
+        "LABEL": "yt-dlp",
+        "AT": 9.42,
+        "UNTIL": 14.3,
+        "COLOR": "#ffffff",
+        "X": 1380,
+        "Y": 220,
+        "DURATION": 14.9
+      }
+    },
+    {
+      "id": "o-k-react",
+      "use": "lf-keyline",
+      "start": 588,
+      "dur": 9.3,
+      "track": 6,
+      "set": {
+        "TEXT": "Built with React, it reads *the whole project*",
+        "AT": 0.05,
+        "UNTIL": 8.7,
+        "X": 560,
+        "DURATION": 9.3
+      }
+    },
+    {
+      "id": "o-k-brand",
+      "use": "lf-keyline",
+      "start": 600.4,
+      "dur": 11.3,
+      "track": 6,
+      "set": {
+        "TEXT": "The brand: *colours* from your references",
+        "AT": 0.05,
+        "UNTIL": 10.7,
+        "X": 560,
+        "DURATION": 11.3
+      }
+    },
+    {
+      "id": "o-k-style",
+      "use": "lf-keyline",
+      "start": 611.8,
+      "dur": 12.5,
+      "track": 6,
+      "set": {
+        "TEXT": "Your references' *style* becomes your style",
+        "AT": 0.05,
+        "UNTIL": 11.9,
+        "X": 560,
+        "DURATION": 12.5
+      }
+    },
+    {
+      "id": "o-c-font",
+      "use": "lf-chips",
+      "start": 630,
+      "dur": 16.7,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "download",
+            "label": "Download the font",
+            "at": 3.08
+          },
+          {
+            "icon": "message-square",
+            "label": "Tell Claude its name",
+            "at": 4.8
+          },
+          {
+            "icon": "mouse-pointer-click",
+            "label": "Say where to use it",
+            "at": 7.6
+          }
+        ],
+        "UNTIL": 16.1,
+        "X": 560,
+        "DURATION": 16.7
+      }
+    },
+    {
+      "id": "o-k-profile",
+      "use": "lf-keyline",
+      "start": 647.4,
+      "dur": 8.9,
+      "track": 6,
+      "set": {
+        "TEXT": "Slow start, fast end, or *the other way round*",
+        "AT": 0.05,
+        "UNTIL": 8.3,
+        "X": 560,
+        "DURATION": 8.9
+      }
+    },
+    {
+      "id": "o-k-guides",
+      "use": "lf-keyline",
+      "start": 657,
+      "dur": 12.9,
+      "track": 6,
+      "set": {
+        "TEXT": "Every rule lives in *a style guide*",
+        "AT": 0.05,
+        "UNTIL": 12.3,
+        "X": 560,
+        "DURATION": 12.9
+      }
+    },
+    {
+      "id": "o-k-edit-brand",
+      "use": "lf-keyline",
+      "start": 671,
+      "dur": 10.7,
+      "track": 6,
+      "set": {
+        "TEXT": "Change a rule? *Just tell Claude Code*",
+        "AT": 0.05,
+        "UNTIL": 10.1,
+        "X": 560,
+        "DURATION": 10.7
+      }
+    },
+    {
+      "id": "o-a-pw2",
+      "use": "lf-appicon",
+      "start": 684.4,
+      "dur": 7.9,
+      "track": 6,
+      "set": {
+        "ICON": "logo:playwright",
+        "LABEL": "Captures by Playwright",
+        "AT": 0.48,
+        "UNTIL": 7.3,
+        "COLOR": "#ffffff",
+        "X": 1300,
+        "Y": 300,
+        "DURATION": 7.9
+      }
+    },
+    {
+      "id": "o-c-refs",
+      "use": "lf-chips",
+      "start": 703.6,
+      "dur": 8.7,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "smartphone",
+            "label": "1 reel",
+            "at": 2
+          },
+          {
+            "icon": "monitor",
+            "label": "1 long-form video",
+            "at": 4
+          }
+        ],
+        "UNTIL": 8.1,
+        "X": 560,
+        "DURATION": 8.7
+      }
+    },
+    {
+      "id": "o-k-sheets",
+      "use": "lf-keyline",
+      "start": 712.4,
+      "dur": 18.5,
+      "track": 6,
+      "set": {
+        "TEXT": "Every frame, *one contact sheet*",
+        "AT": 0.05,
+        "UNTIL": 17.9,
+        "X": 560,
+        "DURATION": 18.5
+      }
+    },
+    {
+      "id": "o-k-sound",
+      "use": "lf-keyline",
+      "start": 731.2,
+      "dur": 7.1,
+      "track": 6,
+      "set": {
+        "TEXT": "…and the *sound design*",
+        "AT": 0.05,
+        "UNTIL": 6.5,
+        "X": 560,
+        "DURATION": 7.1
+      }
+    },
+    {
+      "id": "o-k-plan",
+      "use": "lf-keyline",
+      "start": 738.6,
+      "dur": 7.7,
+      "track": 6,
+      "set": {
+        "TEXT": "Claude Code writes *an edit plan*",
+        "AT": 0.05,
+        "UNTIL": 7.1,
+        "X": 560,
+        "DURATION": 7.7
+      }
+    },
+    {
+      "id": "o-c-when",
+      "use": "lf-chips",
+      "start": 770,
+      "dur": 12.3,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "sparkles",
+            "label": "Motion graphic",
+            "at": 2.6
+          },
+          {
+            "icon": "image",
+            "label": "B-roll",
+            "at": 6.92
+          },
+          {
+            "icon": "volume-2",
+            "label": "Sound effect",
+            "at": 8.14
+          },
+          {
+            "icon": "zoom-in",
+            "label": "Zoom",
+            "at": 10.86
+          }
+        ],
+        "UNTIL": 11.7,
+        "X": 560,
+        "DURATION": 12.3
+      }
+    },
+    {
+      "id": "o-k-draft",
+      "use": "lf-keyline",
+      "start": 808,
+      "dur": 14.9,
+      "track": 6,
+      "set": {
+        "TEXT": "The first draft is *already acceptable*",
+        "AT": 0.05,
+        "UNTIL": 14.3,
+        "X": 560,
+        "DURATION": 14.9
+      }
+    },
+    {
+      "id": "o-k-recipe",
+      "use": "lf-keyline",
+      "start": 824,
+      "dur": 10.9,
+      "track": 6,
+      "set": {
+        "TEXT": "The *recipe* and the data serve the plan",
+        "AT": 0.05,
+        "UNTIL": 10.3,
+        "X": 560,
+        "DURATION": 10.9
+      }
+    },
+    {
+      "id": "o-k-reel",
+      "use": "lf-keyline",
+      "start": 845,
+      "dur": 11.3,
+      "track": 6,
+      "set": {
+        "TEXT": "The reel too: *sheets* and a *sound study*",
+        "AT": 0.05,
+        "UNTIL": 10.7,
+        "X": 560,
+        "DURATION": 11.3
+      }
+    },
+    {
+      "id": "o-k-sfxpage",
+      "use": "lf-keyline",
+      "start": 869.6,
+      "dur": 8.3,
+      "track": 6,
+      "set": {
+        "TEXT": "Every sound effect, *ready to play*",
+        "AT": 0.05,
+        "UNTIL": 7.7,
+        "X": 560,
+        "DURATION": 8.3
+      }
+    },
+    {
+      "id": "o-k-fav",
+      "use": "lf-keyline",
+      "start": 891,
+      "dur": 9.5,
+      "track": 6,
+      "set": {
+        "TEXT": "Pick your favourite motion graphics: *that's your style*",
+        "AT": 0.05,
+        "UNTIL": 8.9,
+        "X": 560,
+        "DURATION": 9.5
+      }
+    },
+    {
+      "id": "o-k-copy",
+      "use": "lf-keyline",
+      "start": 901,
+      "dur": 11.9,
+      "track": 6,
+      "set": {
+        "TEXT": "Copy any style you like, *no experience needed*",
+        "AT": 0.05,
+        "UNTIL": 11.3,
+        "DURATION": 11.9
+      }
+    },
+    {
+      "id": "o-c-pro",
+      "use": "lf-chips",
+      "start": 913.6,
+      "dur": 13.7,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "logo:premiere",
+            "label": "Premiere",
+            "at": 5.04,
+            "neg": true,
+            "strikeAt": 8
+          },
+          {
+            "icon": "logo:aftereffects",
+            "label": "After Effects",
+            "at": 6,
+            "neg": true,
+            "strikeAt": 8.25
+          },
+          {
+            "icon": "logo:davinci",
+            "label": "DaVinci Resolve",
+            "at": 6.9,
+            "neg": true,
+            "strikeAt": 8.5
+          }
+        ],
+        "UNTIL": 13.1,
+        "DURATION": 13.7
+      }
+    },
+    {
+      "id": "o-k-nopro",
+      "use": "lf-keyline",
+      "start": 927.4,
+      "dur": 6.1,
+      "track": 6,
+      "set": {
+        "TEXT": "No need to be *a pro video editor*",
+        "AT": 0.05,
+        "UNTIL": 5.5,
+        "DURATION": 6.1
+      }
+    },
+    {
+      "id": "o-k-nofilm",
+      "use": "lf-keyline",
+      "start": 937,
+      "dur": 8.9,
+      "track": 6,
+      "set": {
+        "TEXT": "Don't want to *film yourself*?",
+        "AT": 0.05,
+        "UNTIL": 8.3,
+        "DURATION": 8.9
+      }
+    },
+    {
+      "id": "o-c-voice",
+      "use": "lf-chips",
+      "start": 946,
+      "dur": 14.3,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "mic",
+            "label": "Record your voice",
+            "at": 3
+          },
+          {
+            "icon": "logo:elevenlabs",
+            "label": "Or an ElevenLabs voice",
+            "at": 8.1
+          }
+        ],
+        "UNTIL": 13.7,
+        "DURATION": 14.3
+      }
+    },
+    {
+      "id": "o-k-pixel",
+      "use": "lf-keyline",
+      "start": 961.4,
+      "dur": 10.9,
+      "track": 6,
+      "set": {
+        "TEXT": "A *pixel-art you* presents the video",
+        "AT": 0.05,
+        "UNTIL": 10.3,
+        "X": 560,
+        "DURATION": 10.9
+      }
+    },
+    {
+      "id": "o-k-frames",
+      "use": "lf-keyline",
+      "start": 973,
+      "dur": 12.9,
+      "track": 6,
+      "set": {
+        "TEXT": "Claude Code generates *every frame* it moves in",
+        "AT": 0.05,
+        "UNTIL": 12.3,
+        "X": 560,
+        "DURATION": 12.9
+      }
+    },
+    {
+      "id": "o-a-gpt",
+      "use": "lf-appicon",
+      "start": 986.6,
+      "dur": 8.7,
+      "track": 6,
+      "set": {
+        "ICON": "logo:openai",
+        "LABEL": "ChatGPT",
+        "AT": 1.8,
+        "UNTIL": 8.1,
+        "COLOR": "#ffffff",
+        "X": 1300,
+        "Y": 300,
+        "DURATION": 8.7
+      }
+    },
+    {
+      "id": "o-k-sheet2",
+      "use": "lf-keyline",
+      "start": 1002.6,
+      "dur": 8.7,
+      "track": 6,
+      "set": {
+        "TEXT": "Every expression in *one sheet*",
+        "AT": 0.05,
+        "UNTIL": 8.1,
+        "X": 560,
+        "DURATION": 8.7
+      }
+    },
+    {
+      "id": "o-k-addme",
+      "use": "lf-keyline",
+      "start": 1011.6,
+      "dur": 12.3,
+      "track": 6,
+      "set": {
+        "TEXT": "Give it a recording, it *adds your character*",
+        "AT": 0.05,
+        "UNTIL": 11.7,
+        "X": 560,
+        "DURATION": 12.3
+      }
+    },
+    {
+      "id": "o-k-lips",
+      "use": "lf-keyline",
+      "start": 1062,
+      "dur": 13.3,
+      "track": 6,
+      "set": {
+        "TEXT": "Lip sync: the mouth follows *every word*",
+        "AT": 0.05,
+        "UNTIL": 12.7,
+        "X": 560,
+        "DURATION": 13.3
+      }
+    },
+    {
+      "id": "o-k-instr",
+      "use": "lf-keyline",
+      "start": 1078.6,
+      "dur": 11.7,
+      "track": 6,
+      "set": {
+        "TEXT": "Its instructions live in *Markdown files*",
+        "AT": 0.05,
+        "UNTIL": 11.1,
+        "X": 560,
+        "DURATION": 11.7
+      }
+    },
+    {
+      "id": "o-k-logos",
+      "use": "lf-keyline",
+      "start": 1100.4,
+      "dur": 10.5,
+      "track": 6,
+      "set": {
+        "TEXT": "Logos and images: *all in the library*",
+        "AT": 0.05,
+        "UNTIL": 9.9,
+        "X": 560,
+        "DURATION": 10.5
+      }
+    },
+    {
+      "id": "o-c-assets",
+      "use": "lf-chips",
+      "start": 1112,
+      "dur": 23.9,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "copy",
+            "label": "Copy its name",
+            "at": 9.8
+          },
+          {
+            "icon": "message-square",
+            "label": "Paste it into the chat",
+            "at": 16.6
+          },
+          {
+            "icon": "clock",
+            "label": "Say when it appears",
+            "at": 22
+          }
+        ],
+        "UNTIL": 23.3,
+        "X": 560,
+        "DURATION": 23.9
+      }
+    },
+    {
+      "id": "o-p-repo2",
+      "use": "lf-promo",
+      "start": 1139.6,
+      "dur": 10.6,
+      "track": 6,
+      "set": {
+        "LOGO": "logo:github",
+        "KICKER": "GitHub repository",
+        "TITLE": "MohamedHany17m8 / Hany-Studio",
+        "LINK": {
+          "text": "Link in the description",
+          "at": 2.4
+        },
+        "X": 560,
+        "Y": 140,
+        "AT": 0.2,
+        "UNTIL": 10,
+        "DURATION": 10.6
+      }
+    },
+    {
+      "id": "o-k-readme",
+      "use": "lf-keyline",
+      "start": 1150.4,
+      "dur": 6.7,
+      "track": 6,
+      "set": {
+        "TEXT": "Everything is in *the README*",
+        "AT": 0.05,
+        "UNTIL": 6.1,
+        "X": 560,
+        "DURATION": 6.7
+      }
+    },
+    {
+      "id": "o-k-install",
+      "use": "lf-keyline",
+      "start": 1157.6,
+      "dur": 13.3,
+      "track": 6,
+      "set": {
+        "TEXT": "Tell Claude Code: *install it and set everything up*",
+        "AT": 0.05,
+        "UNTIL": 12.7,
+        "X": 560,
+        "DURATION": 13.3
+      }
+    },
+    {
+      "id": "o-k-ready",
+      "use": "lf-keyline",
+      "start": 1171.6,
+      "dur": 11.7,
+      "track": 6,
+      "set": {
+        "TEXT": "Set it up, give it *a reference link*: done",
+        "AT": 0.05,
+        "UNTIL": 11.1,
+        "X": 560,
+        "DURATION": 11.7
+      }
+    },
+    {
+      "id": "o-k-same",
+      "use": "lf-keyline",
+      "start": 1183.4,
+      "dur": 9.9,
+      "track": 6,
+      "set": {
+        "TEXT": "It adds *the same components* to your video",
+        "AT": 0.05,
+        "UNTIL": 9.3,
+        "X": 560,
+        "DURATION": 9.9
+      }
+    },
+    {
+      "id": "o-k-hide",
+      "use": "lf-keyline",
+      "start": 1201.6,
+      "dur": 11.5,
+      "track": 6,
+      "set": {
+        "TEXT": "Hide the reference, *watch only your video*",
+        "AT": 0.05,
+        "UNTIL": 10.9,
+        "X": 560,
+        "DURATION": 11.5
+      }
+    },
+    {
+      "id": "o-k-assets",
+      "use": "lf-keyline",
+      "start": 1214,
+      "dur": 19.9,
+      "track": 6,
+      "set": {
+        "TEXT": "Every component in your video, *in one list*",
+        "AT": 0.05,
+        "UNTIL": 19.3,
+        "X": 560,
+        "DURATION": 19.9
+      }
+    },
+    {
+      "id": "o-k-plan2",
+      "use": "lf-keyline",
+      "start": 1241.6,
+      "dur": 14.3,
+      "track": 6,
+      "set": {
+        "TEXT": "It copies the reference's *plan*, not only its components",
+        "AT": 0.05,
+        "UNTIL": 13.7,
+        "X": 560,
+        "DURATION": 14.3
+      }
+    },
+    {
+      "id": "o-k-az",
+      "use": "lf-keyline",
+      "start": 1280.6,
+      "dur": 7.7,
+      "track": 6,
+      "set": {
+        "TEXT": "From A to Z, *with no effort*",
+        "AT": 0.05,
+        "UNTIL": 7.1,
+        "DURATION": 7.7
+      }
+    },
+    {
+      "id": "o-c-next",
+      "use": "lf-chips",
+      "start": 1289.4,
+      "dur": 16.5,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "volume-2",
+            "label": "More sound design",
+            "at": 4
+          },
+          {
+            "icon": "list-checks",
+            "label": "Step-by-step videos",
+            "at": 9
+          },
+          {
+            "icon": "film",
+            "label": "A reference to a finished video",
+            "at": 13.6
+          }
+        ],
+        "UNTIL": 15.9,
+        "DURATION": 16.5
+      }
+    },
+    {
+      "id": "o-k-intro",
+      "use": "lf-keyline",
+      "start": 1306.4,
+      "dur": 13.5,
+      "track": 6,
+      "set": {
+        "TEXT": "Today: *the introduction*. Next: a full build, step by step",
+        "AT": 0.05,
+        "UNTIL": 12.9,
+        "DURATION": 13.5
+      }
+    },
+    {
+      "id": "o-k-comment",
+      "use": "lf-keyline",
+      "start": 1320.6,
+      "dur": 13.3,
+      "track": 6,
+      "set": {
+        "TEXT": "Want a change? *Tell me in the comments*",
+        "AT": 0.05,
+        "UNTIL": 12.7,
+        "DURATION": 13.3
+      }
+    },
+    {
+      "id": "o-c-ui",
+      "use": "lf-chips",
+      "start": 1353,
+      "dur": 31.6,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "wand-sparkles",
+            "label": "Design skills",
+            "at": 7.4
+          },
+          {
+            "icon": "layout-dashboard",
+            "label": "Restyle the nav bar",
+            "at": 20.04
+          },
+          {
+            "icon": "sparkles",
+            "label": "A better Edit page",
+            "at": 24.4
+          }
+        ],
+        "UNTIL": 31,
+        "DURATION": 31.6
+      }
+    },
+    {
+      "id": "o-subscribe",
+      "use": "lf-subscribe",
+      "start": 1385,
+      "dur": 13.74,
+      "track": 6,
+      "set": {
+        "CHANNEL": "Mohamad Hany",
+        "LINE": "@Therealhany · 33 subscribers",
+        "AVATAR": "assets/images/channel-avatar.png",
+        "X": 120,
+        "Y": 760,
+        "AT": 0.2,
+        "CLICK_AT": 1.8,
+        "LIKE_AT": 3.2,
+        "DURATION": 13.74
+      }
+    },
+    {
+      "id": "o-c-noapps",
+      "use": "lf-chips",
+      "start": 26.9,
+      "dur": 4.8,
+      "track": 7,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "logo:premiere",
+            "label": "Premiere",
+            "at": 0.7,
+            "neg": true,
+            "strikeAt": 1.7
+          },
+          {
+            "icon": "logo:aftereffects",
+            "label": "After Effects",
+            "at": 1,
+            "neg": true,
+            "strikeAt": 1.95
+          },
+          {
+            "icon": "logo:davinci",
+            "label": "DaVinci",
+            "at": 1.3,
+            "neg": true,
+            "strikeAt": 2.2
+          }
+        ],
+        "UNTIL": 4.2,
+        "DURATION": 4.8
+      }
+    },
+    {
+      "id": "o-p-repo",
+      "use": "lf-promo",
+      "start": 37.2,
+      "dur": 11,
+      "track": 7,
+      "set": {
+        "LOGO": "logo:github",
+        "KICKER": "Open source · 100% free",
+        "TITLE": "Hany Studio on GitHub",
+        "LINK": {
+          "text": "Link in the description",
+          "at": 7.6
+        },
+        "AT": 0.1,
+        "UNTIL": 10.4,
+        "DURATION": 11
+      }
+    },
+    {
+      "id": "o-st-48",
+      "use": "lf-statchip",
+      "start": 218.6,
+      "dur": 8.7,
+      "track": 7,
+      "set": {
+        "ICON": "layers",
+        "KICKER": "Components it built",
+        "VALUE": 48,
+        "SUFFIX": "",
+        "X": 560,
+        "Y": 120,
+        "W": 620,
+        "AT": 0.9,
+        "UNTIL": 8.1,
+        "SCRIM": null,
+        "DURATION": 8.7
+      }
+    },
+    {
+      "id": "o-c-ffmpeg",
+      "use": "lf-chips",
+      "start": 478.6,
+      "dur": 11.7,
+      "track": 7,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "scissors",
+            "label": "Cuts the recording",
+            "at": 0.38
+          },
+          {
+            "icon": "volume-2",
+            "label": "Handles the sound",
+            "at": 5.46
+          },
+          {
+            "icon": "image",
+            "label": "Screenshots every frame",
+            "at": 7.88
+          }
+        ],
+        "UNTIL": 11.1,
+        "DURATION": 11.7
+      }
+    },
+    {
+      "id": "o-c-whisper",
+      "use": "lf-chips",
+      "start": 512.6,
+      "dur": 14.7,
+      "track": 7,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "code",
+            "label": "Open source",
+            "at": 0.76
+          },
+          {
+            "icon": "captions",
+            "label": "Captions",
+            "at": 4.98
+          },
+          {
+            "icon": "clock",
+            "label": "The time of every word",
+            "at": 11.26
+          }
+        ],
+        "UNTIL": 14.1,
+        "DURATION": 14.7
+      }
+    },
+    {
+      "id": "o-c-pw",
+      "use": "lf-chips",
+      "start": 545,
+      "dur": 6.3,
+      "track": 7,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "globe",
+            "label": "Opens any website",
+            "at": 3.3
+          },
+          {
+            "icon": "video",
+            "label": "Screen-records it",
+            "at": 4.4
+          }
+        ],
+        "UNTIL": 5.7,
+        "DURATION": 6.3
+      }
+    },
+    {
+      "id": "o-ph-yt",
+      "use": "lf-photo",
+      "start": 562,
+      "dur": 3.3,
+      "track": 7,
+      "set": {
+        "SRC": "assets/images/youtube-phone.jpg",
+        "AT": 0.05,
+        "UNTIL": 2.7,
+        "X": 110,
+        "Y": 170,
+        "W": 600,
+        "H": 400,
+        "TILT": -2.5,
+        "CAPTION": "Any YouTube video or reel",
+        "ICON": "logo:youtube",
+        "DURATION": 3.3
+      }
+    },
+    {
+      "id": "o-ph-desk",
+      "use": "lf-photo",
+      "start": 913.8,
+      "dur": 3.3,
+      "track": 7,
+      "set": {
+        "SRC": "assets/images/editor-desk.jpg",
+        "AT": 0.05,
+        "UNTIL": 2.7,
+        "X": 110,
+        "Y": 170,
+        "W": 600,
+        "H": 400,
+        "TILT": -2.5,
+        "CAPTION": "Years of editing skill?",
+        "ICON": "film",
+        "DURATION": 3.3
+      }
+    },
+    {
+      "id": "o-ph-ring",
+      "use": "lf-photo",
+      "start": 937.4,
+      "dur": 3.3,
+      "track": 7,
+      "set": {
+        "SRC": "assets/images/ring-light.jpg",
+        "AT": 0.05,
+        "UNTIL": 2.7,
+        "X": 110,
+        "Y": 170,
+        "W": 600,
+        "H": 400,
+        "TILT": -2.5,
+        "CAPTION": "Camera, lights, setup…",
+        "ICON": "video",
+        "DURATION": 3.3
+      }
+    },
+    {
+      "id": "o-ph-code",
+      "use": "lf-photo",
+      "start": 1281,
+      "dur": 3.3,
+      "track": 7,
+      "set": {
+        "SRC": "assets/images/laptop-code.jpg",
+        "AT": 0.05,
+        "UNTIL": 2.7,
+        "X": 110,
+        "Y": 170,
+        "W": 600,
+        "H": 400,
+        "TILT": -2.5,
+        "CAPTION": "All of it is *code*",
+        "ICON": "code",
+        "DURATION": 3.3
+      }
+    },
+    {
+      "id": "o-ph-mic",
+      "use": "lf-photo",
+      "start": 513.6,
+      "dur": 3.3,
+      "track": 8,
+      "set": {
+        "SRC": "assets/images/studio-mic.jpg",
+        "AT": 0.05,
+        "UNTIL": 2.7,
+        "X": 110,
+        "Y": 170,
+        "W": 600,
+        "H": 400,
+        "TILT": -2.5,
+        "CAPTION": "Voice → *timed text*",
+        "ICON": "mic",
+        "DURATION": 3.3
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "mouse-click",
+      "at": 0.43,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 4.52,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 14.95,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 16,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 19.14,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whip",
+      "at": 25.35,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 25.54,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "shutter-modern",
+      "at": 27.03,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "switch",
+      "at": 27.58,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 27.88,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 28.18,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 31.63,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 35.75,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 37.28,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 40.64,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 41.5,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 48.12,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 54.12,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "chime",
+      "at": 54.68,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whip",
+      "at": 62.12,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 63.18,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whip",
+      "at": 72.26,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 74.95,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 95.68,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 97.06,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 98,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 100.43,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 110.83,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 118.63,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 134.4,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 137.48,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 141.52,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 150.63,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 168.23,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 186.03,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 202.46,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 207.22,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 211.6,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 219.48,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 228.78,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 236.84,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 239.03,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 250.12,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 254.03,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 254.35,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 264.75,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whip",
+      "at": 276.72,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 277.88,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 282.88,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 287.8,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whip",
+      "at": 291.75,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 293.72,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 298.55,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 300.43,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 313.58,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 316.58,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 331.23,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 343.12,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 343.94,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 352.58,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 358.75,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 362.63,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 377.03,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 391.44,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 393.86,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 409.03,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 433.56,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 433.9,
+      "dur": 0.4,
+      "track": 11,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 441.32,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 448.04,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 450.84,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 452.42,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 463.58,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 470.95,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 472.35,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 476.12,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 478.96,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whip",
+      "at": 482.75,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 484.04,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 486.46,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "shutter-modern",
+      "at": 490.23,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "whip",
+      "at": 493.15,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 493.63,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 503.55,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 509.28,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 513.34,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "shutter-modern",
+      "at": 513.63,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "whip",
+      "at": 513.95,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 517.56,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 523.84,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whip",
+      "at": 527.52,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 528.38,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 530.58,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 533.38,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whip",
+      "at": 539.35,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 542.76,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 548.28,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 549.38,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whip",
+      "at": 549.75,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whip",
+      "at": 560.15,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 560.8,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "shutter-modern",
+      "at": 562.03,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "whoosh",
+      "at": 566.32,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 584.12,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "chime",
+      "at": 586.88,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 587.15,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 588.03,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 600.43,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 611.83,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 633.06,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 634.78,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 637.58,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 647.43,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 657.03,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 671.03,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 684.86,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 700.12,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 702.95,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 705.58,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 707.58,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 712.43,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 731.23,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 738.63,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "riser",
+      "at": 757.52,
+      "dur": 1,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "whoosh",
+      "at": 768.55,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 772.58,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 776.9,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 778.12,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 780.84,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 782.52,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "chime",
+      "at": 787,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 795.15,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 808.03,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 824.03,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 845.03,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 869.63,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 878.32,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 879.38,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 883.12,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "chime",
+      "at": 886.58,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 890.35,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 891.03,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 900.35,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 901.03,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 901.75,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 912.15,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "shutter-modern",
+      "at": 913.83,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "switch",
+      "at": 918.62,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "switch",
+      "at": 919.58,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 920.48,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whip",
+      "at": 922.55,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 927.43,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 933.52,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 937.03,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "shutter-modern",
+      "at": 937.43,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "whoosh",
+      "at": 937.75,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 948.15,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 948.98,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 954.08,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 960.55,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 961.43,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 973.03,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 988.38,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 1002.63,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 1011.63,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 1035.92,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 1037.58,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 1041.58,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 1044.98,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 1048.55,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 1062.03,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 1078.63,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 1100.43,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 1121.78,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 1128.58,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 1133.98,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 1136.32,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "chime",
+      "at": 1137.38,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 1139.15,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 1139.78,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 1150.43,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 1157.63,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 1171.63,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 1183.43,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 1201.63,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 1214.03,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 1241.63,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 1256.12,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 1260.12,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 1264.06,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 1268.06,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 1276.58,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 1280.63,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "shutter-modern",
+      "at": 1281.03,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "whip",
+      "at": 1281.75,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whip",
+      "at": 1292.15,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 1293.38,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 1298.38,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whip",
+      "at": 1302.55,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 1302.98,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 1306.43,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 1312.95,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 1320.63,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 1323.35,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 1336.52,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "chime",
+      "at": 1340.86,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whip",
+      "at": 1348.35,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whip",
+      "at": 1358.75,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 1360.38,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whip",
+      "at": 1369.15,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 1373.02,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 1377.38,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whip",
+      "at": 1379.55,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "riser",
+      "at": 1384.3,
+      "dur": 1,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "chime",
+      "at": 1385.4,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 1386.8,
+      "dur": 0.4,
+      "track": 11,
+      "volume": 0.4
+    },
+    {
+      "file": "chime",
+      "at": 1387,
+      "dur": 1.29,
+      "track": 11,
+      "volume": 0.25
+    },
+    {
+      "file": "mouse-click",
+      "at": 1388.2,
+      "dur": 0.4,
+      "track": 11,
+      "volume": 0.4
+    },
+    {
+      "file": "whip",
+      "at": 1389.95,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    }
+  ],
+  "screens": [],
+  "presenter": {
+    "speaker": "assets/broll/speaker.mp4",
+    "screen": "assets/broll/screen.mp4",
+    "frames": [
+      {
+        "t": 0,
+        "mode": "full"
+      },
+      {
+        "t": 4.6,
+        "mode": "hide"
+      },
+      {
+        "t": 13.6,
+        "mode": "full"
+      },
+      {
+        "t": 48.2,
+        "mode": "hide"
+      },
+      {
+        "t": 51,
+        "mode": "full"
+      },
+      {
+        "t": 54.2,
+        "mode": "hide"
+      },
+      {
+        "t": 75,
+        "mode": "pip"
+      },
+      {
+        "t": 250.2,
+        "mode": "hide"
+      },
+      {
+        "t": 253,
+        "mode": "full"
+      },
+      {
+        "t": 276.8,
+        "mode": "hide"
+      },
+      {
+        "t": 290.4,
+        "mode": "full"
+      },
+      {
+        "t": 298.6,
+        "mode": "pip"
+      },
+      {
+        "t": 343.2,
+        "mode": "hide"
+      },
+      {
+        "t": 358.8,
+        "mode": "pip"
+      },
+      {
+        "t": 471,
+        "mode": "full"
+      },
+      {
+        "t": 527.6,
+        "mode": "hide"
+      },
+      {
+        "t": 538,
+        "mode": "full"
+      },
+      {
+        "t": 566.4,
+        "mode": "hide"
+      },
+      {
+        "t": 587.2,
+        "mode": "pip"
+      },
+      {
+        "t": 700.2,
+        "mode": "hide"
+      },
+      {
+        "t": 703,
+        "mode": "pip"
+      },
+      {
+        "t": 757.6,
+        "mode": "hide"
+      },
+      {
+        "t": 768.6,
+        "mode": "pip"
+      },
+      {
+        "t": 782.6,
+        "mode": "hide"
+      },
+      {
+        "t": 795.2,
+        "mode": "pip"
+      },
+      {
+        "t": 878.4,
+        "mode": "hide"
+      },
+      {
+        "t": 890.4,
+        "mode": "pip"
+      },
+      {
+        "t": 900.4,
+        "mode": "full"
+      },
+      {
+        "t": 933.6,
+        "mode": "hide"
+      },
+      {
+        "t": 936.4,
+        "mode": "full"
+      },
+      {
+        "t": 960.6,
+        "mode": "pip"
+      },
+      {
+        "t": 1036,
+        "mode": "hide"
+      },
+      {
+        "t": 1048.6,
+        "mode": "pip"
+      },
+      {
+        "t": 1136.4,
+        "mode": "hide"
+      },
+      {
+        "t": 1139.2,
+        "mode": "pip"
+      },
+      {
+        "t": 1256.2,
+        "mode": "hide"
+      },
+      {
+        "t": 1280.4,
+        "mode": "full"
+      },
+      {
+        "t": 1336.6,
+        "mode": "hide"
+      },
+      {
+        "t": 1347,
+        "mode": "full"
+      }
+    ]
+  }
+}

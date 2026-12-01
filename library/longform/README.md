@@ -84,11 +84,18 @@ Reference times are in `references/longform-1`.
 | `lf-keyline` | the sentence's key line in a caption bar, mint accent words | TEXT AT UNTIL Y | 108 s |
 | `lf-nametag` | name / role / organisation box with corner brackets | NAME ROLE ORG X Y W AT UNTIL | 78.3 s |
 | `lf-sidecard` | card beside the speaker: kicker + bullet rows | KICKER ICON ITEMS X Y W AT UNTIL | 143 s |
-| `lf-appicon` | product icon tile + name popping in beside the speaker | ICON LABEL COLOR X Y AT UNTIL | 104 s |
+| `lf-appicon` | product icon tile + name popping in beside the speaker (real logos on a framed plate; app-tile logos fill it; LAYOUT "row" = name beside it, X "center") | ICON LABEL COLOR X Y SIZE LAYOUT AT UNTIL | 104 s |
 | `lf-endbar` | end card bar: title, channel, Subscribe, Like (with FRAMES "end") | TITLE CHANNEL AT | 827.4 s |
 | `lf-statchip` | small stat card: teal icon tile, kicker, counting value, tick bar | ICON KICKER VALUE X Y AT UNTIL | 339.1 s |
 | `lf-promo` | promo card for the creator's own product: round logo, kicker, title, link row | LOGO KICKER TITLE LINK X Y W AT UNTIL | 323.5 s |
 | `lf-urlpill` | web address pill over a page recording | URL ICON X Y AT | 259 s, 261 s |
+| `lf-callout` | points at part of a screen recording: the frame dims, an accent box opens around the target, a label pill. **Rejected by the user over screen recordings (2026-11-29): do not use it on a screen recording** | BOXES DIM UNTIL | - |
+| `lf-photo` | B-roll still (assets/images/) in a rounded card, focus pop-in, slow eased push-in, caption pill; or full frame. 3 s at most, never on the face (the engine clamps it) | SRC X Y W H FIT CAPTION ICON TILT FULL | hany-studio-explainer |
+| `lf-subscribe` | end call to action over the speaker: channel card, a cursor clicks Subscribe (turns Subscribed, the bell rings) and Like | CHANNEL LINE LOGO X Y AT CLICK_AT LIKE_AT | hany-studio-explainer |
+
+**The user's own camera + screen recording** (instead of the pixel character): `h.longform({ presenter: { speaker, screen },
+screenSpans })` puts both videos on the main timeline (`scripts/lib/presenter-video.js`): modes full | pip | screen | hide |
+left | end, screen zooms `screen.focus [{ t, x, y, w, dur }]`. Example: `video-projects/hany-studio-explainer/beats.js`.
 
 Page recordings (public pages, `npm run capture`) are not components: `h.longform({ recordings })` places them full frame on
 the main timeline under the speaker window (scripts/lib/screen-media.js `fullMedia`).

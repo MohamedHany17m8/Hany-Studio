@@ -1,0 +1,137 @@
+{
+ "parent": "hany-studio-explainer",
+ "clip": "c02",
+ "duration": 29.07,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 69.56666666666666,
+   "to": 73
+  },
+  {
+   "reel": 2.747,
+   "from": 73.16666666666667,
+   "to": 79.83333333333333
+  },
+  {
+   "reel": 8.08,
+   "from": 80.06666666666666,
+   "to": 86.23333333333333
+  },
+  {
+   "reel": 13.013,
+   "from": 86.46666666666667,
+   "to": 87.4
+  },
+  {
+   "reel": 13.76,
+   "from": 87.86666666666666,
+   "to": 94.5
+  },
+  {
+   "reel": 19.067,
+   "from": 94.9,
+   "to": 98.6
+  },
+  {
+   "reel": 22.027,
+   "from": 99.1,
+   "to": 99.16666666666667
+  },
+  {
+   "reel": 22.08,
+   "from": 99.33333333333333,
+   "to": 105.1
+  },
+  {
+   "reel": 26.693,
+   "from": 105.4,
+   "to": 108.36666666666666
+  }
+ ],
+ "crop": {
+  "x": 736,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c02",
+  "status": "pick",
+  "segments": [
+   [
+    11,
+    18,
+    {
+     "dropStart": 12,
+     "dropEnd": 9
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 19,
+   "standalone": 17,
+   "payoff": 16,
+   "emotion": 9,
+   "specifics": 8,
+   "lastLine": 8
+  },
+  "penalties": [],
+  "score": 77,
+  "spikes": [
+   "reveal",
+   "demo"
+  ],
+  "angle": "reveal",
+  "hookLine": "It copies a reel frame by frame",
+  "title": "How Claude Code copies any reel's motion graphics",
+  "reason": "How it works in one breath: give it the reference, it screenshots it frame by frame, rebuilds every graphic as HTML and saves each as a component; the screen shows a real reel's captions, cards and panels.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 11
+   },
+   {
+    "beat": "solution",
+    "at": 13
+   },
+   {
+    "beat": "examples",
+    "at": 15
+   },
+   {
+    "beat": "steps",
+    "at": 17
+   },
+   {
+    "beat": "cta",
+    "at": 18
+   }
+  ],
+  "visuals": [
+   "screen recording 1:14-1:49: the reel's compositions list (pip)",
+   "flow: reference → Claude Code → components",
+   "chips: Captions · Cards · Panels"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 69.58,
+    "to": 108.38,
+    "sentences": [
+     11,
+     18
+    ],
+    "words": [
+     153,
+     244
+    ],
+    "text": "انت بتدي له الرفرنس وكله كود بيبدأ اخد سكرينشوت فريم باي فريم من الرفرنس بحيث يعرف الجرافيكت دي شكلها عامل ازاي وهو يبدأ يبني HTML لكل موشن جرافيكت موجودة في الفيديو ويخزنها ككومبون انت بحيث ان هو يستخدمها في الفيديو اللي انت هتخليه يعمله فكمسال ده ريال انا كنت ادعيه الكلود كود الرفرنس بتاعه بدأ يجيب لي كل الكمبوزيشن اللي موجودة فيه سواء بقيت كابشنز او كاردز او بانيلز او او اي نوع من انواع الموشن جرافيكت هو بدأ يعمل اناليسيز للرفرنس ويبني الاكستراكت ويبني كل كومبون انت موجود فيه الرفرنس ده"
+   }
+  ],
+  "duration": 38.8,
+  "start": 69.58,
+  "end": 108.38,
+  "text": "انت بتدي له الرفرنس وكله كود بيبدأ اخد سكرينشوت فريم باي فريم من الرفرنس بحيث يعرف الجرافيكت دي شكلها عامل ازاي وهو يبدأ يبني HTML لكل موشن جرافيكت موجودة في الفيديو ويخزنها ككومبون انت بحيث ان هو يستخدمها في الفيديو اللي انت هتخليه يعمله فكمسال ده ريال انا كنت ادعيه الكلود كود الرفرنس بتاعه بدأ يجيب لي كل الكمبوزيشن اللي موجودة فيه سواء بقيت كابشنز او كاردز او بانيلز او او اي نوع من انواع الموشن جرافيكت هو بدأ يعمل اناليسيز للرفرنس ويبني الاكستراكت ويبني كل كومبون انت موجود فيه الرفرنس ده"
+ }
+}

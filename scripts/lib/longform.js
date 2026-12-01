@@ -18,7 +18,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-const TIME_KEYS = ["at", "until", "markAt", "labelAt", "xAt", "brokenAt", "titleAt", "wordAt", "strikeAt", "fixedAt", "moveAt", "litAt", "dimAt", "noteAt", "barAt", "redAt", "t", "wordsAt"];
+const TIME_KEYS = ["at", "until", "markAt", "labelAt", "xAt", "brokenAt", "titleAt", "wordAt", "strikeAt", "fixedAt", "moveAt", "litAt", "dimAt", "noteAt", "barAt", "redAt", "t", "wordsAt", "clickAt", "likeAt"];
 const EXIT_HOLD = 0.6;           // s an overlay's clip must run past its `until` (K.EXIT-paced fade + a chip-drop stagger)
 
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -51,31 +51,58 @@ function sentenceStarts(words) {
   return out;
 }
 
-// The reference's camera language on the speaker (references/longform-1/edit.json, measured 2026-11-25 over the whole video):
-// a talking stretch opens on the base framing; ~1-4 s in, on the start of the sentence that carries the point, the camera
-// punches in +12% (0.85 s, ease-out about the face); if the stretch runs on, it zooms back out on a later sentence start
-// (~7 s after the punch-in) and then drifts in very slowly (+2.4% over up to 5 s); a new stretch after a graphic starts
-// from base again (reset while the character is hidden). 3.4 punch-ins per minute of speaker on screen.
+// The camera on the speaker. Measured on references/longform-1 (edit.json, 2026-11-25): a talking stretch opens on the base
+// framing and ~1-4 s in, on the start of the sentence that carries the point, the camera punches in; on a later sentence start
+// (~7 s on) it goes back out. The user's correction (2026-11-29, hany-studio-explainer): the reference's +12 % in 0.85 s and
+// the slow +2.4 % creep read as a shake: punch-ins are +8 % over 1.2 s and back out over 1.2 s (ease-out), with no creep.
+// The reset to base happens while the speaker is hidden or fading (never a visible snap).
+const PUNCH = { zoom: 1.08, dur: 1.2, outDur: 1.2 };
 function autoCamera(stretches, starts, from) {
   const rows = [];
   for (const [a, b] of stretches) {
     if (a < from) continue;
-    rows.push({ t: r2(Math.max(0, a - 0.35)), shot: "base", zoom: 1, dur: 0.3 });             // hidden: back to base
-    // one cycle = punch-in -> (zoom-out -> slow drift); a long stretch repeats it (~3.4 punch-ins per speaker-minute)
+    rows.push({ t: r2(a + 0.24), shot: "base", zoom: 1, dur: 0.01 });                         // when the window has faded out: base
     let t = a;
     while (b - t >= 4) {
       const pin = starts.find((s) => s >= t + 1 && s <= Math.min(t + 4, b - 2.5));
       const tp = pin != null ? pin - 0.15 : t + 1.4;                                            // graphics lead speech by ~0.15 s
-      rows.push({ t: r2(tp), shot: "base", zoom: 1.12, dur: 0.85 });
-      if (b - tp <= 11) break;
+      // every punch-in is back out (smoothly) before the stretch ends, so nothing ever has to snap back to base under a fade
+      // (a punch-in left at 108 % snapped to 100 % as the speaker faded back in: the user saw it as a shake, 2026-11-29)
+      if (b - tp < 4.5) break;                                                                  // too short for in + out
+      rows.push({ t: r2(tp), shot: "base", zoom: PUNCH.zoom, dur: PUNCH.dur });
+      if (b - tp <= 11) { rows.push({ t: r2(Math.max(tp + PUNCH.dur + 0.8, b - PUNCH.outDur - 0.3)), shot: "base", zoom: 1, dur: PUNCH.outDur }); break; }
       const out = starts.find((s) => s >= tp + 6.5 && s <= b - 4) ?? tp + 7;
-      rows.push({ t: r2(out - 0.15), shot: "base", zoom: 1, dur: 0.9 });
-      const drift = Math.min(5, b - out - 1.5);
-      rows.push({ t: r2(out + 1), shot: "base", zoom: 1.024, dur: r2(drift), ease: "power1.out" });
-      t = out + 1 + drift;                                                                      // the next cycle starts after the drift
+      rows.push({ t: r2(out - 0.15), shot: "base", zoom: 1, dur: PUNCH.outDur });
+      t = out + 2;                                                                              // the next cycle
     }
   }
   return rows;
+}
+
+// Sound design for a long-form video (library/sound.js `auto`): a sound for every scene, overlay, element inside a graphic,
+// photo, camera zoom and window change. Returns sfx rows { file, at, track, volume }.
+function autoSfx(root, scenes, overlays, cam, windows) {
+  // the user's palette by context (library/sfx/sfx-map.md), varied (scripts/lib/reel-sfx.js vary)
+  const ev = [], add = (ctx, t) => { if (t != null && t >= 0) ev.push({ ctx, t }); };
+  const inner = (data) => { const ts = []; for (const k in data) if (Array.isArray(data[k])) data[k].forEach((x) => { if (x && typeof x.at === "number") ts.push(x); }); return ts; };
+  for (const s of scenes) {
+    add(s.type === "steps" && s.data.style === "chapters" ? "chapter" : ["titlecard", "word", "prompt"].includes(s.type) ? "text" : ["stat", "ring", "pair"].includes(s.type) ? "buildup" : "scene", s.from - 0.08);
+    inner(s.data).forEach((x) => add(x.neg || x.xAt != null ? "no" : x.hl ? "positive" : "item", x.at - 0.02));
+    if (s.data.litAt != null) add("positive", s.data.litAt - 0.02);
+    if (s.data.link && s.data.link.at != null) add("move", s.data.link.at - 0.02);
+    if (s.data.mid && s.data.mid.at != null) add("item", s.data.mid.at - 0.02);
+  }
+  for (const ov of overlays) {
+    const first = ov.data.at != null ? ov.data.at : ov.from;
+    if (ov.type === "photo") add("photo", first - 0.02);
+    else if (ov.type === "chips") (ov.data.items || []).forEach((c) => { add(c.neg ? "no" : "item", c.at - 0.02); });
+    else if (ov.type === "keyline") add("text", first - 0.02);
+    else if (ov.type === "subscribe") { add("buildup", first - 0.9); add("positive", first + 0.2); }
+    else { add("overlay", first - 0.02); inner(ov.data).forEach((x) => add("item", x.at - 0.02)); }
+  }
+  cam.filter((r) => r.zoom && r.zoom !== 1 && r.dur >= 0.5).forEach((r) => add("zoom", r.t - 0.05));
+  windows.forEach((t) => add("window", t - 0.05));
+  return require("./reel-sfx").vary(root, ev);
 }
 
 function assemble(h, root, o) {
@@ -98,9 +125,12 @@ function assemble(h, root, o) {
   const FRAMES = [{ t: 0, mode: "full" }], stretches = [];
   let last = 0;
   // recordings place the speaker too (a small tall window over the page, reference 216 / 259 s)
-  const placed = scenes.concat((o.recordings || []).map((r) => ({ from: r.from, to: r.to, mode: r.mode || "tallsm" }))).sort((p, q) => p.from - q.from);
+  // camera presenter (o.presenter): screen spans show the screen recording with the camera in a window (mode pip / screen)
+  const placed = scenes.concat((o.recordings || []).map((r) => ({ from: r.from, to: r.to, mode: r.mode || "tallsm" })),
+    (o.screenSpans || []).map((r) => ({ from: r.from, to: r.to, mode: r.mode || "pip" }))).sort((p, q) => p.from - q.from);
   for (const s of placed) {
-    if (s.from > last + 0.01) { FRAMES.push({ t: r2(last), mode: "full" }); stretches.push([last, s.from]); }
+    // a gap shorter than 0.6 s between two graphics is not a talking stretch: no flash of the speaker between them
+    if (s.from > last + 0.6) { FRAMES.push({ t: r2(last), mode: "full" }); stretches.push([last, s.from]); }
     FRAMES.push({ t: r2(s.from), mode: s.mode || "hide" });
     last = s.to;
   }
@@ -108,14 +138,27 @@ function assemble(h, root, o) {
   const dedupe = (a, k) => a.filter((x, i, arr) => i === 0 || x[k] !== arr[i - 1][k]);
 
   const words = h.words();
-  const SHOTS = [{ t: 0, shot: "base" }].concat(o.shots || [], autoCamera(stretches, sentenceStarts(words), o.autoFrom == null ? 0 : o.autoFrom)).sort((p, q) => p.t - q.t);
-  layers.push({ use: "pixel-character", start: 0, dur: D, track: 3, set: {
+  // camera: false = no zooms at all on the speaker (the user, 2026-11-29: the zoom read as a shake in the preview; with a camera
+  // take the speaker stays still, retention comes from the graphics and sound)
+  const SHOTS = [{ t: 0, shot: "base" }].concat(o.shots || [], o.camera === false ? [] : autoCamera(stretches, sentenceStarts(words), o.autoFrom == null ? 0 : o.autoFrom)).sort((p, q) => p.t - q.t);
+  let presenter = null;
+  if (o.presenter) {
+    // the user's camera recording + screen recording on the main timeline (scripts/lib/presenter-video.js); camera punch-ins
+    // only while the camera fills the frame
+    presenter = { speaker: o.presenter.speaker, screen: o.presenter.screen, frames: dedupe(FRAMES, "mode"),
+      shots: SHOTS.filter((r) => r.t > 0).map((r) => ({ t: r.t, zoom: r.zoom || 1, dur: r.dur, ease: r.ease })) };
+  } else layers.push({ use: "pixel-character", start: 0, dur: D, track: 3, set: {
     ART: h.look(o.look), MOUTH: h.lipsync(), NODS: h.autoNods(), ACTS: [...h.autoActs({ seed: o.actsSeed || 5 })],
     SHOTS, FRAMES: dedupe(FRAMES, "mode"), SEED: o.seed || 11, DURATION: D } });
 
   const component = (type, data) => "lf-" + (type === "steps" ? data.style || "roadmap" : type);
   const settings = (data, from, dur) => { const d = shift(data, from); delete d.style; return Object.assign(h.consts(d), { DURATION: dur }); };
   for (const s of scenes) layers.push({ use: component(s.type, s.data), id: "s-" + s.id, start: r2(s.from), dur: r2(s.to - s.from), track: s.under ? 2 : 5, set: settings(s.data, s.from, r2(s.to - s.from)) });
+  // B-roll photos stay at most 3 s (the user, 2026-11-29: a photo held longer over the speaker is bad)
+  for (const ov of overlays) if (ov.type === "photo" && !(ov.data && ov.data.full)) {
+    const end = Math.min(ov.to, (ov.data.at != null ? ov.data.at : ov.from) + 3);
+    ov.data = Object.assign({}, ov.data, { until: Math.min(ov.data.until != null ? ov.data.until : end, end - 0.3) }); ov.to = end;
+  }
   const busy = { 6: [], 7: [], 8: [] };
   for (const ov of overlays) {
     const to = Math.min(D, Math.max(ov.to, ov.data && ov.data.until != null ? ov.data.until + EXIT_HOLD : 0));
@@ -128,7 +171,13 @@ function assemble(h, root, o) {
     frame: r.frame, srcSize: r.srcSize || { w: 1280, h: 720 }, scroll: r.scroll || [], track: 2 }));
   const media = (o.recordings || []).map((r) => ({ in: "captures/" + r.file, out: r.file }));
   layers.sort((a, b) => a.track - b.track);                       // DOM order = stacking order = track
-  return { format: "horizontal", duration: D, audio: o.audio || "assets/narration.wav", layers, screens: recs, media, notes: o.notes || [] };
+  let sfx = o.sfx || [];
+  if (o.sfxAuto) {
+    const fr = dedupe(FRAMES, "mode"), win = fr.filter((f, i) => i > 0 && (f.mode === "pip" || (f.mode === "full" && fr[i - 1].mode === "pip"))).map((f) => f.t);
+    sfx = autoSfx(root, scenes, overlays, SHOTS, win).concat(sfx).sort((a, b) => a.at - b.at);
+  }
+  return { format: "horizontal", duration: D, audio: o.audio || "assets/narration.wav", layers, screens: recs, media: media.concat(o.media || []), presenter,
+    sfx, sound: o.sound, theme: o.theme, notes: o.notes || [] };
 }
 
-module.exports = { assemble, autoCamera, sentenceStarts, TIME_KEYS };
+module.exports = { assemble, autoCamera, autoSfx, sentenceStarts, TIME_KEYS };

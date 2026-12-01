@@ -1,0 +1,13 @@
+{
+  "id": "hany-studio-explainer--c04",
+  "name": "I gave Claude Code 2 videos. It built 108 components",
+  "createdAt": "2026-12-01T09:22:45.098Z",
+  "format": "vertical",
+  "parent": "hany-studio-explainer",
+  "clip": "c04",
+  "window": [
+    208.76,
+    241.64
+  ],
+  "hookLine": "2 videos in, 108 components out"
+}

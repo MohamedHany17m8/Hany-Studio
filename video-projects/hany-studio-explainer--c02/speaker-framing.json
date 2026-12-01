@@ -1,0 +1,15 @@
+{
+  "reference": "short-1",
+  "cutout": "assets/speaker-cut.webm",
+  "measured": "2026-12-01",
+  "framing": [
+    {
+      "t": 0,
+      "scale": 0.9131,
+      "x": 90,
+      "y": 800,
+      "origin": "0 0",
+      "dur": 0
+    }
+  ]
+}

@@ -28,7 +28,7 @@
         background: var(--surface); border: 3px solid var(--border); border-radius: 6px; transform-origin: 50% 50%;
       }
       [data-composition-id="number-roll"] .nr-tag { position: absolute; left: 36px; top: 30px; display: flex; align-items: center; gap: 14px; font: 700 28px var(--font-display); color: var(--text); }
-      [data-composition-id="number-roll"] .nr-tag b { padding: 3px 10px; border-radius: 6px; font: 800 18px var(--font-display); color: #3ddc84; border: 2px solid #2f9e5f; background: #10301f; }
+      [data-composition-id="number-roll"] .nr-tag b { padding: 3px 10px; border-radius: 6px; font: 800 18px var(--font-display); color: var(--tag-fg, #3ddc84); border: 2px solid var(--tag-border, #2f9e5f); background: var(--tag-bg, #10301f); }
       [data-composition-id="number-roll"] .nr-refill { position: absolute; right: 36px; top: 34px; font: 700 22px var(--font-display); color: var(--accent); opacity: 0; }
       [data-composition-id="number-roll"] .nr-panel { position: absolute; left: 30px; right: 30px; top: 90px; height: 250px; border-radius: 14px; border: 2px solid #2a2a30;
         background: radial-gradient(ellipse 45% 70% at 50% 20%, rgba(70, 200, 140, 0.35), transparent 75%), linear-gradient(90deg, #191b1d, #1c2c25 50%, #191b1d); overflow: hidden; }
@@ -37,7 +37,7 @@
       [data-composition-id="number-roll"] .od u { visibility: hidden; text-decoration: none; }
       [data-composition-id="number-roll"] .od i { position: absolute; left: 0; right: 0; top: 0; font-style: normal; text-align: center; }
       [data-composition-id="number-roll"] .nr-bar { position: absolute; left: 36px; right: 36px; top: 186px; height: 10px; border-radius: 999px; background: #2a2a30; overflow: hidden; }
-      [data-composition-id="number-roll"] .nr-fill { width: 100%; height: 100%; background: #3ddc84; transform-origin: 0 50%; }
+      [data-composition-id="number-roll"] .nr-fill { width: 100%; height: 100%; background: var(--tag-fg, #3ddc84); transform-origin: 0 50%; }
       [data-composition-id="number-roll"] .nr-sub { position: absolute; left: 36px; top: 206px; font: 600 22px var(--font-body); color: var(--text-dim); }
       [data-composition-id="number-roll"] .nr-like { position: absolute; left: 36px; top: 372px; font: 600 22px var(--font-body); color: var(--text-dim); opacity: 0; }
       [data-composition-id="number-roll"] .nr-chips { position: absolute; left: 30px; right: 30px; top: 416px; display: flex; gap: 22px; }
@@ -60,6 +60,8 @@
         const root = '[data-composition-id="number-roll"]';
         const VALUE = 3000000;                                  // EDIT
         const TAG = "tokens every day", SUB = "today's allowance", REFILL = "↻ refills daily";   // EDIT
+        const BADGE = "FREE";                                   // EDIT: the small tag before TAG ("" = none)
+        const LIKE = "on models like";                          // EDIT: the line above the chips (hidden when there are no CHIPS)
         const CHIPS = [{ logo: "A", label: "One" }, { logo: "B", label: "Two" }, { logo: "C", label: "Three" }];   // EDIT
         const TOP = 252, H = 728;                               // EDIT: tokens --card-top / --card-h
         const TAG_AT = 0.25, ROLL_START = 0.3, DIGIT_DUR = 0.3, DIGIT_GAP = 0.07;
@@ -70,6 +72,8 @@
         const $ = function (c) { return document.querySelector(root + " " + c); };
         const card = $(".nr-card"); card.style.top = TOP + "px"; card.style.height = H + "px";
         $(".nr-tag span").textContent = TAG; $(".nr-sub").textContent = SUB; $(".nr-refill").textContent = REFILL;
+        const badge = $(".nr-tag b"); if (BADGE) badge.textContent = BADGE; else badge.style.display = "none";
+        $(".nr-like").textContent = LIKE; if (!CHIPS.length) $(".nr-like").style.display = "none";
         const val = $(".nr-value");
         const digits = [];
         String(VALUE).replace(/\B(?=(\d{3})+(?!\d))/g, ",").split("").forEach(function (ch) {

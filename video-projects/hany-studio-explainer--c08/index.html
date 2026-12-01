@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>You don't need to be a video editor anymore</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Cairo:wght@700;800;900&display=block"
+    />
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      [data-composition-id="main"] { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      [data-composition-id="main"] .layer { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- House style (brand/style.md, brand/tokens.css). Malinton/Midable come from assets/fonts via tokens.css. -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-style="hany"
+      data-start="0"
+      data-duration="22"
+      data-width="1080"
+      data-height="1920"
+    >
+      <video id="source" class="layer" data-start="0" data-duration="22" data-track-index="0" src="assets/source.mp4" muted playsinline></video>
+      <audio id="source-audio" data-start="0" data-duration="22" data-track-index="1" src="assets/voice.wav" data-volume="1"></audio>
+
+      <!-- Screen recordings (top level, never inside a component): written by scripts/lib/screen-media.js. If a cover-panel layer is added, they go right after it. -->
+
+      <!-- Layers: written by npm run reel:build from beats.js (everything between the LAYERS markers is replaced). -->
+      <!-- LAYERS-START -->
+      <div id="cover-panel" class="layer" data-composition-id="cover-panel" data-composition-src="compositions/cover-panel.html" data-start="0" data-duration="22" data-track-index="2" data-width="1080" data-height="1920"></div>
+
+      <!-- SCREEN-MEDIA-START -->
+      <div id="sm-edit-page" class="sm-clip" data-screen-media="edit-page" data-rect="96,437,888,483" style="position:absolute;left:96px;top:437px;width:888px;height:483px;overflow:hidden;background:#111;opacity:0;transform-origin:-5px -72px;"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;"><video id="sm-edit-page-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/screen-at-1214.mp4" muted playsinline data-start="0" data-duration="7.5" data-media-start="0" data-track-index="4"></video></div></div>
+      <div id="sm-ref-page" class="sm-clip" data-screen-media="ref-page" data-rect="96,437,888,483" style="position:absolute;left:96px;top:437px;width:888px;height:483px;overflow:hidden;background:#111;opacity:0;transform-origin:-5px -72px;"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;"><video id="sm-ref-page-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/screen-at-704.6.mp4" muted playsinline data-start="10.4" data-duration="3.6" data-media-start="0" data-track-index="4"></video></div></div>
+      <div id="sm-edit-again" class="sm-clip" data-screen-media="edit-again" data-rect="96,437,888,483" style="position:absolute;left:96px;top:437px;width:888px;height:483px;overflow:hidden;background:#111;opacity:0;transform-origin:-5px -72px;"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;"><video id="sm-edit-again-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/screen-at-1226.mp4" muted playsinline data-start="19.3" data-duration="2.7" data-media-start="0" data-track-index="4"></video></div></div>
+      <!-- SCREEN-MEDIA-END -->
+      <!-- SPEAKER-CUT-START -->
+      <video id="speaker-cut-0" class="layer speaker-cut" style="transform-origin:0 0;" data-popout="108,1184,864,160" src="assets/speaker/win4-0-22-99-609-910.webm" muted playsinline data-start="0" data-duration="22" data-media-start="0" data-track-index="3"></video>
+      <!-- SPEAKER-CUT-END -->
+
+      <div id="title-typed" class="layer" data-composition-id="title-typed" data-composition-src="compositions/title-typed.html" data-start="0" data-duration="2" data-track-index="6" data-width="1080" data-height="1920"></div>
+
+      <div id="edit-page" class="layer" data-composition-id="edit-page" data-composition-src="compositions/edit-page.html" data-start="0" data-duration="7.5" data-track-index="5" data-width="1080" data-height="1920"></div>
+
+      <div id="c-copy" class="layer" data-composition-id="c-copy" data-composition-src="compositions/c-copy.html" data-start="2" data-duration="1.2" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-516px,-381px) scale(1.1);width:1920px;height:1080px;"></div>
+
+      <div id="c-skills" class="layer" data-composition-id="c-skills" data-composition-src="compositions/c-skills.html" data-start="3.3" data-duration="4.1" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-420px,-325px) scale(1);width:1920px;height:1080px;"></div>
+
+      <div id="pro-apps" class="layer" data-composition-id="pro-apps" data-composition-src="compositions/pro-apps.html" data-start="7.5" data-duration="2.9" data-track-index="5" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-113px,259px) scale(0.68);width:1920px;height:1080px;"></div>
+
+      <div id="ref-page" class="layer" data-composition-id="ref-page" data-composition-src="compositions/ref-page.html" data-start="10.4" data-duration="3.6" data-track-index="5" data-width="1080" data-height="1920"></div>
+
+      <div id="u-ref" class="layer" data-composition-id="u-ref" data-composition-src="compositions/u-ref.html" data-start="10.5" data-duration="1.9" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-420px,-240px) scale(1);width:1920px;height:1080px;"></div>
+
+      <div id="c-liked" class="layer" data-composition-id="c-liked" data-composition-src="compositions/c-liked.html" data-start="12.5" data-duration="1.5" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-516px,-381px) scale(1.1);width:1920px;height:1080px;"></div>
+
+      <div id="p-ask" class="layer" data-composition-id="p-ask" data-composition-src="compositions/p-ask.html" data-start="14" data-duration="5.3" data-track-index="5" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-94px,287px) scale(0.66);width:1920px;height:1080px;"></div>
+
+      <div id="a-claude" class="layer" data-composition-id="a-claude" data-composition-src="compositions/a-claude.html" data-start="14" data-duration="3.4" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-420px,0px) scale(1);width:1920px;height:1080px;"></div>
+
+      <div id="c-gets" class="layer" data-composition-id="c-gets" data-composition-src="compositions/c-gets.html" data-start="17.5" data-duration="1.7" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-516px,-381px) scale(1.1);width:1920px;height:1080px;"></div>
+
+      <div id="edit-again" class="layer" data-composition-id="edit-again" data-composition-src="compositions/edit-again.html" data-start="19.3" data-duration="2.7" data-track-index="5" data-width="1080" data-height="1920"></div>
+
+      <div id="k-nopro" class="layer" data-composition-id="k-nopro" data-composition-src="compositions/k-nopro.html" data-start="19.4" data-duration="1.4" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-468px,-353px) scale(1.05);width:1920px;height:1080px;"></div>
+
+      <div id="cta-box" class="layer" data-composition-id="cta-box" data-composition-src="compositions/cta-box.html" data-start="20.8" data-duration="1.2" data-track-index="8" data-width="1080" data-height="1920"></div>
+
+      <div id="captions" class="layer" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="22" data-track-index="7" data-width="1080" data-height="1920"></div>
+      <!-- LAYERS-END -->
+
+      <!-- MUSIC goes on track 9 and SFX on tracks 10+ (written by npm run reel:build from beats.js, see .claude/skills/add-motion-sfx). -->
+      <!-- SFX-START -->
+      <audio id="fx-mix" data-start="0" data-duration="22" data-track-index="9" src="assets/sfx/fx-mix.wav" data-volume="1"></audio>
+      <!-- SFX-END -->
+
+      <script src="assets/gsap.min.js"></script>
+      <script src="assets/motion.js"></script>
+      <script>
+        (function () {
+          window.__timelines = window.__timelines || {};
+          const tl = gsap.timeline({ paused: true });
+
+          // FRAMING PLAN — the single-take source is "segmented" visually, never cut. Each row is a framing state
+          // for #source from time t (seconds): scale (1 = full frame), x / y in px (translate), origin = zoom anchor,
+          // dur = move time (0 = hard cut), ease. Transforms only. Fill from the recipe's framing table.
+          const FRAMING = [{"t":0,"scale":0.9276,"x":26,"y":789,"origin":"0 0","dur":0}];
+          FRAMING.forEach(function (f) {
+            const to = { scale: f.scale, x: f.x, y: f.y, transformOrigin: f.origin };
+            if (!f.dur) tl.set("#source, .speaker-cut", to, f.t);
+            else tl.to("#source, .speaker-cut", Object.assign({ duration: f.dur, ease: f.ease || "power3.inOut" }, to), f.t);
+          });
+
+          // Scene-level transitions go here. Sub-compositions animate themselves.
+          // SCREEN-MEDIA-START
+          tl.set("#sm-edit-page", { opacity: 0 }, 0); tl.set("#sm-edit-page", { opacity: 1 }, 0); tl.set("#sm-edit-page", { opacity: 0 }, 7.5);
+          tl.fromTo("#sm-edit-page", { scale: 0.62 }, { scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 0);
+          tl.set("#sm-edit-page .sm-stage", {"scale":0.82222,"x":-444,"y":-139.78}, 0);
+          HFMotion.camera(tl, document.querySelector("#sm-edit-page .sm-stage"), {"scale":0.82222,"x":-444,"y":-139.78}, {"scale":1.16842,"x":-607.58,"y":-274.58}, 0.6, 0.9);
+          HFMotion.camera(tl, document.querySelector("#sm-edit-page .sm-stage"), {"scale":1.16842,"x":-607.58,"y":-274.58}, {"scale":0.83774,"x":-456.57,"y":-360.23}, 0.6, 3.4);
+          tl.set("#sm-ref-page", { opacity: 0 }, 0); tl.set("#sm-ref-page", { opacity: 1 }, 10.4); tl.set("#sm-ref-page", { opacity: 0 }, 14);
+          tl.fromTo("#sm-ref-page", { scale: 0.62 }, { scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 10.4);
+          tl.set("#sm-ref-page .sm-stage", {"scale":0.83774,"x":-456.57,"y":-142.42}, 10.4);
+          tl.set("#sm-edit-again", { opacity: 0 }, 0); tl.set("#sm-edit-again", { opacity: 1 }, 19.3); tl.set("#sm-edit-again", { opacity: 0 }, 22);
+          tl.fromTo("#sm-edit-again", { scale: 0.62 }, { scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 19.3);
+          tl.set("#sm-edit-again .sm-stage", {"scale":1.16842,"x":-607.58,"y":-274.58}, 19.3);
+          // SCREEN-MEDIA-END
+          tl.set({}, {}, 22);
+          window.__timelines["main"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

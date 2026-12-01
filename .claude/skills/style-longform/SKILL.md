@@ -3,6 +3,10 @@ name: style-longform
 description: Make a long-form horizontal YouTube video (1920x1080, 10 min and up) presented by the user's pixel-art character instead of a camera recording — narration in, character lip-synced and gesturing in the pixel room, visuals on the board, build, check, render, verify. Use when the user asks for a long-form / YouTube / horizontal video, gives narration audio or a reference for one, or mentions the pixel character.
 ---
 
+> **Sounds:** only the user's eight (whoosh, whip, swell, riser, chime, shutter-modern, mouse-click, switch), chosen by context and varied — `library/sfx/sfx-map.md`; use `sfxAuto: true` and add hand-placed ones only where the context needs it. This overrides any other sound named below.
+
+> **Choosing graphics:** read `library/GRAPHICS-GUIDE.md` first. Every graphic must pass its test (mute test, the speaker's own words/numbers, the real thing before a symbol, nothing he did not say); use components from BOTH libraries in any format; write `// says: "…" → shows: … (component)` above each layer. The structure of a reference (window ↔ graphic alternation, beat rhythm) is kept; its graphics are never copied by slot.
+
 # Long-form video (narration in → pixel-character video out)
 
 Standard: `brand/longform.md` (the look) and **`brand/longform-edit-plan.md` (the editing plan: which visual each kind of
@@ -16,6 +20,19 @@ hybrid character art: sheets the user generates from `library/character/hybrid/P
 pack.py, look at `output/previews/hybrid-overview.png`, `hybrid-studio*.png` and `hybrid-rig-patches.png` (every body with
 every mouth and blink). Never draw the character procedurally. Graphics come from the long-form component library `library/longform/` (catalogue: its README.md and catalogue.jpg); a missing
 graphic becomes a new component file there, never code inside one video. Do every step without asking for each one.
+
+## 0. Camera + screen recording instead of the character
+If the user gives their own camera take and a screen recording of the same take (in sync, already cut): scaffold with
+`--audio <camera file>`, `media:prep` both into `assets/broll/` (speaker.mp4, screen.mp4), measure the face for the window
+crop and where Claude Code's prompt box is (the camera window sits above it), map the screen recording (frame sheets every
+20 s: which page when) and MEASURE its activity per second (full-screen graphics only where it is idle). Plan with
+`h.longform({ presenter, screenSpans, sfxAuto: true, theme })`. Follow every rule in `brand/longform.md` "Presenter: the
+user's own camera" (whole screen, no zoom on the screen, soft camera zooms that never shake, no callout boxes, window never resized, photos <= 3 s off the face, real logos,
+product palette + Malinton, a sound for everything, subscribe at the end). Example: `video-projects/hany-studio-explainer/beats.js`.
+Snapshot a 23-min build in windows (`--from/--to`, `--no-proxy`): the whole page times out in the snapshot tool. Before a
+full render, render a 30 s part around a camera zoom and record the Studio preview playing it; track an edge frame by frame
+in both (it must move one way only). Never remove an effect the user dislikes instead of fixing it. The end card shows the user's REAL channel (Mohamad Hany,
+@Therealhany, their avatar), never invented details.
 
 ## 1. Narration
 One of (write which in the brief):
@@ -37,7 +54,9 @@ each sentence that carries a point, its type (a number, a list, a quote, a perso
 takeaway, a story...), its trigger word, and the visual the plan gives it (full-screen scene or overlay, component, mode).
 Check the rhythm (section 1): a new visual every ~7 s, the speaker never alone for more than ~7 s, scenes 5-12 s, chapters
 announced by the chapter card. Write the plan as a table in `BRIEF.md` (time, words, type, visual), then as `S(...)` scenes
-and `O(...)` / `chips(...)` overlays in `beats.js`, each element on its word (`P("phrase", after)`), and end with
+and `O(...)` / `chips(...)` overlays in `beats.js`, each element on its word (`P("phrase", after)`) — use the shared kit
+`const K = h.lfKit({ sx, window, chapters })` (`K.S`, `K.O`, `K.key`, `K.chips`, `K.app`, `K.photo`, `K.stat`, `K.chapter`,
+`K.SCR`; never redefine these in a video) and `theme: h.hanyTheme` — and end with `return K.done({ D, presenter, … })` or
 `return h.longform({ D, scenes, overlays, shots })`: the library assembles the layers, places the character (FRAMES), gives
 every talking stretch the reference's camera language (punch-ins on sentence starts), holds each overlay long enough for its
 exit and checks every icon name. Icons: Lucide names by meaning (plan section 5); a named company gets its logo

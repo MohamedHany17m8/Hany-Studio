@@ -41,6 +41,7 @@ require("./lib/tools");
 const { makeHelpers, speakerStates } = require("./lib/reel-helpers");
 const { prepMedia } = require("./prep-media.js");
 const { screenMedia, fullMedia, writeScreenMedia } = require("./lib/screen-media.js");
+const { presenterBlocks, shiftRows } = require("./lib/presenter-video.js");
 
 const root = path.resolve(__dirname, "..");
 const slug = process.argv[2];
@@ -99,6 +100,7 @@ if (!cfg.duration) throw new Error("beats.js: duration is missing");
 // time ~2x real time). Clips are cut to the window and start at 0; a clip already running at the window start keeps its
 // own clock (its timeline is wrapped with the offset, OFFSET below); the narration starts at the window (data-media-start).
 // Build again without --part for the whole video. Not for reels with a speaker cut-out or captions (absolute times).
+const FULL_D = cfg.duration;   // the whole video (part builds shorten cfg.duration; the cleaned voice is always made whole)
 const argv = process.argv.slice(3), arg = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
 // --from S --to S: any window instead (e.g. --from 60 --to 180 for a 2-minute part); same rules as --part.
 const PART = arg("--from") != null ? (() => {
@@ -122,6 +124,13 @@ if (PART) {
     const s = Math.max(m.start, from), e = Math.min(m.start + m.dur, to);
     return Object.assign({}, m, { start: r2(s - from), dur: r2(e - s), mediaStart: r2((m.mediaStart || 0) + s - m.start), scroll: (m.scroll || []).map((x) => Object.assign({}, x, { t: r2(x.t - (s - m.start)) })).filter((x) => x.t >= 0) });
   });
+  // long-form camera presenter: both recordings play from the window start, state rows shift (scripts/lib/presenter-video.js)
+  if (cfg.presenter) {
+    const P = cfg.presenter;
+    P.speaker = Object.assign({}, P.speaker, { mediaStart: r2((P.speaker.mediaStart || 0) + from) });
+    if (P.screen) P.screen = Object.assign({}, P.screen, { mediaStart: r2((P.screen.mediaStart || 0) + from), focus: shiftRows(P.screen.focus || [], from) });
+    P.frames = shiftRows(P.frames, from); P.shots = shiftRows(P.shots, from);
+  }
   cfg.duration = r2(to - from);
   console.log(`  part ${PART.n}: ${from}-${to} s of the video (${cfg.layers.length} layers)`);
 }
@@ -131,6 +140,26 @@ const D = cfg.duration;
 fs.mkdirSync(comp, { recursive: true });
 for (const d of ["broll", "sfx", "logos"]) fs.mkdirSync(path.join(proj, "assets", d), { recursive: true });
 for (const f of fs.readdirSync(path.join(root, "library", "logos"))) if (f.endsWith(".svg")) fs.copyFileSync(path.join(root, "library", "logos", f), path.join(proj, "assets", "logos", f));
+// the kit's list of brand logos IS the folder library/logos/brands (drop an SVG there and logo:<name> works in every video
+// and shows on the studio's Logos page; the user, 2026-12-01: "everything is saved so I can reuse it")
+{
+  const kitF = path.join(root, "library", "longform", "kit", "icons.js"), kit = fs.readFileSync(kitF, "utf8");
+  const names = fs.readdirSync(path.join(root, "library", "logos", "brands")).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4)).sort();
+  const line = `  const BRANDS = ${JSON.stringify(names).replace(/","/g, '", "')};`;
+  const next = kit.replace(/^  const BRANDS = \[[\s\S]*?\];$/m, line);
+  if (next !== kit) { fs.writeFileSync(kitF, next); console.log(`  kit logos synced with library/logos/brands (${names.length})`); }
+}
+// every logo:<name> a video asks for must be in the library (never a logo that only one video has): unknown names stop the build
+{
+  const vm = require("vm"), ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, "library", "longform", "kit", "icons.js"), "utf8"), ctx);
+  const LK = ctx.window.LFK, used = [...new Set([...JSON.stringify(cfg.layers || []).matchAll(/logo:([a-z0-9-]+)/g)].map((m) => m[1]))];
+  const missing = used.filter((n) => !LK.isLogo("logo:" + n));
+  if (missing.length) throw new Error(`logo(s) not in the library: ${missing.join(", ")}. Add each as library/logos/brands/<name>.svg (source + licence in library/logos/README.md), then build again.`);
+}
+// full-colour brand logos used by the long-form kit (logo:<name> -> assets/logos/brands/<name>.svg)
+fs.mkdirSync(path.join(proj, "assets", "logos", "brands"), { recursive: true });
+for (const f of fs.readdirSync(path.join(root, "library", "logos", "brands"))) if (f.endsWith(".svg")) fs.copyFileSync(path.join(root, "library", "logos", "brands", f), path.join(proj, "assets", "logos", "brands", f));
 for (const [a, b] of cfg.copy || []) fs.copyFileSync(path.resolve(root, a), path.resolve(proj, b));
 for (const m of cfg.media || []) prepMedia(path.resolve(root, m.in), path.join(proj, "assets", "broll", m.out), { from: m.from, to: m.to });
 fs.copyFileSync(path.join(root, "node_modules", "gsap", "dist", "gsap.min.js"), path.join(proj, "assets", "gsap.min.js")); // renders do not depend on the CDN
@@ -143,6 +172,14 @@ if (fs.existsSync(fontDir)) {
   for (const f of fs.readdirSync(fontDir)) if (/\.(otf|ttf|woff2?)$/i.test(f)) fs.copyFileSync(path.join(fontDir, f), path.join(proj, "assets", "fonts", f));
 }
 // sounds that are not in the repo (Pixabay licence: everyone downloads them once, see library/sfx/sfx-map.md) are skipped
+// automatic sound design (the user's palette, library/sfx/sfx-map.md): reels derive the sounds from their layers by context
+if (cfg.sfxAuto && cfg.format !== "horizontal") {
+  const RS = require("./lib/reel-sfx");
+  const auto = RS.vary(root, RS.reelEvents(cfg.layers, require(path.join(root, "library", "sound.js")).hitLead));
+  cfg.sfx = auto.concat(cfg.sfx || []);
+  const used = [...new Set(auto.map((x) => x.file))];
+  console.log(`  sfxAuto: ${auto.length} sounds, ${used.length} different (${used.join(", ")})`);
+}
 const missingSfx = [...new Set((cfg.sfx || []).map((x) => x.file))].filter((n) => !fs.existsSync(path.join(root, "library", "sfx", n + ".wav")));
 if (missingSfx.length) { console.warn(`  WARNING: sound effect(s) not downloaded, left out: ${missingSfx.join(", ")} (links in library/sfx/sfx-map.md)`); cfg.sfx = cfg.sfx.filter((x) => !missingSfx.includes(x.file)); }
 for (const n of new Set((cfg.sfx || []).map((x) => x.file))) fs.copyFileSync(path.join(root, "library", "sfx", n + ".wav"), path.join(proj, "assets", "sfx", n + ".wav"));
@@ -152,7 +189,7 @@ if (cfg.prepare) cfg.prepare(h);
 const SOUND = require(path.join(root, "library", "sound.js"));
 const sound = require("./lib/sound.js");
 let voiceSrc = null, fxEl = null, bedFile = null;
-if (cfg.sound && cfg.sound.voice) { const v = sound.voiceTrack(proj, D, SOUND); voiceSrc = "assets/voice.wav"; console.log("  " + v.note); }
+if (cfg.sound && cfg.sound.voice) { const v = sound.voiceTrack(proj, FULL_D, SOUND); voiceSrc = "assets/voice.wav"; console.log("  " + v.note); }
 const bedName = cfg.sound && cfg.sound.bed && (typeof cfg.sound.bed === "string" ? cfg.sound.bed : cfg.sound.bed.file);
 if (bedName && !fs.existsSync(path.join(root, "library", "music", bedName))) { console.warn(`  WARNING: music bed library/music/${bedName} is not downloaded, built without music (link in library/music/README.md)`); }
 else if (cfg.sound && cfg.sound.bed) {
@@ -174,22 +211,55 @@ if (cfg.sound) {
 
 // ---------- speaker cut-out (track 3, above the cover-panel's green, below screen media 4 and cards 5): one clip per window beat (dense keyframes, alpha kept), cached by beat times ----------
 const SPEAKER = [];
+let PREVIEW_ONLY = false;
 if (cfg.speaker && cfg.speaker.cutout) {
   const cut = path.join(proj, cfg.speaker.cutout);
-  if (!fs.existsSync(cut)) throw new Error(`speaker cut-out not found: ${cfg.speaker.cutout}. Make it: npx hyperframes remove-background video-projects/${slug}/assets/source.mp4 -o video-projects/${slug}/${cfg.speaker.cutout} --quality best`);
+  if (!fs.existsSync(cut)) {
+    // PREVIEW build: everything but the head popping out above the window (the window still shows the speaker). The cut-out
+    // takes ~14 s per second of video, so previews (Clips page, Edit page) come first and the cut-out before the render.
+    PREVIEW_ONLY = true;
+    console.warn(`  ⚠ PREVIEW ONLY: no speaker cut-out yet (${cfg.speaker.cutout}). Make it before rendering: npx hyperframes remove-background video-projects/${slug}/assets/source.mp4 -o video-projects/${slug}/${cfg.speaker.cutout} --quality best`);
+  }
+}
+if (cfg.speaker && cfg.speaker.cutout && !PREVIEW_ONLY) {
+  const cut = path.join(proj, cfg.speaker.cutout);
   const dir = path.join(proj, "assets", "speaker");
   fs.mkdirSync(dir, { recursive: true });
   const { states, window: WIN } = speakerStates(cfg);
   // data-popout = the strip just above the window where the head should show (reel:verify checks it in the MP4)
   const pop = `${WIN.x},${Math.max(0, WIN.y - 160)},${WIN.w},${Math.min(160, WIN.y)}`;
+  // one clip per window beat AND per framing row inside it: the window cut-out is baked into the clip in source pixels for ONE
+  // framing, so a framing change inside a beat would leave the cut box beside the window (the user, 2026-12-01: "a box appears
+  // above the component box" in c04/c05/c06 after the framing jumped)
+  const segs = [];
   for (const st of states.filter((x) => x.s === "window")) {
-    const d = r2(st.to - st.from), file = `cut-${st.from}-${st.to}.webm`, out = path.join(dir, file);
-    if (!fs.existsSync(out) || fs.statSync(out).mtimeMs < fs.statSync(cut).mtimeMs) {
-      // VP9 with alpha, 30 fps, keyframe every second; 0.2 s longer than the beat so the clip never runs out
-      const r = spawnSync("ffmpeg", ["-loglevel", "error", "-y", "-c:v", "libvpx-vp9", "-ss", String(st.from), "-i", cut, "-t", String(d + 0.2),
-        "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-r", "30", "-g", "30", "-keyint_min", "30", "-crf", "18", "-b:v", "0",
+    const cuts = (cfg.framing || []).map((r) => r.t).filter((t) => t > st.from + 0.05 && t < st.to - 0.05);
+    const pts = [st.from, ...cuts, st.to];
+    for (let i = 0; i < pts.length - 1; i++) segs.push({ s: "window", from: r2(pts[i]), to: r2(pts[i + 1]) });
+  }
+  for (const st of segs) {
+    // the clip covers its whole window beat, to the reel's last frame (the user, 2026-12-01: the cut-out ended 0.35 s before the
+    // reel and the head vanished above the window). The footage can be a few frames shorter than the reel (its audio runs
+    // longer): the last frame is held (tpad) instead of ending early.
+    const d = r2(st.to - st.from);
+    // ONE clip per window beat (the user, 2026-12-01: the cut-out lagged the footage in the live preview — two videos of the
+    // same person decode on their own clocks and drift, which shows as a doubled edge when the speaker moves). The clip is the
+    // source itself, opaque inside the window (10 px in from its outline) and cut out above it, so nothing can drift.
+    const fr = (cfg.framing || []).filter((r) => r.t <= st.from + 0.01).pop() || { scale: 1, x: 0, y: 0 };
+    const srcF = path.join(proj, "assets", "source.mp4");
+    const [sw, sh] = (spawnSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", srcF], { encoding: "utf8" }).stdout || "1080,1920").trim().split(",").map(Number);
+    const sc = fr.scale || 1, inset = 10;
+    const bx = Math.max(0, Math.round((WIN.x + inset - (fr.x || 0)) / sc)), by = Math.max(0, Math.round((WIN.y + inset - (fr.y || 0)) / sc));
+    const bw = Math.round((WIN.w - 2 * inset) / sc), bh = Math.max(2, sh - by);
+    const file = `win4-${st.from}-${st.to}-${bx}-${by}-${bw}.webm`, out = path.join(dir, file);
+    if (!fs.existsSync(out) || fs.statSync(out).mtimeMs < fs.statSync(cut).mtimeMs || fs.statSync(out).mtimeMs < fs.statSync(srcF).mtimeMs) {
+      // the matting model's mask keeps a 1-3 px fringe of the wall behind the speaker (a white outline when the head moves, the
+      // user 2026-12-01): the mask is choked 3 px and softened 1 px before it cuts the head out (measured on c08: fringe gone)
+      const graph = `[0:v]format=rgba,alphaextract,erosion,erosion,erosion,gblur=sigma=1,tpad=stop_mode=clone:stop_duration=2[ca];color=c=black:s=${sw}x${sh}:r=30,drawbox=x=${bx}:y=${by}:w=${bw}:h=${bh}:color=white:t=fill,format=gray[box];` +
+        `[ca][box]blend=all_mode=lighten:shortest=1[am];[1:v]fps=30,format=rgba,tpad=stop_mode=clone:stop_duration=2[sv];[sv][am]alphamerge[o]`;
+      const r = spawnSync("ffmpeg", ["-loglevel", "error", "-y", "-c:v", "libvpx-vp9", "-ss", String(st.from), "-t", String(r2(d + 0.3)), "-i", cut, "-ss", String(st.from), "-t", String(r2(d + 0.3)), "-i", srcF, "-filter_complex", graph, "-map", "[o]", "-t", String(r2(d + 0.1)), "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-r", "30", "-g", "30", "-keyint_min", "30", "-crf", "18", "-b:v", "0",
         "-deadline", "good", "-cpu-used", "4", "-row-mt", "1", "-an", "-metadata:s:v:0", "alpha_mode=1", out], { encoding: "utf8" });
-      if (r.status !== 0) throw new Error("speaker cut-out clip failed: " + r.stderr);
+      if (r.status !== 0) throw new Error("speaker window clip failed: " + r.stderr);
     }
     SPEAKER.push(`      <video id="speaker-cut-${SPEAKER.length}" class="layer speaker-cut" style="transform-origin:0 0;" data-popout="${pop}" src="assets/speaker/${file}" muted playsinline data-start="${st.from}" data-duration="${d}" data-media-start="0" data-track-index="3"></video>`);
   }
@@ -198,10 +268,15 @@ if (cfg.speaker && cfg.speaker.cutout) {
 // ---------- compositions ----------
 const MEDIA = [];
 for (const m of cfg.screens || []) MEDIA.push(fullMedia(m));
+if (cfg.presenter) MEDIA.push(...presenterBlocks(Object.assign({ D }, cfg.presenter)));
 const PANEL_KEYS = { url: "URL_TEXT", top: "TOP", h: "H", src: "SRC", focus: "FOCUS", hl: "HIGHLIGHTS", overlay: "OVERLAY", swaps: "SWAPS", header: "HEADER" };
 let captionFixes = null;
+const seenIds = new Set();
 for (const L of cfg.layers) {
   const id = L.id || L.use;
+  // two layers with one id share one composition file: the later one silently replaces the earlier one (c06, 2026-12-01)
+  if (seenIds.has(id)) throw new Error(`two layers have the id "${id}": give each layer its own id`);
+  seenIds.add(id);
   if (!COMPONENTS[L.use]) throw new Error(`layer ${id}: no component named ${L.use} in library/components or library/longform/components`);
   let s = read(COMPONENTS[L.use]);
   if (id !== L.use) s = s.split(L.use).join(id);
@@ -244,7 +319,21 @@ for (const L of cfg.layers) {
 // ---------- index.html ----------
 // format: "vertical" (reels, 1080x1920, default) | "horizontal" (long-form YouTube, 1920x1080)
 const [FW, FH] = cfg.format === "horizontal" ? [1920, 1080] : [1080, 1920];
-const el = (L) => { const id = L.id || L.use; return `      <div id="${id}" class="layer" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${L.start}" data-duration="${L.dur}" data-track-index="${L.track}" data-width="${FW}" data-height="${FH}"></div>`; };
+// any component works in any format: a component drawn for the other canvas (a long-form scene in a reel, a reel card in a
+// long-form video) keeps its own size and is scaled into this one. Default: fit the frame, centred; `fit: { scale, x, y }`
+// in beats.js places it (x, y = its top-left on this canvas). Its timeline and motion are unchanged.
+const nativeSize = (use) => { const t = read(COMPONENTS[use]); const m = t.match(/data-width="(\d+)"\s+data-height="(\d+)"/); return m ? [+m[1], +m[2]] : [FW, FH]; };
+const el = (L) => {
+  const id = L.id || L.use, [nw, nh] = nativeSize(L.use);
+  let size = `data-width="${FW}" data-height="${FH}"`;
+  // `fit` also scales a component of this canvas (e.g. a tall reel card made smaller to sit in the split layout's stage)
+  if (nw !== FW || nh !== FH || L.fit) {
+    const f = L.fit || {}, sc = f.scale ?? Math.min(FW / nw, FH / nh);
+    const x = f.x ?? r2((FW - nw * sc) / 2), y = f.y ?? r2((FH - nh * sc) / 2);
+    size = `data-width="${nw}" data-height="${nh}" style="transform-origin:0 0;transform:translate(${x}px,${y}px) scale(${sc});width:${nw}px;height:${nh}px;"`;
+  }
+  return `      <div id="${id}" class="layer" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${L.start}" data-duration="${L.dur}" data-track-index="${L.track}" ${size}></div>`;
+};
 let n = 0;
 const sfx = (cfg.sfx || []).map((x) => `      <audio id="sfx${n++}" data-start="${x.at}" data-duration="${x.dur}" data-track-index="${x.track}" src="assets/sfx/${x.file}.wav" data-volume="${x.volume ?? 0.55}"></audio>`);
 let idx = read(path.join(proj, "index.html"));
@@ -255,8 +344,16 @@ idx = idx.replace(/<!-- SFX-START -->[\s\S]*?<!-- SFX-END -->/, () => "<!-- SFX-
 // source audio: the cleaned voice (library/sound.js) when sound.voice is on, else the take itself
 // (long-form: cfg.audio = the narration file, e.g. "assets/narration.wav")
 idx = idx.replace(/(<audio[^>]*id="source-audio"[^>]*src=")[^"]+"/, "$1" + (voiceSrc || cfg.audio || "assets/source.mp4") + '"');
-// part builds start the narration at the window; a whole build plays it from 0
-idx = idx.replace(/(<audio[^>]*id="source-audio")( data-media-start="[0-9.]+")?/, "$1" + (PART ? ` data-media-start="${PART.from}"` : ""));
+// part builds play a narration file cut at the window (assets/part-audio.wav) from 0; a whole build plays the full file.
+// (2026-11-29: a part used to make voice.wav only part-long, so data-media-start pointed past its end and the render's audio
+// mix failed with "Queue input is backward in time"; voice.wav is now always whole, and a part plays its own cut.)
+idx = idx.replace(/(<audio[^>]*id="source-audio")( data-media-start="[0-9.]+")?/, "$1");
+if (PART) {
+  const full = path.join(proj, voiceSrc || cfg.audio || "assets/source.mp4"), cutA = path.join(proj, "assets", "part-audio.wav");
+  const r = spawnSync("ffmpeg", ["-loglevel", "error", "-y", "-ss", String(PART.from), "-t", String(D), "-i", full, "-vn", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", cutA], { encoding: "utf8" });
+  if (r.status !== 0) throw new Error("part narration cut failed: " + r.stderr);
+  idx = idx.replace(/(<audio[^>]*id="source-audio"[^>]*src=")[^"]+"/, "$1assets/part-audio.wav\"");
+}
 if (cfg.framing) idx = setConst(idx, "FRAMING", J(cfg.framing));
 // beats.js duration drives the reel length: root composition and the source video clip
 idx = idx.replace(/(<div[^>]*id="root"[^>]*data-duration=")[0-9.]+"/, "$1" + D + '"');
@@ -266,6 +363,15 @@ idx = idx.replace(/(\/\/ SCREEN-MEDIA-END\s*\n\s*tl\.set\(\{\}, \{\}, )[0-9.]+\)
 idx = idx.replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/gsap@[0-9.]+\/dist\/gsap\.min\.js/, "assets/gsap.min.js");
 // shared motion standard (library/motion.js: measured eases, durations, open-from-centre, rise-in) right after GSAP
 if (!idx.includes('src="assets/motion.js"')) idx = idx.replace('<script src="assets/gsap.min.js"></script>', '<script src="assets/gsap.min.js"></script>\n      <script src="assets/motion.js"></script>');
+// a video's own colour/font theme: beats.js `theme: { "--lf-accent": "#6b6bff", ... }` -> assets/theme.css, loaded right
+// after tokens.css (it overrides the tokens for this video only; every component reads them)
+{
+  const tf = path.join(proj, "assets", "theme.css"), link = '<link rel="stylesheet" href="assets/theme.css" />';
+  if (cfg.theme) {
+    write(tf, "/* written by reel:build from beats.js theme */\n:root {\n" + Object.entries(cfg.theme).map(([k, v]) => `  ${k}: ${v};`).join("\n") + "\n}\n");
+    if (!idx.includes(link)) idx = idx.replace('<link rel="stylesheet" href="assets/tokens.css" />', '<link rel="stylesheet" href="assets/tokens.css" />\n    ' + link);
+  } else idx = idx.split("\n    " + link).join("");
+}
 idx = writeScreenMedia(idx, MEDIA);
 // speaker cut-out clips: right after the screen media (above the cover-panel's green, under cards and captions)
 idx = idx.replace(/\s*<!-- SPEAKER-CUT-START -->[\s\S]*?<!-- SPEAKER-CUT-END -->/, "");
@@ -282,11 +388,12 @@ if (!PART) {
   const short = (v) => (typeof v === "string" && v.length > 240 ? v.slice(0, 237) + "…" : v);
   const clean = (o) => JSON.parse(JSON.stringify(o, (k, v) => (typeof v === "function" ? undefined : short(v))));
   write(path.join(proj, "plan.json"), JSON.stringify({
-    slug, builtAt: new Date().toISOString(), format: cfg.format || "vertical", width: FW, height: FH, duration: D,
+    slug, builtAt: new Date().toISOString(), preview: PREVIEW_ONLY || undefined, format: cfg.format || "vertical", width: FW, height: FH, duration: D,
     reference: cfg.reference || null, audio: voiceSrc || cfg.audio || "assets/source.mp4", bed: cfg.sound && cfg.sound.bed || null,
-    layers: cfg.layers.map((L) => ({ id: L.id || L.use, use: L.use, start: L.start, dur: L.dur, track: L.track, set: clean(L.set || {}), media: L.media ? clean(L.media) : undefined })),
+    layers: cfg.layers.map((L) => ({ id: L.id || L.use, use: L.use, start: L.start, dur: L.dur, track: L.track, set: clean(L.set || {}), media: L.media ? clean(L.media) : undefined, fit: L.fit || undefined, top: L.top, h: L.h })),
     sfx: (cfg.sfx || []).map((x) => ({ file: x.file, at: x.at, dur: x.dur, track: x.track, volume: x.volume ?? 0.55 })),
     screens: (cfg.screens || []).map((m) => clean({ id: m.id, src: m.src, start: m.start, dur: m.dur })),
+    presenter: cfg.presenter ? clean({ speaker: cfg.presenter.speaker.src, screen: cfg.presenter.screen && cfg.presenter.screen.src, frames: cfg.presenter.frames, focus: cfg.presenter.screen && cfg.presenter.screen.focus }) : undefined,
   }, null, 2) + "\n");
 }
 
@@ -297,7 +404,8 @@ if (captionFixes) {
   if (r.status !== 0) process.exit(1);
   const cp = path.join(comp, "captions.html");
   let c = read(cp);
-  for (const [a, b] of captionFixes) { if (!c.includes(a)) console.warn("  ⚠ caption fix not found: " + a); c = c.replace(a, b); }
+  // [find, replace] fixes the first match; [find, replace, "all"] every match
+  for (const [a, b, all] of captionFixes) { if (!c.includes(a)) console.warn("  ⚠ caption fix not found: " + a); c = all === "all" ? c.split(a).join(b) : c.replace(a, b); }
   write(cp, c);
 }
 console.log(`Built ${slug}: ${cfg.layers.length} layers, ${MEDIA.length} screen recording(s), ${(cfg.sfx || []).length} sfx${fxEl ? " (mixed into fx-mix.wav)" : ""}.`);

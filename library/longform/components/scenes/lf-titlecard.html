@@ -31,13 +31,16 @@
         /*INLINE:library/longform/kit/parts.js*/
         const K = window.LFK, R = document.querySelector(root + " .lf"), tl = K.timeline(), px = K.px;
         K.drift(tl, R, DURATION, { z: 0.014 });
-        const c = K.el(R, "", null, { position: "absolute", left: px(X), top: px(Y), width: px(W), height: px(H), borderRadius: "22px", background: "linear-gradient(180deg, #232627, #1a1c1d)", border: "1.5px solid rgba(255,255,255,.07)", boxShadow: "0 30px 80px rgba(0,0,0,.45)" });
-        const lit = K.el(c, "", null, { position: "absolute", inset: "-1.5px", borderRadius: "22px", border: "2px solid var(--lf-lit-border)", background: "radial-gradient(80% 45% at 50% 108%, rgba(60,222,192,.28), transparent 70%), linear-gradient(180deg, #212827, #1a1e1d)", boxShadow: "0 0 44px rgba(60,222,192,.2)" });
+        const c = K.el(R, "", null, { position: "absolute", left: px(X), top: px(Y), width: px(W), height: px(H), borderRadius: "22px", background: "var(--lf-card)", border: "1.5px solid var(--lf-border)", boxShadow: "0 30px 80px rgba(0,0,0,.45)" });
+        const lit = K.el(c, "", null, { position: "absolute", inset: "-1.5px", borderRadius: "22px", border: "2px solid var(--lf-lit-border)", background: "radial-gradient(80% 45% at 50% 108%, var(--lf-lit-glow), transparent 70%), var(--lf-card-lit)", boxShadow: "0 0 44px color-mix(in srgb, var(--lf-accent) 20%, transparent)" });
         const t = K.tile(c, ICON, 70, 62, 96);
         t.off.style.borderRadius = t.on.style.borderRadius = "20px";
-        const body = K.el(c, "", `<div style="font-size:28px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:#9ea2a4;position:absolute;left:120px;top:32px;white-space:nowrap">${K.esc(KICKER)}</div>` +
+        const body = K.el(c, "", `<div style="font-size:28px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--lf-dim);position:absolute;left:120px;top:32px;white-space:nowrap">${K.esc(KICKER)}</div>` +
           `<div style="position:absolute;left:0;top:118px;font-size:104px;font-weight:800;letter-spacing:-3px;white-space:nowrap;line-height:1">${K.esc(TITLE)}</div>` +
           `<div style="position:absolute;left:0;top:256px;font-size:54px;font-weight:700;letter-spacing:-1px;white-space:nowrap">${K.md(SUB || "")}</div>`, { position: "absolute", left: "70px", top: "62px", right: "40px", bottom: "40px" });
+        // every line fits inside the card (long titles shrink, never spill out)
+        const [kk, tt, ss] = body.children;
+        K.fit(kk, W - 110 - 120, 16); K.fit(tt, W - 110, 40); K.fit(ss, W - 110, 24);
         K.reveal(tl, c, AT, { y: 16, blur: 8, d: 0.25 });
         // dim until lit (text grey, accent words grey), then lit; DIM_AT: back to grey (obsolete)
         const grey = { opacity: 0.55 };
@@ -47,7 +50,7 @@
           K.light(tl, null, t, LIT_AT, []);
           K.fade(tl, lit, LIT_AT, 0.3);
           tl.fromTo(body, grey, { opacity: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, LIT_AT);
-          tl.fromTo(body.querySelectorAll(".acc, .mint"), { color: "#e6e8e9" }, { color: "#62ffdf", duration: 0.3, ease: "power3.out", immediateRender: false }, LIT_AT);
+          tl.fromTo(body.querySelectorAll(".acc, .mint"), { color: "#e6e8e9" }, { color: getComputedStyle(document.documentElement).getPropertyValue("--lf-accent").trim() || "var(--lf-accent)", duration: 0.3, ease: "power3.out", immediateRender: false }, LIT_AT);
         }
         if (DIM_AT != null) {
           K.dim(tl, null, t, DIM_AT, []);

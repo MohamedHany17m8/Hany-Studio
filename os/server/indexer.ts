@@ -158,9 +158,12 @@ export function createIndexer(root: string) {
       const renders = under("renders");
       const brief = ["REEL-BRIEF.md", "BRIEF.md"].map((b) => base + "/" + b).find(exists) || null;
       const title = readJson(base + "/meta.json")?.name || (brief ? (read(brief).match(/^#\s+(.+)$/m) || [])[1] : null) || d;
-      const layers = [...beats.matchAll(/use:\s*"([\w-]+)"/g)].map((m) => m[1]);
+      // the components a video really uses: the build's plan.json (helpers like R.logo or a long-form kit write no `use:` in
+      // beats.js); beats.js only when it was never built
+      const plan = readJson(base + "/plan.json");
+      const layers: string[] = plan?.layers?.length ? plan.layers.map((l: { use: string }) => l.use).filter(Boolean) : [...beats.matchAll(/use:\s*"([\w-]+)"/g)].map((m) => m[1]);
       return {
-        name: d, title, format, meta: readJson(base + "/meta.json"), brief,
+        name: d, title, format, meta: readJson(base + "/meta.json"), brief, clips: exists(base + "/clips/picks.checked.json"),
         renders: renders.filter((f) => f.kind === "video").sort((a, b) => b.mtime - a.mtime), renderImages: renders.filter((f) => f.kind === "image"),
         snapshots: under("snapshots").filter((f) => f.kind === "image"),
         compositions: under("compositions").filter((f) => f.name.endsWith(".html") && !f.path.includes("/components/")).map((f) => {
@@ -228,7 +231,8 @@ export function createIndexer(root: string) {
       brand: { tokens: tokens(), fonts: fonts(), motion: motion() },
       skills: skills(comps.map((c) => c.name), Object.keys(pkg.scripts || {})),
       captures: captures(), references: references(), projects: projects(), sound: sound(), character: character(),
-      logos: list("library/logos", { depth: 0 }).filter((f) => f.kind === "image"),
+      // every logo: the screen / price-card logos at the top of library/logos and the full-colour brand logos in brands/
+      logos: list("library/logos").filter((f) => f.kind === "image").map((f) => ({ ...f, group: f.path.includes("/brands/") ? "brand" : "screen" })),
       templates: subdirs("library/templates").map((t) => ({ name: t, files: list("library/templates/" + t) })),
       scripts: sc, git: git(),
     };

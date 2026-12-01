@@ -1,0 +1,176 @@
+<!-- COMPONENT: cover-panel — turns ONE full-frame speaker video into window / graphic-only / full-frame states. 1080x1920.
+     Sits above the source video, below graphics and captions. Edit STATES (seconds):
+       "window": green grid panel around a framed window at the bottom; the speaker shows through it. grow: true = the window
+                 is dragged out of its bottom-left corner by a cursor (reference hook: 0.6 s, ease-in-out), otherwise it is there on the cut.
+       "cover":  graphic-only beat: no grid, vertical gradient (--bg-cover-top -> --bg-cover-bottom), speaker hidden
+       "full":   nothing drawn, the speaker video fills the frame (close-up)
+     WINDOW = x, y, w in px (bottom runs off the canvas). The hole and the outline move together (transforms only).
+     Speaker pop-out (head above the window, as in the reference) needs a cut-out matte of the speaker: not part of this component yet. -->
+<template id="cover-panel-template">
+  <div data-composition-id="cover-panel" data-start="0" data-duration="26.48" data-width="1080" data-height="1920">
+    <div class="cv-cover"></div>
+    <div class="cv-win">
+      <div class="cv-p cv-top"><div class="cv-bg"></div></div>
+      <div class="cv-p cv-left"><div class="cv-bg"></div></div>
+      <div class="cv-p cv-right"><div class="cv-bg"></div></div>
+      <i class="ln ln-top"></i><i class="ln ln-left"></i><i class="ln ln-right"></i>
+      <i class="hd c hd-tl"></i><i class="hd c hd-tr"></i><i class="hd p hd-tm"></i><i class="hd v hd-lm"></i><i class="hd v hd-rm"></i>
+      <div class="cv-cursor"><svg width="40" height="48" viewBox="0 0 54 64"><path d="M4 2 L4 50 L16 39 L25 60 L34 56 L25 36 L42 36 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    </div>
+
+    <style>
+      [data-composition-id="cover-panel"] { position: absolute; inset: 0; overflow: hidden; }
+      [data-composition-id="cover-panel"] .cv-cover {
+        position: absolute; inset: 0; visibility: hidden;
+        background:
+          radial-gradient(ellipse 70% 40% at 25% 8%, rgba(255, 255, 255, 0.10), transparent 70%),
+          linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.05) 46%, transparent 56%),
+          linear-gradient(180deg, var(--bg-cover-top, var(--bg)), var(--bg-cover-bottom, var(--bg)));
+      }
+      [data-composition-id="cover-panel"] .cv-win { position: absolute; inset: 0; visibility: hidden; }
+      [data-composition-id="cover-panel"] .cv-p { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      [data-composition-id="cover-panel"] .cv-bg {
+        position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(var(--grid) 2px, transparent 2px),
+          linear-gradient(90deg, var(--grid) 2px, transparent 2px),
+          linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.06) 45%, transparent 55%),
+          radial-gradient(ellipse at 30% 18%, rgba(255, 255, 255, 0.10), transparent 62%);
+        background-size: 90px 90px, 90px 90px, 100% 100%, 100% 100%;
+      }
+      /* cutting mat (BACKGROUND = "mat"): measured on references/short-1 — see the MAT block in the script */
+      [data-composition-id="cover-panel"] .cv-bg.is-mat { background-color: var(--mat, var(--bg)); background-image: none; }
+      [data-composition-id="cover-panel"] .mat-grid { position: absolute; left: 0; top: 0; width: 1080px; }
+      [data-composition-id="cover-panel"] .mat-grid i { position: absolute; top: 0; bottom: 0; }
+      [data-composition-id="cover-panel"] .mat-grid .g-minor { left: 48px; width: 981px;
+        background-image: linear-gradient(90deg, var(--mat-minor) 1px, transparent 1px), linear-gradient(var(--mat-minor) 1px, transparent 1px);
+        background-size: 49px 100%, 100% 49px; background-position: 0 0, 0 31px; }
+      [data-composition-id="cover-panel"] .mat-grid .g-major { left: 0; right: 0;
+        background-image: linear-gradient(90deg, var(--mat-major) 2px, transparent 2px), linear-gradient(var(--mat-major) 2px, transparent 2px);
+        background-size: 245px 100%, 100% 245px; background-position: 47px 0, 0 30px; }
+      [data-composition-id="cover-panel"] .mat-grid .g-tick { width: 20px; background-image: linear-gradient(var(--mat-major) 2px, transparent 2px); background-size: 100% 49px; background-position: 0 30px; }
+      [data-composition-id="cover-panel"] .mat-grid .g-tl { left: 28px; } [data-composition-id="cover-panel"] .mat-grid .g-tr { left: 1029px; }
+      [data-composition-id="cover-panel"] .mat-grid span { position: absolute; width: 40px; font: 500 16px/20px var(--font-mono, monospace); color: var(--mat-ink); }
+      [data-composition-id="cover-panel"] .mat-arcs { position: absolute; overflow: visible; }
+      [data-composition-id="cover-panel"] .mat-arcs circle, [data-composition-id="cover-panel"] .mat-arcs line { stroke: var(--mat-ink); }
+      [data-composition-id="cover-panel"] .mat-arcs text { font: 500 15px var(--font-mono, monospace); fill: var(--mat-ink); }
+      [data-composition-id="cover-panel"] .mat-shade { position: absolute; inset: 0;
+        background: linear-gradient(115deg, transparent 30%, rgba(0, 0, 0, 0.10) 42%, transparent 52%, rgba(255, 255, 255, 0.06) 62%, transparent 72%),
+          radial-gradient(ellipse at 30% 18%, rgba(255, 255, 255, 0.08), transparent 62%); }
+      [data-composition-id="cover-panel"] .ln { position: absolute; left: 0; top: 0; background: #fff; }
+      [data-composition-id="cover-panel"] .ln-top { height: 3px; transform-origin: 0 0; }
+      [data-composition-id="cover-panel"] .ln-left, [data-composition-id="cover-panel"] .ln-right { width: 3px; height: 1920px; transform-origin: 0 100%; }
+      [data-composition-id="cover-panel"] .hd { position: absolute; left: 0; top: 0; background: #fff; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.25); }
+      [data-composition-id="cover-panel"] .hd.c { width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; }
+      [data-composition-id="cover-panel"] .hd.p { width: 44px; height: 13px; margin: -6px 0 0 -22px; border-radius: 999px; }
+      [data-composition-id="cover-panel"] .hd.v { width: 13px; height: 44px; margin: -22px 0 0 -5px; border-radius: 999px; }
+      [data-composition-id="cover-panel"] .cv-cursor { position: absolute; left: 0; top: 0; margin: 2px 0 0 2px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35)); }
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="cover-panel"]';
+        // EDIT: state changes in seconds (hard cuts, like the reference)
+        const STATES = [{"t":0,"s":"window","grow":true}];
+        const TOTAL = 26.48;                                  // keep equal to the video length and data-duration
+        const WINDOW = {"x":108,"y":1344,"w":864};        // EDIT per reel (tokens --window-*)
+        const GROW = { delay: 0.03, dur: 0.6, w0: 0.3, h0: 0.33 };     // corner drag: start size as a share of the full window
+        // ease fitted per frame on the reference (slow start, fast middle, long settle) = cubic-bezier(0.4, 0.5, 0.2, 1)
+        const bezier = function (x1, y1, x2, y2) { return function (x) { let lo = 0, hi = 1, u = x;
+          for (let k = 0; k < 30; k++) { u = (lo + hi) / 2; const bx = 3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u; if (bx < x) lo = u; else hi = u; }
+          return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u; }; };
+        const GROW_EASE = bezier(0.4, 0.5, 0.2, 1);
+        const CURSOR = true;                               // cursor riding the window's top-right handle
+        const BACKGROUND = "mat";                          // "mat" = moving cutting mat (reference), "grid" = plain grid
+        // MAT, measured on references/short-1 (30 fps, pixel tracking): grid of 49 px units, a 2 px major line every 5 units
+        // (x 48 + 245k, y 31 + 245k at 0 s), ruler ticks + numbers (5, 10, 15 ...) on both edges; the grid scrolls UP 15 px/s.
+        // Protractor: arcs R10 / R15 (r = 49 px per unit) centred off-screen at (1015, -160) with 3°/15° ticks, labels R10/R15 at 135°
+        // and 30°/45°/60° at r 810, one radial line at 109°; it turns counter-clockwise about 2.56°/s around that centre.
+        const MAT = { unit: 49, scroll: 15, cx: 1015, cy: -160, radii: [10, 15], spin: 2.56, labelR: 810, ray: 108.8 };
+
+        const $ = function (c) { return document.querySelector(root + " " + c); };
+        const H = 1920, X = WINDOW.x;
+        const box = { r: X + WINDOW.w, t: WINDOW.y };      // right edge and top edge of the window (animated)
+        const place = function () {
+          const r = box.r, t = box.t, w = r - X;
+          gsap.set($(".cv-top"), { y: t - H }); gsap.set($(".cv-top .cv-bg"), { y: H - t });
+          gsap.set($(".cv-left"), { x: X - 1080 }); gsap.set($(".cv-left .cv-bg"), { x: 1080 - X });
+          gsap.set($(".cv-right"), { x: r }); gsap.set($(".cv-right .cv-bg"), { x: -r });
+          gsap.set($(".ln-top"), { x: X, y: t - 1, scaleX: w / WINDOW.w });
+          gsap.set($(".ln-left"), { x: X - 1, y: 0, scaleY: (H - t) / H });
+          gsap.set($(".ln-right"), { x: r - 2, y: 0, scaleY: (H - t) / H });
+          gsap.set($(".hd-tl"), { x: X, y: t }); gsap.set($(".hd-tr"), { x: r, y: t });
+          gsap.set($(".hd-tm"), { x: X + w / 2, y: t });
+          gsap.set($(".hd-lm"), { x: X, y: t + (H - t) * 0.55 }); gsap.set($(".hd-rm"), { x: r, y: t + (H - t) * 0.55 });
+          gsap.set($(".cv-cursor"), { x: r, y: t });
+        };
+        $(".ln-top").style.width = WINDOW.w + "px";
+        place();
+        if (!CURSOR) $(".cv-cursor").style.display = "none";
+
+        // ---- cutting mat: built once per panel background, all copies driven by the same tweens ----
+        let matGrids = [], matArcs = [];
+        if (BACKGROUND === "mat") {
+          const U = MAT.unit, gridH = H + Math.ceil(MAT.scroll * TOTAL) + 5 * U * 2;
+          let labels = "";
+          for (let k = 0; k * 5 * U < gridH; k++) {
+            const y = 31 + k * 5 * U - 22, n = 5 * (k + 1);
+            labels += '<span style="left:6px;top:' + y + 'px;">' + n + '</span><span style="left:1036px;top:' + y + 'px;text-align:right;">' + n + '</span>';
+          }
+          const gridHTML = '<div class="mat-grid" data-layout-ignore style="height:' + gridH + 'px;"><i class="g-minor"></i><i class="g-major"></i><i class="g-tick g-tl"></i><i class="g-tick g-tr"></i>' + labels + '</div>';
+          // protractor in its own coordinates (centre = 0,0, y down, angles from +x)
+          const R = 2600, rad = function (a) { return a * Math.PI / 180; };
+          const pt = function (r, a) { return [(r * Math.cos(rad(a))).toFixed(1), (r * Math.sin(rad(a))).toFixed(1)]; };
+          let svg = "";
+          MAT.radii.forEach(function (u) {
+            const r = u * U;
+            svg += '<circle r="' + r + '" fill="none" stroke-width="2"/>';
+            for (let a = 0; a < 360; a += 3) {
+              const big = a % 15 === 0, p = pt(r - (big ? 10 : 4), a), q = pt(r + (big ? 12 : 8), a);
+              svg += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke-width="' + (big ? 2.5 : 1.5) + '"/>';
+            }
+          });
+          for (let k = 0; k < 4; k++) {   // one label set per quadrant so the turning protractor never runs out
+            const o = k * 90;
+            MAT.radii.forEach(function (u) { const p = pt(u * U - 32, 135 + o); svg += '<text x="' + p[0] + '" y="' + p[1] + '" text-anchor="middle" dominant-baseline="middle">R' + u + '</text>'; });
+            [[30, 150], [45, 135], [60, 120]].forEach(function (d) { const p = pt(MAT.labelR, d[1] + o); svg += '<text x="' + p[0] + '" y="' + p[1] + '" text-anchor="middle" dominant-baseline="middle">' + d[0] + '°</text>'; });
+            const e = pt(R, MAT.ray + o);
+            svg += '<line x1="0" y1="0" x2="' + e[0] + '" y2="' + e[1] + '" stroke-width="1.5"/>';
+          }
+          const arcsHTML = '<svg class="mat-arcs" data-layout-ignore width="' + 2 * R + '" height="' + 2 * R + '" viewBox="' + -R + ' ' + -R + ' ' + 2 * R + ' ' + 2 * R + '" style="left:' + (MAT.cx - R) + 'px;top:' + (MAT.cy - R) + 'px;">' + svg + '</svg>';
+          document.querySelectorAll(root + " .cv-bg").forEach(function (bg) { bg.classList.add("is-mat"); bg.innerHTML = gridHTML + arcsHTML + '<div class="mat-shade"></div>'; });
+          matGrids = Array.prototype.slice.call(document.querySelectorAll(root + " .mat-grid"));
+          matArcs = Array.prototype.slice.call(document.querySelectorAll(root + " .mat-arcs"));
+          gsap.set(matArcs, { transformOrigin: "50% 50%" });
+        }
+
+        const tl = gsap.timeline({ paused: true });
+        if (matGrids.length) {
+          tl.fromTo(matGrids, { y: 0 }, { y: -MAT.scroll * TOTAL, duration: TOTAL, ease: "none" }, 0);   // motion-ok: ambient drift of the mat texture (continuous)
+          tl.fromTo(matArcs, { rotation: 0 }, { rotation: -MAT.spin * TOTAL, duration: TOTAL, ease: "none" }, 0);   // motion-ok: ambient spin of the mat arcs (continuous)
+        }
+        STATES.forEach(function (st) {
+          // the cover and window looks cross-fade (eased) instead of switching in one frame
+          if (st === STATES[0]) { gsap.set($(".cv-cover"), { visibility: "visible", opacity: st.s === "cover" ? 1 : 0 }); tl.set($(".cv-cover"), { opacity: st.s === "cover" ? 1 : 0 }, 0); }   // motion-ok: start state at the first state
+          else tl.to($(".cv-cover"), { opacity: st.s === "cover" ? 1 : 0, duration: 0.2, ease: "power2.out" }, st.t);
+          if (st === STATES[0]) { gsap.set($(".cv-win"), { visibility: "visible", opacity: st.s === "window" ? 1 : 0 }); tl.set($(".cv-win"), { opacity: st.s === "window" ? 1 : 0 }, 0); }   // motion-ok: start state at the first state
+          else tl.to($(".cv-win"), { opacity: st.s === "window" ? 1 : 0, duration: 0.2, ease: "power2.out" }, st.t);
+          if (st.s === "window") {
+            if (st.grow) {
+              const small = { r: X + WINDOW.w * GROW.w0, t: H - (H - WINDOW.y) * GROW.h0 };
+              tl.set(box, Object.assign({ onComplete: place }, small), st.t);   // motion-ok: size preset before the grow (the window fades in, then grows)
+              tl.fromTo(box, small,
+                { r: X + WINDOW.w, t: WINDOW.y, duration: GROW.dur, ease: GROW_EASE, onUpdate: place, immediateRender: false }, st.t + GROW.delay);
+            } else {
+              tl.set(box, { r: X + WINDOW.w, t: WINDOW.y, onComplete: place }, st.t);
+            }
+          }
+        });
+        tl.set({}, {}, TOTAL);
+        window.__timelines["cover-panel"] = tl;
+      })();
+    </script>
+  </div>
+</template>
