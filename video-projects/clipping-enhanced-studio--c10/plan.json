@@ -1,0 +1,721 @@
+{
+  "slug": "clipping-enhanced-studio--c10",
+  "builtAt": "2026-12-02T16:08:21.321Z",
+  "format": "vertical",
+  "width": 1080,
+  "height": 1920,
+  "duration": 33.84,
+  "reference": "short-1",
+  "audio": "assets/voice.wav",
+  "bed": "soft-air-drift.mp3",
+  "layers": [
+    {
+      "id": "cover-panel",
+      "use": "cover-panel",
+      "start": 0,
+      "dur": 33.84,
+      "track": 2,
+      "set": {
+        "STATES": [
+          {
+            "t": 0,
+            "s": "window",
+            "grow": true
+          }
+        ],
+        "TOTAL": 33.84,
+        "WINDOW": {
+          "x": 108,
+          "y": 1344,
+          "w": 864
+        }
+      }
+    },
+    {
+      "id": "title-typed",
+      "use": "title-typed",
+      "start": 0,
+      "dur": 2.25,
+      "track": 6,
+      "set": {
+        "LINE1": "Every graphic,",
+        "LINE2": "picked by hand.",
+        "TOP": 172
+      }
+    },
+    {
+      "id": "screen-library",
+      "use": "screen-panel",
+      "start": 0,
+      "dur": 4.85,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/studio-components.mp4",
+        "kind": "video",
+        "from": 0.9
+      },
+      "top": 455,
+      "h": 470
+    },
+    {
+      "id": "u-library",
+      "use": "lf-urlpill",
+      "start": 2.3,
+      "dur": 2.55,
+      "track": 6,
+      "set": {
+        "URL": "Hany Studio · Components",
+        "ICON": "layers",
+        "X": 690,
+        "Y": 470,
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": -240
+      }
+    },
+    {
+      "id": "screen-built",
+      "use": "screen-panel",
+      "start": 4.9,
+      "dur": 2,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen-at-754.mp4",
+        "kind": "video"
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "c-want",
+      "use": "lf-chips",
+      "start": 4.95,
+      "dur": 1.9,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "mouse-pointer-click",
+            "label": "The ones I want",
+            "at": 1.1
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "screen-sound",
+      "use": "screen-panel",
+      "start": 6.95,
+      "dur": 5.25,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/studio-sound.mp4",
+        "kind": "video",
+        "from": 0
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "c-sfx",
+      "use": "lf-chips",
+      "start": 7,
+      "dur": 2.4,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "volume-2",
+            "label": "Sound effects",
+            "at": 1.02
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "c-second",
+      "use": "lf-chips",
+      "start": 9.45,
+      "dur": 2.7,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "timer",
+            "label": "At the exact second",
+            "at": 1.5
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "direction",
+      "use": "lf-cards",
+      "start": 12.2,
+      "dur": 5.8,
+      "track": 5,
+      "set": {
+        "TITLE": null,
+        "CARDS": [
+          {
+            "icon": "video",
+            "label": "Direction",
+            "at": 1.37
+          },
+          {
+            "icon": "list-checks",
+            "label": "Planning",
+            "at": 2.46
+          },
+          {
+            "icon": "film",
+            "label": "The whole edit",
+            "at": 3.4
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.64,
+        "x": -74,
+        "y": 285
+      }
+    },
+    {
+      "id": "k-direction",
+      "use": "lf-keyline",
+      "start": 12.25,
+      "dur": 4.25,
+      "track": 6,
+      "set": {
+        "TEXT": "A *direction* problem",
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.05,
+        "x": -468,
+        "y": -353
+      }
+    },
+    {
+      "id": "ring-80",
+      "use": "lf-ring",
+      "start": 18,
+      "dur": 2.7,
+      "track": 5,
+      "set": {
+        "VALUE": 80,
+        "LABEL": "*solved*",
+        "SUB": null,
+        "AT": 0.6
+      },
+      "fit": {
+        "scale": 0.85,
+        "x": -206,
+        "y": 186
+      }
+    },
+    {
+      "id": "c-fix",
+      "use": "lf-chips",
+      "start": 16.6,
+      "dur": 4.05,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "wrench",
+            "label": "The fix",
+            "at": 2.15
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "doc-meaning",
+      "use": "lf-doc",
+      "start": 20.7,
+      "dur": 4.7,
+      "track": 5,
+      "set": {
+        "ICON": "layers",
+        "KICKER": "Every component",
+        "SUB": "library/catalog.js",
+        "LINES": [
+          {
+            "label": "Context",
+            "text": "when it fits what is said",
+            "at": 1.83
+          },
+          {
+            "label": "Meaning",
+            "text": "what it shows",
+            "at": 3.46
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.84,
+        "x": -266.4,
+        "y": 211.4
+      }
+    },
+    {
+      "id": "c-solution",
+      "use": "lf-chips",
+      "start": 20.75,
+      "dur": 1.65,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "lightbulb",
+            "label": "The solution",
+            "at": 0.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "k-meaning",
+      "use": "lf-keyline",
+      "start": 22.45,
+      "dur": 2.9,
+      "track": 6,
+      "set": {
+        "TEXT": "A *meaning* for each one",
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.05,
+        "x": -468,
+        "y": -353
+      }
+    },
+    {
+      "id": "flow-ref",
+      "use": "lf-flow",
+      "start": 25.4,
+      "dur": 2.8,
+      "track": 5,
+      "set": {
+        "LEFT": {
+          "icon": "film",
+          "label": "The reference"
+        },
+        "RIGHT": {
+          "icon": "layers",
+          "label": "Its components"
+        },
+        "LINK": {
+          "icon": "scissors",
+          "label": "Extracted",
+          "at": 0.83,
+          "slide": true
+        }
+      },
+      "fit": {
+        "scale": 0.56,
+        "x": 2.4,
+        "y": 342.6
+      }
+    },
+    {
+      "id": "screen-ring",
+      "use": "screen-panel",
+      "start": 28.2,
+      "dur": 2.05,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/studio-ring.mp4",
+        "kind": "video",
+        "from": 3.6
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "a-claude",
+      "use": "lf-appicon",
+      "start": 28.25,
+      "dur": 1.35,
+      "track": 6,
+      "set": {
+        "ICON": "logo:claude",
+        "LABEL": "Claude Code",
+        "X": "center",
+        "Y": 200,
+        "SIZE": 130,
+        "LAYOUT": "row",
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 0
+      }
+    },
+    {
+      "id": "knows",
+      "use": "list-highlight",
+      "start": 30.25,
+      "dur": 3.59,
+      "track": 5,
+      "set": {
+        "HEAD": "lf-ring",
+        "HEAD_SUB": "what Claude Code knows",
+        "TOP": 0,
+        "H": 620,
+        "ITEMS": [
+          {
+            "name": "When to use it",
+            "sub": "a percentage is said",
+            "tag": "",
+            "logo": "✓",
+            "color": "#6b6bff",
+            "at": 0.05
+          },
+          {
+            "name": "When not to",
+            "sub": "no % in the words",
+            "tag": "",
+            "logo": "✕",
+            "color": "#6b6bff",
+            "at": 1.3
+          },
+          {
+            "name": "What it shows",
+            "sub": "a share of a whole",
+            "tag": "",
+            "logo": "◎",
+            "color": "#6b6bff",
+            "at": 2.07
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.8,
+        "x": 108,
+        "y": 397
+      }
+    },
+    {
+      "id": "cta-box",
+      "use": "cta-box",
+      "start": 32.35,
+      "dur": 1.49,
+      "track": 8,
+      "set": {
+        "TEXT": "Full video: pinned comment",
+        "Y": 1040,
+        "SIZE": 54
+      }
+    },
+    {
+      "id": "captions",
+      "use": "captions",
+      "start": 0,
+      "dur": 33.84,
+      "track": 7,
+      "set": {
+        "CUTS": [],
+        "Y_STATES": [
+          {
+            "t": 0,
+            "y": 0
+          }
+        ],
+        "DIR": "rtl",
+        "ACCENT": [
+          {
+            "p": "library",
+            "plain": true
+          },
+          {
+            "p": "components",
+            "plain": true
+          },
+          {
+            "p": "component",
+            "plain": true
+          },
+          {
+            "p": "sound effects",
+            "plain": true
+          },
+          {
+            "p": "direction",
+            "color": "highlight"
+          },
+          {
+            "p": "planning",
+            "plain": true
+          },
+          {
+            "p": "context",
+            "color": "highlight"
+          },
+          {
+            "p": "meaning",
+            "color": "highlight"
+          },
+          {
+            "p": "reference",
+            "plain": true
+          }
+        ],
+        "EMPHASIS": [
+          {
+            "p": "مضطر",
+            "t": 2.23
+          },
+          {
+            "p": "80%",
+            "t": 20.1
+          }
+        ],
+        "HIDE": [
+          {
+            "from": 32.3,
+            "to": 33.84
+          }
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh",
+      "at": 0.02,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 2.35,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 3.85,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "shutter-modern",
+      "at": 4.95,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 5.7,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 6.03,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "shutter-modern",
+      "at": 7,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 8,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 10.93,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 12.3,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 13.55,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 14.64,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 15.58,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "riser",
+      "at": 17.3,
+      "dur": 1,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 18.73,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "chime",
+      "at": 18.9,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 20.78,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 22.5,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 25.45,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 26.23,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "shutter-modern",
+      "at": 28.25,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "whip",
+      "at": 28.9,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 29.3,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 30.28,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "riser",
+      "at": 31.45,
+      "dur": 1,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 32.3,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "chime",
+      "at": 32.45,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    }
+  ],
+  "screens": []
+}

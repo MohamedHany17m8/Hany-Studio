@@ -1,0 +1,147 @@
+{
+ "parent": "clipping-enhanced-studio",
+ "clip": "c03",
+ "duration": 32.03,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 221.2,
+   "to": 227.93333333333334
+  },
+  {
+   "reel": 5.387,
+   "from": 228.73333333333332,
+   "to": 240.93333333333334
+  },
+  {
+   "reel": 15.147,
+   "from": 241.36666666666667,
+   "to": 250.16666666666666
+  },
+  {
+   "reel": 22.187,
+   "from": 250.43333333333334,
+   "to": 253.26666666666668
+  },
+  {
+   "reel": 24.453,
+   "from": 253.63333333333333,
+   "to": 255.86666666666667
+  },
+  {
+   "reel": 26.24,
+   "from": 264.6333333333333,
+   "to": 268
+  },
+  {
+   "reel": 28.933,
+   "from": 268.46666666666664,
+   "to": 272.3333333333333
+  }
+ ],
+ "crop": {
+  "x": 661,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c03",
+  "status": "pick",
+  "segments": [
+   [
+    34,
+    39,
+    {
+     "dropStart": 2
+    }
+   ],
+   [
+    41,
+    42,
+    {
+     "dropStart": 4,
+     "dropEnd": 1
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 21,
+   "standalone": 17,
+   "payoff": 17,
+   "emotion": 9,
+   "specifics": 7,
+   "lastLine": 8
+  },
+  "penalties": [],
+  "score": 79,
+  "spikes": [
+   "reveal",
+   "how_to"
+  ],
+  "angle": "reveal",
+  "hookLine": "How it picks which moments become reels",
+  "title": "How AI decides which moments become reels",
+  "reason": "A question hook (so how does it choose?), the answer (a score for each moment: does its text follow the reel structure that holds attention from the first second to the last: a hook, loops that build curiosity and pay it off, a call to action), the payoff: the closer to this structure, the higher the score.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 34
+   },
+   {
+    "beat": "solution",
+    "at": 35
+   },
+   {
+    "beat": "steps",
+    "at": 37
+   },
+   {
+    "beat": "examples",
+    "at": 39
+   },
+   {
+    "beat": "cta",
+    "at": 42
+   }
+  ],
+  "visuals": [
+   "screen: Clips page scores",
+   "loop: hook · loop · call to action",
+   "key line: the higher the score"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 221.2,
+    "to": 255.91,
+    "sentences": [
+     34,
+     39
+    ],
+    "words": [
+     426,
+     510
+    ],
+    "text": "طيب الاختيار ده بيحصل بناء على ايه بناء على سكور هو بيديه لكل مقطع بيشوف النص بتاعه بيمشي بـ structure الريل اللي بيحافظ على الريتنشن او بيحافظ على انتباه المشاهد ولا لا لان الريل النجح هو اللي بيقدر يجزب انتباه المشاهد من اول ثانية الاخر ثانية في الفيديو وعشان الريل يعمل حاجة زي دي لازم يبتدي بـ hook وينتهي بـ call to action والريل ذات نفسه جواه يبقى loop بتبقى عبارة عن ان انت بتسير فضول المشاهد وفي الاخر تدي له المعلومة اللي هو مستنيها"
+   },
+   {
+    "from": 264.62,
+    "to": 272.32,
+    "sentences": [
+     41,
+     42
+    ],
+    "words": [
+     536,
+     554
+    ],
+    "text": "فكل مكان المقطع اللي هو قصه من الفيديو بيمشي مع الـ structure ده كلما الـ score بتاعه بيبقى اعلى"
+   }
+  ],
+  "duration": 42.4,
+  "start": 221.2,
+  "end": 272.32,
+  "text": "طيب الاختيار ده بيحصل بناء على ايه بناء على سكور هو بيديه لكل مقطع بيشوف النص بتاعه بيمشي بـ structure الريل اللي بيحافظ على الريتنشن او بيحافظ على انتباه المشاهد ولا لا لان الريل النجح هو اللي بيقدر يجزب انتباه المشاهد من اول ثانية الاخر ثانية في الفيديو وعشان الريل يعمل حاجة زي دي لازم يبتدي بـ hook وينتهي بـ call to action والريل ذات نفسه جواه يبقى loop بتبقى عبارة عن ان انت بتسير فضول المشاهد وفي الاخر تدي له المعلومة اللي هو مستنيها … فكل مكان المقطع اللي هو قصه من الفيديو بيمشي مع الـ structure ده كلما الـ score بتاعه بيبقى اعلى"
+ }
+}

@@ -30,7 +30,7 @@ export function LiveStage({ src, w, h, className, maxH = 620 }: { src: string; w
         </button>
         <button onClick={() => cmd("restart")} className="w-10 h-10 rounded-lg border border-line bg-surface grid place-items-center hover:border-line-strong" aria-label="Restart"><RotateCcw size={16} /></button>
         <input type="range" min={0} max={st.d} step={1 / 30} value={Math.min(st.t, st.d)} onChange={(e) => { cmd("pause"); cmd("seek", +e.target.value); }} className="flex-1 accent-[#3b3bf0]" aria-label="Scrub" />
-        <span className="font-mono text-[12px] text-muted w-[92px] text-right">{Math.min(st.t, st.d).toFixed(2)} / {st.d.toFixed(2)}s</span>
+        <span className="font-mono text-[12px] text-muted w-[112px] shrink-0 whitespace-nowrap text-right tabular">{Math.min(st.t, st.d).toFixed(2)} / {st.d.toFixed(2)}s</span>
       </div>
     </div>
   );

@@ -1,0 +1,13 @@
+{
+  "id": "clipping-enhanced-studio--c01",
+  "name": "Turn any long video into fully edited reels",
+  "createdAt": "2026-12-02T13:45:10.260Z",
+  "format": "vertical",
+  "parent": "clipping-enhanced-studio",
+  "clip": "c01",
+  "window": [
+    0.6,
+    95.32
+  ],
+  "hookLine": "Long video in. Edited reels out."
+}

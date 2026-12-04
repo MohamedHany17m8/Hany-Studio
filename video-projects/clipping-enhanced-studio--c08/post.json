@@ -1,0 +1,21 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "الـ Layout اللي ماشية عليه كل الـ Reels بتاعتي",
+    "description": "كل Reel بيمشي على نفس الـ System: أنا تحت بشرح، الكابشن في النص، والـ Logos والأيكونات فوق.\nوتحتها Motion Graphic أو B-roll للشاشة اللي بشرح منها، أو B-roll لفيديوهات، أو صور ليها علاقة بالكلام.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #AI #Reels #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "reel layout",
+      "short form video",
+      "B-roll",
+      "captions",
+      "video template"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (إزاي اتعمل الـ System ده): {full}"
+}

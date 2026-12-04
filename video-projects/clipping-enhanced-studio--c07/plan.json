@@ -1,0 +1,603 @@
+{
+  "slug": "clipping-enhanced-studio--c07",
+  "builtAt": "2026-12-02T16:07:56.809Z",
+  "format": "vertical",
+  "width": 1080,
+  "height": 1920,
+  "duration": 27.65,
+  "reference": "short-1",
+  "audio": "assets/voice.wav",
+  "bed": "soft-air-drift.mp3",
+  "layers": [
+    {
+      "id": "cover-panel",
+      "use": "cover-panel",
+      "start": 0,
+      "dur": 27.65,
+      "track": 2,
+      "set": {
+        "STATES": [
+          {
+            "t": 0,
+            "s": "window",
+            "grow": true
+          }
+        ],
+        "TOTAL": 27.65,
+        "WINDOW": {
+          "x": 108,
+          "y": 1344,
+          "w": 864
+        }
+      }
+    },
+    {
+      "id": "title-typed",
+      "use": "title-typed",
+      "start": 0,
+      "dur": 1.9,
+      "track": 6,
+      "set": {
+        "LINE1": "How it picks",
+        "LINE2": "every graphic.",
+        "TOP": 172
+      }
+    },
+    {
+      "id": "screen-list",
+      "use": "screen-panel",
+      "start": 0,
+      "dur": 3.1,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen-at-250.mp4",
+        "kind": "video"
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "u-list",
+      "use": "lf-urlpill",
+      "start": 1.95,
+      "dur": 1.1,
+      "track": 6,
+      "set": {
+        "URL": "What each graphic shows",
+        "ICON": "layers",
+        "X": 660,
+        "Y": 470,
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": -240
+      }
+    },
+    {
+      "id": "flow-ctx",
+      "use": "lf-flow",
+      "start": 3.1,
+      "dur": 4.4,
+      "track": 5,
+      "set": {
+        "LEFT": {
+          "icon": "film",
+          "label": "A part of the video"
+        },
+        "RIGHT": {
+          "icon": "layers",
+          "label": "Components"
+        },
+        "LINK": {
+          "icon": "message-square",
+          "label": "Its context",
+          "at": 0.5,
+          "slide": true
+        }
+      },
+      "fit": {
+        "scale": 0.56,
+        "x": 2.4,
+        "y": 342.6
+      }
+    },
+    {
+      "id": "c-ctx",
+      "use": "lf-chips",
+      "start": 3.15,
+      "dur": 4.3,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "message-square",
+            "label": "A context for every part",
+            "at": 1.25
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "screen-list2",
+      "use": "screen-panel",
+      "start": 7.5,
+      "dur": 5.4,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen-at-262.mp4",
+        "kind": "video"
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "k-fit",
+      "use": "lf-keyline",
+      "start": 7.55,
+      "dur": 5.3,
+      "track": 6,
+      "set": {
+        "TEXT": "Components *that fit*",
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.05,
+        "x": -468,
+        "y": -353
+      }
+    },
+    {
+      "id": "screen-tl",
+      "use": "screen-panel",
+      "start": 12.9,
+      "dur": 3.2,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen-at-280.mp4",
+        "kind": "video"
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "c-mg",
+      "use": "lf-chips",
+      "start": 12.95,
+      "dur": 3.1,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "sparkles",
+            "label": "Motion graphics that fit",
+            "at": 1.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "which",
+      "use": "list-highlight",
+      "start": 16.1,
+      "dur": 3.1,
+      "track": 5,
+      "set": {
+        "HEAD": "It puts",
+        "HEAD_SUB": "",
+        "TOP": 0,
+        "H": 620,
+        "ITEMS": [
+          {
+            "name": "All of them",
+            "sub": "",
+            "tag": "",
+            "logo": "✦",
+            "color": "#6b6bff",
+            "at": 1
+          },
+          {
+            "name": "The best",
+            "sub": "",
+            "tag": "",
+            "logo": "★",
+            "color": "#6b6bff",
+            "at": 1.9
+          },
+          {
+            "name": "The best fit",
+            "sub": "",
+            "tag": "",
+            "logo": "◎",
+            "color": "#6b6bff",
+            "at": 2.8
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.8,
+        "x": 108,
+        "y": 397
+      }
+    },
+    {
+      "id": "manual",
+      "use": "lf-cards",
+      "start": 19.2,
+      "dur": 4.4,
+      "track": 5,
+      "set": {
+        "TITLE": null,
+        "CARDS": [
+          {
+            "icon": "mouse-pointer-click",
+            "label": "Picking by hand",
+            "at": 1.6,
+            "xAt": 2.5
+          },
+          {
+            "icon": "film",
+            "label": "Every video",
+            "at": 3.8,
+            "xAt": 4.2
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.85,
+        "x": -276,
+        "y": 215
+      }
+    },
+    {
+      "id": "k-saves",
+      "use": "lf-keyline",
+      "start": 19.25,
+      "dur": 4.3,
+      "track": 6,
+      "set": {
+        "TEXT": "No more *manual work*",
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.05,
+        "x": -468,
+        "y": -353
+      }
+    },
+    {
+      "id": "w-whole",
+      "use": "lf-word",
+      "start": 23.6,
+      "dur": 1.4,
+      "track": 5,
+      "set": {
+        "KICKER": "BY ITSELF",
+        "FROM": null,
+        "BIG": "The whole video",
+        "BIG_SCALE": 1,
+        "AT": 0.15
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 145
+      }
+    },
+    {
+      "id": "screen-whole",
+      "use": "screen-panel",
+      "start": 25,
+      "dur": 2.65,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen-at-300.mp4",
+        "kind": "video"
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "c-plan",
+      "use": "lf-chips",
+      "start": 25.05,
+      "dur": 2.6,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "list-checks",
+            "label": "Planning",
+            "at": 0.05
+          },
+          {
+            "icon": "film",
+            "label": "Direction",
+            "at": 0.75
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": -325
+      }
+    },
+    {
+      "id": "cta-box",
+      "use": "cta-box",
+      "start": 26.15,
+      "dur": 1.5,
+      "track": 8,
+      "set": {
+        "TEXT": "Full video: pinned comment",
+        "Y": 1040,
+        "SIZE": 54
+      }
+    },
+    {
+      "id": "captions",
+      "use": "captions",
+      "start": 0,
+      "dur": 27.65,
+      "track": 7,
+      "set": {
+        "CUTS": [],
+        "Y_STATES": [
+          {
+            "t": 0,
+            "y": 0
+          }
+        ],
+        "DIR": "rtl",
+        "ACCENT": [
+          {
+            "p": "component",
+            "plain": true
+          },
+          {
+            "p": "components",
+            "plain": true
+          },
+          {
+            "p": "context",
+            "color": "highlight"
+          },
+          {
+            "p": "motion graphics",
+            "plain": true
+          },
+          {
+            "p": "planning",
+            "color": "highlight"
+          },
+          {
+            "p": "direction",
+            "color": "highlight"
+          }
+        ],
+        "EMPHASIS": [
+          {
+            "p": "كلهم",
+            "t": 17.1
+          },
+          {
+            "p": "الاحسن",
+            "t": 18
+          },
+          {
+            "p": "لوحده",
+            "t": 27.2
+          }
+        ],
+        "HIDE": [
+          {
+            "from": 26.1,
+            "to": 27.65
+          }
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh",
+      "at": 0.02,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 1.6,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 2,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whip",
+      "at": 3.15,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 3.6,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 4.38,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "shutter-modern",
+      "at": 7.55,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 8.7,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 10.4,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "shutter-modern",
+      "at": 12.95,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 13.8,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 13.98,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 17.08,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 17.98,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 18.88,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 19.3,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 20.78,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 21.68,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 22.98,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 23.38,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 23.75,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "shutter-modern",
+      "at": 25.05,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "riser",
+      "at": 25.25,
+      "dur": 1,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 25.78,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "chime",
+      "at": 26.25,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    }
+  ],
+  "screens": []
+}

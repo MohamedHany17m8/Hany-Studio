@@ -1,0 +1,20 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "مش لازم تبقى Video Editor بعد النهارده 🎬",
+    "description": "تقدر تنسخ أي مونتاج عاجبك من غير خبرة في Motion Graphics ولا Premiere ولا After Effects ولا DaVinci.\nتدّي Claude Code الرفرنس، وتقوله بالظبط عايز إيه… وهو هيفهم.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #مونتاج #AI #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "Premiere Pro",
+      "After Effects",
+      "DaVinci Resolve",
+      "video editor"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (إزاي اتعمل Hany Studio وكل الأدوات اللي فيه): {full}"
+}

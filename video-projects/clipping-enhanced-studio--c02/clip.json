@@ -1,0 +1,138 @@
+{
+ "parent": "clipping-enhanced-studio",
+ "clip": "c02",
+ "duration": 32.77,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 101.13333333333334,
+   "to": 113.7
+  },
+  {
+   "reel": 10.053,
+   "from": 113.83333333333333,
+   "to": 124.43333333333334
+  },
+  {
+   "reel": 18.533,
+   "from": 132.3,
+   "to": 136.53333333333333
+  },
+  {
+   "reel": 21.92,
+   "from": 136.63333333333333,
+   "to": 146.43333333333334
+  },
+  {
+   "reel": 29.76,
+   "from": 146.66666666666666,
+   "to": 150.43333333333334
+  }
+ ],
+ "crop": {
+  "x": 661,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c02",
+  "status": "pick",
+  "segments": [
+   [
+    16,
+    18,
+    {
+     "dropStart": 11
+    }
+   ],
+   [
+    20,
+    22,
+    {
+     "dropEnd": 4
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 22,
+   "standalone": 18,
+   "payoff": 18,
+   "emotion": 10,
+   "specifics": 9,
+   "lastLine": 7
+  },
+  "penalties": [],
+  "score": 84,
+  "spikes": [
+   "contrarian",
+   "big_number",
+   "before_after"
+  ],
+  "angle": "contrarian",
+  "hookLine": "Not just a cut and captions",
+  "title": "Other clipping tools just cut. This edits the whole reel",
+  "reason": "Contrarian opening (other clipping tools only cut the important part, maybe a screen recording on top), the difference (a fully edited reel: B-roll, motion graphics, animation, sound effects, built on a reference), the payoff: tested on the last video, it picked 10 reels, edited them fully, uploaded to YouTube.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 16
+   },
+   {
+    "beat": "solution",
+    "at": 18
+   },
+   {
+    "beat": "examples",
+    "at": 18
+   },
+   {
+    "beat": "number",
+    "at": 22
+   },
+   {
+    "beat": "cta",
+    "at": 22
+   }
+  ],
+  "visuals": [
+   "halves: other tools vs this",
+   "cards: B-roll · Motion graphics · Animation · Sound effects",
+   "number 10",
+   "the 10 real reels (renders)"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 101.12,
+    "to": 124.42,
+    "sentences": [
+     16,
+     18
+    ],
+    "words": [
+     200,
+     248
+    ],
+    "text": "في طبيع مشاريع كل اللي هي بتعمله انها بتقص الجزء المهم من الفيديو الطويل وتحط عليه وممكن فوقه يبقى سكرين ريكورد لو حد بشرح حاجة بس المشروع ده بما انه هو يقدر يعمل ريل بتمنتج بالكامل في كل المكونات الاساسية للريل زي البي رول والموشن جرافيك والانيميشن والساوند افك"
+   },
+   {
+    "from": 132.26,
+    "to": 150.44,
+    "sentences": [
+     20,
+     22
+    ],
+    "words": [
+     263,
+     298
+    ],
+    "text": "فانا خليته يعمل منتج بالكامل للريل مش مجرد اس وكابشن فانا جربت الفيديو دي على فيديو اليوتيوب اللي فات اللي اتكلمت فيه عن البروجيك يقدر يختار عشرة ريلز ومنتجهم بالكامل وانا رفعتهم على قناة اليوتيوب هنا"
+   }
+  ],
+  "duration": 41.5,
+  "start": 101.12,
+  "end": 150.44,
+  "text": "في طبيع مشاريع كل اللي هي بتعمله انها بتقص الجزء المهم من الفيديو الطويل وتحط عليه وممكن فوقه يبقى سكرين ريكورد لو حد بشرح حاجة بس المشروع ده بما انه هو يقدر يعمل ريل بتمنتج بالكامل في كل المكونات الاساسية للريل زي البي رول والموشن جرافيك والانيميشن والساوند افك … فانا خليته يعمل منتج بالكامل للريل مش مجرد اس وكابشن فانا جربت الفيديو دي على فيديو اليوتيوب اللي فات اللي اتكلمت فيه عن البروجيك يقدر يختار عشرة ريلز ومنتجهم بالكامل وانا رفعتهم على قناة اليوتيوب هنا"
+ }
+}

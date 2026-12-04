@@ -34,6 +34,21 @@ const SHAPE = (c) => {
 };
 const SMALLER = { D: "C", C: "B", E: "E", F: "F", B: "B", A: "A" };
 
+// Arabic: which mouth each letter makes. The short vowels are not written, so every consonant that no long vowel follows gets
+// one (mostly "a"): the mouth opens and closes with the syllables instead of on a blind rhythm.
+const AR_SHAPE = { "ا": "D", "أ": "D", "آ": "D", "إ": "C", "ى": "D", "ع": "D", "ح": "C", "ه": "C", "ة": "C", "خ": "C", "غ": "C", "ء": "C",
+  "و": "F", "ؤ": "F", "ي": "C", "ئ": "C", "م": "A", "ب": "A", "ف": "B", "ق": "E", "ط": "E", "ض": "E", "ص": "E", "ظ": "E" };
+const AR_VOWEL = "اأآإىويؤئ";
+function arabicShapes(letters) {
+  const out = [];
+  for (let i = 0; i < letters.length; i++) {
+    const c = letters[i], v = AR_VOWEL.includes(c);
+    out.push(AR_SHAPE[c] || "B");
+    if (!v && i < letters.length - 1 && !AR_VOWEL.includes(letters[i + 1]) && i % 2 === 0) out.push("C");
+  }
+  return out;
+}
+
 function mouthTrack(audioFile, words, opts = {}) {
   const env = envelope(audioFile);
   const dbAt = (t) => env[Math.min(env.length - 1, Math.max(0, Math.round(t * 30)))];
@@ -54,8 +69,13 @@ function mouthTrack(audioFile, words, opts = {}) {
     if (w && w.s <= tc && tc < w.e) {
       const letters = (w.w || "").toLowerCase().replace(/[^a-zÀ-ɏ؀-ۿ]/g, "") || "a";
       const p = (tc - w.s) / Math.max(0.01, w.e - w.s);
-      const c = letters[Math.min(letters.length - 1, Math.floor(p * letters.length))];
-      shape = /[a-z]/.test(c) ? SHAPE(c) : (Math.floor(p * 4) % 2 ? "C" : "B");   // other scripts: open/close rhythm
+      if (/[\u0621-\u064A]/.test(letters)) {
+        const seq = w.ar || (w.ar = arabicShapes(letters.replace(/[^\u0621-\u064A]/g, "")));
+        shape = seq[Math.min(seq.length - 1, Math.floor(p * seq.length))];
+      } else {
+        const c = letters[Math.min(letters.length - 1, Math.floor(p * letters.length))];
+        shape = /[a-z]/.test(c) ? SHAPE(c) : (Math.floor(p * 4) % 2 ? "C" : "B");   // other scripts: open/close rhythm
+      }
       const db = Math.max(dbAt(tc), dbAt(tc - 1 / 30));
       if (db < gate) shape = "A";
       else if (db < quiet) shape = SMALLER[shape] || shape;
@@ -71,9 +91,14 @@ function mouthTrack(audioFile, words, opts = {}) {
 // deterministic random
 const rng = (seed) => { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); };
 
-function sentences(words) {
+function sentences(words, max) {
   const out = []; let cur = [];
-  for (const w of words) { cur.push(w); if (/[.!?]["')\]]*$/.test(w.w)) { out.push(cur); cur = []; } }
+  words.forEach((w, i) => {
+    cur.push(w);
+    // whisper writes Arabic with almost no punctuation: there a sentence also ends at a pause, or after 12 words
+    const next = words[i + 1], ar = /[\u0621-\u064A]/.test(w.w);
+    if (/[.!?؟]["')\]]*$/.test(w.w) || (ar && next && (next.s - w.e > 0.45 || cur.length >= (max || 12)))) { out.push(cur); cur = []; }
+  });
   if (cur.length) out.push(cur);
   return out;
 }
@@ -84,6 +109,15 @@ const WELCOME = /^(hey|hi|hello|welcome)\b/i;
 const TWO = /^(two|2|second)\b/i, THREE = /^(three|3|third)\b/i;
 const GREAT = /^(great|awesome|perfect|amazing|exactly)\b/i;
 
+// the same triggers in Egyptian / standard Arabic (diacritics and hamza forms folded), as whole words
+const fold = (x) => x.replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[^\u0621-\u064Aa-z0-9%]/gi, "");
+const set = (l) => new Set(l.split(" "));
+const AR = { num: set("واحد واحده اول اولا الاول اتنين اثنين تاني ثاني الثاني تلاته ثلاثه تالت ثالث اربعه خمسه سته سبعه تمنيه تسعه عشره"), two: set("اتنين اثنين تاني ثاني الثاني"),
+  three: set("تلاته ثلاثه تالت ثالث"), point: set("ده دي دول هنا بص بصوا شوف شوفوا هذا هذه الشاشه"), hi: set("اهلا اهلين مرحبا السلام ازيكم ازيك هاي"),
+  great: set("ممتاز جامد عظيم تمام رهيب حلو"), ask: set("ايه ليه ازاي فين امتي مين هل لماذا كيف ماذا") };
+const ar = (k, w) => AR[k].has(fold(w));
+
+// opts.lively: reels (short sentences, a gesture on most of them).
 // gestures from the words: questions -> shrug or think, numbers -> one / two / three fingers, "look / this / here" -> point,
 // greetings -> wave, "great / perfect / exactly" -> thumbs up (half the time); other sentences get "explain", "open" or
 // "raise" about 45% of the time (seeded), the rest stay on the talking body. Poses: library/character/hybrid/pack.py POSES.
@@ -91,17 +125,17 @@ function autoActs(words, opts = {}) {
   const R = rng(opts.seed || 3), acts = [];
   let busyUntil = -1;
   const add = (t, pose, dur) => { if (t < busyUntil) return; acts.push({ t: r2(t), pose, dur: r2(dur) }); busyUntil = t + dur + 0.6; };
-  for (const s of sentences(words)) {
+  for (const s of sentences(words, opts.lively ? 7 : 12)) {
     const t0 = s[0].s, t1 = s[s.length - 1].e, len = t1 - t0;
-    const greet = s.slice(0, 2).find((w) => WELCOME.test(w.w));
+    const greet = s.slice(0, 2).find((w) => WELCOME.test(w.w) || ar("hi", w.w));
     if (greet) { add(greet.s, opts.wave === false ? "raise" : "wave", 1.4); continue; }
-    const num = s.find((w) => NUM.test(w.w));
-    const pt = s.find((w) => POINT.test(w.w));
+    const num = s.find((w) => NUM.test(w.w) || ar("num", w.w));
+    const pt = s.find((w) => POINT.test(w.w) || ar("point", w.w));
     if (pt && R() < 0.7) add(pt.s - 0.15, "point", Math.min(2.2, Math.max(1.2, t1 - pt.s)));
-    else if (num && R() < 0.7) add(num.s - 0.12, TWO.test(num.w) ? "two" : THREE.test(num.w) ? "three" : "one", 1.3);
-    else if (s.some((w) => GREAT.test(w.w)) && R() < 0.5) add(s.find((w) => GREAT.test(w.w)).s - 0.1, "thumbs", 1.3);
-    else if (len > 1.2) { const x = R(); if (x < 0.2) add(t0 + 0.1, "explain", Math.min(4, len)); else if (x < 0.35) add(t0 + len * 0.3, "open", 1.6); else if (x < 0.45) add(t0 + len * 0.25, "raise", 1.4); }
-    if (/\?["')\]]*$/.test(s[s.length - 1].w)) add(Math.max(t0, t1 - 0.7), R() < 0.6 ? "shrug" : "think", 1.2);
+    else if (num && R() < 0.7) add(num.s - 0.12, TWO.test(num.w) || ar("two", num.w) ? "two" : THREE.test(num.w) || ar("three", num.w) ? "three" : "one", 1.3);
+    else if (s.some((w) => (GREAT.test(w.w) || ar("great", w.w))) && R() < 0.5) add(s.find((w) => (GREAT.test(w.w) || ar("great", w.w))).s - 0.1, "thumbs", 1.3);
+    else if (len > 1.2) { const x = R() * (opts.lively ? 0.5 : 1); if (x < 0.2) add(t0 + 0.1, "explain", Math.min(opts.lively ? 1.8 : 4, len)); else if (x < 0.35) add(t0 + len * 0.3, "open", 1.6); else if (x < 0.45) add(t0 + len * 0.25, "raise", 1.4); }
+    if (/[?؟]["')\]]*$/.test(s[s.length - 1].w) || s.some((w) => ar("ask", w.w))) add(Math.max(t0, t1 - 0.7), R() < 0.6 ? "shrug" : "think", 1.2);
   }
   return acts;
 }

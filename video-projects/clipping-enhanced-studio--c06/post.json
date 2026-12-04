@@ -1,0 +1,20 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "صلّح الغلطة مرة… ومش هتتكرر في أي Reel مع Claude Code",
+    "description": "صلّح الغلطة مرة واحدة، وClaude Code يصلّحها في كل الـ Reels.\nغلطة في الموشن جرافيكس؟ انسخ الثانية، خد Screenshot وقول له إيه اللي حصل. بيعدّلها في الـ Reel ده وفي كل الـ Reels التانية، وبيحفظ الـ Instruction عشان الفيديوهات الجاية ما يحصلش فيها نفس الخطأ.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #AI #مونتاج #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "motion graphics",
+      "AI workflow",
+      "Claude Code instructions",
+      "automation"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (إزاي Claude Code بيتعلم من كل تعديل): {full}"
+}

@@ -1,0 +1,20 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "أدوات الـ Clipping بتقص وبس… ده بيمنتج الـ Reel كله 🎬",
+    "description": "أدوات الـ AI Clipping بتقص الجزء المهم وتحط كابشن… هنا الـ Reel بيتمنتج بالكامل.\nB-roll وموشن جرافيكس وأنيميشن وساوند إفكتس. جرّبته على فيديو اليوتيوب اللي فات: اختار 10 Reels ومنتجهم بالكامل، ورفعتهم على القناة.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #AI #مونتاج #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "AI clipping",
+      "video to shorts",
+      "B-roll",
+      "motion graphics"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (الأداة اللي منتجت الـ 10 Reels دول): {full}"
+}

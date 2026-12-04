@@ -163,7 +163,7 @@ export function createIndexer(root: string) {
       const plan = readJson(base + "/plan.json");
       const layers: string[] = plan?.layers?.length ? plan.layers.map((l: { use: string }) => l.use).filter(Boolean) : [...beats.matchAll(/use:\s*"([\w-]+)"/g)].map((m) => m[1]);
       return {
-        name: d, title, format, meta: readJson(base + "/meta.json"), brief, clips: exists(base + "/clips/picks.checked.json"),
+        name: d, title, format, pixelOf: readJson(base + "/meta.json")?.pixelOf || null, meta: readJson(base + "/meta.json"), brief, clips: exists(base + "/clips/picks.checked.json"),
         renders: renders.filter((f) => f.kind === "video").sort((a, b) => b.mtime - a.mtime), renderImages: renders.filter((f) => f.kind === "image"),
         snapshots: under("snapshots").filter((f) => f.kind === "image"),
         compositions: under("compositions").filter((f) => f.name.endsWith(".html") && !f.path.includes("/components/")).map((f) => {
@@ -175,6 +175,9 @@ export function createIndexer(root: string) {
         docs: all.filter((f) => f.kind === "md" && !f.path.slice(base.length + 1).includes("/")),
         data: all.filter((f) => (f.kind === "json" || f.name === "beats.js" || f.name.endsWith(".log")) && !f.path.slice(base.length + 1).includes("/")),
         components: [...new Set(layers)], layerCount: layers.length,
+        // the YouTube Shorts post text (post.json) and the full video's link it points to (a clip: its long video's meta.json `youtube`)
+        post: readJson(base + "/post.json"),
+        fullVideoUrl: (() => { const c = readJson(base + "/clip.json"); return (c?.parent ? readJson(`video-projects/${c.parent}/meta.json`)?.youtube : readJson(base + "/meta.json")?.youtube) || null; })(),
         size: all.reduce((s, f) => s + f.size, 0),
       };
     });
@@ -188,12 +191,27 @@ export function createIndexer(root: string) {
     };
   }
   function character() {
-    const imgs = list("library/character", { filter: (f) => f.kind === "image" && !f.path.includes("/individual-png/") && !f.path.includes("/inbox/") });
+    const imgs = list("library/character", { filter: (f) => f.kind === "image" && !f.path.includes("/individual-png/") && !f.path.includes("/inbox/") && !f.path.includes("/output/previous/") });
     const groups: Record<string, FileEntry[]> = {};
     for (const f of imgs) { const g = path.dirname(f.path).replace("library/character/", ""); (groups[g] ||= []).push(f); }
+    // the guide: every image to generate (hybrid/sheets.json), whether it is in the inbox and what the importer made of it
+    const C = "library/character/", raw = readJson(C + "hybrid/sheets.json") || {}, man = readJson(C + "output/manifests/hybrid.json") || {};
+    const file = (p: string) => { try { return entry(path.join(root, p)); } catch { return null; } };
+    const sheets = Object.entries(raw).filter(([k]) => !k.startsWith("_")).map(([name, s]: [string, any]) => ({
+      file: name, title: s.title, size: s.size, need: s.need, why: s.why, prompt: s.prompt, grid: s.grid, labels: s.labels, kind: s.kind,
+      inbox: file(C + "hybrid/inbox/" + name), preview: file(C + "output/previews/" + name),
+      sprites: (man.sprites || []).filter((m: any) => m.source === name && m.kind !== "overlay").map((m: any) => C + m.file),
+      notes: (man.notes || []).filter((n: string) => n.startsWith(name + ":")).map((n: string) => n.slice(name.length + 2)),
+    }));
+    const look = readJson(C + "looks/hybrid.parts.json") || {};
+    const hybridFiles = new Set((man.sprites || []).map((m: any) => C + m.file));
     return {
+      sheets, style: raw._style || {}, attach: (raw._attach || []).map((x: any) => ({ ...x, entry: file(C + "hybrid/" + x.file) })),
+      poses: look.poses || {}, bodyCount: (look.bodies || []).length, mouths: look.mouths || [], palette: (man.palette || []) as string[], headPx: man.head_px || 58,
+      hybridCount: hybridFiles.size, qc: exists(C + "output/manifests/qc-report.md") ? C + "output/manifests/qc-report.md" : null,
+      threeD: { prompt: C + "system/PROMPTS.md", spec: C + "SPEC.md", files: list(C + "system", { depth: 0 }).filter((f) => f.kind === "code").map((f) => ({ ...f, about: (read(f.path).match(/^"""([\s\S]*?)(?:\n\n|""")/) || [])[1]?.replace(/\s+/g, " ").trim() || "" })) },
       groups: Object.entries(groups).map(([name, files]) => ({ name, files })).sort((a, b) => a.name.localeCompare(b.name)),
-      docs: ["README.md", "SPEC.md", "hybrid/PROMPTS.md"].map((d) => "library/character/" + d).filter(exists),
+      docs: ["README.md", "hybrid/PROMPTS.md", "system/PROMPTS.md", "SPEC.md"].map((d) => "library/character/" + d).filter(exists),
       looks: list("library/character/looks", { depth: 0 }), code: list("library/character", { filter: (f) => f.kind === "code" && !f.path.includes("/output/") }),
       individualCount: list("library/character/output/individual-png").length,
     };

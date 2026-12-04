@@ -1,0 +1,669 @@
+{
+ "slug": "clipping-enhanced-studio",
+ "rubric": "1.0",
+ "scoredAt": "2026-12-02",
+ "picks": [
+  {
+   "id": "c01",
+   "status": "pick",
+   "segments": [
+    [
+     0,
+     2,
+     {
+      "dropStart": 3
+     }
+    ],
+    [
+     11,
+     15,
+     {
+      "dropStart": 11,
+      "dropEnd": 2
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 21,
+    "standalone": 18,
+    "payoff": 16,
+    "emotion": 9,
+    "specifics": 8,
+    "lastLine": 7
+   },
+   "penalties": [],
+   "score": 79,
+   "spikes": [
+    "how_to",
+    "reveal"
+   ],
+   "angle": "how-to",
+   "hookLine": "Long video in. Edited reels out.",
+   "title": "Turn any long video into fully edited reels",
+   "reason": "Opens on the promise (a long YouTube video or podcast in, fully edited reels out: motion graphics, animation, captions, sound effects, no editing experience), then how: Whisper transcribes, Claude Code finds where each useful moment starts and ends, cuts it and edits it.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 0
+    },
+    {
+     "beat": "examples",
+     "at": 1
+    },
+    {
+     "beat": "solution",
+     "at": 2
+    },
+    {
+     "beat": "steps",
+     "at": 11
+    },
+    {
+     "beat": "steps",
+     "at": 13
+    },
+    {
+     "beat": "cta",
+     "at": 15
+    }
+   ],
+   "visuals": [
+    "chips: YouTube · Podcasts",
+    "logos: Whisper (OpenAI), Claude Code",
+    "screen: Clips page",
+    "reels made by the feature"
+   ],
+   "recipe": "short-1"
+  },
+  {
+   "id": "c02",
+   "status": "pick",
+   "segments": [
+    [
+     16,
+     18,
+     {
+      "dropStart": 11
+     }
+    ],
+    [
+     20,
+     22,
+     {
+      "dropEnd": 4
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 22,
+    "standalone": 18,
+    "payoff": 18,
+    "emotion": 10,
+    "specifics": 9,
+    "lastLine": 7
+   },
+   "penalties": [],
+   "score": 84,
+   "spikes": [
+    "contrarian",
+    "big_number",
+    "before_after"
+   ],
+   "angle": "contrarian",
+   "hookLine": "Not just a cut and captions",
+   "title": "Other clipping tools just cut. This edits the whole reel",
+   "reason": "Contrarian opening (other clipping tools only cut the important part, maybe a screen recording on top), the difference (a fully edited reel: B-roll, motion graphics, animation, sound effects, built on a reference), the payoff: tested on the last video, it picked 10 reels, edited them fully, uploaded to YouTube.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 16
+    },
+    {
+     "beat": "solution",
+     "at": 18
+    },
+    {
+     "beat": "examples",
+     "at": 18
+    },
+    {
+     "beat": "number",
+     "at": 22
+    },
+    {
+     "beat": "cta",
+     "at": 22
+    }
+   ],
+   "visuals": [
+    "halves: other tools vs this",
+    "cards: B-roll · Motion graphics · Animation · Sound effects",
+    "number 10",
+    "the 10 real reels (renders)"
+   ],
+   "recipe": "short-1"
+  },
+  {
+   "id": "c03",
+   "status": "pick",
+   "segments": [
+    [
+     34,
+     39,
+     {
+      "dropStart": 2
+     }
+    ],
+    [
+     41,
+     42,
+     {
+      "dropStart": 4,
+      "dropEnd": 1
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 21,
+    "standalone": 17,
+    "payoff": 17,
+    "emotion": 9,
+    "specifics": 7,
+    "lastLine": 8
+   },
+   "penalties": [],
+   "score": 79,
+   "spikes": [
+    "reveal",
+    "how_to"
+   ],
+   "angle": "reveal",
+   "hookLine": "How it picks which moments become reels",
+   "title": "How AI decides which moments become reels",
+   "reason": "A question hook (so how does it choose?), the answer (a score for each moment: does its text follow the reel structure that holds attention from the first second to the last: a hook, loops that build curiosity and pay it off, a call to action), the payoff: the closer to this structure, the higher the score.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 34
+    },
+    {
+     "beat": "solution",
+     "at": 35
+    },
+    {
+     "beat": "steps",
+     "at": 37
+    },
+    {
+     "beat": "examples",
+     "at": 39
+    },
+    {
+     "beat": "cta",
+     "at": 42
+    }
+   ],
+   "visuals": [
+    "screen: Clips page scores",
+    "loop: hook · loop · call to action",
+    "key line: the higher the score"
+   ],
+   "recipe": "short-1"
+  },
+  {
+   "id": "c04",
+   "status": "pick",
+   "segments": [
+    [
+     45,
+     52,
+     {
+      "dropStart": 26,
+      "dropEnd": 15
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 18,
+    "standalone": 18,
+    "payoff": 17,
+    "emotion": 9,
+    "specifics": 9,
+    "lastLine": 8
+   },
+   "penalties": [
+    {
+     "type": "context_dependent",
+     "pts": 5
+    }
+   ],
+   "score": 74,
+   "spikes": [
+    "big_number",
+    "pain"
+   ],
+   "angle": "reveal",
+   "hookLine": "Why every reel plays at 1.25×",
+   "title": "Why my reels play 1.25× faster",
+   "reason": "A pain every viewer knows (scrollers have a very short attention span) and what the tool does about it: cuts mistakes and silences, keeps the reel as short as possible, speeds it up 1.25× because he talks slowly in long videos. It opens on 'it starts by cutting the mistakes': the hook title carries the question.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 45
+    },
+    {
+     "beat": "steps",
+     "at": 46
+    },
+    {
+     "beat": "solution",
+     "at": 47
+    },
+    {
+     "beat": "number",
+     "at": 49
+    },
+    {
+     "beat": "cta",
+     "at": 52
+    }
+   ],
+   "visuals": [
+    "struck chips: mistakes · silences",
+    "photo: phone scrolling",
+    "pair: 1.25× vs 1×"
+   ],
+   "recipe": "short-1"
+  },
+  {
+   "id": "c05",
+   "status": "pick",
+   "segments": [
+    [
+     56,
+     61,
+     {
+      "dropStart": 16,
+      "dropEnd": 5
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 19,
+    "standalone": 16,
+    "payoff": 16,
+    "emotion": 9,
+    "specifics": 8,
+    "lastLine": 8
+   },
+   "penalties": [
+    {
+     "type": "context_dependent",
+     "pts": 5
+    }
+   ],
+   "score": 71,
+   "spikes": [
+    "how_to",
+    "demo"
+   ],
+   "angle": "how-to",
+   "hookLine": "Fix any reel by pointing at the mistake",
+   "title": "Found a mistake in the reel? Just point at it",
+   "reason": "A how-to on the real page: watch the reel, stop where the mistake is, press Copy this clip for Claude (the exact second and the reel's name), describe the fix, Claude Code edits it. The screen recording shows every step.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 56
+    },
+    {
+     "beat": "steps",
+     "at": 59
+    },
+    {
+     "beat": "steps",
+     "at": 60
+    },
+    {
+     "beat": "solution",
+     "at": 61
+    },
+    {
+     "beat": "cta",
+     "at": 61
+    }
+   ],
+   "visuals": [
+    "screen: Clips page, Copy this clip for Claude",
+    "chips: the exact second · the reel's name"
+   ],
+   "recipe": "short-1"
+  },
+  {
+   "id": "c06",
+   "status": "pick",
+   "segments": [
+    [
+     103,
+     110,
+     {
+      "dropStart": 11,
+      "dropEnd": 10
+     }
+    ],
+    [
+     112,
+     113,
+     {
+      "dropEnd": 15
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 20,
+    "standalone": 17,
+    "payoff": 19,
+    "emotion": 10,
+    "specifics": 7,
+    "lastLine": 9
+   },
+   "penalties": [],
+   "score": 82,
+   "spikes": [
+    "reveal",
+    "before_after",
+    "demo"
+   ],
+   "angle": "reveal",
+   "hookLine": "Fix it once. Fixed in every reel.",
+   "title": "Fix a mistake once and it never comes back",
+   "reason": "Starts on the problem (mistakes in the motion graphics), the fix (copy the second, a screenshot, say what is wrong), then the reveal: the fix goes into every other reel and into the clipping process, every instruction to Claude Code is saved, so the same mistake never happens twice.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 103
+    },
+    {
+     "beat": "steps",
+     "at": 104
+    },
+    {
+     "beat": "solution",
+     "at": 106
+    },
+    {
+     "beat": "examples",
+     "at": 107
+    },
+    {
+     "beat": "cta",
+     "at": 113
+    }
+   ],
+   "visuals": [
+    "screen: copy the second / screenshot",
+    "cards: this reel · every other reel · the process",
+    "struck chip: the same mistake twice"
+   ],
+   "recipe": "short-1"
+  },
+  {
+   "id": "c07",
+   "status": "pick",
+   "segments": [
+    [
+     91,
+     96,
+     {
+      "dropEnd": 2
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 22,
+    "standalone": 17,
+    "payoff": 17,
+    "emotion": 8,
+    "specifics": 6,
+    "lastLine": 7
+   },
+   "penalties": [],
+   "score": 77,
+   "spikes": [
+    "reveal",
+    "how_to"
+   ],
+   "angle": "reveal",
+   "hookLine": "How it chooses every graphic",
+   "title": "How AI picks the right graphic for every second",
+   "reason": "Question hook (how does it know where to use each component?), the method (a context for each part of the video, matched with the meaning of each component in the library: the graphics that fit, the best of them), the payoff: it plans and directs the whole video by itself.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 91
+    },
+    {
+     "beat": "solution",
+     "at": 92
+    },
+    {
+     "beat": "steps",
+     "at": 94
+    },
+    {
+     "beat": "examples",
+     "at": 95
+    },
+    {
+     "beat": "cta",
+     "at": 96
+    }
+   ],
+   "visuals": [
+    "flow: part ↔ library",
+    "chips: the graphics that fit · the best",
+    "screen: the plan"
+   ],
+   "recipe": "short-1"
+  },
+  {
+   "id": "c08",
+   "status": "maybe",
+   "segments": [
+    [
+     68,
+     75,
+     {
+      "dropStart": 11,
+      "dropEnd": 1
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 15,
+    "standalone": 15,
+    "payoff": 14,
+    "emotion": 7,
+    "specifics": 8,
+    "lastLine": 7
+   },
+   "penalties": [],
+   "score": 66,
+   "spikes": [
+    "reveal"
+   ],
+   "angle": "list",
+   "hookLine": "Every reel follows one layout",
+   "title": "The layout behind every reel I make",
+   "reason": "The layout system (bottom: me explaining, middle: captions, top: logos and icons, under them motion graphics or B-roll). Clear, but a weak opening line.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 68
+    },
+    {
+     "beat": "steps",
+     "at": 72
+    },
+    {
+     "beat": "cta",
+     "at": 75
+    }
+   ],
+   "visuals": [
+    "a real reel with its layers named"
+   ],
+   "recipe": "short-1"
+  },
+  {
+   "id": "c09",
+   "status": "maybe",
+   "segments": [
+    [
+     98,
+     103,
+     {
+      "dropStart": 2,
+      "dropEnd": 9
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 16,
+    "standalone": 16,
+    "payoff": 14,
+    "emotion": 8,
+    "specifics": 7,
+    "lastLine": 7
+   },
+   "penalties": [],
+   "score": 68,
+   "spikes": [
+    "pain"
+   ],
+   "angle": "list",
+   "hookLine": "A reel must never be empty",
+   "title": "Why every second of a reel needs something",
+   "reason": "A reel must always be crowded; some seconds were almost empty; now every part has B-roll, a photo, a logo or a caption. Good, a little abstract without a before/after on screen.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 98
+    },
+    {
+     "beat": "solution",
+     "at": 100
+    },
+    {
+     "beat": "cta",
+     "at": 103
+    }
+   ],
+   "visuals": [
+    "cards: B-roll · photo · logo · caption"
+   ],
+   "recipe": "short-1"
+  },
+  {
+   "id": "c10",
+   "status": "maybe",
+   "segments": [
+    [
+     78,
+     85,
+     {
+      "dropStart": 4,
+      "dropEnd": 10
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 16,
+    "standalone": 16,
+    "payoff": 15,
+    "emotion": 8,
+    "specifics": 8,
+    "lastLine": 6
+   },
+   "penalties": [],
+   "score": 69,
+   "spikes": [
+    "pain",
+    "big_number"
+   ],
+   "angle": "reveal",
+   "hookLine": "I had to pick every graphic myself",
+   "title": "The 80% fix for AI video editing",
+   "reason": "The problem (picking every component and sound by hand at the exact second), 80% solved by giving every component a meaning. Close to c07 (the same idea from the other side), so a maybe.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 78
+    },
+    {
+     "beat": "number",
+     "at": 81
+    },
+    {
+     "beat": "cta",
+     "at": 85
+    }
+   ],
+   "visuals": [
+    "ring 80%",
+    "doc: component meanings"
+   ],
+   "recipe": "short-1"
+  },
+  {
+   "id": "c11",
+   "status": "drop",
+   "segments": [
+    [
+     114,
+     115,
+     {
+      "dropStart": 9
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 13,
+    "standalone": 15,
+    "payoff": 13,
+    "emotion": 6,
+    "specifics": 8,
+    "lastLine": 6
+   },
+   "penalties": [
+    {
+     "type": "context_dependent",
+     "pts": 5
+    }
+   ],
+   "score": 56,
+   "spikes": [
+    "how_to"
+   ],
+   "angle": "how-to",
+   "hookLine": "A title for every platform",
+   "title": "Claude Code writes your Shorts titles",
+   "reason": "A title and description for YouTube Shorts, and for Instagram or TikTok on request. Useful but small.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 114
+    },
+    {
+     "beat": "cta",
+     "at": 115
+    }
+   ],
+   "visuals": [
+    "screen: YouTube Studio"
+   ],
+   "recipe": "short-1",
+   "dropReason": "a small idea that needs YouTube Studio on screen to make sense"
+  }
+ ]
+}

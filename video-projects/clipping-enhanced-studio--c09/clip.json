@@ -1,0 +1,106 @@
+{
+ "parent": "clipping-enhanced-studio",
+ "clip": "c09",
+ "duration": 29.65,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 637.0666666666667,
+   "to": 644.9333333333333
+  },
+  {
+   "reel": 6.293,
+   "from": 645.2333333333333,
+   "to": 664.9666666666667
+  },
+  {
+   "reel": 22.08,
+   "from": 665.3,
+   "to": 669.7666666666667
+  },
+  {
+   "reel": 25.653,
+   "from": 670.0333333333333,
+   "to": 672.4666666666667
+  },
+  {
+   "reel": 27.6,
+   "from": 673.1333333333333,
+   "to": 675.7
+  }
+ ],
+ "crop": {
+  "x": 661,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c09",
+  "status": "maybe",
+  "segments": [
+   [
+    98,
+    103,
+    {
+     "dropStart": 2,
+     "dropEnd": 9
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 16,
+   "standalone": 16,
+   "payoff": 14,
+   "emotion": 8,
+   "specifics": 7,
+   "lastLine": 7
+  },
+  "penalties": [],
+  "score": 68,
+  "spikes": [
+   "pain"
+  ],
+  "angle": "list",
+  "hookLine": "A reel must never be empty",
+  "title": "Why every second of a reel needs something",
+  "reason": "A reel must always be crowded; some seconds were almost empty; now every part has B-roll, a photo, a logo or a caption. Good, a little abstract without a before/after on screen.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 98
+   },
+   {
+    "beat": "solution",
+    "at": 100
+   },
+   {
+    "beat": "cta",
+    "at": 103
+   }
+  ],
+  "visuals": [
+   "cards: B-roll · photo · logo · caption"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 637.1,
+    "to": 675.7,
+    "sentences": [
+     98,
+     103
+    ],
+    "words": [
+     1407,
+     1493
+    ],
+    "text": "مشكلة برضو في الـ process بتاع المنتاج ان هو الـ real لازم تبقى crowded او مزدحمة دايما بالعناصر تجذب الانتباه او الـ retention بتاع المشاهد فهو ما كانش بيعمل اللي هذا بشكل مناسب دايما كان في بعض الثواني من الـ real بتبقى شب فضيئ ويبقى فيها كلام فأنا برضو اضيتم اكتر ان هو ازاي يقدر يقسم الـ real لكذا جزء وان كل جزء دايما يبقى فيه عنصر معين سواء كان بيرول او صورة او لوجو او caption او اي نوع من انواع البصريات اللي تجذب انتباه المشاهد"
+   }
+  ],
+  "duration": 38.6,
+  "start": 637.1,
+  "end": 675.7,
+  "text": "مشكلة برضو في الـ process بتاع المنتاج ان هو الـ real لازم تبقى crowded او مزدحمة دايما بالعناصر تجذب الانتباه او الـ retention بتاع المشاهد فهو ما كانش بيعمل اللي هذا بشكل مناسب دايما كان في بعض الثواني من الـ real بتبقى شب فضيئ ويبقى فيها كلام فأنا برضو اضيتم اكتر ان هو ازاي يقدر يقسم الـ real لكذا جزء وان كل جزء دايما يبقى فيه عنصر معين سواء كان بيرول او صورة او لوجو او caption او اي نوع من انواع البصريات اللي تجذب انتباه المشاهد"
+ }
+}

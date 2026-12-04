@@ -6,6 +6,8 @@
      Over the speaker: track 6-8, transparent.
      Use: { use: "o-c-font", start, dur, track: 6, set: { ITEMS, Y, X, UNTIL } }   ITEMS: [{ icon, label, at, neg }]
      X: null = centred row (reference); a number = left edge of the row. Labels accept the kit markup *accent* ~red~ {dim}.
+     RIGHT: the row's right limit (px), e.g. the edge of the long-form side layout's screen card: a row that would run past it
+     moves left to end there (measured once the fonts are loaded; only the row's padding changes, never the timeline).
      Kit: library/longform/kit/. -->
 <template id="o-c-font-template">
   <div data-composition-id="o-c-font" data-start="0" data-duration="16.7" data-width="1920" data-height="1080">
@@ -91,6 +93,7 @@
         const ITEMS = [{"icon":"download","label":"Download the font","at":3.08},{"icon":"message-square","label":"Tell Claude its name","at":4.8},{"icon":"mouse-pointer-click","label":"Say where to use it","at":7.6}];
         const Y = 866;                        // pill top (under the face; above YouTube's controls)
         const X = 560;                       // null = the row is centred on the frame; a number = the row's left edge
+        const RIGHT = null;                   // right limit (px): a longer row moves left to end there (null = none)
         const UNTIL = 16.1;                   // the chips drop out from here, one after another (null = stay to the end)
         const SCRIM = "bottom";               // the dark gradient under the row (reference), null = none
         const DURATION = 16.7;
@@ -219,8 +222,7 @@
   // (devicon MIT, lobehub MIT, Wikimedia Commons; sources in library/logos/README.md), copied by reel:build to
   // assets/logos/brands/. Shown as an <img> on a white plate, never re-coloured or outlined. Add a logo: drop its SVG there
   // and add its name here.
-  const BRANDS = ["aftereffects", "antigravity", "chrome", "claude", "codex", "davinci", "elevenlabs", "ffmpeg", "figma", "git", "github", "html5",
-    "javascript", "nodejs", "npm", "openai", "playwright", "premierepro", "python", "react", "youtube"];
+  const BRANDS = ["aftereffects", "anthropic", "antigravity", "chrome", "claude", "codex", "davinci", "elevenlabs", "ffmpeg", "figma", "git", "github", "html5", "javascript", "nodejs", "npm", "openai", "palantir", "playwright", "premierepro", "python", "react", "youtube"];
   const BRAND_ALIAS = { premiere: "premierepro", node: "nodejs", "after-effects": "aftereffects", chatgpt: "openai", whisper: "openai" };
   K.icons = I;
   K.logos = L;
@@ -476,11 +478,16 @@
   //   "left" / "right" (name tags, side cards): 50% at the frame edge -> 0 about 880 px in, full height;
   // it starts 0.2 s before the overlay's first element and fades in over 0.45 s (power2.out, measured: not paced), and fades
   // out with the overlay (until). Every overlay component lays one under itself by default (setting SCRIM); app icons: none.
+  // side may also be a box { side: "bottom", left, right, bottom, radius } (px from the frame edges): the gradient stays inside
+  // it (the side layout's screen card, 2026-12-02: never over the camera window or the mat)
   K.scrim = (root, tl, side, at, until) => {
     if (!side) return null;
+    const box = typeof side === "object" ? side : null;
+    if (box) side = box.side || "bottom";
     const css = side === "bottom"
       ? { left: 0, right: 0, bottom: 0, height: "480px", background: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.06) 8%, rgba(0,0,0,.11) 17%, rgba(0,0,0,.18) 25%, rgba(0,0,0,.24) 33%, rgba(0,0,0,.30) 42%, rgba(0,0,0,.36) 50%, rgba(0,0,0,.40) 58%, rgba(0,0,0,.48) 75%, rgba(0,0,0,.52) 83%, rgba(0,0,0,.59) 92%, rgba(0,0,0,.62) 100%)" }
       : Object.assign({ top: 0, bottom: 0, width: "900px", background: `linear-gradient(${side === "left" ? 90 : 270}deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.45) 18%, rgba(0,0,0,.44) 27%, rgba(0,0,0,.42) 36%, rgba(0,0,0,.38) 44%, rgba(0,0,0,.30) 53%, rgba(0,0,0,.24) 62%, rgba(0,0,0,.16) 71%, rgba(0,0,0,.09) 80%, rgba(0,0,0,.03) 89%, rgba(0,0,0,0) 98%)` }, side === "left" ? { left: 0 } : { right: 0 });
+    if (box) { ["left", "right", "top", "bottom"].forEach((k) => { if (box[k] != null) css[k] = box[k] + "px"; }); if (box.radius) css.borderRadius = side === "bottom" ? `0 0 ${box.radius}px ${box.radius}px` : box.radius + "px"; }
     const s = K.el(root, "scrim", null, Object.assign({ position: "absolute", pointerEvents: "none" }, css));
     root.insertBefore(s, root.firstChild);                         // under everything the overlay draws
     K.hideAt0(tl, s, { opacity: 0 });
@@ -531,6 +538,11 @@
           if (k.strikeAt != null) K.strike(tl, ch, k.strikeAt, { css: { left: "72px", right: "24px" } });   // a struck-out negative (reference 91.35 s)
           return ch;
         });
+        if (RIGHT != null && X != null) {
+          const fit = () => { row.style.paddingLeft = px(X); const l = chips[chips.length - 1], over = l.offsetLeft + l.offsetWidth - RIGHT;
+            if (over > 0) row.style.paddingLeft = px(Math.max(24, X - over)); };
+          fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+        }
         if (UNTIL != null) K.drop(tl, chips, UNTIL, { y: 90, d: 0.25, stagger: 0.05 });
         tl.set({}, {}, DURATION);
         window.__timelines["o-c-font"] = tl;

@@ -1,0 +1,19 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "إزاي الـ AI بيشوف الموشن في صورة واحدة؟ 👀",
+    "description": "FFmpeg بياخد Screenshot لكل Frame في الرفرنس ويحطهم كلهم في Sheet واحدة.\nولما Claude Code يشوف الـ Sheet دي، بيقدر يفهم الموشن بتاعة كل Component بتتحرك إزاي.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #FFmpeg #AI #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "FFmpeg",
+      "contact sheet",
+      "computer vision"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (إزاي اتعمل Hany Studio وكل الأدوات اللي فيه): {full}"
+}

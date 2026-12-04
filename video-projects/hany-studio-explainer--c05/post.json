@@ -1,0 +1,19 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "ليه برنامج المونتاج بتاعي مفيهوش أدوات مونتاج؟",
+    "description": "مش عايز أعمل مونتاج كأني على Premiere. أنا بدّي Claude Code تعليمات وهو اللي بيعمل المونتاج.\nعشان كده صفحة الـ Edit بتوريني الـ Preview بس، جوه Claude Code Desktop، من غير ما أفتح Chrome.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #مونتاج #AI #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "HyperFrames",
+      "Claude Code Desktop",
+      "video editor"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (إزاي اتعمل Hany Studio وكل الأدوات اللي فيه): {full}"
+}

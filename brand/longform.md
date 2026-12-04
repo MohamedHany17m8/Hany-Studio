@@ -10,6 +10,7 @@ standard" once the first long-form video is finished and approved; until then th
 
 ## Presenter: the pixel character (instead of a camera recording)
 - `library/longform/components/stage/pixel-character.html` on track 3, the whole length. Rig: `library/character/pixel-rig.js`.
+- A video already made with the camera gets the character with `npm run pixel:convert -- <slug>` (skill `pixel-convert`).
 - Art: **the hybrid pipeline** (2026-11-25). The user generates the sheets in `library/character/hybrid/PROMPTS.md` with
   their image tool (style, head turns, expressions, mouths, eyes, gestures, full body); `hybrid/importer.py` puts them on
   one pixel grid (head 58 px) and one 40-colour palette with Pixel Art Studio; `hybrid/pack.py` packs the seated sprites
@@ -38,8 +39,17 @@ When the user records themself AND their screen in one take, both go on the main
 screenSpans })`, `scripts/lib/presenter-video.js`). The user's rules, every one of them asked for in the review:
 - **The screen recording is always shown whole**, the Claude Code app on the left included: no zoom in, no zoom out, no pan,
   no outline/spotlight boxes on it (`lf-callout` was rejected for this).
-- **The camera window sits on the left, above Claude Code's prompt box** (x 40 y 604, 440x248, rounded, accent hairline);
-  on the right it hid Hany Studio's navigation.
+- **The SIDE layout is the default now (the user, 2026-12-02: "I don't want it to be an overlay")**: the screen recording is
+  scaled down to 78 % into a rounded card on the right (x 386 y 119, 1498x842, accent hairline, soft shadow) and the camera
+  is a **vertical 9:16 window on the left** (x 36 y 255, 320x570, rounded, cropped round the face), "like cutting a vertical
+  reel"; both stand on the **cutting mat**, the reels' background drawn for 16:9 (`lf-backdrop` theme `mat`: 49 px grid with
+  a major line every 245 px, rulers with numbers along the top and bottom, protractor arcs, sliding left 15 px/s, the sheen,
+  in the product palette). `h.lfKit({ screenMode: "side" })`; overlays over the card stay inside it (`keyS` / `chipsS` start
+  right of Claude Code's chat at x 804, their gradient is clipped to the card, a chip row never passes the card's right
+  edge). A wall of other videos (`K.reels`: e.g. the reels a feature made, muted, rounded, rising in 0.12 s apart, one sound
+  per wall) stands on the same mat. Example: `video-projects/clipping-enhanced-studio`.
+- The older PIP layout (`screenMode: "pip"`, hany-studio-explainer): the camera window on the left above Claude Code's
+  prompt box (x 40 y 604, 440x248, rounded, accent hairline) over the whole screen recording.
 - **The camera window is never resized or zoomed as a transition.** A change of place (full camera <-> window) fades the
   window out, moves it while invisible and fades it in; a full-screen graphic fades over both videos, nothing scales.
 - **Full-screen graphics only when the screen is idle** (nothing explained on it). Measure the screen's activity (pixels

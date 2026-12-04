@@ -33,6 +33,7 @@
 //   speaker: { cutout }      the speaker cut out of the background (npx hyperframes remove-background source.mp4 -o assets/speaker-cut.webm).
 //                            In every "window" beat of the cover-panel it is laid over the green, above the window, so the head
 //                            pops out of the window like the reference. It follows the same FRAMING as #source (track 3).
+//                            choke: 0 = the matte is exact (the pixel character), it is not shrunk
 //   notes: [strings]         printed at the end (e.g. the placeholder key)
 const fs = require("fs");
 const path = require("path");
@@ -161,7 +162,12 @@ for (const f of fs.readdirSync(path.join(root, "library", "logos"))) if (f.endsW
 fs.mkdirSync(path.join(proj, "assets", "logos", "brands"), { recursive: true });
 for (const f of fs.readdirSync(path.join(root, "library", "logos", "brands"))) if (f.endsWith(".svg")) fs.copyFileSync(path.join(root, "library", "logos", "brands", f), path.join(proj, "assets", "logos", "brands", f));
 for (const [a, b] of cfg.copy || []) fs.copyFileSync(path.resolve(root, a), path.resolve(proj, b));
-for (const m of cfg.media || []) prepMedia(path.resolve(root, m.in), path.join(proj, "assets", "broll", m.out), { from: m.from, to: m.to });
+// a prepared clip is reused while it is newer than its source (its file name carries the trim, e.g. K.reels)
+for (const m of cfg.media || []) {
+  const src = path.resolve(root, m.in), out = path.join(proj, "assets", "broll", m.out);
+  if (fs.existsSync(out) && fs.existsSync(src) && fs.statSync(out).mtimeMs > fs.statSync(src).mtimeMs) continue;
+  prepMedia(src, out, { from: m.from, to: m.to });
+}
 fs.copyFileSync(path.join(root, "node_modules", "gsap", "dist", "gsap.min.js"), path.join(proj, "assets", "gsap.min.js")); // renders do not depend on the CDN
 fs.copyFileSync(path.join(root, "brand", "tokens.css"), path.join(proj, "assets", "tokens.css"));
 fs.copyFileSync(path.join(root, "library", "motion.js"), path.join(proj, "assets", "motion.js")); // motion standard used by every component
@@ -255,7 +261,7 @@ if (cfg.speaker && cfg.speaker.cutout && !PREVIEW_ONLY) {
     if (!fs.existsSync(out) || fs.statSync(out).mtimeMs < fs.statSync(cut).mtimeMs || fs.statSync(out).mtimeMs < fs.statSync(srcF).mtimeMs) {
       // the matting model's mask keeps a 1-3 px fringe of the wall behind the speaker (a white outline when the head moves, the
       // user 2026-12-01): the mask is choked 3 px and softened 1 px before it cuts the head out (measured on c08: fringe gone)
-      const graph = `[0:v]format=rgba,alphaextract,erosion,erosion,erosion,gblur=sigma=1,tpad=stop_mode=clone:stop_duration=2[ca];color=c=black:s=${sw}x${sh}:r=30,drawbox=x=${bx}:y=${by}:w=${bw}:h=${bh}:color=white:t=fill,format=gray[box];` +
+      const graph = `[0:v]format=rgba,alphaextract${cfg.speaker.choke === 0 ? "" : ",erosion,erosion,erosion,gblur=sigma=1"},tpad=stop_mode=clone:stop_duration=2[ca];color=c=black:s=${sw}x${sh}:r=30,drawbox=x=${bx}:y=${by}:w=${bw}:h=${bh}:color=white:t=fill,format=gray[box];` +
         `[ca][box]blend=all_mode=lighten:shortest=1[am];[1:v]fps=30,format=rgba,tpad=stop_mode=clone:stop_duration=2[sv];[sv][am]alphamerge[o]`;
       const r = spawnSync("ffmpeg", ["-loglevel", "error", "-y", "-c:v", "libvpx-vp9", "-ss", String(st.from), "-t", String(r2(d + 0.3)), "-i", cut, "-ss", String(st.from), "-t", String(r2(d + 0.3)), "-i", srcF, "-filter_complex", graph, "-map", "[o]", "-t", String(r2(d + 0.1)), "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-r", "30", "-g", "30", "-keyint_min", "30", "-crf", "18", "-b:v", "0",
         "-deadline", "good", "-cpu-used", "4", "-row-mt", "1", "-an", "-metadata:s:v:0", "alpha_mode=1", out], { encoding: "utf8" });
@@ -269,7 +275,7 @@ if (cfg.speaker && cfg.speaker.cutout && !PREVIEW_ONLY) {
 const MEDIA = [];
 for (const m of cfg.screens || []) MEDIA.push(fullMedia(m));
 if (cfg.presenter) MEDIA.push(...presenterBlocks(Object.assign({ D }, cfg.presenter)));
-const PANEL_KEYS = { url: "URL_TEXT", top: "TOP", h: "H", src: "SRC", focus: "FOCUS", hl: "HIGHLIGHTS", overlay: "OVERLAY", swaps: "SWAPS", header: "HEADER" };
+const PANEL_KEYS = { url: "URL_TEXT", top: "TOP", h: "H", left: "LEFT", w: "W", bar: "BAR", src: "SRC", focus: "FOCUS", hl: "HIGHLIGHTS", overlay: "OVERLAY", swaps: "SWAPS", header: "HEADER" };
 let captionFixes = null;
 const seenIds = new Set();
 for (const L of cfg.layers) {
@@ -286,7 +292,7 @@ for (const L of cfg.layers) {
   if (L.use === "screen-panel") {
     if (!L.media) throw new Error(`screen-panel ${id}: media is missing (a recording: h.rec("file.mp4"))`);
     MEDIA.push(screenMedia({ id, start: L.start, dur: L.dur, src: L.media.src, kind: L.media.kind || "video", mediaStart: (L.media.from || 0) + (L.offset || 0),
-      top: L.top, h: L.h, srcSize: L.src || { w: 1280, h: 944 }, focus: L.focus, entrance: L.entrance || "corner", track: 4 }));
+      top: L.top, h: L.h, left: L.left, w: L.w, bar: L.bar, srcSize: L.src || { w: 1280, h: 944 }, focus: L.focus, entrance: L.entrance || "corner", track: 4 }));
     const p = Object.assign({ src: { w: 1280, h: 944 }, hl: [] }, L);
     for (const [k, c] of Object.entries(PANEL_KEYS)) if (p[k] !== undefined) s = setConst(s, c, J(p[k]));
     s = setConst(s, "ENTRANCE", J(L.entrance || "corner"));
@@ -388,7 +394,7 @@ if (!PART) {
   const short = (v) => (typeof v === "string" && v.length > 240 ? v.slice(0, 237) + "…" : v);
   const clean = (o) => JSON.parse(JSON.stringify(o, (k, v) => (typeof v === "function" ? undefined : short(v))));
   write(path.join(proj, "plan.json"), JSON.stringify({
-    slug, builtAt: new Date().toISOString(), preview: PREVIEW_ONLY || undefined, format: cfg.format || "vertical", width: FW, height: FH, duration: D,
+    slug, pixelOf: cfg.pixelOf || undefined, builtAt: new Date().toISOString(), preview: PREVIEW_ONLY || undefined, format: cfg.format || "vertical", width: FW, height: FH, duration: D,
     reference: cfg.reference || null, audio: voiceSrc || cfg.audio || "assets/source.mp4", bed: cfg.sound && cfg.sound.bed || null,
     layers: cfg.layers.map((L) => ({ id: L.id || L.use, use: L.use, start: L.start, dur: L.dur, track: L.track, set: clean(L.set || {}), media: L.media ? clean(L.media) : undefined, fit: L.fit || undefined, top: L.top, h: L.h })),
     sfx: (cfg.sfx || []).map((x) => ({ file: x.file, at: x.at, dur: x.dur, track: x.track, volume: x.volume ?? 0.55 })),

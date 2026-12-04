@@ -5,6 +5,11 @@ const crypto = require("crypto");
 const { spawnSync } = require("child_process");
 const tools = require("./tools");
 
+// the parts of a finished split-layout reel in its own 1080x1920 pixels: strip y 180-350, stage 365-925, captions ~990-1100,
+// speaker window from 1330 with the head from ~1110 (R.reelBox)
+const REEL_PARTS = { speaker: { x: 80, y: 1100, w: 920, h: 805 }, captions: { x: 50, y: 972, w: 980, h: 146 }, top: { x: 40, y: 172, w: 1000, h: 770 },
+  strip: { x: 50, y: 182, w: 980, h: 176 }, stage: { x: 50, y: 360, w: 980, h: 578 } };
+
 function makeHelpers(root, proj) {
   const r2 = (n) => Math.round(n * 100) / 100;
   return {
@@ -72,6 +77,16 @@ function makeHelpers(root, proj) {
         stage: (scale = 0.56, dy = 0) => { const cy = SPLIT.stage.top + SPLIT.stage.h / 2; return { scale, x: q(540 - 960 * scale), y: q(cy - 540 * scale + dy) }; },
         // the stage area for a screen-panel card: { top, h }
         card: () => ({ top: SPLIT.stage.top, h: SPLIT.stage.h }),
+        // a vertical reel (a finished reel playing on the page) shown WHOLE: a 9:16 window with no browser toolbar, centred,
+        // from just under the strip items to the stage's bottom; never a wide card with black sides (the user, 2026-12-02).
+        // Focus the screen-panel on the reel's own rectangle on the page (9:16, e.g. { t: 0, x: 976, y: 170, w: 474 }).
+        reelCard: (top = 345) => { const h = SPLIT.stage.top + SPLIT.stage.h - top, w = Math.round((h - 10) * 9 / 16) + 10;
+          return { top, h, left: Math.round(540 - w / 2), w, bar: false }; },
+        // a finished reel FILE (1080x1920) in that window: src { w: 1080, h: 1920 }, focus [{ t: 0, x: 0, y: 0, w: 1080 }]; its
+        // parts (the split layout, measured on reel-hany-studio-explainer--c01 / --c09) boxed as he names them:
+        // hl: [R.reelBox("speaker", 7.4, 11.3, panelStart), …] — part: speaker | captions | strip | stage | top (strip + stage)
+        reelParts: REEL_PARTS,
+        reelBox: (part, t0, t1, base = 0) => Object.assign({ t: q(t0 - base), until: q(t1 - base) }, REEL_PARTS[part]),
       };
     },
     randomKey: (prefix = "sk-") => prefix + crypto.randomBytes(4).toString("hex") + "••••••••••" + crypto.randomBytes(2).toString("hex"),
@@ -89,7 +104,7 @@ function makeHelpers(root, proj) {
     // mouth shapes from the narration + transcript, cached in lipsync.json (rebuilt when either input changes)
     lipsync: (o = {}) => {
       const audio = path.join(proj, o.audio || "assets/narration.wav"), tr = path.join(proj, "transcript.json"), out = path.join(proj, "lipsync.json");
-      const key = [audio, tr].map((f) => { const s = fs.statSync(f); return s.size + "-" + Math.round(s.mtimeMs); }).join("|") + "|v1";
+      const key = [audio, tr].map((f) => { const s = fs.statSync(f); return s.size + "-" + Math.round(s.mtimeMs); }).join("|") + "|v2";
       if (fs.existsSync(out)) { const c = readJson(out); if (c.key === key) return c.mouth; }
       const { mouthTrack } = require("./lipsync");
       const words = readJson(tr).words;
@@ -98,6 +113,9 @@ function makeHelpers(root, proj) {
       console.log(`  lip sync: ${mouth.length} mouth changes`);
       return mouth;
     },
+    // the pixel version of another video (npm run pixel:convert writes the beats.js that calls it): the original's config with
+    // the pixel character's speaker video in place of the camera take (scripts/lib/pixel-speaker.js)
+    pixelVersion(cfg, o) { return require("./pixel-speaker").pixelVersion(this, cfg, o); },
     autoActs: (o = {}) => require("./lipsync").autoActs(readJson(path.join(proj, "transcript.json")).words, o),
     // time of a spoken phrase (transcript.json), the first occurrence at or after `after` s: { s, e } of its first / last word
     at: (phrase, after = 0, which = "s") => {
@@ -115,8 +133,17 @@ function makeHelpers(root, proj) {
     // reuses it): const K = h.lfKit(); K.key(…), K.chips(…), K.app(…), K.photo(…), K.stat(…), K.S(…), K.chapter(…), K.SCR(…);
     // return K.done({ D, presenter, … }) — cuts the screen recording around the full-screen scenes and calls h.longform.
     // o.sx: left edge of overlays that sit beside the screen content (right of Claude Code's panel); o.chapters: the chapter list
+    // o.screenMode: how the screen recording is shown — "pip" (whole frame, camera window over it: hany-studio-explainer) or
+    // "side" (the user, 2026-12-02: the screen scaled into a card on the right, the camera in a tall window beside it, on the
+    // moving mat; overlays over the screen keep their dark gradient inside the card: K.CARD)
     lfKit(o = {}) {
-      const h = this, SX = o.sx ?? 560, MISS = [], scenes = [], ov = [], screen = [], sfx = [];
+      const h = this, MISS = [], scenes = [], ov = [], screen = [], sfx = [], rec = [], MODE = o.screenMode || "pip";
+      const SR = require("./presenter-video").SRECT.side;
+      // the side layout's screen card on the frame, and a source-pixel position of the recording -> frame pixels
+      const CARD = { x: SR.x, y: SR.y, w: Math.round(1920 * SR.s), h: Math.round(1080 * SR.s), s: SR.s, at: (x, y) => ({ x: Math.round(SR.x + x * SR.s), y: Math.round(SR.y + y * SR.s) }) };
+      const SX = o.sx ?? (MODE === "side" ? CARD.x + Math.round(510 * SR.s) + 20 : 560);
+      // over the side layout's card, the bottom gradient stays inside the card (never over the camera window or the mat)
+      const scrimS = MODE === "side" ? { scrim: { side: "bottom", left: CARD.x, right: 1920 - CARD.x - CARD.w, bottom: 1080 - CARD.y - CARD.h, radius: SR.r } } : {};
       const P = (q, after = 0, fb) => { try { return h.at(q, after); } catch (e) { MISS.push(q + " @" + after); return fb != null ? fb : after + 1; } };
       const S = (id, from, to, type, data, mode = "hide") => scenes.push({ id, from, to, type, data, mode });
       const O = (id, from, to, type, data) => ov.push({ id, from, to, type, data });
@@ -127,25 +154,41 @@ function makeHelpers(root, proj) {
         O(id, from, to, "chips", Object.assign({ items, until: to - 0.3 }, x));
       };
       const K = {
-        P, S, O, key, chips, scenes, overlays: ov, screen, sfx, MISS, SX,
-        keyS: (id, from, to, text) => key(id, from, to, text, { x: SX }),
-        chipsS: (id, from, to, items, x = {}) => chips(id, from, to, items, Object.assign({ x: SX }, x)),
+        P, S, O, key, chips, scenes, overlays: ov, screen, sfx, recordings: rec, MISS, SX, CARD, MODE,
+        // a wall of vertical videos — other projects' renders, e.g. the reels clipped from a long video (2026-12-02): side by
+        // side, centred, rounded and framed, rising in one after another (0.12 s apart); the presenter is hidden while they
+        // play. items: [{ project, file, at }] (at: the second of that render to start from). x: { h (700), y (60), gap (44), x }.
+        // Returns the wall's geometry, so an overlay can sit beside or under it.
+        reels: (id, from, to, items, x = {}) => {
+          const hh = x.h || 700, w = Math.round(hh * 9 / 16), gap = x.gap ?? 44, n = items.length, y = x.y ?? 60;
+          const x0 = x.x ?? Math.round((1920 - (n * w + (n - 1) * gap)) / 2);
+          items.forEach((it, i) => {
+            const st = h.r2(from + i * 0.12), len = to - st;
+            rec.push({ id: id + "-" + i, from: st, to, file: `reel-${it.project}-${it.at}-${Math.ceil(len)}.mp4`, in: `video-projects/${it.project}/renders/${it.file}`,
+              inFrom: it.at, inTo: h.r2(it.at + len + 0.5), frame: { x: x0 + i * (w + gap), y, w, h: hh }, srcSize: { w: 1080, h: 1920 }, mode: "hide",
+              radius: 22, border: true, rise: true, track: 20 + i });
+          });
+          return { x: x0, y, w, h: hh, gap, right: x0 + n * w + (n - 1) * gap };
+        },
+        keyS: (id, from, to, text, x = {}) => key(id, from, to, text, Object.assign({ x: SX }, scrimS, x)),
+        // over the side layout's card a chip row never runs past the card's right edge (lf-chips RIGHT)
+        chipsS: (id, from, to, items, x = {}) => chips(id, from, to, items, Object.assign({ x: SX }, scrimS, MODE === "side" ? { right: CARD.x + CARD.w - 24 } : {}, x)),
         app: (id, from, to, icon, label, x = {}) => O(id, from, to, "appicon", Object.assign({ icon, label, at: from + 0.05, until: to - 0.3, color: "#ffffff" }, x)),
         // photos: 3 s at most (the engine enforces it), left of the face (camera full)
         photo: (id, at, src, x = {}) => O(id, at, at + 3, "photo", Object.assign({ src: "assets/images/" + src, at: at + 0.05, until: at + 2.7, x: 110, y: 170, w: 600, h: 400, tilt: -2.5 }, x)),
         stat: (id, from, to, icon, kicker, value, at, x = {}) => O(id, from, to, "statchip", Object.assign({ icon, kicker, value, suffix: "", x: SX, y: 120, w: 620, at, until: to - 0.3, scrim: null }, x)),
         chapter: (i, at) => S("ch-" + (i + 1), at, at + 2.8, "steps", { style: "chapters", window: o.window || "", steps: o.chapters || [], current: i, at: at + 0.5 }),
         // the screen recording is on (camera in its window), whole, never zoomed
-        SCR: (from, to, mode = "pip") => screen.push({ from, to, mode }),
+        SCR: (from, to, mode = MODE) => screen.push({ from, to, mode }),
         done(a) {
-          const cuts = scenes.map((s) => [s.from, s.to]).sort((x, y) => x[0] - y[0]), screenSpans = [];
+          const cuts = scenes.map((s) => [s.from, s.to]).concat(rec.map((r) => [r.from, r.to])).sort((x, y) => x[0] - y[0]), screenSpans = [];
           for (const sp of screen) {
             let t = sp.from;
             for (const [s0, s1] of cuts) { if (s1 <= t || s0 >= sp.to) continue; if (s0 > t + 0.3) screenSpans.push({ from: t, to: s0, mode: sp.mode }); t = Math.max(t, s1); }
             if (sp.to > t + 0.3) screenSpans.push({ from: t, to: sp.to, mode: sp.mode });
           }
           if (MISS.length) console.warn("  phrases not found (fallback times used): " + MISS.join(" | "));
-          return h.longform(Object.assign({ scenes, overlays: ov, shots: [], screenSpans, sfxAuto: true, sfx }, a));
+          return h.longform(Object.assign({ scenes, overlays: ov, shots: [], screenSpans, sfxAuto: true, sfx, recordings: rec }, a));
         },
       };
       return K;

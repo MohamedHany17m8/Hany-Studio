@@ -11,7 +11,8 @@
    The rig only copies pixels (no scaling, no rotation, no blending): every frame stays true pixel art. Everything is a
    pure function of t, so preview = render.
 
-   Inputs: ART, MOUTH [[t, shape]], ACTS [{ t, pose, dur }], NODS [t], SEED, DURATION.
+   Inputs: ART, MOUTH [[t, shape]], ACTS [{ t, pose, dur }], NODS [t], SEED, DURATION; scene: false = the character alone, on
+   transparent (the cut-out of a pixel speaker video, scripts/lib/pixel-speaker.js); front: false = no desk, mic and laptop in front.
    Mouth shapes X A B C D E F (scripts/lib/lipsync.js) -> X-rest A-mbp B-teeth C-ah D-wide E-o F-oo; a pause of 0.6 s or
    longer shows the closed smile.
    Poses (ART.poses): rest talk explain open one two three raise point pointL shrug together wave think thumbs chest.
@@ -92,7 +93,7 @@
     function draw(t) {
       t = Math.max(0, Math.min(D, t));
       ctx.clearRect(0, 0, W, H);
-      put("studio-back");
+      if (data.scene !== false) put("studio-back");
       const lab = bodyAt(t), b = P["body-" + lab];
       if (b) {
         const by = breath(t), nod = CALM.has(lab) ? nodAt(t) : 0, hy = by + nod;
@@ -105,7 +106,7 @@
         const ey = eyeAt(t);
         if (ey !== "open") put("blink-" + lab + "-" + ey, hy);
       }
-      put("studio-front");
+      if (data.scene !== false && data.front !== false) put("studio-front");
     }
     return { draw: draw, W: W, H: H, poses: Object.keys(POSES), bodyAt: bodyAt };
   }

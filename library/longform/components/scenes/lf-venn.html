@@ -42,7 +42,7 @@
           K.rise(tl, [ic, l], 0.25 + i * 0.1, { y: 8 });
           if (k.at != null) { const lb = [l, ic]; K.hideAt0(tl, lb, { filter: "brightness(0.5)" }); tl.fromTo(lb, { filter: "brightness(0.5)" }, { filter: "brightness(1)", duration: 0.3, ease: "power3.out", immediateRender: false }, k.at); }
         });
-        const lens = K.el(R, "", `<svg width="1920" height="1080" style="position:absolute;left:0;top:0"><defs><clipPath id="c${uid}"><circle cx="${cl}" cy="${cy}" r="${r}"/></clipPath><radialGradient id="r${uid}"><stop offset="0" stop-color="#5ff0c8" stop-opacity=".9"/><stop offset="1" stop-color="#14a37e" stop-opacity=".25"/></radialGradient></defs><circle cx="${cr}" cy="${cy}" r="${r}" fill="url(#r${uid})" clip-path="url(#c${uid})"/></svg>`);
+        const lens = K.el(R, "", `<svg width="1920" height="1080" style="position:absolute;left:0;top:0"><defs><clipPath id="c${uid}"><circle cx="${cl}" cy="${cy}" r="${r}"/></clipPath><radialGradient id="r${uid}"><stop offset="0" stop-color="var(--lf-teal-1, #5ff0c8)" stop-opacity=".9"/><stop offset="1" stop-color="var(--lf-teal-2, #14a37e)" stop-opacity=".25"/></radialGradient></defs><circle cx="${cr}" cy="${cy}" r="${r}" fill="url(#r${uid})" clip-path="url(#c${uid})"/></svg>`);
         K.fade(tl, lens, AT);
         if (CHIP) {
           const wrap = K.el(R, "", null, { position: "absolute", left: 0, right: 0, top: px(cy + r + 22), display: "flex", justifyContent: "center" });

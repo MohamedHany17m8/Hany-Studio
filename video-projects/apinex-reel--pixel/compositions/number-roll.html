@@ -1,0 +1,120 @@
+<!-- COMPONENT: number-roll — big number on an odometer (digits roll in vertically, left to right), a fill bar, and logo chips that
+     light up one by one. 1080x1920. Measured from references/short-1 beat 3 (sheet zoom-7.33-0.9):
+       card already full size on the cut · tag fades in 0.25 s · digits roll 0.30-0.85 s (each ~0.3 s, 0.07 s stagger) with the bar
+       filling alongside · chips 0.75 s on, 0.1 s apart, grey -> colour · "refills daily" tag ~2 s.
+     Use: copy to compositions/. Edit VALUE, TAG, SUB, CHIPS ({ logo: svg path or letter, label }), REFILL, TOP/H, the times.
+     ENTRANCE "none" (reference) or "bar". Transforms/opacity only; deterministic. -->
+<template id="number-roll-template">
+  <div data-composition-id="number-roll" data-start="0" data-duration="2.7" data-width="1080" data-height="1920">
+    <div class="nr-card">
+      <div class="nr-tag" data-layout-allow-overlap><b>FREE</b><span></span></div>
+      <div class="nr-refill"></div>
+      <div class="nr-panel">
+        <div class="nr-value"></div>
+        <div class="nr-bar"><div class="nr-fill"></div></div>
+        <div class="nr-sub"></div>
+      </div>
+      <div class="nr-like">on models like</div>
+      <div class="nr-chips"></div>
+      <i class="h c tl"></i><i class="h c tr"></i><i class="h c bl"></i><i class="h c br"></i>
+      <i class="h p tm"></i><i class="h p bm"></i><i class="h v lm"></i><i class="h v rm"></i>
+      <div class="nr-cursor"><svg width="40" height="48" viewBox="0 0 54 64"><path d="M4 2 L4 50 L16 39 L25 60 L34 56 L25 36 L42 36 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    </div>
+
+    <style>
+      [data-composition-id="number-roll"] { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-display); }
+      [data-composition-id="number-roll"] .nr-card {
+        position: absolute; left: var(--card-left); top: var(--card-top); width: var(--card-w); height: var(--card-h);
+        background: var(--surface); border: 3px solid var(--border); border-radius: 6px; transform-origin: 50% 50%;
+      }
+      [data-composition-id="number-roll"] .nr-tag { position: absolute; left: 36px; top: 30px; display: flex; align-items: center; gap: 14px; font: 700 28px var(--font-display); color: var(--text); }
+      [data-composition-id="number-roll"] .nr-tag b { padding: 3px 10px; border-radius: 6px; font: 800 18px var(--font-display); color: var(--tag-fg, #3ddc84); border: 2px solid var(--tag-border, #2f9e5f); background: var(--tag-bg, #10301f); }
+      [data-composition-id="number-roll"] .nr-refill { position: absolute; right: 36px; top: 34px; font: 700 22px var(--font-display); color: var(--accent); opacity: 0; }
+      [data-composition-id="number-roll"] .nr-panel { position: absolute; left: 30px; right: 30px; top: 90px; height: 250px; border-radius: 14px; border: 2px solid #2a2a30;
+        background: radial-gradient(ellipse 45% 70% at 50% 20%, rgba(70, 200, 140, 0.35), transparent 75%), linear-gradient(90deg, #191b1d, #1c2c25 50%, #191b1d); overflow: hidden; }
+      [data-composition-id="number-roll"] .nr-value { position: absolute; left: 36px; top: 34px; display: flex; font: 800 132px/140px var(--font-display); color: var(--text); letter-spacing: -2px; }
+      [data-composition-id="number-roll"] .od { position: relative; display: inline-block; height: 140px; }
+      [data-composition-id="number-roll"] .od u { visibility: hidden; text-decoration: none; }
+      [data-composition-id="number-roll"] .od i { position: absolute; left: 0; right: 0; top: 0; font-style: normal; text-align: center; }
+      [data-composition-id="number-roll"] .nr-bar { position: absolute; left: 36px; right: 36px; top: 186px; height: 10px; border-radius: 999px; background: #2a2a30; overflow: hidden; }
+      [data-composition-id="number-roll"] .nr-fill { width: 100%; height: 100%; background: var(--tag-fg, #3ddc84); transform-origin: 0 50%; }
+      [data-composition-id="number-roll"] .nr-sub { position: absolute; left: 36px; top: 206px; font: 600 22px var(--font-body); color: var(--text-dim); }
+      [data-composition-id="number-roll"] .nr-like { position: absolute; left: 36px; top: 372px; font: 600 22px var(--font-body); color: var(--text-dim); opacity: 0; }
+      [data-composition-id="number-roll"] .nr-chips { position: absolute; left: 30px; right: 30px; top: 416px; display: flex; gap: 22px; }
+      [data-composition-id="number-roll"] .nr-chip { width: 108px; text-align: center; font: 600 20px var(--font-body); color: var(--text-dim); }
+      [data-composition-id="number-roll"] .nr-chip div { width: 108px; height: 108px; border-radius: 22px; background: #fff center / 62% no-repeat; display: flex; align-items: center; justify-content: center; font: 800 40px var(--font-display); color: var(--text-dark); margin-bottom: 10px; }
+      [data-composition-id="number-roll"] .h { position: absolute; background: #fff; box-shadow: 0 0 0 2px rgba(0,0,0,0.25); }
+      [data-composition-id="number-roll"] .h.c { width: 18px; height: 18px; border-radius: 50%; }
+      [data-composition-id="number-roll"] .tl { left: -11px; top: -11px; } [data-composition-id="number-roll"] .tr { right: -11px; top: -11px; }
+      [data-composition-id="number-roll"] .bl { left: -11px; bottom: -11px; } [data-composition-id="number-roll"] .br { right: -11px; bottom: -11px; }
+      [data-composition-id="number-roll"] .h.p { width: 44px; height: 13px; border-radius: 999px; left: 50%; margin-left: -22px; }
+      [data-composition-id="number-roll"] .tm { top: -8px; } [data-composition-id="number-roll"] .bm { bottom: -8px; }
+      [data-composition-id="number-roll"] .h.v { width: 13px; height: 44px; border-radius: 999px; top: 50%; margin-top: -22px; }
+      [data-composition-id="number-roll"] .lm { left: -8px; } [data-composition-id="number-roll"] .rm { right: -8px; }
+      [data-composition-id="number-roll"] .nr-cursor { position: absolute; right: -32px; top: -6px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35)); }
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="number-roll"]';
+        const VALUE = 3000000;                                  // EDIT
+        const TAG = "tokens every day", SUB = "today's allowance", REFILL = "↻ refills daily";   // EDIT
+        const BADGE = "FREE";                                   // EDIT: the small tag before TAG ("" = none)
+        const LIKE = "on models like";                          // EDIT: the line above the chips (hidden when there are no CHIPS)
+        const CHIPS = [{"logo":"assets/logos/openai.svg","label":"GPT"},{"logo":"assets/logos/claude.svg","label":"Claude"},{"logo":"assets/logos/gemini.svg","label":"Gemini"},{"logo":"assets/logos/deepseek.svg","label":"DeepSeek"},{"logo":"assets/logos/zhipu.svg","label":"GLM"},{"logo":"assets/logos/kimi.svg","label":"Kimi"}];   // EDIT
+        const TOP = 252, H = 728;                               // EDIT: tokens --card-top / --card-h
+        const TAG_AT = 0.33, ROLL_START = 0.38, DIGIT_DUR = 0.3, DIGIT_GAP = 0.07;
+        const CHIP_START = 0.88, CHIP_GAP = 0.1, REFILL_AT = 2;
+        const ENTRANCE = "none";
+        const DURATION = 2.7;                                     // EDIT: keep equal to data-duration
+
+        const $ = function (c) { return document.querySelector(root + " " + c); };
+        const card = $(".nr-card"); card.style.top = TOP + "px"; card.style.height = H + "px";
+        $(".nr-tag span").textContent = TAG; $(".nr-sub").textContent = SUB; $(".nr-refill").textContent = REFILL;
+        const badge = $(".nr-tag b"); if (BADGE) badge.textContent = BADGE; else badge.style.display = "none";
+        $(".nr-like").textContent = LIKE; if (!CHIPS.length) $(".nr-like").style.display = "none";
+        const val = $(".nr-value");
+        const digits = [];
+        String(VALUE).replace(/\B(?=(\d{3})+(?!\d))/g, ",").split("").forEach(function (ch) {
+          if (!/\d/.test(ch)) { const s = document.createElement("span"); s.textContent = ch; val.appendChild(s); return; }
+          const od = document.createElement("span"); od.className = "od"; od.setAttribute("data-layout-allow-overlap", "");
+          od.innerHTML = "<u>0</u><i></i><i></i>"; val.appendChild(od);
+          digits.push({ d: Number(ch), a: od.children[1], b: od.children[2], p: { v: -1 } });
+        });
+        CHIPS.forEach(function (c) {
+          const d = document.createElement("div"); d.className = "nr-chip";
+          d.innerHTML = "<div></div><span></span>";
+          if (/\.(svg|png|jpg|webp)$/i.test(c.logo)) d.firstChild.style.backgroundImage = "url('" + c.logo + "')"; else d.firstChild.textContent = c.logo;
+          d.querySelector("span").textContent = c.label;
+          $(".nr-chips").appendChild(d);
+        });
+
+        // roller: v = -1 blank, 0..9 digits, 10 + d = d after a full turn; two glyphs per slot, the next one slides up into place
+        const glyph = function (k) { return k < 0 ? "" : String(k % 10); };
+        const roll = function (g) { const k = Math.floor(g.p.v), f = g.p.v - k; g.a.textContent = glyph(k); g.b.textContent = glyph(k + 1);
+          gsap.set(g.a, { y: -f * 56, opacity: 1 - f }); gsap.set(g.b, { y: (1 - f) * 56, opacity: f }); };
+        digits.forEach(function (g, k) { g.p.v = k === 0 ? 0 : -1; roll(g); });
+        const tl = gsap.timeline({ paused: true });
+        if (ENTRANCE === "bar") tl.fromTo(card, { scaleX: 0.07 }, { scaleX: 1, duration: 0.2, ease: "power2.out" }, 0);
+        tl.fromTo($(".nr-tag"), { opacity: 0.3 }, { opacity: 1, duration: 0.1 }, TAG_AT);
+        gsap.set($(".nr-tag"), { opacity: 0 }); tl.set($(".nr-tag"), { opacity: 0 }, 0);
+        // first digit shows 0 from the start (reference: "0,   ,"), the rest are blank until they roll
+        digits.forEach(function (g, k) {
+          const v0 = k === 0 ? 0 : -1;
+          tl.set(g.p, { v: v0, onComplete: function () { roll(g); } }, 0);
+          tl.fromTo(g.p, { v: v0 }, { v: 10 + g.d, duration: DIGIT_DUR, ease: "power3.out", onUpdate: function () { roll(g); }, immediateRender: false }, ROLL_START + k * DIGIT_GAP);
+        });
+        const rollEnd = ROLL_START + (digits.length - 1) * DIGIT_GAP + DIGIT_DUR;
+        tl.fromTo($(".nr-fill"), { scaleX: 0 }, { scaleX: 1, duration: rollEnd - ROLL_START, ease: "power1.out" }, ROLL_START);
+        tl.fromTo($(".nr-like"), { opacity: 0 }, { opacity: 1, duration: 0.1 }, CHIP_START - 0.05);
+        gsap.set(root + " .nr-chip", { opacity: 0 }); tl.set(root + " .nr-chip", { opacity: 0 }, 0);
+        tl.to(root + " .nr-chip", { opacity: 0.35, duration: 0.01, stagger: CHIP_GAP }, CHIP_START);
+        tl.to(root + " .nr-chip", { opacity: 1, duration: 0.1, stagger: CHIP_GAP }, CHIP_START + 0.1);
+        tl.to($(".nr-refill"), { opacity: 1, duration: 0.15 }, REFILL_AT);
+        tl.set({}, {}, DURATION);
+        window.__timelines["number-roll"] = tl;
+      })();
+    </script>
+  </div>
+</template>

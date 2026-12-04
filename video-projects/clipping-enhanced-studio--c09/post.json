@@ -1,0 +1,20 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "الـ Reel ما ينفعش يبقى فيه ثانية فاضية… وده الحل",
+    "description": "الـ Reel لازم يبقى Crowded: عناصر تشد الانتباه وتحافظ على الـ Retention بتاع المشاهد.\nكان في ثواني شبه فاضية فيها كلام بس، فبقى يقسّم الـ Reel لأجزاء، وكل جزء فيه عنصر: B-roll أو صورة أو لوجو أو Caption أو أي نوع من البصريات.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #AI #Reels #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "retention",
+      "viewer attention",
+      "B-roll",
+      "reel editing tips"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (إزاي بيمنتج كل ثانية في الـ Reel): {full}"
+}

@@ -4,8 +4,21 @@
 > cleaned and locked by Pixel Art Studio. The procedural 3D model below (`system/`) was rejected for the character (clingy
 > shirt showing belly and calves, childish face) and remains only for the studio and as a fallback.
 
+**New here?** Open Hany Studio (`npm run os`), Character, Start here: this whole folder explained from A to Z, with the prompts
+to copy, the place to drop the images, the build button and the window that converts videos.
+
+| | 2D (hybrid) | 3D (procedural) |
+|---|---|---|
+| prompts | `hybrid/sheets.json` -> `hybrid/PROMPTS.md` (`npm run character:prompts`) | `system/PROMPTS.md` |
+| made by | an image model, then `hybrid/importer.py` and `hybrid/pack.py` | Claude Code's Python (`system/`) |
+| build | `npm run character:build` | `system/build.py`, `qc.py`, `sheets.py` |
+| used for | the character in every video | the studio room only |
+
 ## Hybrid pipeline (the character)
-1. Generate the sheets in `hybrid/PROMPTS.md` (attach the 3 images in `hybrid/attach/`), save them in `hybrid/inbox/` with
+Steps 2 to 4 and the rig pack in one command: `npm run character:build` (the character before is kept; `-- --restore` puts it
+back, `-- --own` for another person). `npm run pixel:convert -- <slug>` then puts the character in a finished video.
+
+1. Generate the sheets in `hybrid/PROMPTS.md` (5 are needed to talk: 01, 06, 08a, 08b, 08c) (attach the 3 images in `hybrid/attach/`), save them in `hybrid/inbox/` with
    the exact names.
 2. `.venv/Scripts/python.exe library/character/hybrid/importer.py`: keys out the magenta, slices each grid
    (`hybrid/sheets.json`), scales every cell so the head is 58 px (Pixel Art Studio block sampling: one pixel grid for

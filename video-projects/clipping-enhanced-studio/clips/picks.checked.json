@@ -1,0 +1,935 @@
+{
+ "slug": "clipping-enhanced-studio",
+ "checkedAt": "2026-12-02T13:42:44.170Z",
+ "ok": true,
+ "errors": [],
+ "warnings": [
+  "c01: crosses a chapter boundary",
+  "c04: crosses a chapter boundary"
+ ],
+ "picks": [
+  {
+   "id": "c01",
+   "status": "pick",
+   "segments": [
+    [
+     0,
+     2,
+     {
+      "dropStart": 3
+     }
+    ],
+    [
+     11,
+     15,
+     {
+      "dropStart": 11,
+      "dropEnd": 2
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 21,
+    "standalone": 18,
+    "payoff": 16,
+    "emotion": 9,
+    "specifics": 8,
+    "lastLine": 7
+   },
+   "penalties": [],
+   "score": 79,
+   "spikes": [
+    "how_to",
+    "reveal"
+   ],
+   "angle": "how-to",
+   "hookLine": "Long video in. Edited reels out.",
+   "title": "Turn any long video into fully edited reels",
+   "reason": "Opens on the promise (a long YouTube video or podcast in, fully edited reels out: motion graphics, animation, captions, sound effects, no editing experience), then how: Whisper transcribes, Claude Code finds where each useful moment starts and ends, cuts it and edits it.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 0
+    },
+    {
+     "beat": "examples",
+     "at": 1
+    },
+    {
+     "beat": "solution",
+     "at": 2
+    },
+    {
+     "beat": "steps",
+     "at": 11
+    },
+    {
+     "beat": "steps",
+     "at": 13
+    },
+    {
+     "beat": "cta",
+     "at": 15
+    }
+   ],
+   "visuals": [
+    "chips: YouTube · Podcasts",
+    "logos: Whisper (OpenAI), Claude Code",
+    "screen: Clips page",
+    "reels made by the feature"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 0.6,
+     "to": 15.83,
+     "sentences": [
+      0,
+      2
+     ],
+     "words": [
+      3,
+      40
+     ],
+     "text": "ستقدر تضع فيديوهات اليوتيوب الطويلة أو البودكاست وهو يعمل منها فيديوهات Reels منتجها بالكامل فيها موشن جرافيكس وانيميشن وكابشنز وفيها ساوند افك وكل هذا من غير ما يكون عنده خبرة في برومنج المنتاج أو الفيديو إيدتينج بشكل عام"
+    },
+    {
+     "from": 68.56,
+     "to": 95.32,
+     "sentences": [
+      11,
+      15
+     ],
+     "words": [
+      147,
+      186
+     ],
+     "text": "ونبدأ ان احنا نعملو باستخدام موديل زي وده موديل وابنسورس وبندي ويبدأ يحلل ويشوف ايه الاماكن اللي اتقال فيها معلومة مفيدة اولها كان واخرها كان معلومة مفيدة فعلا ويبدأ انه ياخد كل الاجزاء دي ويقطعها من الفيديو الاصلي ويبدأ يمنتجها"
+    }
+   ],
+   "duration": 42,
+   "start": 0.6,
+   "end": 95.32,
+   "text": "ستقدر تضع فيديوهات اليوتيوب الطويلة أو البودكاست وهو يعمل منها فيديوهات Reels منتجها بالكامل فيها موشن جرافيكس وانيميشن وكابشنز وفيها ساوند افك وكل هذا من غير ما يكون عنده خبرة في برومنج المنتاج أو الفيديو إيدتينج بشكل عام … ونبدأ ان احنا نعملو باستخدام موديل زي وده موديل وابنسورس وبندي ويبدأ يحلل ويشوف ايه الاماكن اللي اتقال فيها معلومة مفيدة اولها كان واخرها كان معلومة مفيدة فعلا ويبدأ انه ياخد كل الاجزاء دي ويقطعها من الفيديو الاصلي ويبدأ يمنتجها"
+  },
+  {
+   "id": "c02",
+   "status": "pick",
+   "segments": [
+    [
+     16,
+     18,
+     {
+      "dropStart": 11
+     }
+    ],
+    [
+     20,
+     22,
+     {
+      "dropEnd": 4
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 22,
+    "standalone": 18,
+    "payoff": 18,
+    "emotion": 10,
+    "specifics": 9,
+    "lastLine": 7
+   },
+   "penalties": [],
+   "score": 84,
+   "spikes": [
+    "contrarian",
+    "big_number",
+    "before_after"
+   ],
+   "angle": "contrarian",
+   "hookLine": "Not just a cut and captions",
+   "title": "Other clipping tools just cut. This edits the whole reel",
+   "reason": "Contrarian opening (other clipping tools only cut the important part, maybe a screen recording on top), the difference (a fully edited reel: B-roll, motion graphics, animation, sound effects, built on a reference), the payoff: tested on the last video, it picked 10 reels, edited them fully, uploaded to YouTube.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 16
+    },
+    {
+     "beat": "solution",
+     "at": 18
+    },
+    {
+     "beat": "examples",
+     "at": 18
+    },
+    {
+     "beat": "number",
+     "at": 22
+    },
+    {
+     "beat": "cta",
+     "at": 22
+    }
+   ],
+   "visuals": [
+    "halves: other tools vs this",
+    "cards: B-roll · Motion graphics · Animation · Sound effects",
+    "number 10",
+    "the 10 real reels (renders)"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 101.12,
+     "to": 124.42,
+     "sentences": [
+      16,
+      18
+     ],
+     "words": [
+      200,
+      248
+     ],
+     "text": "في طبيع مشاريع كل اللي هي بتعمله انها بتقص الجزء المهم من الفيديو الطويل وتحط عليه وممكن فوقه يبقى سكرين ريكورد لو حد بشرح حاجة بس المشروع ده بما انه هو يقدر يعمل ريل بتمنتج بالكامل في كل المكونات الاساسية للريل زي البي رول والموشن جرافيك والانيميشن والساوند افك"
+    },
+    {
+     "from": 132.26,
+     "to": 150.44,
+     "sentences": [
+      20,
+      22
+     ],
+     "words": [
+      263,
+      298
+     ],
+     "text": "فانا خليته يعمل منتج بالكامل للريل مش مجرد اس وكابشن فانا جربت الفيديو دي على فيديو اليوتيوب اللي فات اللي اتكلمت فيه عن البروجيك يقدر يختار عشرة ريلز ومنتجهم بالكامل وانا رفعتهم على قناة اليوتيوب هنا"
+    }
+   ],
+   "duration": 41.5,
+   "start": 101.12,
+   "end": 150.44,
+   "text": "في طبيع مشاريع كل اللي هي بتعمله انها بتقص الجزء المهم من الفيديو الطويل وتحط عليه وممكن فوقه يبقى سكرين ريكورد لو حد بشرح حاجة بس المشروع ده بما انه هو يقدر يعمل ريل بتمنتج بالكامل في كل المكونات الاساسية للريل زي البي رول والموشن جرافيك والانيميشن والساوند افك … فانا خليته يعمل منتج بالكامل للريل مش مجرد اس وكابشن فانا جربت الفيديو دي على فيديو اليوتيوب اللي فات اللي اتكلمت فيه عن البروجيك يقدر يختار عشرة ريلز ومنتجهم بالكامل وانا رفعتهم على قناة اليوتيوب هنا"
+  },
+  {
+   "id": "c03",
+   "status": "pick",
+   "segments": [
+    [
+     34,
+     39,
+     {
+      "dropStart": 2
+     }
+    ],
+    [
+     41,
+     42,
+     {
+      "dropStart": 4,
+      "dropEnd": 1
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 21,
+    "standalone": 17,
+    "payoff": 17,
+    "emotion": 9,
+    "specifics": 7,
+    "lastLine": 8
+   },
+   "penalties": [],
+   "score": 79,
+   "spikes": [
+    "reveal",
+    "how_to"
+   ],
+   "angle": "reveal",
+   "hookLine": "How it picks which moments become reels",
+   "title": "How AI decides which moments become reels",
+   "reason": "A question hook (so how does it choose?), the answer (a score for each moment: does its text follow the reel structure that holds attention from the first second to the last: a hook, loops that build curiosity and pay it off, a call to action), the payoff: the closer to this structure, the higher the score.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 34
+    },
+    {
+     "beat": "solution",
+     "at": 35
+    },
+    {
+     "beat": "steps",
+     "at": 37
+    },
+    {
+     "beat": "examples",
+     "at": 39
+    },
+    {
+     "beat": "cta",
+     "at": 42
+    }
+   ],
+   "visuals": [
+    "screen: Clips page scores",
+    "loop: hook · loop · call to action",
+    "key line: the higher the score"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 221.2,
+     "to": 255.91,
+     "sentences": [
+      34,
+      39
+     ],
+     "words": [
+      426,
+      510
+     ],
+     "text": "طيب الاختيار ده بيحصل بناء على ايه بناء على سكور هو بيديه لكل مقطع بيشوف النص بتاعه بيمشي بـ structure الريل اللي بيحافظ على الريتنشن او بيحافظ على انتباه المشاهد ولا لا لان الريل النجح هو اللي بيقدر يجزب انتباه المشاهد من اول ثانية الاخر ثانية في الفيديو وعشان الريل يعمل حاجة زي دي لازم يبتدي بـ hook وينتهي بـ call to action والريل ذات نفسه جواه يبقى loop بتبقى عبارة عن ان انت بتسير فضول المشاهد وفي الاخر تدي له المعلومة اللي هو مستنيها"
+    },
+    {
+     "from": 264.62,
+     "to": 272.32,
+     "sentences": [
+      41,
+      42
+     ],
+     "words": [
+      536,
+      554
+     ],
+     "text": "فكل مكان المقطع اللي هو قصه من الفيديو بيمشي مع الـ structure ده كلما الـ score بتاعه بيبقى اعلى"
+    }
+   ],
+   "duration": 42.4,
+   "start": 221.2,
+   "end": 272.32,
+   "text": "طيب الاختيار ده بيحصل بناء على ايه بناء على سكور هو بيديه لكل مقطع بيشوف النص بتاعه بيمشي بـ structure الريل اللي بيحافظ على الريتنشن او بيحافظ على انتباه المشاهد ولا لا لان الريل النجح هو اللي بيقدر يجزب انتباه المشاهد من اول ثانية الاخر ثانية في الفيديو وعشان الريل يعمل حاجة زي دي لازم يبتدي بـ hook وينتهي بـ call to action والريل ذات نفسه جواه يبقى loop بتبقى عبارة عن ان انت بتسير فضول المشاهد وفي الاخر تدي له المعلومة اللي هو مستنيها … فكل مكان المقطع اللي هو قصه من الفيديو بيمشي مع الـ structure ده كلما الـ score بتاعه بيبقى اعلى"
+  },
+  {
+   "id": "c04",
+   "status": "pick",
+   "segments": [
+    [
+     45,
+     52,
+     {
+      "dropStart": 26,
+      "dropEnd": 15
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 18,
+    "standalone": 18,
+    "payoff": 17,
+    "emotion": 9,
+    "specifics": 9,
+    "lastLine": 8
+   },
+   "penalties": [
+    {
+     "type": "context_dependent",
+     "pts": 5
+    }
+   ],
+   "score": 74,
+   "spikes": [
+    "big_number",
+    "pain"
+   ],
+   "angle": "reveal",
+   "hookLine": "Why every reel plays at 1.25×",
+   "title": "Why my reels play 1.25× faster",
+   "reason": "A pain every viewer knows (scrollers have a very short attention span) and what the tool does about it: cuts mistakes and silences, keeps the reel as short as possible, speeds it up 1.25× because he talks slowly in long videos. It opens on 'it starts by cutting the mistakes': the hook title carries the question.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 45
+    },
+    {
+     "beat": "steps",
+     "at": 46
+    },
+    {
+     "beat": "solution",
+     "at": 47
+    },
+    {
+     "beat": "number",
+     "at": 49
+    },
+    {
+     "beat": "cta",
+     "at": 52
+    }
+   ],
+   "visuals": [
+    "struck chips: mistakes · silences",
+    "photo: phone scrolling",
+    "pair: 1.25× vs 1×"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 298.38,
+     "to": 339.42,
+     "sentences": [
+      45,
+      52
+     ],
+     "words": [
+      617,
+      706
+     ],
+     "text": "بيبدأ يقطع الاماكن اللي فيها اخطاء في الكلام ويبدأ يقطع الاماكن اللي فيها سكوت بحيث ان هو يقلل المدة بتاع الـ real بقدر الامكان لان المشاهد اللي بيعمل scrolling الـ attention span بتاعه بتبقى ضعيفة جدا فلازم نقلل الاحتمالية ان هو يسكرول الـ real بقدر الامكان ويبعد ما بيقص الاماكن دي بيعمل زيادة في سرعة الـ real بنسبة 1 وربع بحيث ان الاقاع بتاع الـ real برضو يبقى سريع لو انا مثلا بكلم ببطء وانا بكلم ببطء في الفيديوهات الطويلة بتاعتي فالـ real انا خليت انه يزوده بنسبة 1 وربع"
+    }
+   ],
+   "duration": 41,
+   "start": 298.38,
+   "end": 339.42,
+   "text": "بيبدأ يقطع الاماكن اللي فيها اخطاء في الكلام ويبدأ يقطع الاماكن اللي فيها سكوت بحيث ان هو يقلل المدة بتاع الـ real بقدر الامكان لان المشاهد اللي بيعمل scrolling الـ attention span بتاعه بتبقى ضعيفة جدا فلازم نقلل الاحتمالية ان هو يسكرول الـ real بقدر الامكان ويبعد ما بيقص الاماكن دي بيعمل زيادة في سرعة الـ real بنسبة 1 وربع بحيث ان الاقاع بتاع الـ real برضو يبقى سريع لو انا مثلا بكلم ببطء وانا بكلم ببطء في الفيديوهات الطويلة بتاعتي فالـ real انا خليت انه يزوده بنسبة 1 وربع"
+  },
+  {
+   "id": "c05",
+   "status": "pick",
+   "segments": [
+    [
+     56,
+     61,
+     {
+      "dropStart": 16,
+      "dropEnd": 5
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 19,
+    "standalone": 16,
+    "payoff": 16,
+    "emotion": 9,
+    "specifics": 8,
+    "lastLine": 8
+   },
+   "penalties": [
+    {
+     "type": "context_dependent",
+     "pts": 5
+    }
+   ],
+   "score": 71,
+   "spikes": [
+    "how_to",
+    "demo"
+   ],
+   "angle": "how-to",
+   "hookLine": "Fix any reel by pointing at the mistake",
+   "title": "Found a mistake in the reel? Just point at it",
+   "reason": "A how-to on the real page: watch the reel, stop where the mistake is, press Copy this clip for Claude (the exact second and the reel's name), describe the fix, Claude Code edits it. The screen recording shows every step.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 56
+    },
+    {
+     "beat": "steps",
+     "at": 59
+    },
+    {
+     "beat": "steps",
+     "at": 60
+    },
+    {
+     "beat": "solution",
+     "at": 61
+    },
+    {
+     "beat": "cta",
+     "at": 61
+    }
+   ],
+   "visuals": [
+    "screen: Clips page, Copy this clip for Claude",
+    "chips: the exact second · the reel's name"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 372.14,
+     "to": 411.08,
+     "sentences": [
+      56,
+      61
+     ],
+     "words": [
+      785,
+      883
+     ],
+     "text": "بيجي دورك انت ان انت تبدأ تعمل preview او ان انت تراجع المنتاج اللي هو عمله ونفس الـ process بتعدل في الفيديوهات الطويلة انت بتتفرج على الـ real بتلاقي نقطة معينة حصل فيها خطأ انت مش عايزك ولي اللي عليك ان انت تروحان على copy this clip for clode هنا بيعمل نسخ للمنطقة اللي انت وقفت عندها وبيحدد المكان بالضبط بالثانية وبيحدد مكان الـ real بالاسم بحيث انه يبقى عارف دلوقتي احنا بنتكلم عن انه مكان بالضبط فيه الـ real وانت هنا بقى تبدأ تكلمه توصف له التعديل اللي انت عايزه او الخطأ اللي حصل بحيث انه يبدأ يعده"
+    }
+   ],
+   "duration": 38.9,
+   "start": 372.14,
+   "end": 411.08,
+   "text": "بيجي دورك انت ان انت تبدأ تعمل preview او ان انت تراجع المنتاج اللي هو عمله ونفس الـ process بتعدل في الفيديوهات الطويلة انت بتتفرج على الـ real بتلاقي نقطة معينة حصل فيها خطأ انت مش عايزك ولي اللي عليك ان انت تروحان على copy this clip for clode هنا بيعمل نسخ للمنطقة اللي انت وقفت عندها وبيحدد المكان بالضبط بالثانية وبيحدد مكان الـ real بالاسم بحيث انه يبقى عارف دلوقتي احنا بنتكلم عن انه مكان بالضبط فيه الـ real وانت هنا بقى تبدأ تكلمه توصف له التعديل اللي انت عايزه او الخطأ اللي حصل بحيث انه يبدأ يعده"
+  },
+  {
+   "id": "c06",
+   "status": "pick",
+   "segments": [
+    [
+     103,
+     110,
+     {
+      "dropStart": 11,
+      "dropEnd": 10
+     }
+    ],
+    [
+     112,
+     113,
+     {
+      "dropEnd": 15
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 20,
+    "standalone": 17,
+    "payoff": 19,
+    "emotion": 10,
+    "specifics": 7,
+    "lastLine": 9
+   },
+   "penalties": [],
+   "score": 82,
+   "spikes": [
+    "reveal",
+    "before_after",
+    "demo"
+   ],
+   "angle": "reveal",
+   "hookLine": "Fix it once. Fixed in every reel.",
+   "title": "Fix a mistake once and it never comes back",
+   "reason": "Starts on the problem (mistakes in the motion graphics), the fix (copy the second, a screenshot, say what is wrong), then the reveal: the fix goes into every other reel and into the clipping process, every instruction to Claude Code is saved, so the same mistake never happens twice.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 103
+    },
+    {
+     "beat": "steps",
+     "at": 104
+    },
+    {
+     "beat": "solution",
+     "at": 106
+    },
+    {
+     "beat": "examples",
+     "at": 107
+    },
+    {
+     "beat": "cta",
+     "at": 113
+    }
+   ],
+   "visuals": [
+    "screen: copy the second / screenshot",
+    "cards: this reel · every other reel · the process",
+    "struck chip: the same mistake twice"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 676.12,
+     "to": 706.76,
+     "sentences": [
+      103,
+      110
+     ],
+     "words": [
+      1495,
+      1572
+     ],
+     "text": "كان فيه شوية اخطاء فيه الـ motion graphics وطبعا كانت تقوم بعمل كوبة للثانية اللي حصل فيها الخطأ ده وممكن تاخد سكرينشوت للخطأ اللي في الـ motion graphics وتقوله ان حصل كذا كذا كذا وعايزك تعدله هو بكل وساطة هيعدله ومش بس فيه الـ real دي بل في كل الـ reals التانية اللي عمل لها clipping وهيحط الـ instruction دي في الـ process بتاعتي الـ clipping بشكل عام بحيث ان الفيديوهات الجاية كذلك ما يحصلش فيها نفس المشكلة"
+    },
+    {
+     "from": 711.38,
+     "to": 722.02,
+     "sentences": [
+      112,
+      113
+     ],
+     "words": [
+      1586,
+      1611
+     ],
+     "text": "اي instruction انا اديها لـ cloud code دايما تتخزن ودايما يتعمل حسابها في كل في اي process تانية هتحصل شباهها بحيث انهم يقعشف نفس الخطأ تانية"
+    }
+   ],
+   "duration": 41.3,
+   "start": 676.12,
+   "end": 722.02,
+   "text": "كان فيه شوية اخطاء فيه الـ motion graphics وطبعا كانت تقوم بعمل كوبة للثانية اللي حصل فيها الخطأ ده وممكن تاخد سكرينشوت للخطأ اللي في الـ motion graphics وتقوله ان حصل كذا كذا كذا وعايزك تعدله هو بكل وساطة هيعدله ومش بس فيه الـ real دي بل في كل الـ reals التانية اللي عمل لها clipping وهيحط الـ instruction دي في الـ process بتاعتي الـ clipping بشكل عام بحيث ان الفيديوهات الجاية كذلك ما يحصلش فيها نفس المشكلة … اي instruction انا اديها لـ cloud code دايما تتخزن ودايما يتعمل حسابها في كل في اي process تانية هتحصل شباهها بحيث انهم يقعشف نفس الخطأ تانية"
+  },
+  {
+   "id": "c07",
+   "status": "pick",
+   "segments": [
+    [
+     91,
+     96,
+     {
+      "dropEnd": 2
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 22,
+    "standalone": 17,
+    "payoff": 17,
+    "emotion": 8,
+    "specifics": 6,
+    "lastLine": 7
+   },
+   "penalties": [],
+   "score": 77,
+   "spikes": [
+    "reveal",
+    "how_to"
+   ],
+   "angle": "reveal",
+   "hookLine": "How it chooses every graphic",
+   "title": "How AI picks the right graphic for every second",
+   "reason": "Question hook (how does it know where to use each component?), the method (a context for each part of the video, matched with the meaning of each component in the library: the graphics that fit, the best of them), the payoff: it plans and directs the whole video by itself.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 91
+    },
+    {
+     "beat": "solution",
+     "at": 92
+    },
+    {
+     "beat": "steps",
+     "at": 94
+    },
+    {
+     "beat": "examples",
+     "at": 95
+    },
+    {
+     "beat": "cta",
+     "at": 96
+    }
+   ],
+   "visuals": [
+    "flow: part ↔ library",
+    "chips: the graphics that fit · the best",
+    "screen: the plan"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 591.08,
+     "to": 628.72,
+     "sentences": [
+      91,
+      96
+     ],
+     "words": [
+      1302,
+      1387
+     ],
+     "text": "طيب هو بقى بيعرف الـ component ده هيستخدمها في الفيديو ازاي بيدي context برضو لكل جزء في الفيديو ويحاول يشوف ايه الـ components اللي تنفع مع الـ context تاعها هينفع مع context او الصياق بتاع الجزء ده من الفيديو ويبدأ يختار مجموعة الـ motion graphics اللي تنفع في الجزء ده من الفيديو ويبدأ يحطهم كلهم او يحط الاحسن منهم او الانسب فالعملية دي بتوفر عليك جزء المانت او الجزء اليدوي ان انا ابدأ اختار بنفسي كل فيديو وانه هيقدر يعمل planning و direction للفيديو كله لوحده"
+    }
+   ],
+   "duration": 37.6,
+   "start": 591.08,
+   "end": 628.72,
+   "text": "طيب هو بقى بيعرف الـ component ده هيستخدمها في الفيديو ازاي بيدي context برضو لكل جزء في الفيديو ويحاول يشوف ايه الـ components اللي تنفع مع الـ context تاعها هينفع مع context او الصياق بتاع الجزء ده من الفيديو ويبدأ يختار مجموعة الـ motion graphics اللي تنفع في الجزء ده من الفيديو ويبدأ يحطهم كلهم او يحط الاحسن منهم او الانسب فالعملية دي بتوفر عليك جزء المانت او الجزء اليدوي ان انا ابدأ اختار بنفسي كل فيديو وانه هيقدر يعمل planning و direction للفيديو كله لوحده"
+  },
+  {
+   "id": "c08",
+   "status": "maybe",
+   "segments": [
+    [
+     68,
+     75,
+     {
+      "dropStart": 11,
+      "dropEnd": 1
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 15,
+    "standalone": 15,
+    "payoff": 14,
+    "emotion": 7,
+    "specifics": 8,
+    "lastLine": 7
+   },
+   "penalties": [],
+   "score": 66,
+   "spikes": [
+    "reveal"
+   ],
+   "angle": "list",
+   "hookLine": "Every reel follows one layout",
+   "title": "The layout behind every reel I make",
+   "reason": "The layout system (bottom: me explaining, middle: captions, top: logos and icons, under them motion graphics or B-roll). Clear, but a weak opening line.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 68
+    },
+    {
+     "beat": "steps",
+     "at": 72
+    },
+    {
+     "beat": "cta",
+     "at": 75
+    }
+   ],
+   "visuals": [
+    "a real reel with its layers named"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 464.58,
+     "to": 502.68,
+     "sentences": [
+      68,
+      75
+     ],
+     "words": [
+      1029,
+      1112
+     ],
+     "text": "انا حاولت ان انا عملله system يمشي عليه لكل الـ reals اللي هو عملها الـ reals اللي هنعملها بعدين ويساعدك ان احنا في النص اللي تحت من الـ real يبقى دايما يبقى فيه اما انا نفسي بشرح وفي نص الـ real بيبقى فيه الـ caption او الكلام اللي انا بقوله وفي النص اللي فوق حاجتين اما logos وايكونات فوق وتحتها motion graphic او B -roll للـ screen اللي انا بشرح منها او B -roll للفيديوهات مثلا او صور ليه علاقة بالكلام اللي انا بشرح"
+    }
+   ],
+   "duration": 38.1,
+   "start": 464.58,
+   "end": 502.68,
+   "text": "انا حاولت ان انا عملله system يمشي عليه لكل الـ reals اللي هو عملها الـ reals اللي هنعملها بعدين ويساعدك ان احنا في النص اللي تحت من الـ real يبقى دايما يبقى فيه اما انا نفسي بشرح وفي نص الـ real بيبقى فيه الـ caption او الكلام اللي انا بقوله وفي النص اللي فوق حاجتين اما logos وايكونات فوق وتحتها motion graphic او B -roll للـ screen اللي انا بشرح منها او B -roll للفيديوهات مثلا او صور ليه علاقة بالكلام اللي انا بشرح"
+  },
+  {
+   "id": "c09",
+   "status": "maybe",
+   "segments": [
+    [
+     98,
+     103,
+     {
+      "dropStart": 2,
+      "dropEnd": 9
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 16,
+    "standalone": 16,
+    "payoff": 14,
+    "emotion": 8,
+    "specifics": 7,
+    "lastLine": 7
+   },
+   "penalties": [],
+   "score": 68,
+   "spikes": [
+    "pain"
+   ],
+   "angle": "list",
+   "hookLine": "A reel must never be empty",
+   "title": "Why every second of a reel needs something",
+   "reason": "A reel must always be crowded; some seconds were almost empty; now every part has B-roll, a photo, a logo or a caption. Good, a little abstract without a before/after on screen.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 98
+    },
+    {
+     "beat": "solution",
+     "at": 100
+    },
+    {
+     "beat": "cta",
+     "at": 103
+    }
+   ],
+   "visuals": [
+    "cards: B-roll · photo · logo · caption"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 637.1,
+     "to": 675.7,
+     "sentences": [
+      98,
+      103
+     ],
+     "words": [
+      1407,
+      1493
+     ],
+     "text": "مشكلة برضو في الـ process بتاع المنتاج ان هو الـ real لازم تبقى crowded او مزدحمة دايما بالعناصر تجذب الانتباه او الـ retention بتاع المشاهد فهو ما كانش بيعمل اللي هذا بشكل مناسب دايما كان في بعض الثواني من الـ real بتبقى شب فضيئ ويبقى فيها كلام فأنا برضو اضيتم اكتر ان هو ازاي يقدر يقسم الـ real لكذا جزء وان كل جزء دايما يبقى فيه عنصر معين سواء كان بيرول او صورة او لوجو او caption او اي نوع من انواع البصريات اللي تجذب انتباه المشاهد"
+    }
+   ],
+   "duration": 38.6,
+   "start": 637.1,
+   "end": 675.7,
+   "text": "مشكلة برضو في الـ process بتاع المنتاج ان هو الـ real لازم تبقى crowded او مزدحمة دايما بالعناصر تجذب الانتباه او الـ retention بتاع المشاهد فهو ما كانش بيعمل اللي هذا بشكل مناسب دايما كان في بعض الثواني من الـ real بتبقى شب فضيئ ويبقى فيها كلام فأنا برضو اضيتم اكتر ان هو ازاي يقدر يقسم الـ real لكذا جزء وان كل جزء دايما يبقى فيه عنصر معين سواء كان بيرول او صورة او لوجو او caption او اي نوع من انواع البصريات اللي تجذب انتباه المشاهد"
+  },
+  {
+   "id": "c10",
+   "status": "maybe",
+   "segments": [
+    [
+     78,
+     85,
+     {
+      "dropStart": 4,
+      "dropEnd": 10
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 16,
+    "standalone": 16,
+    "payoff": 15,
+    "emotion": 8,
+    "specifics": 8,
+    "lastLine": 6
+   },
+   "penalties": [],
+   "score": 69,
+   "spikes": [
+    "pain",
+    "big_number"
+   ],
+   "angle": "reveal",
+   "hookLine": "I had to pick every graphic myself",
+   "title": "The 80% fix for AI video editing",
+   "reason": "The problem (picking every component and sound by hand at the exact second), 80% solved by giving every component a meaning. Close to c07 (the same idea from the other side), so a maybe.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 78
+    },
+    {
+     "beat": "number",
+     "at": 81
+    },
+    {
+     "beat": "cta",
+     "at": 85
+    }
+   ],
+   "visuals": [
+    "ring 80%",
+    "doc: component meanings"
+   ],
+   "recipe": "short-1",
+   "cuts": [
+    {
+     "from": 524.1,
+     "to": 567.43,
+     "sentences": [
+      78,
+      85
+     ],
+     "words": [
+      1152,
+      1260
+     ],
+     "text": "بس كان فيه مشكلة وهي ان انا ببقى مضطر ان انا ادخل على الـ library وانه هو الـ components اللي انا عايز استخدمها او ادخل على الـ sound effects وحدد له الـ sound effects اللي انا عايز استخدمه عند الثانية المعينة طبعا دي كانت مشكلة لها علاقة بالـ direction او الاخراج او الـ planning بتاع المونتاج بشكل عام فانا علشان احل حاجة زي دي طبعا حلتها بنسبة 80 % الحل اللي انا وصلت له ان انا بدأت ادي context او صياق او meaning لكل components تعمله استخراج من الـ reference بحيث انه يعرف الـ component ده بستخدمه امتى استخدمه امتى استخدمه امتى مستخدمه امتى مستخدمهش هو بيمثل ايه بالظبط"
+    }
+   ],
+   "duration": 43.3,
+   "start": 524.1,
+   "end": 567.43,
+   "text": "بس كان فيه مشكلة وهي ان انا ببقى مضطر ان انا ادخل على الـ library وانه هو الـ components اللي انا عايز استخدمها او ادخل على الـ sound effects وحدد له الـ sound effects اللي انا عايز استخدمه عند الثانية المعينة طبعا دي كانت مشكلة لها علاقة بالـ direction او الاخراج او الـ planning بتاع المونتاج بشكل عام فانا علشان احل حاجة زي دي طبعا حلتها بنسبة 80 % الحل اللي انا وصلت له ان انا بدأت ادي context او صياق او meaning لكل components تعمله استخراج من الـ reference بحيث انه يعرف الـ component ده بستخدمه امتى استخدمه امتى استخدمه امتى مستخدمه امتى مستخدمهش هو بيمثل ايه بالظبط"
+  },
+  {
+   "id": "c11",
+   "status": "drop",
+   "segments": [
+    [
+     114,
+     115,
+     {
+      "dropStart": 9
+     }
+    ]
+   ],
+   "scores": {
+    "hook": 13,
+    "standalone": 15,
+    "payoff": 13,
+    "emotion": 6,
+    "specifics": 8,
+    "lastLine": 6
+   },
+   "penalties": [
+    {
+     "type": "context_dependent",
+     "pts": 5
+    }
+   ],
+   "score": 56,
+   "spikes": [
+    "how_to"
+   ],
+   "angle": "how-to",
+   "hookLine": "A title for every platform",
+   "title": "Claude Code writes your Shorts titles",
+   "reason": "A title and description for YouTube Shorts, and for Instagram or TikTok on request. Useful but small.",
+   "beats": [
+    {
+     "beat": "hook",
+     "at": 114
+    },
+    {
+     "beat": "cta",
+     "at": 115
+    }
+   ],
+   "visuals": [
+    "screen: YouTube Studio"
+   ],
+   "recipe": "short-1",
+   "dropReason": "a small idea that needs YouTube Studio on screen to make sense",
+   "cuts": [
+    {
+     "from": 731.04,
+     "to": 750.22,
+     "sentences": [
+      114,
+      115
+     ],
+     "words": [
+      1636,
+      1681
+     ],
+     "text": "انا اديت برضو لـ cloud instruction انه هو يعمل لي title و description مناسب لي اليوتيوب shorts لان انا هنزلها بشكل اساسي على اليوتيوب انت طبعا لو هتنزلها على انستجرام او تيك توك ممكن تدي لـ cloud code instruction انه هو يعمل لك title و description"
+    }
+   ],
+   "duration": 19.2,
+   "start": 731.04,
+   "end": 750.22,
+   "text": "انا اديت برضو لـ cloud instruction انه هو يعمل لي title و description مناسب لي اليوتيوب shorts لان انا هنزلها بشكل اساسي على اليوتيوب انت طبعا لو هتنزلها على انستجرام او تيك توك ممكن تدي لـ cloud code instruction انه هو يعمل لك title و description"
+  }
+ ]
+}

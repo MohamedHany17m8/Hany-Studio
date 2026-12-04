@@ -1,0 +1,20 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "لقيت غلطة في الـ Reel؟ وقّف عندها وقول لـ Claude Code",
+    "description": "لقيت غلطة في الـ Reel؟ وقّف عندها، اضغط Copy this clip for Claude، وقول لـ Claude Code يعدّلها.\nبينسخ الثانية بالظبط واسم الـ Reel، فيعرف إحنا بنتكلم عن أنهي مكان، وانت توصف له التعديل اللي عايزه.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #AI #مونتاج #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "edit with AI",
+      "video review",
+      "Hany Studio",
+      "AI workflow"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (المراجعة والتعديل خطوة بخطوة): {full}"
+}

@@ -1,0 +1,167 @@
+{
+ "parent": "clipping-enhanced-studio",
+ "clip": "c01",
+ "duration": 30.96,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 0.5666666666666667,
+   "to": 7.966666666666667
+  },
+  {
+   "reel": 5.92,
+   "from": 8.333333333333334,
+   "to": 9.833333333333334
+  },
+  {
+   "reel": 7.12,
+   "from": 10.4,
+   "to": 15.8
+  },
+  {
+   "reel": 11.44,
+   "from": 68.56666666666666,
+   "to": 70.8
+  },
+  {
+   "reel": 13.227,
+   "from": 71,
+   "to": 74.5
+  },
+  {
+   "reel": 16.027,
+   "from": 74.7,
+   "to": 82.3
+  },
+  {
+   "reel": 22.107,
+   "from": 83.1,
+   "to": 88.2
+  },
+  {
+   "reel": 26.187,
+   "from": 88.83333333333333,
+   "to": 89.43333333333334
+  },
+  {
+   "reel": 26.667,
+   "from": 89.73333333333333,
+   "to": 93.7
+  },
+  {
+   "reel": 29.84,
+   "from": 93.93333333333334,
+   "to": 95.33333333333333
+  }
+ ],
+ "crop": {
+  "x": 661,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c01",
+  "status": "pick",
+  "segments": [
+   [
+    0,
+    2,
+    {
+     "dropStart": 3
+    }
+   ],
+   [
+    11,
+    15,
+    {
+     "dropStart": 11,
+     "dropEnd": 2
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 21,
+   "standalone": 18,
+   "payoff": 16,
+   "emotion": 9,
+   "specifics": 8,
+   "lastLine": 7
+  },
+  "penalties": [],
+  "score": 79,
+  "spikes": [
+   "how_to",
+   "reveal"
+  ],
+  "angle": "how-to",
+  "hookLine": "Long video in. Edited reels out.",
+  "title": "Turn any long video into fully edited reels",
+  "reason": "Opens on the promise (a long YouTube video or podcast in, fully edited reels out: motion graphics, animation, captions, sound effects, no editing experience), then how: Whisper transcribes, Claude Code finds where each useful moment starts and ends, cuts it and edits it.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 0
+   },
+   {
+    "beat": "examples",
+    "at": 1
+   },
+   {
+    "beat": "solution",
+    "at": 2
+   },
+   {
+    "beat": "steps",
+    "at": 11
+   },
+   {
+    "beat": "steps",
+    "at": 13
+   },
+   {
+    "beat": "cta",
+    "at": 15
+   }
+  ],
+  "visuals": [
+   "chips: YouTube · Podcasts",
+   "logos: Whisper (OpenAI), Claude Code",
+   "screen: Clips page",
+   "reels made by the feature"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 0.6,
+    "to": 15.83,
+    "sentences": [
+     0,
+     2
+    ],
+    "words": [
+     3,
+     40
+    ],
+    "text": "ستقدر تضع فيديوهات اليوتيوب الطويلة أو البودكاست وهو يعمل منها فيديوهات Reels منتجها بالكامل فيها موشن جرافيكس وانيميشن وكابشنز وفيها ساوند افك وكل هذا من غير ما يكون عنده خبرة في برومنج المنتاج أو الفيديو إيدتينج بشكل عام"
+   },
+   {
+    "from": 68.56,
+    "to": 95.32,
+    "sentences": [
+     11,
+     15
+    ],
+    "words": [
+     147,
+     186
+    ],
+    "text": "ونبدأ ان احنا نعملو باستخدام موديل زي وده موديل وابنسورس وبندي ويبدأ يحلل ويشوف ايه الاماكن اللي اتقال فيها معلومة مفيدة اولها كان واخرها كان معلومة مفيدة فعلا ويبدأ انه ياخد كل الاجزاء دي ويقطعها من الفيديو الاصلي ويبدأ يمنتجها"
+   }
+  ],
+  "duration": 42,
+  "start": 0.6,
+  "end": 95.32,
+  "text": "ستقدر تضع فيديوهات اليوتيوب الطويلة أو البودكاست وهو يعمل منها فيديوهات Reels منتجها بالكامل فيها موشن جرافيكس وانيميشن وكابشنز وفيها ساوند افك وكل هذا من غير ما يكون عنده خبرة في برومنج المنتاج أو الفيديو إيدتينج بشكل عام … ونبدأ ان احنا نعملو باستخدام موديل زي وده موديل وابنسورس وبندي ويبدأ يحلل ويشوف ايه الاماكن اللي اتقال فيها معلومة مفيدة اولها كان واخرها كان معلومة مفيدة فعلا ويبدأ انه ياخد كل الاجزاء دي ويقطعها من الفيديو الاصلي ويبدأ يمنتجها"
+ }
+}

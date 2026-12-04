@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Clipping Enhanced Studio</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=block"
+    />
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <link rel="stylesheet" href="assets/theme.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      [data-composition-id="main"] { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      [data-composition-id="main"] .layer { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- Long-form horizontal standard (brand/longform.md). The presenter is the pixel character (track 3), the narration is
+         assets/narration.wav (track 1). Everything between the markers is written by npm run reel:build from beats.js. -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="830.61"
+      data-width="1920"
+      data-height="1080"
+    >
+      <audio id="source-audio" data-start="0" data-duration="830.61" data-track-index="1" src="assets/voice.wav" data-volume="1"></audio>
+
+      <!-- LAYERS-START -->
+      <div id="lf-backdrop" class="layer" data-composition-id="lf-backdrop" data-composition-src="compositions/lf-backdrop.html" data-start="0" data-duration="830.61" data-track-index="0" data-width="1920" data-height="1080"></div>
+
+      <!-- SCREEN-MEDIA-START -->
+      <div id="sm-rec-w-hook-0" class="sm-clip" data-screen-media="rec-w-hook-0" data-rect="325,60,394,700" style="position:absolute;left:325px;top:60px;width:394px;height:700px;overflow:hidden;background:#111;opacity:0;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:scale(0.365);"><video id="sm-rec-w-hook-0-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/reel-hany-studio-explainer--c04-1-7.mp4" muted playsinline data-start="4.9" data-duration="6.4" data-media-start="0" data-track-index="20"></video></div><div style="position:absolute;inset:0;border:3px solid var(--lf-accent, #6b6bff);border-radius:inherit;pointer-events:none;"></div></div>
+      <div id="sm-rec-w-hook-1" class="sm-clip" data-screen-media="rec-w-hook-1" data-rect="763,60,394,700" style="position:absolute;left:763px;top:60px;width:394px;height:700px;overflow:hidden;background:#111;opacity:0;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:scale(0.365);"><video id="sm-rec-w-hook-1-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/reel-hany-studio-explainer--c07-1-7.mp4" muted playsinline data-start="5.02" data-duration="6.28" data-media-start="0" data-track-index="21"></video></div><div style="position:absolute;inset:0;border:3px solid var(--lf-accent, #6b6bff);border-radius:inherit;pointer-events:none;"></div></div>
+      <div id="sm-rec-w-hook-2" class="sm-clip" data-screen-media="rec-w-hook-2" data-rect="1201,60,394,700" style="position:absolute;left:1201px;top:60px;width:394px;height:700px;overflow:hidden;background:#111;opacity:0;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:scale(0.365);"><video id="sm-rec-w-hook-2-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/reel-hany-studio-explainer--c01-1-7.mp4" muted playsinline data-start="5.14" data-duration="6.16" data-media-start="0" data-track-index="22"></video></div><div style="position:absolute;inset:0;border:3px solid var(--lf-accent, #6b6bff);border-radius:inherit;pointer-events:none;"></div></div>
+      <div id="sm-rec-w-ten-0" class="sm-clip" data-screen-media="rec-w-ten-0" data-rect="55,70,338,600" style="position:absolute;left:55px;top:70px;width:338px;height:600px;overflow:hidden;background:#111;opacity:0;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:scale(0.313);"><video id="sm-rec-w-ten-0-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/reel-hany-studio-explainer--c02-2-8.mp4" muted playsinline data-start="150.2" data-duration="8" data-media-start="0" data-track-index="20"></video></div><div style="position:absolute;inset:0;border:3px solid var(--lf-accent, #6b6bff);border-radius:inherit;pointer-events:none;"></div></div>
+      <div id="sm-rec-w-ten-1" class="sm-clip" data-screen-media="rec-w-ten-1" data-rect="423,70,338,600" style="position:absolute;left:423px;top:70px;width:338px;height:600px;overflow:hidden;background:#111;opacity:0;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:scale(0.313);"><video id="sm-rec-w-ten-1-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/reel-hany-studio-explainer--c03-2-8.mp4" muted playsinline data-start="150.32" data-duration="7.88" data-media-start="0" data-track-index="21"></video></div><div style="position:absolute;inset:0;border:3px solid var(--lf-accent, #6b6bff);border-radius:inherit;pointer-events:none;"></div></div>
+      <div id="sm-rec-w-ten-2" class="sm-clip" data-screen-media="rec-w-ten-2" data-rect="791,70,338,600" style="position:absolute;left:791px;top:70px;width:338px;height:600px;overflow:hidden;background:#111;opacity:0;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:scale(0.313);"><video id="sm-rec-w-ten-2-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/reel-hany-studio-explainer--c05-2-8.mp4" muted playsinline data-start="150.44" data-duration="7.76" data-media-start="0" data-track-index="22"></video></div><div style="position:absolute;inset:0;border:3px solid var(--lf-accent, #6b6bff);border-radius:inherit;pointer-events:none;"></div></div>
+      <div id="sm-rec-w-ten-3" class="sm-clip" data-screen-media="rec-w-ten-3" data-rect="1159,70,338,600" style="position:absolute;left:1159px;top:70px;width:338px;height:600px;overflow:hidden;background:#111;opacity:0;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:scale(0.313);"><video id="sm-rec-w-ten-3-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/reel-hany-studio-explainer--c08-2-8.mp4" muted playsinline data-start="150.56" data-duration="7.64" data-media-start="0" data-track-index="23"></video></div><div style="position:absolute;inset:0;border:3px solid var(--lf-accent, #6b6bff);border-radius:inherit;pointer-events:none;"></div></div>
+      <div id="sm-rec-w-ten-4" class="sm-clip" data-screen-media="rec-w-ten-4" data-rect="1527,70,338,600" style="position:absolute;left:1527px;top:70px;width:338px;height:600px;overflow:hidden;background:#111;opacity:0;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:scale(0.313);"><video id="sm-rec-w-ten-4-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/reel-hany-studio-explainer--c10-2-8.mp4" muted playsinline data-start="150.68" data-duration="7.52" data-media-start="0" data-track-index="24"></video></div><div style="position:absolute;inset:0;border:3px solid var(--lf-accent, #6b6bff);border-radius:inherit;pointer-events:none;"></div></div>
+      <div id="sm-rec-w-reelD-0" class="sm-clip" data-screen-media="rec-w-reelD-0" data-rect="330,90,506,900" style="position:absolute;left:330px;top:90px;width:506px;height:900px;overflow:hidden;background:#111;opacity:0;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:scale(0.469);"><video id="sm-rec-w-reelD-0-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/reel-hany-studio-explainer--c09-0-27.mp4" muted playsinline data-start="429.31" data-duration="26.39" data-media-start="0" data-track-index="20"></video></div><div style="position:absolute;inset:0;border:3px solid var(--lf-accent, #6b6bff);border-radius:inherit;pointer-events:none;"></div></div>
+      <div id="sm-rec-w-layout-0" class="sm-clip" data-screen-media="rec-w-layout-0" data-rect="330,90,506,900" style="position:absolute;left:330px;top:90px;width:506px;height:900px;overflow:hidden;background:#111;opacity:0;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:scale(0.469);"><video id="sm-rec-w-layout-0-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/reel-hany-studio-explainer--c01-2-30.mp4" muted playsinline data-start="473" data-duration="29.8" data-media-start="0" data-track-index="20"></video></div><div style="position:absolute;inset:0;border:3px solid var(--lf-accent, #6b6bff);border-radius:inherit;pointer-events:none;"></div></div>
+      <div id="pv-screen" data-screen-media="pv-screen" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#0b0d12;opacity:0;transform-origin:0 0;box-shadow:0 18px 50px rgba(0,0,0,.55);"><video id="pv-screen-m" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/screen.mp4" muted playsinline data-start="0" data-duration="830.61" data-media-start="0" data-track-index="2"></video><div id="pv-screen-b" style="position:absolute;inset:0;border:3px solid var(--lf-accent, #6b6bff);border-radius:inherit;opacity:0;pointer-events:none;"></div></div>
+      <div id="pv-win" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;border-radius:0px;overflow:hidden;opacity:0;box-shadow:0 14px 40px rgba(0,0,0,.55);"><div id="pv-crop" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;"><div id="pv-zoom" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:965px 360px;will-change:transform;backface-visibility:hidden;"><video id="pv-speaker-m" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/speaker.mp4" muted playsinline data-start="0" data-duration="830.61" data-media-start="0" data-track-index="3"></video></div></div><div id="pv-border" style="position:absolute;inset:0;border:3px solid var(--lf-accent, #6b6bff);border-radius:inherit;opacity:0;pointer-events:none;"></div></div>
+
+      <!-- SCREEN-MEDIA-END -->
+
+      <div id="s-halves-ref" class="layer" data-composition-id="s-halves-ref" data-composition-src="compositions/s-halves-ref.html" data-start="25.4" data-duration="8" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-flow-ref" class="layer" data-composition-id="s-flow-ref" data-composition-src="compositions/s-flow-ref.html" data-start="33.6" data-duration="12.6" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-ch-1" class="layer" data-composition-id="s-ch-1" data-composition-src="compositions/s-ch-1.html" data-start="57.6" data-duration="2.8" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-title-clip" class="layer" data-composition-id="s-title-clip" data-composition-src="compositions/s-title-clip.html" data-start="60.6" data-duration="7" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-flow-whisper" class="layer" data-composition-id="s-flow-whisper" data-composition-src="compositions/s-flow-whisper.html" data-start="68.8" data-duration="11.2" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-loop-moment" class="layer" data-composition-id="s-loop-moment" data-composition-src="compositions/s-loop-moment.html" data-start="90" data-duration="10.6" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-cards-full" class="layer" data-composition-id="s-cards-full" data-composition-src="compositions/s-cards-full.html" data-start="116" data-duration="9" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-stat-10" class="layer" data-composition-id="s-stat-10" data-composition-src="compositions/s-stat-10.html" data-start="143.3" data-duration="6.7" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-ch-2" class="layer" data-composition-id="s-ch-2" data-composition-src="compositions/s-ch-2.html" data-start="179.9" data-duration="2.8" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-doc-transcript" class="layer" data-composition-id="s-doc-transcript" data-composition-src="compositions/s-doc-transcript.html" data-start="182.8" data-duration="8" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-loop-struct" class="layer" data-composition-id="s-loop-struct" data-composition-src="compositions/s-loop-struct.html" data-start="241.4" data-duration="9" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-ch-3" class="layer" data-composition-id="s-ch-3" data-composition-src="compositions/s-ch-3.html" data-start="294.3" data-duration="2.8" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-pair-speed" class="layer" data-composition-id="s-pair-speed" data-composition-src="compositions/s-pair-speed.html" data-start="323" data-duration="12.4" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-flow-style" class="layer" data-composition-id="s-flow-style" data-composition-src="compositions/s-flow-style.html" data-start="347.8" data-duration="5.4" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-ch-4" class="layer" data-composition-id="s-ch-4" data-composition-src="compositions/s-ch-4.html" data-start="503" data-duration="2.8" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-title-dir" class="layer" data-composition-id="s-title-dir" data-composition-src="compositions/s-title-dir.html" data-start="539.4" data-duration="7.2" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-ring-80" class="layer" data-composition-id="s-ring-80" data-composition-src="compositions/s-ring-80.html" data-start="546.8" data-duration="5.6" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-doc-meaning" class="layer" data-composition-id="s-doc-meaning" data-composition-src="compositions/s-doc-meaning.html" data-start="559" data-duration="11" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-flow-match" class="layer" data-composition-id="s-flow-match" data-composition-src="compositions/s-flow-match.html" data-start="596.2" data-duration="12.2" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-cards-part" class="layer" data-composition-id="s-cards-part" data-composition-src="compositions/s-cards-part.html" data-start="662.4" data-duration="10" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-cards-every" class="layer" data-composition-id="s-cards-every" data-composition-src="compositions/s-cards-every.html" data-start="693" data-duration="11.6" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="s-loop-recipe" class="layer" data-composition-id="s-loop-recipe" data-composition-src="compositions/s-loop-recipe.html" data-start="785" data-duration="12.4" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-in" class="layer" data-composition-id="o-c-in" data-composition-src="compositions/o-c-in.html" data-start="0.5" data-duration="4.5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-what" class="layer" data-composition-id="o-c-what" data-composition-src="compositions/o-c-what.html" data-start="6.9" data-duration="4.7" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-ph-edit" class="layer" data-composition-id="o-ph-edit" data-composition-src="compositions/o-ph-edit.html" data-start="11.6" data-duration="3.3" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-p-prev" class="layer" data-composition-id="o-p-prev" data-composition-src="compositions/o-p-prev.html" data-start="15.8" data-duration="3.4" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-stored" class="layer" data-composition-id="o-k-stored" data-composition-src="compositions/o-k-stored.html" data-start="46.4" data-duration="5.7" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-useful" class="layer" data-composition-id="o-k-useful" data-composition-src="compositions/o-k-useful.html" data-start="80.2" data-duration="4.1" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-sc-others" class="layer" data-composition-id="o-sc-others" data-composition-src="compositions/o-sc-others.html" data-start="100.9" data-duration="13" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-based" class="layer" data-composition-id="o-c-based" data-composition-src="compositions/o-c-based.html" data-start="125.3" data-duration="6.8" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-notjust" class="layer" data-composition-id="o-k-notjust" data-composition-src="compositions/o-k-notjust.html" data-start="132.2" data-duration="5.7" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-shorts" class="layer" data-composition-id="o-c-shorts" data-composition-src="compositions/o-c-shorts.html" data-start="150.6" data-duration="7.7" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-how" class="layer" data-composition-id="o-k-how" data-composition-src="compositions/o-k-how.html" data-start="158.4" data-duration="7.3" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-why" class="layer" data-composition-id="o-c-why" data-composition-src="compositions/o-c-why.html" data-start="166" data-duration="11.1" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-reads" class="layer" data-composition-id="o-k-reads" data-composition-src="compositions/o-k-reads.html" data-start="191.2" data-duration="4.7" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-answer" class="layer" data-composition-id="o-k-answer" data-composition-src="compositions/o-k-answer.html" data-start="200.4" data-duration="4.9" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-picks" class="layer" data-composition-id="o-c-picks" data-composition-src="compositions/o-c-picks.html" data-start="208.4" data-duration="13.7" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-struct" class="layer" data-composition-id="o-k-struct" data-composition-src="compositions/o-k-struct.html" data-start="228.6" data-duration="7.5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-attention" class="layer" data-composition-id="o-k-attention" data-composition-src="compositions/o-k-attention.html" data-start="236.3" data-duration="5.2" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-loop" class="layer" data-composition-id="o-c-loop" data-composition-src="compositions/o-c-loop.html" data-start="250.6" data-duration="8.1" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-higher" class="layer" data-composition-id="o-k-higher" data-composition-src="compositions/o-k-higher.html" data-start="264.8" data-duration="7.7" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-best" class="layer" data-composition-id="o-k-best" data-composition-src="compositions/o-k-best.html" data-start="273" data-duration="6.5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-st-70" class="layer" data-composition-id="o-st-70" data-composition-src="compositions/o-st-70.html" data-start="282.6" data-duration="5.1" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-cuts" class="layer" data-composition-id="o-c-cuts" data-composition-src="compositions/o-c-cuts.html" data-start="297.4" data-duration="9.7" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-ph-scroll" class="layer" data-composition-id="o-ph-scroll" data-composition-src="compositions/o-ph-scroll.html" data-start="311" data-duration="3.3" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-scroll" class="layer" data-composition-id="o-k-scroll" data-composition-src="compositions/o-k-scroll.html" data-start="315.4" data-duration="6.3" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-style" class="layer" data-composition-id="o-c-style" data-composition-src="compositions/o-c-style.html" data-start="339.6" data-duration="8.3" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-mine" class="layer" data-composition-id="o-k-mine" data-composition-src="compositions/o-k-mine.html" data-start="353.6" data-duration="6.1" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-diff" class="layer" data-composition-id="o-k-diff" data-composition-src="compositions/o-k-diff.html" data-start="366.2" data-duration="5.5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-watch" class="layer" data-composition-id="o-c-watch" data-composition-src="compositions/o-c-watch.html" data-start="376.8" data-duration="11.7" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-holds" class="layer" data-composition-id="o-c-holds" data-composition-src="compositions/o-c-holds.html" data-start="394.8" data-duration="6.5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-fix" class="layer" data-composition-id="o-k-fix" data-composition-src="compositions/o-k-fix.html" data-start="405.6" data-duration="5.9" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-full" class="layer" data-composition-id="o-k-full" data-composition-src="compositions/o-k-full.html" data-start="418.8" data-duration="7.7" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-sc-reelD" class="layer" data-composition-id="o-sc-reelD" data-composition-src="compositions/o-sc-reelD.html" data-start="429.6" data-duration="26.4" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-happy" class="layer" data-composition-id="o-k-happy" data-composition-src="compositions/o-k-happy.html" data-start="456" data-duration="4.1" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-first" class="layer" data-composition-id="o-k-first" data-composition-src="compositions/o-k-first.html" data-start="460.2" data-duration="5.1" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-sc-layout" class="layer" data-composition-id="o-sc-layout" data-composition-src="compositions/o-sc-layout.html" data-start="473.4" data-duration="29.6" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-weak" class="layer" data-composition-id="o-k-weak" data-composition-src="compositions/o-k-weak.html" data-start="506" data-duration="7.5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-func" class="layer" data-composition-id="o-c-func" data-composition-src="compositions/o-c-func.html" data-start="513.6" data-duration="10.5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-hand" class="layer" data-composition-id="o-c-hand" data-composition-src="compositions/o-c-hand.html" data-start="528.6" data-duration="10.7" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-meaning" class="layer" data-composition-id="o-k-meaning" data-composition-src="compositions/o-k-meaning.html" data-start="552.6" data-duration="6.5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-a-sfx" class="layer" data-composition-id="o-a-sfx" data-composition-src="compositions/o-a-sfx.html" data-start="570.2" data-duration="5.7" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-role" class="layer" data-composition-id="o-c-role" data-composition-src="compositions/o-c-role.html" data-start="581.2" data-duration="10.1" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-fit" class="layer" data-composition-id="o-c-fit" data-composition-src="compositions/o-c-fit.html" data-start="608.6" data-duration="8.9" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-plans" class="layer" data-composition-id="o-k-plans" data-composition-src="compositions/o-k-plans.html" data-start="624" data-duration="6.3" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-crowded" class="layer" data-composition-id="o-k-crowded" data-composition-src="compositions/o-k-crowded.html" data-start="637" data-duration="7.1" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-empty" class="layer" data-composition-id="o-k-empty" data-composition-src="compositions/o-k-empty.html" data-start="649.6" data-duration="7.5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-mist" class="layer" data-composition-id="o-k-mist" data-composition-src="compositions/o-k-mist.html" data-start="676" data-duration="4.5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-next" class="layer" data-composition-id="o-k-next" data-composition-src="compositions/o-k-next.html" data-start="704.8" data-duration="5.1" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-never" class="layer" data-composition-id="o-c-never" data-composition-src="compositions/o-c-never.html" data-start="716.6" data-duration="6.1" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-yt" class="layer" data-composition-id="o-k-yt" data-composition-src="compositions/o-k-yt.html" data-start="723" data-duration="8.7" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-other" class="layer" data-composition-id="o-k-other" data-composition-src="compositions/o-k-other.html" data-start="740.6" data-duration="7.3" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-reuse" class="layer" data-composition-id="o-c-reuse" data-composition-src="compositions/o-c-reuse.html" data-start="754" data-duration="10.3" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-ready" class="layer" data-composition-id="o-k-ready" data-composition-src="compositions/o-k-ready.html" data-start="772.8" data-duration="5.3" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-full-edit" class="layer" data-composition-id="o-k-full-edit" data-composition-src="compositions/o-k-full-edit.html" data-start="797.6" data-duration="7.3" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-update" class="layer" data-composition-id="o-k-update" data-composition-src="compositions/o-k-update.html" data-start="814.4" data-duration="6.5" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-comments" class="layer" data-composition-id="o-k-comments" data-composition-src="compositions/o-k-comments.html" data-start="825" data-duration="3.1" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-noexp" class="layer" data-composition-id="o-c-noexp" data-composition-src="compositions/o-c-noexp.html" data-start="12.4" data-duration="3.5" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-desk" class="layer" data-composition-id="o-k-desk" data-composition-src="compositions/o-k-desk.html" data-start="19.2" data-duration="6.3" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-use" class="layer" data-composition-id="o-c-use" data-composition-src="compositions/o-c-use.html" data-start="52" data-duration="5.6" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-span" class="layer" data-composition-id="o-c-span" data-composition-src="compositions/o-c-span.html" data-start="84.1" data-duration="6" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-tested" class="layer" data-composition-id="o-k-tested" data-composition-src="compositions/o-k-tested.html" data-start="137.8" data-duration="5.7" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-hook" class="layer" data-composition-id="o-k-hook" data-composition-src="compositions/o-k-hook.html" data-start="195.8" data-duration="4.7" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-example" class="layer" data-composition-id="o-k-example" data-composition-src="compositions/o-k-example.html" data-start="205.2" data-duration="3.3" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-score" class="layer" data-composition-id="o-k-score" data-composition-src="compositions/o-k-score.html" data-start="222" data-duration="6.7" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-body" class="layer" data-composition-id="o-k-body" data-composition-src="compositions/o-k-body.html" data-start="258.6" data-duration="6.3" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-first" class="layer" data-composition-id="o-c-first" data-composition-src="compositions/o-c-first.html" data-start="279.4" data-duration="7.5" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-short" class="layer" data-composition-id="o-k-short" data-composition-src="compositions/o-k-short.html" data-start="307" data-duration="4.1" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-these" class="layer" data-composition-id="o-k-these" data-composition-src="compositions/o-k-these.html" data-start="359.6" data-duration="6.7" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-turn" class="layer" data-composition-id="o-k-turn" data-composition-src="compositions/o-k-turn.html" data-start="371.6" data-duration="5.3" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-copy" class="layer" data-composition-id="o-c-copy" data-composition-src="compositions/o-c-copy.html" data-start="388.4" data-duration="6.5" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-where" class="layer" data-composition-id="o-k-where" data-composition-src="compositions/o-k-where.html" data-start="401.2" data-duration="4.5" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-up" class="layer" data-composition-id="o-c-up" data-composition-src="compositions/o-c-up.html" data-start="411.4" data-duration="7.5" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-reelD" class="layer" data-composition-id="o-k-reelD" data-composition-src="compositions/o-k-reelD.html" data-start="426.4" data-duration="3" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-system" class="layer" data-composition-id="o-k-system" data-composition-src="compositions/o-k-system.html" data-start="465.2" data-duration="7.7" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-pick" class="layer" data-composition-id="o-k-pick" data-composition-src="compositions/o-k-pick.html" data-start="524" data-duration="4.7" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-repeat" class="layer" data-composition-id="o-k-repeat" data-composition-src="compositions/o-k-repeat.html" data-start="573.2" data-duration="8" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-choose" class="layer" data-composition-id="o-k-choose" data-composition-src="compositions/o-k-choose.html" data-start="591.2" data-duration="5.1" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-manual" class="layer" data-composition-id="o-k-manual" data-composition-src="compositions/o-k-manual.html" data-start="617.4" data-duration="6.3" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-match" class="layer" data-composition-id="o-k-match" data-composition-src="compositions/o-k-match.html" data-start="630.2" data-duration="6.3" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-ret" class="layer" data-composition-id="o-c-ret" data-composition-src="compositions/o-c-ret.html" data-start="644" data-duration="5.7" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-parts" class="layer" data-composition-id="o-k-parts" data-composition-src="compositions/o-k-parts.html" data-start="657" data-duration="5.5" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-report" class="layer" data-composition-id="o-c-report" data-composition-src="compositions/o-c-report.html" data-start="680.4" data-duration="12.5" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-saved" class="layer" data-composition-id="o-k-saved" data-composition-src="compositions/o-k-saved.html" data-start="709.8" data-duration="6.9" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-post" class="layer" data-composition-id="o-c-post" data-composition-src="compositions/o-c-post.html" data-start="731.6" data-duration="9.1" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-plat" class="layer" data-composition-id="o-k-plat" data-composition-src="compositions/o-k-plat.html" data-start="747.8" data-duration="6.3" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-p-pull" class="layer" data-composition-id="o-p-pull" data-composition-src="compositions/o-p-pull.html" data-start="764.2" data-duration="8.6" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-k-any" class="layer" data-composition-id="o-k-any" data-composition-src="compositions/o-k-any.html" data-start="778" data-duration="7.1" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-rely" class="layer" data-composition-id="o-c-rely" data-composition-src="compositions/o-c-rely.html" data-start="804.8" data-duration="9.7" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-explain" class="layer" data-composition-id="o-c-explain" data-composition-src="compositions/o-c-explain.html" data-start="820.8" data-duration="4.3" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-subscribe" class="layer" data-composition-id="o-subscribe" data-composition-src="compositions/o-subscribe.html" data-start="827.9" data-duration="2.71" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <div id="o-c-next" class="layer" data-composition-id="o-c-next" data-composition-src="compositions/o-c-next.html" data-start="286.8" data-duration="7.1" data-track-index="8" data-width="1920" data-height="1080"></div>
+      <!-- LAYERS-END -->
+
+      <!-- SFX-START -->
+      <audio id="fx-mix" data-start="0" data-duration="830.61" data-track-index="9" src="assets/sfx/fx-mix.wav" data-volume="1"></audio>
+      <!-- SFX-END -->
+
+      <script src="assets/gsap.min.js"></script>
+      <script src="assets/motion.js"></script>
+      <script>
+        (function () {
+          window.__timelines = window.__timelines || {};
+          const tl = gsap.timeline({ paused: true });
+          // SCREEN-MEDIA-START
+          tl.set("#sm-rec-w-hook-0", { opacity: 0 }, 0);
+          tl.fromTo("#sm-rec-w-hook-0", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 4.9);
+          tl.to("#sm-rec-w-hook-0", { opacity: 0, duration: 0.4, ease: "power2.out" }, 10.9);
+          tl.fromTo("#sm-rec-w-hook-0", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 4.9);
+          tl.set("#sm-rec-w-hook-1", { opacity: 0 }, 0);
+          tl.fromTo("#sm-rec-w-hook-1", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 5.02);
+          tl.to("#sm-rec-w-hook-1", { opacity: 0, duration: 0.4, ease: "power2.out" }, 10.9);
+          tl.fromTo("#sm-rec-w-hook-1", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 5.02);
+          tl.set("#sm-rec-w-hook-2", { opacity: 0 }, 0);
+          tl.fromTo("#sm-rec-w-hook-2", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 5.14);
+          tl.to("#sm-rec-w-hook-2", { opacity: 0, duration: 0.4, ease: "power2.out" }, 10.9);
+          tl.fromTo("#sm-rec-w-hook-2", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 5.14);
+          tl.set("#sm-rec-w-ten-0", { opacity: 0 }, 0);
+          tl.fromTo("#sm-rec-w-ten-0", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 150.2);
+          tl.to("#sm-rec-w-ten-0", { opacity: 0, duration: 0.4, ease: "power2.out" }, 157.8);
+          tl.fromTo("#sm-rec-w-ten-0", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 150.2);
+          tl.set("#sm-rec-w-ten-1", { opacity: 0 }, 0);
+          tl.fromTo("#sm-rec-w-ten-1", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 150.32);
+          tl.to("#sm-rec-w-ten-1", { opacity: 0, duration: 0.4, ease: "power2.out" }, 157.8);
+          tl.fromTo("#sm-rec-w-ten-1", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 150.32);
+          tl.set("#sm-rec-w-ten-2", { opacity: 0 }, 0);
+          tl.fromTo("#sm-rec-w-ten-2", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 150.44);
+          tl.to("#sm-rec-w-ten-2", { opacity: 0, duration: 0.4, ease: "power2.out" }, 157.8);
+          tl.fromTo("#sm-rec-w-ten-2", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 150.44);
+          tl.set("#sm-rec-w-ten-3", { opacity: 0 }, 0);
+          tl.fromTo("#sm-rec-w-ten-3", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 150.56);
+          tl.to("#sm-rec-w-ten-3", { opacity: 0, duration: 0.4, ease: "power2.out" }, 157.8);
+          tl.fromTo("#sm-rec-w-ten-3", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 150.56);
+          tl.set("#sm-rec-w-ten-4", { opacity: 0 }, 0);
+          tl.fromTo("#sm-rec-w-ten-4", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 150.68);
+          tl.to("#sm-rec-w-ten-4", { opacity: 0, duration: 0.4, ease: "power2.out" }, 157.8);
+          tl.fromTo("#sm-rec-w-ten-4", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 150.68);
+          tl.set("#sm-rec-w-reelD-0", { opacity: 0 }, 0);
+          tl.fromTo("#sm-rec-w-reelD-0", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 429.31);
+          tl.to("#sm-rec-w-reelD-0", { opacity: 0, duration: 0.4, ease: "power2.out" }, 455.3);
+          tl.fromTo("#sm-rec-w-reelD-0", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 429.31);
+          tl.set("#sm-rec-w-layout-0", { opacity: 0 }, 0);
+          tl.fromTo("#sm-rec-w-layout-0", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 473);
+          tl.to("#sm-rec-w-layout-0", { opacity: 0, duration: 0.4, ease: "power2.out" }, 502.4);
+          tl.fromTo("#sm-rec-w-layout-0", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 473);
+
+
+          tl.set("#pv-win", {"opacity":0}, 0);   // motion-ok: changed while invisible
+          tl.set("#pv-screen", {"opacity":0}, 0);   // motion-ok: changed while invisible
+          tl.set("#pv-win", {"left":0,"top":0,"width":1920,"height":1080,"borderRadius":0}, 0);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":0,"y":0,"scale":1}, 0);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":0}, 0);   // motion-ok: changed while invisible
+          tl.set("#pv-screen", {"x":0,"y":0,"scale":1,"borderRadius":"0px"}, 0);   // motion-ok: changed while invisible
+          tl.set("#pv-screen-b", {"opacity":0,"borderWidth":"3px"}, 0);   // motion-ok: changed while invisible
+          tl.set("#pv-win", {"opacity":1}, 0);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 4.9);
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 11.3);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 18.8);
+          tl.set("#pv-win", {"left":36,"top":255,"width":320,"height":570,"borderRadius":22}, 19.05);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":-349.571,"y":-0.149,"scale":0.528}, 19.05);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":1}, 19.05);   // motion-ok: changed while invisible
+          tl.set("#pv-screen", {"x":386,"y":119,"scale":0.78,"borderRadius":"23.077px"}, 18.8);   // motion-ok: changed while invisible
+          tl.set("#pv-screen-b", {"opacity":1,"borderWidth":"3.846px"}, 18.8);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 19.05);
+          tl.fromTo("#pv-win", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 19.05);
+          tl.fromTo("#pv-screen", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 18.8);
+          tl.fromTo("#pv-screen", { y: 143 }, { y: 119, duration: 0.5, ease: "power3.out", immediateRender: false }, 18.8);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 25.4);
+          tl.fromTo("#pv-screen", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 25.4);
+          tl.set("#pv-win", {"left":0,"top":0,"width":1920,"height":1080,"borderRadius":0}, 46.2);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":0,"y":0,"scale":1}, 46.2);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":0}, 46.2);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 46.2);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 57.6);
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 67.6);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 68.8);
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 80);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 90);
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 100.6);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 116);
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 125);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 143.3);
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 158.2);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 179.9);
+          tl.set("#pv-win", {"left":36,"top":255,"width":320,"height":570,"borderRadius":22}, 190.9);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":-349.571,"y":-0.149,"scale":0.528}, 190.9);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":1}, 190.9);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 190.9);
+          tl.fromTo("#pv-win", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 190.9);
+          tl.fromTo("#pv-screen", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 190.9);
+          tl.fromTo("#pv-screen", { y: 143 }, { y: 119, duration: 0.5, ease: "power3.out", immediateRender: false }, 190.9);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 236);
+          tl.set("#pv-win", {"left":0,"top":0,"width":1920,"height":1080,"borderRadius":0}, 236.25);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":0,"y":0,"scale":1}, 236.25);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":0}, 236.25);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 236.25);
+          tl.fromTo("#pv-screen", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 236.6);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 241.4);
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 250.4);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 272.4);
+          tl.set("#pv-win", {"left":36,"top":255,"width":320,"height":570,"borderRadius":22}, 272.65);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":-349.571,"y":-0.149,"scale":0.528}, 272.65);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":1}, 272.65);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 272.65);
+          tl.fromTo("#pv-win", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 272.65);
+          tl.fromTo("#pv-screen", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 272.4);
+          tl.fromTo("#pv-screen", { y: 143 }, { y: 119, duration: 0.5, ease: "power3.out", immediateRender: false }, 272.4);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 294.3);
+          tl.fromTo("#pv-screen", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 294.3);
+          tl.set("#pv-win", {"left":0,"top":0,"width":1920,"height":1080,"borderRadius":0}, 297.1);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":0,"y":0,"scale":1}, 297.1);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":0}, 297.1);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 297.1);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 323);
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 335.4);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 347.8);
+          tl.set("#pv-win", {"left":36,"top":255,"width":320,"height":570,"borderRadius":22}, 353.2);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":-349.571,"y":-0.149,"scale":0.528}, 353.2);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":1}, 353.2);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 353.2);
+          tl.fromTo("#pv-win", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 353.2);
+          tl.fromTo("#pv-screen", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 353.2);
+          tl.fromTo("#pv-screen", { y: 143 }, { y: 119, duration: 0.5, ease: "power3.out", immediateRender: false }, 353.2);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 429.31);
+          tl.fromTo("#pv-screen", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 429.31);
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 455.7);
+          tl.fromTo("#pv-win", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 455.7);
+          tl.fromTo("#pv-screen", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 455.7);
+          tl.fromTo("#pv-screen", { y: 143 }, { y: 119, duration: 0.5, ease: "power3.out", immediateRender: false }, 455.7);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 460);
+          tl.set("#pv-win", {"left":0,"top":0,"width":1920,"height":1080,"borderRadius":0}, 460.25);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":0,"y":0,"scale":1}, 460.25);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":0}, 460.25);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 460.25);
+          tl.fromTo("#pv-screen", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 460.6);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 473);
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 505.8);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 539.4);
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 552.4);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 559);
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 570);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 596.2);
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 608.4);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 623.6);
+          tl.set("#pv-win", {"left":36,"top":255,"width":320,"height":570,"borderRadius":22}, 623.85);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":-349.571,"y":-0.149,"scale":0.528}, 623.85);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":1}, 623.85);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 623.85);
+          tl.fromTo("#pv-win", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 623.85);
+          tl.fromTo("#pv-screen", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 623.6);
+          tl.fromTo("#pv-screen", { y: 143 }, { y: 119, duration: 0.5, ease: "power3.out", immediateRender: false }, 623.6);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 636.4);
+          tl.set("#pv-win", {"left":0,"top":0,"width":1920,"height":1080,"borderRadius":0}, 636.65);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":0,"y":0,"scale":1}, 636.65);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":0}, 636.65);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 636.65);
+          tl.fromTo("#pv-screen", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 637);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 662.4);
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 672.4);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 675.6);
+          tl.set("#pv-win", {"left":36,"top":255,"width":320,"height":570,"borderRadius":22}, 675.85);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":-349.571,"y":-0.149,"scale":0.528}, 675.85);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":1}, 675.85);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 675.85);
+          tl.fromTo("#pv-win", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 675.85);
+          tl.fromTo("#pv-screen", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 675.6);
+          tl.fromTo("#pv-screen", { y: 143 }, { y: 119, duration: 0.5, ease: "power3.out", immediateRender: false }, 675.6);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 693);
+          tl.fromTo("#pv-screen", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 693);
+          tl.set("#pv-win", {"left":0,"top":0,"width":1920,"height":1080,"borderRadius":0}, 704.6);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":0,"y":0,"scale":1}, 704.6);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":0}, 704.6);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 704.6);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 722.4);
+          tl.set("#pv-win", {"left":36,"top":255,"width":320,"height":570,"borderRadius":22}, 722.65);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":-349.571,"y":-0.149,"scale":0.528}, 722.65);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":1}, 722.65);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 722.65);
+          tl.fromTo("#pv-win", { y: 24 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 722.65);
+          tl.fromTo("#pv-screen", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 722.4);
+          tl.fromTo("#pv-screen", { y: 143 }, { y: 119, duration: 0.5, ease: "power3.out", immediateRender: false }, 722.4);
+          tl.fromTo("#pv-win", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 785);
+          tl.fromTo("#pv-screen", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 785);
+          tl.set("#pv-win", {"left":0,"top":0,"width":1920,"height":1080,"borderRadius":0}, 797.4);   // motion-ok: changed while invisible
+          tl.set("#pv-crop", {"x":0,"y":0,"scale":1}, 797.4);   // motion-ok: changed while invisible
+          tl.set("#pv-border", {"opacity":0}, 797.4);   // motion-ok: changed while invisible
+          tl.fromTo("#pv-win", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 797.4);
+          window.__pv = {"frames":[{"t":0,"mode":"full"},{"t":4.9,"mode":"hide"},{"t":11.3,"mode":"full"},{"t":18.8,"mode":"side"},{"t":25.4,"mode":"hide"},{"t":46.2,"mode":"full"},{"t":57.6,"mode":"hide"},{"t":67.6,"mode":"full"},{"t":68.8,"mode":"hide"},{"t":80,"mode":"full"},{"t":90,"mode":"hide"},{"t":100.6,"mode":"full"},{"t":116,"mode":"hide"},{"t":125,"mode":"full"},{"t":143.3,"mode":"hide"},{"t":158.2,"mode":"full"},{"t":179.9,"mode":"hide"},{"t":190.9,"mode":"side"},{"t":236,"mode":"full"},{"t":241.4,"mode":"hide"},{"t":250.4,"mode":"full"},{"t":272.4,"mode":"side"},{"t":294.3,"mode":"hide"},{"t":297.1,"mode":"full"},{"t":323,"mode":"hide"},{"t":335.4,"mode":"full"},{"t":347.8,"mode":"hide"},{"t":353.2,"mode":"side"},{"t":429.31,"mode":"hide"},{"t":455.7,"mode":"side"},{"t":460,"mode":"full"},{"t":473,"mode":"hide"},{"t":505.8,"mode":"full"},{"t":539.4,"mode":"hide"},{"t":552.4,"mode":"full"},{"t":559,"mode":"hide"},{"t":570,"mode":"full"},{"t":596.2,"mode":"hide"},{"t":608.4,"mode":"full"},{"t":623.6,"mode":"side"},{"t":636.4,"mode":"full"},{"t":662.4,"mode":"hide"},{"t":672.4,"mode":"full"},{"t":675.6,"mode":"side"},{"t":693,"mode":"hide"},{"t":704.6,"mode":"full"},{"t":722.4,"mode":"side"},{"t":785,"mode":"hide"},{"t":797.4,"mode":"full"}],"rect":{"full":{"x":0,"y":0,"w":1920,"h":1080,"r":0,"b":0},"pip":{"x":40,"y":604,"w":440,"h":248,"r":18,"b":1},"side":{"x":36,"y":255,"w":320,"h":570,"r":22,"b":1}},"srect":{"full":{"x":0,"y":0,"s":1,"r":0,"b":0},"side":{"x":386,"y":119,"s":0.78,"r":18,"b":1}},"show":{"full":{"cam":1,"scr":0,"rect":"full"},"pip":{"cam":1,"scr":1,"rect":"pip","srect":"full"},"side":{"cam":1,"scr":1,"rect":"side","srect":"side"},"screen":{"cam":0,"scr":1,"rect":"pip","srect":"full"},"hide":{"cam":0,"scr":0,"rect":null}},"D":830.61};
+          gsap.set("#pv-zoom", { scale: 1, rotation: 0.01, force3D: true });
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 0.24);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 11.54);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 12.7);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 17.3);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 46.44);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 47.6);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 56.1);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 67.84);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 80.24);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 81.4);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 88.5);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 100.84);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 102);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 108.85);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 125.24);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 126.4);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 133.25);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 136.8);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 141.8);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 158.44);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 159.6);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 166.45);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 170);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 178.4);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 236.24);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 250.64);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 251.8);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 258.65);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 262.2);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 270.9);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 297.34);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 298.5);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 305.35);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 308.9);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 315.75);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 335.64);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 336.8);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 343.65);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 460.24);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 461.4);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 468.25);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 506.04);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 507.2);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 514.05);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 517.6);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 524.45);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 528);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 534.85);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 552.64);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 553.8);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 557.5);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 570.24);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 571.4);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 578.25);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 581.8);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 588.65);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 608.64);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 609.8);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 616.65);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 636.64);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 637.8);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 644.65);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 648.2);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 655.05);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 672.64);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 704.84);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 706);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 712.85);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 716.4);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 720.9);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1, duration: 0.01, ease: "power2.out", force3D: true, immediateRender: false }, 797.64);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 798.8);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 805.65);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 809.2);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 816.05);
+          tl.fromTo("#pv-zoom", { scale: 1 }, { scale: 1.08, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 819.6);
+          tl.fromTo("#pv-zoom", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "power2.out", force3D: true, immediateRender: false }, 826.45);
+          // SCREEN-MEDIA-END
+          tl.set({}, {}, 830.61);
+          window.__timelines["main"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,562 @@
+{
+  "slug": "clipping-enhanced-studio--c05",
+  "builtAt": "2026-12-02T16:07:37.694Z",
+  "format": "vertical",
+  "width": 1080,
+  "height": 1920,
+  "duration": 29.47,
+  "reference": "short-1",
+  "audio": "assets/voice.wav",
+  "bed": "soft-air-drift.mp3",
+  "layers": [
+    {
+      "id": "cover-panel",
+      "use": "cover-panel",
+      "start": 0,
+      "dur": 29.47,
+      "track": 2,
+      "set": {
+        "STATES": [
+          {
+            "t": 0,
+            "s": "window",
+            "grow": true
+          }
+        ],
+        "TOTAL": 29.47,
+        "WINDOW": {
+          "x": 108,
+          "y": 1344,
+          "w": 864
+        }
+      }
+    },
+    {
+      "id": "title-typed",
+      "use": "title-typed",
+      "start": 0,
+      "dur": 1.9,
+      "track": 6,
+      "set": {
+        "LINE1": "Found a mistake?",
+        "LINE2": "Just point at it.",
+        "TOP": 172
+      }
+    },
+    {
+      "id": "screen-review",
+      "use": "screen-panel",
+      "start": 0,
+      "dur": 3.8,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen.mp4",
+        "kind": "video",
+        "from": 0
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "c-turn",
+      "use": "lf-chips",
+      "start": 1.95,
+      "dur": 1.8,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "eye",
+            "label": "Your turn: review",
+            "at": 0.1
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "same",
+      "use": "lf-halves",
+      "start": 3.8,
+      "dur": 2.3,
+      "track": 5,
+      "set": {
+        "TITLE": "The same *process*",
+        "AT": 0.05,
+        "ITEMS": [
+          {
+            "icon": "logo:youtube",
+            "label": "Long videos",
+            "at": 1.8
+          },
+          {
+            "icon": "smartphone",
+            "label": "Reels",
+            "at": 0.3
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.95,
+        "x": -372,
+        "y": 265
+      }
+    },
+    {
+      "id": "screen-steps",
+      "use": "screen-panel",
+      "start": 6.1,
+      "dur": 14.6,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen.mp4",
+        "kind": "video",
+        "from": 6.1
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "c-here",
+      "use": "lf-chips",
+      "start": 6.15,
+      "dur": 4.7,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "play",
+            "label": "You watch the reel",
+            "at": 0.25
+          },
+          {
+            "icon": "x",
+            "label": "A mistake here",
+            "at": 3.15,
+            "neg": true
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": -325
+      }
+    },
+    {
+      "id": "u-copy",
+      "use": "lf-urlpill",
+      "start": 10.9,
+      "dur": 3.75,
+      "track": 6,
+      "set": {
+        "URL": "Copy this clip for Claude",
+        "ICON": "copy",
+        "X": 640,
+        "Y": 470,
+        "AT": 2
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": -240
+      }
+    },
+    {
+      "id": "c-stopped",
+      "use": "lf-chips",
+      "start": 14.7,
+      "dur": 2.65,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "copy",
+            "label": "Where you stopped",
+            "at": 0.6
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "c-where",
+      "use": "lf-chips",
+      "start": 17.4,
+      "dur": 3.25,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "timer",
+            "label": "The exact second",
+            "at": 1.1
+          },
+          {
+            "icon": "film",
+            "label": "The reel's name",
+            "at": 2.7
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": -325
+      }
+    },
+    {
+      "id": "flow-line",
+      "use": "lf-flow",
+      "start": 20.7,
+      "dur": 1.9,
+      "track": 5,
+      "set": {
+        "LEFT": {
+          "icon": "copy",
+          "label": "The clip line"
+        },
+        "RIGHT": {
+          "icon": "logo:claude",
+          "label": "Claude Code"
+        },
+        "LINK": {
+          "icon": "target",
+          "label": "c09 · 0:03.77",
+          "at": 0.2,
+          "slide": true
+        }
+      },
+      "fit": {
+        "scale": 0.56,
+        "x": 2.4,
+        "y": 342.6
+      }
+    },
+    {
+      "id": "a-claude",
+      "use": "lf-appicon",
+      "start": 20.75,
+      "dur": 1.8,
+      "track": 6,
+      "set": {
+        "ICON": "logo:claude",
+        "LABEL": "Claude Code",
+        "X": "center",
+        "Y": 200,
+        "SIZE": 130,
+        "LAYOUT": "row",
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 0
+      }
+    },
+    {
+      "id": "w-spot",
+      "use": "lf-word",
+      "start": 22.6,
+      "dur": 1.9,
+      "track": 5,
+      "set": {
+        "KICKER": "IT KNOWS",
+        "FROM": null,
+        "BIG": "The exact spot",
+        "BIG_SCALE": 1,
+        "AT": 0.8
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 145
+      }
+    },
+    {
+      "id": "p-fix",
+      "use": "lf-prompt",
+      "start": 24.5,
+      "dur": 4.97,
+      "track": 5,
+      "set": {
+        "APP": "Claude Code",
+        "TITLE": "Describe the fix",
+        "TEXT": "Clip c09 of hany-studio-explainer at 0:03.77: this card should come in slower.",
+        "AT": 0.15,
+        "CPS": 30
+      },
+      "fit": {
+        "scale": 0.66,
+        "x": -94,
+        "y": 287
+      }
+    },
+    {
+      "id": "k-describe",
+      "use": "lf-keyline",
+      "start": 24.55,
+      "dur": 4.92,
+      "track": 6,
+      "set": {
+        "TEXT": "You describe, *it fixes*",
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.05,
+        "x": -468,
+        "y": -353
+      }
+    },
+    {
+      "id": "cta-box",
+      "use": "cta-box",
+      "start": 27.97,
+      "dur": 1.5,
+      "track": 8,
+      "set": {
+        "TEXT": "Full video: pinned comment",
+        "Y": 1040,
+        "SIZE": 54
+      }
+    },
+    {
+      "id": "captions",
+      "use": "captions",
+      "start": 0,
+      "dur": 29.47,
+      "track": 7,
+      "set": {
+        "CUTS": [],
+        "Y_STATES": [
+          {
+            "t": 0,
+            "y": 0
+          }
+        ],
+        "DIR": "rtl",
+        "ACCENT": [
+          {
+            "p": "copy this clip for claude",
+            "color": "highlight"
+          },
+          {
+            "p": "preview",
+            "plain": true
+          },
+          {
+            "p": "process",
+            "plain": true
+          },
+          {
+            "p": "reel",
+            "plain": true
+          }
+        ],
+        "EMPHASIS": [
+          {
+            "p": "بالضبط",
+            "t": 18.2
+          },
+          {
+            "p": "بالثانية",
+            "t": 18.5
+          },
+          {
+            "p": "بالاسم",
+            "t": 20.1
+          }
+        ],
+        "HIDE": [
+          {
+            "from": 27.9,
+            "to": 29.47
+          }
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh",
+      "at": 0.02,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 2.03,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 2.5,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 3.85,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 4.08,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 5.58,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "shutter-modern",
+      "at": 6.15,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 6.38,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 7.6,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 9.28,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whip",
+      "at": 10.9,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 12.9,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 15.28,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whip",
+      "at": 16.6,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "mouse-click",
+      "at": 17.6,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 18.48,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 20,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whip",
+      "at": 20.75,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "whoosh",
+      "at": 20.9,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whoosh",
+      "at": 23.4,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "whip",
+      "at": 24.6,
+      "dur": 0.17,
+      "track": 10,
+      "volume": 0.4
+    },
+    {
+      "file": "riser",
+      "at": 27.07,
+      "dur": 1,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "chime",
+      "at": 28.07,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    }
+  ],
+  "screens": []
+}

@@ -6,6 +6,8 @@
      Over the speaker: track 6-8, transparent.
      Use: { use: "lf-chips", start, dur, track: 6, set: { ITEMS, Y, X, UNTIL } }   ITEMS: [{ icon, label, at, neg }]
      X: null = centred row (reference); a number = left edge of the row. Labels accept the kit markup *accent* ~red~ {dim}.
+     RIGHT: the row's right limit (px), e.g. the edge of the long-form side layout's screen card: a row that would run past it
+     moves left to end there (measured once the fonts are loaded; only the row's padding changes, never the timeline).
      Kit: library/longform/kit/. -->
 <template id="lf-chips-template">
   <div data-composition-id="lf-chips" data-start="0" data-duration="5" data-width="1920" data-height="1080">
@@ -23,6 +25,7 @@
         const ITEMS = [{ icon: "code", label: "Software engineers", at: 0.3 }, { icon: "briefcase", label: "Consultants", at: 1 }, { icon: "rocket", label: "Former founders", at: 1.7 }];
         const Y = 866;                        // pill top (under the face; above YouTube's controls)
         const X = null;                       // null = the row is centred on the frame; a number = the row's left edge
+        const RIGHT = null;                   // right limit (px): a longer row moves left to end there (null = none)
         const UNTIL = null;                   // the chips drop out from here, one after another (null = stay to the end)
         const SCRIM = "bottom";               // the dark gradient under the row (reference), null = none
         const DURATION = 5;
@@ -42,6 +45,11 @@
           if (k.strikeAt != null) K.strike(tl, ch, k.strikeAt, { css: { left: "72px", right: "24px" } });   // a struck-out negative (reference 91.35 s)
           return ch;
         });
+        if (RIGHT != null && X != null) {
+          const fit = () => { row.style.paddingLeft = px(X); const l = chips[chips.length - 1], over = l.offsetLeft + l.offsetWidth - RIGHT;
+            if (over > 0) row.style.paddingLeft = px(Math.max(24, X - over)); };
+          fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+        }
         if (UNTIL != null) K.drop(tl, chips, UNTIL, { y: 90, d: 0.25, stagger: 0.05 });
         tl.set({}, {}, DURATION);
         window.__timelines["lf-chips"] = tl;

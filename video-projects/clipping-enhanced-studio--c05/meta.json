@@ -1,0 +1,13 @@
+{
+  "id": "clipping-enhanced-studio--c05",
+  "name": "Found a mistake in the reel? Just point at it",
+  "createdAt": "2026-12-02T13:47:46.485Z",
+  "format": "vertical",
+  "parent": "clipping-enhanced-studio",
+  "clip": "c05",
+  "window": [
+    372.14,
+    411.08
+  ],
+  "hookLine": "Fix any reel by pointing at the mistake"
+}

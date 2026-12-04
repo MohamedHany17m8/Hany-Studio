@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Make videos without ever filming yourself</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Cairo:wght@700;800;900&display=block"
+    />
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      [data-composition-id="main"] { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      [data-composition-id="main"] .layer { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- House style (brand/style.md, brand/tokens.css). Malinton/Midable come from assets/fonts via tokens.css. -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-style="hany"
+      data-start="0"
+      data-duration="26.48"
+      data-width="1080"
+      data-height="1920"
+    >
+      <video id="source" class="layer" data-start="0" data-duration="26.48" data-track-index="0" src="assets/source.mp4" muted playsinline></video>
+      <audio id="source-audio" data-start="0" data-duration="26.48" data-track-index="1" src="assets/voice.wav" data-volume="1"></audio>
+
+      <!-- Screen recordings (top level, never inside a component): written by scripts/lib/screen-media.js. If a cover-panel layer is added, they go right after it. -->
+
+      <!-- Layers: written by npm run reel:build from beats.js (everything between the LAYERS markers is replaced). -->
+      <!-- LAYERS-START -->
+      <div id="cover-panel" class="layer" data-composition-id="cover-panel" data-composition-src="compositions/cover-panel.html" data-start="0" data-duration="26.48" data-track-index="2" data-width="1080" data-height="1920"></div>
+
+      <!-- SCREEN-MEDIA-START -->
+      <div id="sm-screen-character" class="sm-clip" data-screen-media="screen-character" data-rect="96,437,888,483" style="position:absolute;left:96px;top:437px;width:888px;height:483px;overflow:hidden;background:#111;opacity:0;transform-origin:-5px -72px;"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;"><video id="sm-screen-character-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/screen.mp4" muted playsinline data-start="10.9" data-duration="8.6" data-media-start="10.9" data-track-index="4"></video></div></div>
+      <div id="sm-screen-head" class="sm-clip" data-screen-media="screen-head" data-rect="96,437,888,483" style="position:absolute;left:96px;top:437px;width:888px;height:483px;overflow:hidden;background:#111;opacity:0;transform-origin:-5px -72px;"><div class="sm-stage" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;"><video id="sm-screen-head-m" class="sm-media" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="assets/broll/screen.mp4" muted playsinline data-start="21.6" data-duration="2.4" data-media-start="21.6" data-track-index="4"></video></div></div>
+      <!-- SCREEN-MEDIA-END -->
+      <!-- SPEAKER-CUT-START -->
+      <video id="speaker-cut-0" class="layer speaker-cut" style="transform-origin:0 0;" data-popout="108,1184,864,160" src="assets/speaker/win4-0-26.48-118-1354-844.webm" muted playsinline data-start="0" data-duration="26.48" data-media-start="0" data-track-index="3"></video>
+      <!-- SPEAKER-CUT-END -->
+
+      <div id="title-typed" class="layer" data-composition-id="title-typed" data-composition-src="compositions/title-typed.html" data-start="0" data-duration="2.2" data-track-index="6" data-width="1080" data-height="1920"></div>
+
+      <div id="ph-camera" class="layer" data-composition-id="ph-camera" data-composition-src="compositions/ph-camera.html" data-start="0.3" data-duration="1.9" data-track-index="5" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-420px,0px) scale(1);width:1920px;height:1080px;"></div>
+
+      <div id="on-camera" class="layer" data-composition-id="on-camera" data-composition-src="compositions/on-camera.html" data-start="2.2" data-duration="2.2" data-track-index="5" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-276px,215px) scale(0.85);width:1920px;height:1080px;"></div>
+
+      <div id="voice-options" class="layer" data-composition-id="voice-options" data-composition-src="compositions/voice-options.html" data-start="4.4" data-duration="6.5" data-track-index="5" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-372px,265px) scale(0.95);width:1920px;height:1080px;"></div>
+
+      <div id="c-gen" class="layer" data-composition-id="c-gen" data-composition-src="compositions/c-gen.html" data-start="7.7" data-duration="2" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-516px,-381px) scale(1.1);width:1920px;height:1080px;"></div>
+
+      <div id="a-eleven" class="layer" data-composition-id="a-eleven" data-composition-src="compositions/a-eleven.html" data-start="9.8" data-duration="1.1" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-420px,0px) scale(1);width:1920px;height:1080px;"></div>
+
+      <div id="screen-character" class="layer" data-composition-id="screen-character" data-composition-src="compositions/screen-character.html" data-start="10.9" data-duration="8.6" data-track-index="5" data-width="1080" data-height="1920"></div>
+
+      <div id="k-nosetup" class="layer" data-composition-id="k-nosetup" data-composition-src="compositions/k-nosetup.html" data-start="11" data-duration="1" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-516px,-381px) scale(1.1);width:1920px;height:1080px;"></div>
+
+      <div id="c-none" class="layer" data-composition-id="c-none" data-composition-src="compositions/c-none.html" data-start="12" data-duration="2" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-468px,-353px) scale(1.05);width:1920px;height:1080px;"></div>
+
+      <div id="u-page" class="layer" data-composition-id="u-page" data-composition-src="compositions/u-page.html" data-start="14" data-duration="3.2" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-420px,-240px) scale(1);width:1920px;height:1080px;"></div>
+
+      <div id="c-mine" class="layer" data-composition-id="c-mine" data-composition-src="compositions/c-mine.html" data-start="17.3" data-duration="2.1" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-516px,-381px) scale(1.1);width:1920px;height:1080px;"></div>
+
+      <div id="ph-frames" class="layer" data-composition-id="ph-frames" data-composition-src="compositions/ph-frames.html" data-start="19.5" data-duration="2.1" data-track-index="5" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-420px,0px) scale(1);width:1920px;height:1080px;"></div>
+
+      <div id="c-frames" class="layer" data-composition-id="c-frames" data-composition-src="compositions/c-frames.html" data-start="19.6" data-duration="1.9" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-516px,-381px) scale(1.1);width:1920px;height:1080px;"></div>
+
+      <div id="screen-head" class="layer" data-composition-id="screen-head" data-composition-src="compositions/screen-head.html" data-start="21.6" data-duration="2.4" data-track-index="5" data-width="1080" data-height="1920"></div>
+
+      <div id="c-talks" class="layer" data-composition-id="c-talks" data-composition-src="compositions/c-talks.html" data-start="21.7" data-duration="1.2" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-516px,-381px) scale(1.1);width:1920px;height:1080px;"></div>
+
+      <div id="a-claude" class="layer" data-composition-id="a-claude" data-composition-src="compositions/a-claude.html" data-start="23" data-duration="1" data-track-index="6" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-420px,0px) scale(1);width:1920px;height:1080px;"></div>
+
+      <div id="ph-me" class="layer" data-composition-id="ph-me" data-composition-src="compositions/ph-me.html" data-start="24" data-duration="2.48" data-track-index="5" data-width="1920" data-height="1080" style="transform-origin:0 0;transform:translate(-420px,0px) scale(1);width:1920px;height:1080px;"></div>
+
+      <div id="cta-box" class="layer" data-composition-id="cta-box" data-composition-src="compositions/cta-box.html" data-start="25" data-duration="1.48" data-track-index="8" data-width="1080" data-height="1920"></div>
+
+      <div id="captions" class="layer" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="26.48" data-track-index="7" data-width="1080" data-height="1920"></div>
+      <!-- LAYERS-END -->
+
+      <!-- MUSIC goes on track 9 and SFX on tracks 10+ (written by npm run reel:build from beats.js, see .claude/skills/add-motion-sfx). -->
+      <!-- SFX-START -->
+      <audio id="fx-mix" data-start="0" data-duration="26.48" data-track-index="9" src="assets/sfx/fx-mix.wav" data-volume="1"></audio>
+      <!-- SFX-END -->
+
+      <script src="assets/gsap.min.js"></script>
+      <script src="assets/motion.js"></script>
+      <script>
+        (function () {
+          window.__timelines = window.__timelines || {};
+          const tl = gsap.timeline({ paused: true });
+
+          // FRAMING PLAN — the single-take source is "segmented" visually, never cut. Each row is a framing state
+          // for #source from time t (seconds): scale (1 = full frame), x / y in px (translate), origin = zoom anchor,
+          // dur = move time (0 = hard cut), ease. Transforms only. Fill from the recipe's framing table.
+          const FRAMING = [{"t":0,"scale":1,"x":0,"y":0,"origin":"0 0","dur":0}];
+          FRAMING.forEach(function (f) {
+            const to = { scale: f.scale, x: f.x, y: f.y, transformOrigin: f.origin };
+            if (!f.dur) tl.set("#source, .speaker-cut", to, f.t);
+            else tl.to("#source, .speaker-cut", Object.assign({ duration: f.dur, ease: f.ease || "power3.inOut" }, to), f.t);
+          });
+
+          // Scene-level transitions go here. Sub-compositions animate themselves.
+          // SCREEN-MEDIA-START
+          tl.set("#sm-screen-character", { opacity: 0 }, 0); tl.set("#sm-screen-character", { opacity: 1 }, 10.9); tl.set("#sm-screen-character", { opacity: 0 }, 19.5);
+          tl.fromTo("#sm-screen-character", { scale: 0.62 }, { scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 10.9);
+          tl.set("#sm-screen-character .sm-stage", {"scale":0.89697,"x":-511.27,"y":-296}, 10.9);
+          HFMotion.camera(tl, document.querySelector("#sm-screen-character .sm-stage"), {"scale":0.89697,"x":-511.27,"y":-296}, {"scale":1.58571,"x":-1319.31,"y":-666}, 0.6, 15.2);
+          tl.set("#sm-screen-head", { opacity: 0 }, 0); tl.set("#sm-screen-head", { opacity: 1 }, 21.6); tl.set("#sm-screen-head", { opacity: 0 }, 24);
+          tl.fromTo("#sm-screen-head", { scale: 0.62 }, { scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 21.6);
+          tl.set("#sm-screen-head .sm-stage", {"scale":1.58571,"x":-1319.31,"y":-666}, 21.6);
+          HFMotion.camera(tl, document.querySelector("#sm-screen-head .sm-stage"), {"scale":1.58571,"x":-1319.31,"y":-666}, {"scale":2.96,"x":-2930.4,"y":-1213.6}, 0.6, 22);
+          // SCREEN-MEDIA-END
+          tl.set({}, {}, 26.48);
+          window.__timelines["main"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

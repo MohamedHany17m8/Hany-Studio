@@ -150,13 +150,16 @@ branding, and the reference's video, frames and words stay on your machine.
 npm run os        # http://localhost:4321
 ```
 
-A local website that shows the whole kit. It only shows; you ask for every change in Claude Code. Open it in
+A local website that shows the whole kit. It only shows; you ask for every change in Claude Code (the Character page is the
+one place with buttons that do something). Open it in
 **Claude Code's built-in browser pane** (Claude Desktop) next to the chat, or in any browser.
 
 - **Edit**: the video you're working on playing live (the real HyperFrames preview, reloaded after every build), the
   reference next to it in sync, a timeline of every layer, sound and spoken word, and the full asset library. Pause on a
   moment and press **Copy moment**, or just say *"move this card here"*: Claude reads where your playhead is
   (`studio/state.json`, skill `studio-context`). **Focus** mode (F) shows only the two videos and the library.
+- **Character**: the pixel character from A to Z. Copy the prompts, drop the images an AI model makes, build the character
+  with one button, then **convert any reel or long video**: the character talks in your place, everything else stays.
 - **Videos**: renders (compare two versions side by side), every composition playing live, the brief and the plan.
 - **Components**: all 48 components rendered live on their defaults, and every composition of every video grouped by
   video. Hover a small one to see it bigger, looping.

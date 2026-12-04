@@ -1,0 +1,150 @@
+<!-- COMPONENT: captions — word-timed burned-in captions, measured from references/short-1. 1080x1920.
+     Behaviour (green-pop reference): each word appears when it is spoken (fades from faint to solid in ~2 frames) and the line
+     builds up to MAX_WORDS. A new line starts when the line is full, after a word ending in , or . , after a pause longer than GAP,
+     and at every CUT. The line stays until the next line (at most LINGER s). Only EMPHASIS words are yellow; no per-word karaoke color.
+     Case: lowercase, except acronyms (API, AI, GLM), numbers and ACCENT phrases (plain: true = keep case, normal font). Punctuation is stripped.
+     Use: copy to compositions/, fill WORDS (npm run reel:captions -- <slug>), then edit CUTS, Y_STATES, ACCENT, EMPHASIS, HIDE.
+     Arabic (DIR "auto" or "rtl"): lines read right to left in --font-arabic (Arabic glyphs in Cairo 800, Latin in Malinton);
+     English terms inside an Arabic line keep their left-to-right order as one group; ACCENT / EMPHASIS match Arabic words too. -->
+<template id="captions-template">
+  <div data-composition-id="captions" data-start="0" data-duration="33.84" data-width="1080" data-height="1920">
+    <div class="cp-stage"></div>
+
+    <style>
+      [data-composition-id="captions"] { position: absolute; inset: 0; font-family: var(--font-display); overflow: hidden; }
+      [data-composition-id="captions"] .cp-stage { position: absolute; left: var(--safe-side); right: var(--safe-side); top: var(--caption-y); height: 0; }
+      [data-composition-id="captions"] .cp-line {
+        position: absolute; left: 0; right: 0; transform: translateY(-50%);
+        display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.26em; visibility: hidden;
+        font-size: var(--fs-caption); font-weight: var(--fw-display); line-height: var(--lh-tight);
+        text-align: center; color: var(--text); letter-spacing: -0.5px;
+        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      }
+      [data-composition-id="captions"] .cp-word { display: inline-block; }
+      [data-composition-id="captions"] .cp-line.cp-rtl { direction: rtl; font-family: var(--font-arabic, var(--font-display)); letter-spacing: 0; }
+      [data-composition-id="captions"] .cp-ltr { display: inline-flex; direction: ltr; gap: 0 0.26em; align-items: baseline; }
+      [data-composition-id="captions"] .cp-accent { font-family: var(--font-accent, inherit); font-weight: 400; font-style: var(--accent-style, normal); font-size: 1.2em; letter-spacing: 0.5px; }   /* reference: accent words ~11-14% larger than before */
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="captions"]';
+        const MAX_WORDS = 3;
+        const CUTS = [];                      // seconds where the shot changes: a line never crosses a cut
+        // Caption position per segment: y = px offset from --caption-y (e.g. +363 moves 1037 -> 1400). Taken at each line's start.
+        const Y_STATES = [{"t":0,"y":0}];                  // e.g. [{ t: 0, y: 0 }, { t: 2.6, y: 363 }]
+        // Names matched as whole phrases (lowercase, no punctuation): accent font, color "highlight" or "text"; plain: true keeps case only.
+        const ACCENT = [{"p":"library","plain":true},{"p":"components","plain":true},{"p":"component","plain":true},{"p":"sound effects","plain":true},{"p":"direction","color":"highlight"},{"p":"planning","plain":true},{"p":"context","color":"highlight"},{"p":"meaning","color":"highlight"},{"p":"reference","plain":true}];                    // e.g. [{ p: "gpt-6 luna", color: "highlight" }, { p: "deepseek v4", color: "text" }]
+        const EMPHASIS = [{"p":"مضطر","t":2.23},{"p":"80%","t":20.1}];                  // words/phrases in --highlight: "hundreds", "3 million", or { p: "free", t: 5.7 } for one occurrence
+        const HIDE = [{"from":32.3,"to":33.84}];                      // [{ from, to }] seconds with no captions (e.g. first second of the CTA close-up)
+        const DIR = "rtl";                   // "auto" (right to left when most words are Arabic) | "rtl" | "ltr"
+        const FADE = (window.HFMotion ? HFMotion.dur.word : 0.1), RISE = (window.HFMotion ? HFMotion.rise.word : 9), GHOST = 0.35, GAP = 0.3, LINGER = 1.2; // word rise (reference: ~9 px over ~0.1 s from half-faded), start opacity, pause that starts a line, max hold
+        // REPLACE with real transcript words: { w: text, s: start seconds, e: end seconds }
+        const WORDS = [
+          { w: "بس", s: 0.029, e: 0.093 }, { w: "كان", s: 0.117, e: 0.285 }, { w: "فيه", s: 0.309, e: 0.429 }, { w: "مشكلة", s: 0.453, e: 0.925 }, { w: "وهي", s: 0.949, e: 1.245 }, { w: "ان", s: 1.269, e: 1.565 },
+          { w: "انا", s: 1.589, e: 1.997 }, { w: "ببقى", s: 2.021, e: 2.205 }, { w: "مضطر", s: 2.229, e: 2.589 }, { w: "ان", s: 2.613, e: 2.749 }, { w: "انا", s: 2.773, e: 2.893 }, { w: "ادخل", s: 2.917, e: 3.229 },
+          { w: "على", s: 3.253, e: 3.389 }, { w: "الـ", s: 3.413, e: 3.709 }, { w: "Library", s: 3.733, e: 3.805 }, { w: "وانه", s: 4.901, e: 5.165 }, { w: "هو", s: 5.181, e: 5.245 }, { w: "الـ", s: 5.269, e: 5.725 },
+          { w: "Components", s: 5.701, e: 5.749 }, { w: "اللي", s: 5.749, e: 6.029 }, { w: "انا", s: 6.053, e: 6.157 }, { w: "عايز", s: 6.181, e: 6.269 }, { w: "استخدمها", s: 6.293, e: 6.797 }, { w: "او", s: 6.949, e: 7.165 },
+          { w: "ادخل", s: 7.189, e: 7.709 }, { w: "على", s: 7.733, e: 7.837 }, { w: "الـ", s: 7.861, e: 7.997 }, { w: "Sound", s: 8.021, e: 8.093 }, { w: "Effects", s: 8.117, e: 8.413 }, { w: "وحدد", s: 8.437, e: 9.021 },
+          { w: "له", s: 9.045, e: 9.165 }, { w: "الـ", s: 9.189, e: 9.485 }, { w: "Sound", s: 9.501, e: 9.565 }, { w: "Effects", s: 9.589, e: 9.869 }, { w: "اللي", s: 9.893, e: 10.077 }, { w: "انا", s: 10.101, e: 10.173 },
+          { w: "عايز", s: 10.197, e: 10.365 }, { w: "استخدمه", s: 10.389, e: 10.813 }, { w: "عند", s: 10.837, e: 10.925 }, { w: "الثانية", s: 10.949, e: 11.309 }, { w: "المعينة", s: 11.333, e: 11.725 }, { w: "طبعا", s: 11.749, e: 11.933 },
+          { w: "دي", s: 11.957, e: 12.077 }, { w: "كانت", s: 12.269, e: 12.333 }, { w: "مشكلة", s: 12.357, e: 12.749 }, { w: "لها", s: 12.773, e: 12.893 }, { w: "علاقة", s: 12.917, e: 13.117 }, { w: "بالـ", s: 13.141, e: 13.597 },
+          { w: "Direction", s: 13.573, e: 13.621 }, { w: "او", s: 13.621, e: 13.885 }, { w: "الاخراج", s: 13.909, e: 14.301 }, { w: "او", s: 14.325, e: 14.493 }, { w: "الـ", s: 14.517, e: 14.637 }, { w: "Planning", s: 14.661, e: 14.861 },
+          { w: "بتاع", s: 14.885, e: 15.373 }, { w: "المونتاج", s: 15.397, e: 15.901 }, { w: "بشكل", s: 15.925, e: 16.237 }, { w: "عام", s: 16.261, e: 16.525 }, { w: "فانا", s: 16.549, e: 16.893 }, { w: "علشان", s: 16.917, e: 17.165 },
+          { w: "احل", s: 17.189, e: 17.517 }, { w: "حاجة", s: 17.541, e: 18.013 }, { w: "زي", s: 18.037, e: 18.221 }, { w: "دي", s: 18.245, e: 18.413 }, { w: "حلتها", s: 18.752, e: 19.368 }, { w: "بنسبة", s: 19.392, e: 19.64 },
+          { w: "80%", s: 20.096, e: 20.696 }, { w: "الحل", s: 20.72, e: 21.096 }, { w: "اللي", s: 21.12, e: 21.192 }, { w: "انا", s: 21.208, e: 21.272 }, { w: "وصلت", s: 21.296, e: 21.576 },
+          { w: "له", s: 21.6, e: 21.688 }, { w: "ان", s: 21.712, e: 21.8 }, { w: "انا", s: 21.824, e: 21.928 }, { w: "بدأت", s: 22.168, e: 22.232 }, { w: "ادي", s: 22.256, e: 22.504 }, { w: "Context", s: 22.528, e: 22.968 },
+          { w: "او", s: 23.187, e: 23.251 }, { w: "سياق", s: 23.275, e: 23.843 }, { w: "او", s: 23.867, e: 24.131 }, { w: "Meaning", s: 24.155, e: 24.355 }, { w: "لكل", s: 24.379, e: 24.851 }, { w: "Components", s: 24.875, e: 25.379 },
+          { w: "تعمله", s: 25.403, e: 26.211 }, { w: "استخراج", s: 26.235, e: 27.171 }, { w: "من", s: 27.195, e: 27.299 }, { w: "الـ", s: 27.323, e: 27.635 }, { w: "Reference", s: 27.659, e: 27.843 }, { w: "بحيث", s: 28.224, e: 28.392 },
+          { w: "انه", s: 28.416, e: 28.6 }, { w: "يعرف", s: 28.624, e: 28.872 }, { w: "الـ", s: 28.896, e: 29.224 }, { w: "Component", s: 29.248, e: 29.384 }, { w: "ده", s: 29.408, e: 29.72 }, { w: "بستخدمه", s: 29.58, e: 30.264 },
+          { w: "امتى,", s: 30.3, e: 30.66 }, { w: "امتى", s: 30.7, e: 30.92 }, { w: "بستخدمه,", s: 30.94, e: 31.44 }, { w: "امتى", s: 31.48, e: 31.64 }, { w: "مستخدمهوش,", s: 31.66, e: 32.25 }, 
+          { w: "هو", s: 32.32, e: 32.44 }, { w: "يمثل", s: 32.464, e: 32.984 }, { w: "ايه", s: 33.104, e: 33.24 }, { w: "بالضبط", s: 33.264, e: 33.72 }
+        ];
+        const DURATION = 33.84;
+
+        const css = getComputedStyle(document.documentElement);
+        const HIGHLIGHT = css.getPropertyValue("--highlight").trim() || "#e8d848";
+        const TEXT = "#ffffff";
+        const stage = document.querySelector(root + " .cp-stage");
+        const AR = /[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/;
+        const norm = function (w) { return w.toLowerCase().replace(/[^\p{L}\p{N}.\-]/gu, "").replace(/[.\-]+$/, ""); };
+        const clean = function (w) { return w.replace(/[,.!?;:"،؟؛]+$/g, "").replace(/^["]+/, ""); };
+        const caseOf = function (w) { const c = clean(w); return (/^[A-Z0-9][A-Z0-9.\-]+$/.test(c) || /\d/.test(c)) ? c : c.toLowerCase(); };
+        const yAt = function (t) { let y = 0; Y_STATES.forEach(function (s) { if (s.t <= t + 0.001) y = s.y; }); return y; };
+        const hidden = function (t) { return HIDE.some(function (h) { return t >= h.from - 0.001 && t < h.to; }); };
+        const nextCut = function (t) { let c = Infinity; CUTS.forEach(function (x) { if (x > t + 0.001 && x < c) c = x; }); return c; };
+        const nextHide = function (t) { let c = Infinity; HIDE.forEach(function (h) { if (h.from > t + 0.001 && h.from < c) c = h.from; }); return c; };
+
+        // 1) tokens: merge ACCENT / EMPHASIS phrases into single tokens
+        const phrases = ACCENT.map(function (a) { return { words: a.p.split(" "), kind: a.plain ? "plain" : "accent", color: a.color || "highlight" }; })
+          .concat(EMPHASIS.map(function (p) { const o = typeof p === "string" ? { p: p } : p; return { words: o.p.split(" "), kind: "emph", t: o.t }; }));
+        const toks = [];
+        for (let i = 0; i < WORDS.length; ) {
+          let hit = null;
+          phrases.forEach(function (p) {
+            if (hit && hit.words.length >= p.words.length) return;
+            const ok = p.words.every(function (pw, k) { return WORDS[i + k] && norm(WORDS[i + k].w) === pw; }) && (p.t == null || Math.abs(WORDS[i].s - p.t) < 0.4);
+            if (ok) hit = p;
+          });
+          if (hit) {
+            const ws = WORDS.slice(i, i + hit.words.length);
+            const text = hit.kind !== "emph" ? ws.map(function (w) { return clean(w.w); }).join(" ") : ws.map(function (w) { return caseOf(w.w); }).join(" ");
+            toks.push({ text: text, s: ws[0].s, e: ws[ws.length - 1].e, kind: hit.kind, color: hit.color, brk: /[,.!?،؟]$/.test(ws[ws.length - 1].w) });
+            i += hit.words.length;
+          } else {
+            const w = WORDS[i];
+            toks.push({ text: caseOf(w.w), s: w.s, e: w.e, kind: "word", brk: /[,.!?،؟]$/.test(w.w) });
+            i++;
+          }
+        }
+
+        // 2) lines
+        const lines = [];
+        let cur = null;
+        toks.forEach(function (t) {
+          if (hidden(t.s)) { cur = null; return; }
+          const crossesCut = cur && nextCut(cur.toks[0].s) <= t.s;
+          const pause = cur && t.s - cur.toks[cur.toks.length - 1].e > GAP;
+          if (!cur || cur.toks.length >= MAX_WORDS || cur.closed || crossesCut || pause) { cur = { toks: [] }; lines.push(cur); }
+          cur.toks.push(t);
+          if (t.brk) cur.closed = true;
+        });
+
+        // 3) timeline
+        const arabic = WORDS.filter(function (w) { return AR.test(w.w); }).length;
+        const RTL = DIR === "rtl" || (DIR === "auto" && arabic > WORDS.length / 2);
+        const tl = gsap.timeline({ paused: true });
+        lines.forEach(function (ln, li) {
+          const line = document.createElement("div");
+          line.className = "cp-line" + (RTL ? " cp-rtl" : "");
+          stage.appendChild(line);
+          const start = ln.toks[0].s;
+          const next = lines[li + 1] ? lines[li + 1].toks[0].s : Infinity;
+          const end = Math.min(ln.toks[ln.toks.length - 1].e + LINGER, next, nextCut(start), nextHide(start), DURATION);   // never lingers into a HIDE span
+          tl.set(stage, { y: yAt(start) }, start);
+          gsap.set(line, { visibility: "visible", opacity: 0 }); tl.set(line, { opacity: 0 }, 0);
+          tl.fromTo(line, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "power2.out", immediateRender: false }, start);   // the words rise in on their own
+          ln.toks.forEach(function (t) {
+            const span = document.createElement("span");
+            span.className = "cp-word" + (t.kind === "accent" ? " cp-accent" : "");
+            span.textContent = t.text;
+            span.style.color = (t.kind === "emph" || (t.kind === "accent" && t.color === "highlight")) ? HIGHLIGHT : TEXT;
+            // right-to-left lines: consecutive English words stay in their own left-to-right group
+            if (RTL && !AR.test(t.text)) {
+              let g = line.lastElementChild;
+              if (!g || !g.classList.contains("cp-ltr")) { g = document.createElement("span"); g.className = "cp-ltr"; line.appendChild(g); }
+              g.appendChild(span);
+            } else line.appendChild(span);
+            gsap.set(span, { opacity: 0 }); tl.set(span, { opacity: 0 }, 0);
+            tl.fromTo(span, { opacity: GHOST, y: RISE }, { opacity: 1, y: 0, duration: FADE, ease: "power2.out" }, t.s);
+          });
+          tl.to(line, { opacity: 0, duration: 0.1, ease: "power2.out" }, Math.max(start + 0.1, end - 0.1));   // leaves eased, gone before the next line
+        });
+
+        tl.set({}, {}, DURATION);
+        window.__timelines["captions"] = tl;
+      })();
+    </script>
+  </div>
+</template>

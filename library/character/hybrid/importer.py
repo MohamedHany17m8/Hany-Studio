@@ -2,6 +2,7 @@
 
     .venv/Scripts/python.exe library/character/hybrid/importer.py               (every sheet found in hybrid/inbox/)
     .venv/Scripts/python.exe library/character/hybrid/importer.py --inbox DIR --out DIR   (test runs)
+    .venv/Scripts/python.exe library/character/hybrid/importer.py --new-palette     (another character: new colours from its master)
 
 Per sheet (layout in sheets.json, prompts in PROMPTS.md):
   1. key out the flat magenta background (and its fringe)
@@ -252,10 +253,10 @@ def overlays(placed, feature):
     return out
 
 
-def run(inbox, out_root, only=None):
-    sheets = json.load(open(os.path.join(HERE, "sheets.json")))
+def run(inbox, out_root, only=None, new_palette=False):
+    sheets = json.load(open(os.path.join(HERE, "sheets.json"), encoding="utf-8"))
     pal_file = os.path.join(out_root, "hybrid-palette.json")
-    palette = json.load(open(pal_file)) if os.path.exists(pal_file) else None
+    palette = json.load(open(pal_file)) if os.path.exists(pal_file) and not new_palette else None
     order = sorted(k for k in sheets if not k.startswith("_"))
     manifest, report = [], []
     for name in order:
@@ -330,6 +331,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--inbox", default=os.path.join(HERE, "inbox"))
     ap.add_argument("--out", default=LIB)
+    ap.add_argument("--new-palette", action="store_true", help="another character: take the colours from its master sheet")
     ap.add_argument("sheets", nargs="*")
     a = ap.parse_args()
-    run(a.inbox, a.out, a.sheets or None)
+    run(a.inbox, a.out, a.sheets or None, a.new_palette)

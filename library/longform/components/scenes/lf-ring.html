@@ -31,7 +31,7 @@
         // x 1094 (72 px, 2 lines), sub 36 px under it
         const r = 264, cx = 692, cy = 444, C = 2 * Math.PI * r;
         K.drift(tl, R, DURATION, { z: 0.012 });
-        K.el(R, "", `<svg width="600" height="600" style="position:absolute;left:${cx - 300}px;top:${cy - 300}px;transform:rotate(-90deg)"><defs><linearGradient id="g${uid}"><stop offset="0" stop-color="#5ff0c8"/><stop offset="1" stop-color="#14a37e"/></linearGradient></defs><circle cx="300" cy="300" r="${r}" stroke="rgba(255,255,255,.08)" stroke-width="28" fill="none"/><circle class="arc" cx="300" cy="300" r="${r}" stroke="url(#g${uid})" stroke-width="28" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>`);
+        K.el(R, "", `<svg width="600" height="600" style="position:absolute;left:${cx - 300}px;top:${cy - 300}px;transform:rotate(-90deg)"><defs><linearGradient id="g${uid}"><stop offset="0" stop-color="var(--lf-teal-1, #5ff0c8)"/><stop offset="1" stop-color="var(--lf-teal-2, #14a37e)"/></linearGradient></defs><circle cx="300" cy="300" r="${r}" stroke="rgba(255,255,255,.08)" stroke-width="28" fill="none"/><circle class="arc" cx="300" cy="300" r="${r}" stroke="url(#g${uid})" stroke-width="28" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>`);
         const arc = R.querySelector(".arc"), S = { p: 0 };
         const draw = () => arc.setAttribute("stroke-dashoffset", String(C * (1 - (S.p * VALUE) / 100)));
         tl.set(S, { p: 0, onComplete: draw }, 0);

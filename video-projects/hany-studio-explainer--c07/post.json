@@ -1,0 +1,21 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "قاعدة الـ 7 ثواني اللي لازم كل يوتيوبر يعرفها ⏱️",
+    "description": "في فيديوهات اليوتيوب الطويلة (10 لـ 15 دقيقة): متتكلمش أكتر من 7 ثواني من غير B-roll أو Zoom أو Motion Graphic.\nوالـ Plan بتحلّل الإخراج وتقرر إمتى تضيف Motion Graphic وB-roll وSound Effect وZoom وAnimated Text.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#YouTubeTips #مونتاج #ClaudeCode #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "YouTube tips",
+      "retention",
+      "B-roll",
+      "video editing tips",
+      "youtube growth"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (إزاي اتعمل Hany Studio وكل الأدوات اللي فيه): {full}"
+}

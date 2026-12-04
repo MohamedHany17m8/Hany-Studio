@@ -1,0 +1,20 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "كنت بختار كل Component بإيدي… وحلّيتها بنسبة 80%",
+    "description": "كنت مضطر أدخل على الـ Library وأحدد بنفسي الـ Components والـ Sound Effects عند الثانية المعينة: مشكلة Direction وPlanning للمونتاج.\nحلّيتها بنسبة 80%: كل Component ليه Context وMeaning مستخرج من الـ Reference، فـ Claude Code يعرف بيستخدمه إمتى، وإمتى ما يستخدمهوش، وبيمثل إيه بالظبط.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #AI #مونتاج #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "motion graphics",
+      "sound effects",
+      "video direction",
+      "AI editing"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (إزاي Claude Code بيعرف معنى كل Component): {full}"
+}

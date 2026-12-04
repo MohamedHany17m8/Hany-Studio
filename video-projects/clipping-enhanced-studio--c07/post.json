@@ -1,0 +1,20 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "إزاي الـ AI بيختار الجرافيك المناسب لكل ثانية؟",
+    "description": "إزاي الـ AI بيعرف يحط أنهي Motion Graphic في أنهي جزء من الفيديو؟\nبيدي Context لكل جزء، ويختار من الـ Components اللي تناسب الكلام، الأحسن أو الأنسب. ده بيوفّر عليك الشغل اليدوي، وبيعمل Planning وDirection للفيديو كله لوحده.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #AI #MotionGraphics #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "motion graphics",
+      "video direction",
+      "AI editing",
+      "components"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (الـ Library وإزاي بيختار منها): {full}"
+}

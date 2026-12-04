@@ -6,6 +6,9 @@ design decision changes. Tokens live in `src/styles.css` (`@theme`); building bl
 ## Philosophy
 **The site only shows.** It is the visual assistant for the project: see everything, find the right name, point at a
 moment — then ask Claude in the chat. No editing, building, running or request forms in the site.
+**One exception, the Character page** (the user, 2026-12-03): it converts a video to the pixel character, builds the character
+from the images in the inbox, and takes an image dropped on a sheet's card. Three fixed jobs, one at a time, only from the
+site's own pages (`server/pixel.ts`); never the original video, never a render. Do not add other actions without being asked.
 
 **A light studio with dark monitors.** The interface is calm, light and quiet, like a SaaS workspace; everything you *watch*
 (renders, live components, screen recordings, code) sits on a near-black monitor panel, the way an editing suite frames

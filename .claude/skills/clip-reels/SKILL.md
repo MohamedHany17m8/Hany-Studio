@@ -25,6 +25,9 @@ direction: `brand/reel-direction.md`; graphics: `library/GRAPHICS-GUIDE.md` + `l
 - **Stage** y 365–925: the screen recording card (`...R.card()`) or ONE stage graphic — never empty after the hook.
 - **Captions** in the middle (~990–1130). **The speaker** in the window at the bottom the WHOLE reel (one `window` state:
   `reel(D, [{ t: 0, s: "window" }], { dir: "rtl" })`); no cover states, no close-up on the face.
+- **A reel on screen is shown whole in a vertical window** (`...R.reelCard()`, `src {w:1080,h:1920}`, focus `{x:0,y:0,w:1080}`),
+  never in a 16:9 card with black sides; its parts boxed on their words with `R.reelBox(part, t0, t1, base)` (the user,
+  2026-12-02; `brand/reel-direction.md` §4).
 - Overlays live on the strip, **never on top of the screen recording**. Nothing crosses the captions, the face, or the
   frame's edges (scale long-form scenes with `R.stage(scale, dy)` / `fit` until they fit 1080 px; a tall reel card is
   shrunk with `fit` too).
@@ -71,11 +74,24 @@ direction: `brand/reel-direction.md`; graphics: `library/GRAPHICS-GUIDE.md` + `l
    `--c01`). One `// says: "…" → shows: … (component)` comment per layer; every layer its own `id`. Tested fits:
    two `lf-cards` `{ scale: 0.85, x: -276, y: 215 }`, three `{ scale: 0.64, x: -74, y: 285 }`; `lf-halves`
    `{ scale: 0.95, x: -372, y: 265 }`; `lf-prompt` `{ scale: 0.66, x: -94, y: 287 }`; `lf-loop` `{ scale: 0.71, x: -142,
-   y: 322 }`; `lf-word` `R.stage(1.0, 40)`; `lf-flow` / `lf-bars` `R.stage(0.62)`; `lf-quote` `R.stage(0.64)`; `lf-doc`
-   `R.stage(0.68, 30)`; `lf-titlecard` `R.stage(0.74)`; `lf-terminal` `R.stage(0.54)`; `lf-photo` `lfFit(0)` with
-   `Y: R.split.stage.top + 20…75`; `motion-curve` `{ scale: 0.68, x: 173, y: 365 }, TOP: 0`; `list-highlight`
-   `{ scale: 0.56, x: 238, y: 365 }, TOP: 0, H: 1000`; `lf-urlpill` `lfFit(-240)`, `Y: 470`; strip chips / key lines
-   `R.strip(235, 0.95–1.15)`, `Y: 560`.
+   y: 322 }`; `lf-word` `R.stage(1.0, 40)`; `lf-flow` `R.stage(0.56)` (0.62 touches the frame's edges with long
+   labels); `lf-bars` `R.stage(0.62)`; `lf-hbars` `R.stage(0.6, 130)` with labels ≤ 16 characters (the label column is
+   ~300 px; longer ones run under the bar); `lf-pair` `R.stage(0.56)`; `lf-roadmap` `R.stage(0.54)`; `lf-stat`
+   `R.stage(0.7)`; `lf-quote` `R.stage(0.64)`; `lf-doc` `R.stage(0.84, 20)`; `lf-titlecard` `R.stage(0.74)`;
+   `lf-terminal` `R.stage(0.54)`; `lf-photo` `lfFit(0)` with `Y: R.split.stage.top + 20…75`; `motion-curve`
+   `{ scale: 0.68, x: 173, y: 365 }, TOP: 0`; `list-highlight` sized to its rows, never a tall empty card: `TOP: 0`,
+   `H` = 110 + (rows − 1) × 166 + 178 (2 rows `H: 460` `{ scale: 0.85, x: 81, y: 450 }`, 3 rows `H: 620`
+   `{ scale: 0.8, x: 108, y: 397 }`; centre it: x = 540 − 540 × scale, y = 645 − H × scale ÷ 2); `lf-urlpill`
+   `lfFit(-240)`, `Y: 470`; strip chips / key lines `R.strip(235, 0.95–1.15)` (`1.0` for two chips), `Y: 560`;
+   `lf-ring` `R.stage(0.85)` shifted x + 70, its `AT` just before the number is said (it shows 0 % until then);
+   a reel window beside a 4-row list: `R.reelCard()` with `left: 60` + `list-highlight` `H: 786`
+   `{ scale: 0.668, x: 359, y: 382 }` on track 10. Under a two-line title a card starts after it or uses `{ top: 455, h: 470 }`;
+   a 16:9 video (a render) `{ top: 390, h: 510, bar: false }`.
+   Captures for B-roll: `npm run capture -- <name> <url> --actions "…"`; `scroll:` leaves the mouse at the page centre,
+   which opens hover previews on card grids, so go to one card with `hover:text=<name>`.
+   A long English ACCENT phrase in a caption ("Copy this clip for Claude") wraps onto two lines and the upper line rises
+   into the stage: end the word before it with a comma in `fixes` (`['{ w: "على", s: 12.688', '{ w: "على,", s: 12.688']`)
+   so the phrase starts its own line.
 6. **Build and audit** — `npm run reel:build -- <clip>` (a PREVIEW when the cut-out isn't ready), `npm run reel:audit --
    <clip>` must pass (stage ≥ 85 % filled, speaker ≥ 85 %, variety, screen ≥ 40 %, no overlay on the screen card).
 7. **Look** — snapshot every ~2 s (`npx hyperframes snapshot … --at …`), side by side; fix anything cut off at the frame's
@@ -85,11 +101,23 @@ direction: `brand/reel-direction.md`; graphics: `library/GRAPHICS-GUIDE.md` + `l
    (starts at 0:00, speed 1–2×), the newest render beside it (Show / Hide render, ⤢ full window), every graphic next to the
    words spoken when it appears; Approve / Maybe / Reject → `clips/state.json`. Corrections the user makes while reviewing
    ("Copy moment" lines) are fixed in that clip AND written into this skill, the library or `brand/reel-direction.md`.
-9. **Render and verify** — when the cut-out is ready: `npm run speaker:frame`, rebuild, `npm run reel:check`, render to
+9. **Render and verify** — ONLY after the user has previewed the clips in the Clips page and asked for the render (the
+   user, 2026-12-02: never render before they have seen the preview). Then, when the cut-out is ready: `npm run speaker:frame`, rebuild, `npm run reel:check`, render to
    `renders/<clipId>-<name>-vN.mp4` (a new name each time; EPERM = the old file is open), `npm run reel:verify -- <clip>
    <mp4>` and `npm run clip:verify -- <clip>` must pass; look at the last frames and a moving head edge.
-10. **Package** — `renders/post.md`: YouTube Shorts title + description, TikTok caption, Instagram caption, pinned comment
-    (Arabic with English terms, the link to the full video). Never posted by Claude.
+10. **Package** — write `post.json` in the clip's folder (tracked; the Videos page shows it with Copy buttons; example
+    `video-projects/hany-studio-explainer--c09/post.json`): `youtube.title`, `youtube.description`, `youtube.tags`, `pinned`.
+    The Videos page groups a long video's clips in one folder, **Clips of <video>** (`?project=clips:<slug>`), numbered by
+    clip id from each clip's `meta.json` `parent` / `clip` (`clip:new` writes them): hand the user that folder's link.
+    For reach (Arabic with English terms):
+    - **Title** 40–60 characters (100 max, the feed cuts long ones): the hook first, as a question, a number or a promise;
+      the main keyword in English inside it (Claude Code, AI, ElevenLabs…); one emoji at most; no clickbait he doesn't pay off.
+    - **Description**: line 1 repeats the hook with the keywords (it's what search and the feed read), 1–2 lines of what the
+      clip shows in his own words, then `🎥 الفيديو الكامل: {full}`, the repo link, and 3–4 hashtags + `#Shorts` on the
+      last line. Only facts said in the clip.
+    - **Tags**: the base set (Claude Code, AI, مونتاج, مونتاج بالذكاء الاصطناعي, AI video editing, Shorts) + 3–5 topic tags.
+    - `{full}` is filled from the long video's `meta.json` `youtube` link; when the user gives that link, set it there once.
+    Optional TikTok / Instagram text goes in `renders/post.md`. Never posted by Claude.
 11. **Keep it reusable** — `npm run lib:audit` must pass: no component, logo or helper that lives in one video only. A new
     component goes in the library (one file, its kind's folder) with its entry in `library/catalog.js` and
     `library/GRAPHICS-GUIDE.md`; a new logo in `library/logos/brands/`; a helper used twice in `scripts/lib/reel-helpers.js`.

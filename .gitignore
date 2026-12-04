@@ -103,6 +103,7 @@ library/character/assets/references/
 library/character/output/individual-png/
 # hybrid character art: the generated source sheets stay local (large); the cleaned sprites in assets/ are kept
 library/character/hybrid/inbox/
+library/character/output/previous/
 
 # Hany Studio: where the user is in the Edit page right now (transient); the edit list studio/edits.json is kept
 video-projects/*/studio/state.json

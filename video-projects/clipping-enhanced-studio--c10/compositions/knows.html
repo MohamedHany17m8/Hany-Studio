@@ -1,0 +1,180 @@
+<!-- COMPONENT: knows — card whose rows are added one by one on the word that names them; a yellow box with handles marks the
+     current row. Optional summary row (big value on a green gradient) and two chip rows drifting in opposite directions
+     ("and way more"). 1080x1920. Measured frame by frame on references/short-1 beats 4 (12.5-16.9 s) and 7 (22.2-26.1 s):
+       card = the browser card geometry (outer x 91-988, 5 px white outline), rows inset 31 px, 148 px tall on a 166 px pitch,
+       104 px logo tiles, 52 px names, 98x38 FREE tags · rows rise ~10 px while fading in (0.15 s) · the highlight box opens from
+       the centre on its first row (0.2 s) and then glides to each new row (0.2 s, power2.out) · chip rows: 74 px chips, 52 px
+       icons, 30 px names, top row drifts left, bottom row right (55 px/s), the bottom row 0.13 s later · summary row rises in ·
+       ENTRANCE "corner": the card is dragged out of its top-left corner (resized: outline and handles keep their size).
+     Motion comes from library/motion.js (HFMotion). Use: copy to compositions/. Edit ITEMS (name, sub, tag, logo = svg path or a
+     glyph, color, at = seconds inside this clip), HEAD (or "" for none), SUMMARY, MARQUEE, TOP/H, ENTRANCE ("corner" | "none"). -->
+<template id="knows-template">
+  <div data-composition-id="knows" data-start="0" data-duration="3.59" data-width="1080" data-height="1920">
+    <div class="lh-card">
+      <div class="lh-bg"></div>
+      <div class="lh-head"><b></b><span></span></div>
+      <div class="lh-rows"></div>
+      <div class="lh-box"><div class="f"></div><i class="e el"></i><i class="e er"></i><b></b><b></b><b></b><b></b></div>
+      <div class="lh-sum"><div><b></b><span></span></div><em></em></div>
+      <div class="lh-mq"><div class="lh-mq-row r1"></div><div class="lh-mq-row r2"></div></div>
+      <i class="ln ln-t"></i><i class="ln ln-b"></i><i class="ln ln-l"></i><i class="ln ln-r"></i>
+      <i class="h c tl"></i><i class="h c tr"></i><i class="h c bl"></i><i class="h c br"></i>
+      <i class="h p tm"></i><i class="h p bm"></i><i class="h v lm"></i><i class="h v rm"></i>
+      <div class="lh-cursor"><svg width="40" height="48" viewBox="0 0 54 64"><path d="M4 2 L4 50 L16 39 L25 60 L34 56 L25 36 L42 36 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    </div>
+
+    <style>
+      [data-composition-id="knows"] { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-display); }
+      [data-composition-id="knows"] .lh-card { position: absolute; left: var(--panel-left, 91px); top: var(--card-top); width: var(--panel-w, 898px); height: var(--card-h); }
+      [data-composition-id="knows"] .lh-bg { position: absolute; inset: 0; background: var(--surface); border-radius: 6px; transform-origin: 0 0; }
+      [data-composition-id="knows"] .ln { position: absolute; background: var(--border); }
+      [data-composition-id="knows"] .ln-t, [data-composition-id="knows"] .ln-b { left: 0; width: 100%; height: 5px; transform-origin: 0 0; }
+      [data-composition-id="knows"] .ln-t { top: 0; } [data-composition-id="knows"] .ln-b { bottom: 0; }
+      [data-composition-id="knows"] .ln-l, [data-composition-id="knows"] .ln-r { top: 0; height: 100%; width: 5px; transform-origin: 0 0; }
+      [data-composition-id="knows"] .ln-l { left: 0; } [data-composition-id="knows"] .ln-r { right: 0; }
+      [data-composition-id="knows"] .lh-head { position: absolute; left: 31px; top: 32px; display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+      [data-composition-id="knows"] .lh-head b { font: 800 40px var(--font-display); color: var(--text); letter-spacing: -0.5px; }
+      [data-composition-id="knows"] .lh-head span { font: 600 26px var(--font-display); color: var(--text-dim); }
+      [data-composition-id="knows"] .lh-rows { position: absolute; left: 31px; right: 31px; }
+      [data-composition-id="knows"] .lh-row { position: absolute; left: 0; right: 0; height: 148px; display: flex; align-items: center; gap: 28px; padding: 0 28px 0 24px;
+        border: 2px solid #34343c; background: #121115; color: var(--text); }
+      [data-composition-id="knows"] .lh-dot { flex: none; width: 104px; height: 104px; border-radius: 22px; background: #fff center / 64% no-repeat; color: var(--text-dark); display: flex; align-items: center; justify-content: center; font: 800 48px var(--font-display); }
+      [data-composition-id="knows"] .lh-dot.glyph { width: 44px; height: 44px; background: none; color: var(--text); font-size: 34px; margin: 0 6px; }
+      [data-composition-id="knows"] .lh-name { font: 800 52px/1.1 var(--font-display); letter-spacing: -1px; white-space: nowrap; }
+      [data-composition-id="knows"] .lh-sub { margin-top: 4px; font: 500 25px var(--font-mono, monospace); color: var(--text-dim); white-space: nowrap; }
+      [data-composition-id="knows"] .lh-tag { margin-left: auto; width: 98px; height: 38px; display: flex; align-items: center; justify-content: center; font: 800 22px var(--font-display); letter-spacing: 1px; color: var(--tag-fg, #3ddc84); border: 2px solid var(--tag-border, #2f9e5f); background: var(--tag-bg, #10301f); }
+      /* highlight box: 6 px outside the row; opens from the centre, side borders and corner squares keep their size */
+      [data-composition-id="knows"] .lh-box { position: absolute; left: 25px; right: 25px; height: 160px; opacity: 0; }
+      [data-composition-id="knows"] .lh-box .f { position: absolute; inset: 0; border-top: 3px solid var(--accent); border-bottom: 3px solid var(--accent); background: rgba(232, 216, 72, 0.07); transform-origin: 50% 50%; }
+      [data-composition-id="knows"] .lh-box .e { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+      [data-composition-id="knows"] .lh-box .el { left: 0; } [data-composition-id="knows"] .lh-box .er { right: 0; }
+      [data-composition-id="knows"] .lh-box b { position: absolute; width: 11px; height: 11px; background: var(--accent); }
+      [data-composition-id="knows"] .lh-box b:nth-of-type(1) { left: -4px; top: -4px; } [data-composition-id="knows"] .lh-box b:nth-of-type(2) { right: -4px; top: -4px; }
+      [data-composition-id="knows"] .lh-box b:nth-of-type(3) { left: -4px; bottom: -4px; } [data-composition-id="knows"] .lh-box b:nth-of-type(4) { right: -4px; bottom: -4px; }
+      [data-composition-id="knows"] .lh-sum { position: absolute; left: 31px; right: 31px; height: 152px; display: none; align-items: center; justify-content: space-between; padding: 0 34px; border-radius: 12px;
+        background: linear-gradient(90deg, #1b1c1f 10%, #1d4a33); }
+      [data-composition-id="knows"] .lh-sum b { display: block; font: 800 42px var(--font-display); color: var(--text); }
+      [data-composition-id="knows"] .lh-sum span { font: 500 24px var(--font-display); color: var(--text-dim); }
+      [data-composition-id="knows"] .lh-sum em { font: 800 104px var(--font-display); font-style: normal; color: var(--text); }
+      /* chip rows: clipped to the card's inside, soft fade at both edges */
+      [data-composition-id="knows"] .lh-mq { position: absolute; left: 5px; right: 5px; height: 176px; overflow: hidden; display: none;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+      [data-composition-id="knows"] .lh-mq-row { position: absolute; left: 0; display: flex; gap: 18px; white-space: nowrap; }
+      [data-composition-id="knows"] .lh-mq-row.r1 { top: 0; } [data-composition-id="knows"] .lh-mq-row.r2 { top: 100px; }
+      [data-composition-id="knows"] .lh-chip { flex: none; height: 74px; display: flex; align-items: center; gap: 14px; padding: 0 18px 0 11px; border: 2px solid #2a2930; background: #17161b; color: var(--text); }
+      [data-composition-id="knows"] .lh-chip i { width: 52px; height: 52px; border-radius: 12px; background: #fff center / 68% no-repeat; }
+      [data-composition-id="knows"] .lh-chip span { font: 800 30px var(--font-display); letter-spacing: -0.5px; }
+      [data-composition-id="knows"] .lh-chip em { font: 800 18px var(--font-display); font-style: normal; letter-spacing: 1px; color: var(--tag-fg, #3ddc84); }
+      [data-composition-id="knows"] .h { position: absolute; background: #fff; box-shadow: 0 0 0 2px rgba(0,0,0,0.25); }
+      [data-composition-id="knows"] .h.c { width: 18px; height: 18px; border-radius: 50%; }
+      [data-composition-id="knows"] .tl { left: -7px; top: -7px; } [data-composition-id="knows"] .tr { right: -7px; top: -7px; }
+      [data-composition-id="knows"] .bl { left: -7px; bottom: -7px; } [data-composition-id="knows"] .br { right: -7px; bottom: -7px; }
+      [data-composition-id="knows"] .h.p { width: 44px; height: 13px; border-radius: 999px; left: 50%; margin-left: -22px; }
+      [data-composition-id="knows"] .tm { top: -4px; } [data-composition-id="knows"] .bm { bottom: -4px; }
+      [data-composition-id="knows"] .h.v { width: 13px; height: 44px; border-radius: 999px; top: 50%; margin-top: -22px; }
+      [data-composition-id="knows"] .lm { left: -4px; } [data-composition-id="knows"] .rm { right: -4px; }
+      [data-composition-id="knows"] .lh-cursor { position: absolute; right: -30px; bottom: -40px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35)); }
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const root = '[data-composition-id="knows"]';
+        const M = window.HFMotion;
+        const HEAD = "lf-ring", HEAD_SUB = "what Claude Code knows";                    // EDIT ("" = no header; rows start at the top)
+        const ITEMS = [{"name":"When to use it","sub":"a percentage is said","tag":"","logo":"✓","color":"#6b6bff","at":0.05},{"name":"When not to","sub":"no % in the words","tag":"","logo":"✕","color":"#6b6bff","at":1.3},{"name":"What it shows","sub":"a share of a whole","tag":"","logo":"◎","color":"#6b6bff","at":2.07}];
+        const SUMMARY = null;                                         // EDIT: { at, label, sub, value } e.g. "Spent so far" / "$0"
+        const MARQUEE = null;                                         // EDIT: { at, items: [{ logo, name, tag }] } two chip rows under the rows
+        const TOP = 0, H = 620;                                    // EDIT: card top and height (reference: 254 / 1022 graphic beats, 254 / 724 speaker beats)
+        const ENTRANCE = "corner", CURSOR = true;
+        const DURATION = 3.59;                                           // EDIT: keep equal to data-duration
+        const ROW_H = 148, PITCH = 166, MQ_GAP = 38, MQ_SPEED = 55, MQ_DELAY = 0.13;
+
+        const $ = function (c) { return document.querySelector(root + " " + c); };
+        const card = $(".lh-card"); card.style.top = TOP + "px"; card.style.height = H + "px";
+        if (!CURSOR) $(".lh-cursor").style.display = "none";
+        const isImg = function (s) { return /\.(svg|png|jpg|webp)$/i.test(s || ""); };
+        const rowsTop = HEAD ? 110 : 28;
+        $(".lh-rows").style.top = rowsTop + "px";
+        if (HEAD) { $(".lh-head b").textContent = HEAD; $(".lh-head span").textContent = HEAD_SUB; } else $(".lh-head").style.display = "none";
+        const els = ITEMS.map(function (it, i) {
+          const r = document.createElement("div");
+          r.className = "lh-row"; r.style.top = (i * PITCH) + "px";
+          if (it.color) r.style.borderColor = it.color + "aa";
+          r.innerHTML = '<div class="lh-dot"></div><div><div class="lh-name"></div><div class="lh-sub"></div></div>' + (it.tag ? '<div class="lh-tag"></div>' : "");
+          const dot = r.querySelector(".lh-dot");
+          if (isImg(it.logo)) dot.style.backgroundImage = "url('" + it.logo + "')"; else { dot.classList.add("glyph"); dot.textContent = it.logo || it.name.charAt(0); }
+          r.querySelector(".lh-name").textContent = it.name;
+          r.querySelector(".lh-sub").textContent = it.sub || "";
+          if (it.tag) r.querySelector(".lh-tag").textContent = it.tag;
+          $(".lh-rows").appendChild(r);
+          return r;
+        });
+        const after = rowsTop + (ITEMS.length - 1) * PITCH + ROW_H + MQ_GAP;
+        const box = $(".lh-box");
+        box.style.top = (rowsTop - 6) + "px";
+
+        const tl = gsap.timeline({ paused: true });
+        // entrance: dragged out of the top-left corner, resized (outline/handles keep their size), cursor on the bottom-right
+        if (ENTRANCE === "corner") {
+          const S = { s: 0.6 }, W = function () { return card.offsetWidth; }, Hh = function () { return card.offsetHeight; };
+          const draw = function () {
+            const s = S.s, dx = (1 - s) * W(), dy = (1 - s) * Hh();
+            gsap.set($(".lh-bg"), { scaleX: s, scaleY: s });
+            gsap.set($(".ln-t"), { scaleX: s }); gsap.set($(".ln-b"), { scaleX: s, y: -dy });
+            gsap.set($(".ln-l"), { scaleY: s }); gsap.set($(".ln-r"), { scaleY: s, x: -dx });
+            gsap.set($(".tr"), { x: -dx }); gsap.set($(".tm"), { x: -dx / 2 }); gsap.set($(".bl"), { y: -dy }); gsap.set($(".bm"), { x: -dx / 2, y: -dy });
+            gsap.set($(".lm"), { y: -dy / 2 }); gsap.set($(".rm"), { x: -dx, y: -dy / 2 }); gsap.set([$(".br"), $(".lh-cursor")], { x: -dx, y: -dy });
+          };
+          draw();
+          tl.set(S, { s: 0.6, onComplete: draw }, 0);
+          tl.fromTo(S, { s: 0.6 }, { s: 1, duration: 0.3, ease: M.ease.out, onUpdate: draw, immediateRender: false }, 0);
+        }
+        if (HEAD) M.riseIn(tl, $(".lh-head"), 0.15, { y: M.rise.row });
+        // rows rise in on their word; the highlight box opens on the first row, then glides to each new row
+        ITEMS.forEach(function (it, i) {
+          M.riseIn(tl, els[i], it.at, { y: M.rise.row, dur: M.dur.rise });
+          if (i === 0) {
+            gsap.set(box, { opacity: 0, y: 0 }); tl.set(box, { opacity: 0, y: 0 }, 0);
+            tl.fromTo(box, { opacity: 0.5 }, { opacity: 1, duration: 0.07, immediateRender: false }, it.at);
+            M.openX(tl, { at: it.at, from: 0.12, dur: M.dur.open, width: function () { return box.offsetWidth; }, fill: box.querySelector(".f"),
+              left: [box.querySelector(".el"), box.querySelectorAll("b")[0], box.querySelectorAll("b")[2]],
+              right: [box.querySelector(".er"), box.querySelectorAll("b")[1], box.querySelectorAll("b")[3]] });
+          } else tl.to(box, { y: i * PITCH, duration: M.dur.move, ease: M.ease.out }, it.at);
+        });
+        if (SUMMARY) {
+          const s = $(".lh-sum"); s.style.display = "flex"; s.style.top = (rowsTop + ITEMS.length * PITCH) + "px";
+          $(".lh-sum b").textContent = SUMMARY.label; $(".lh-sum span").textContent = SUMMARY.sub || ""; $(".lh-sum em").textContent = SUMMARY.value;
+          M.riseIn(tl, s, SUMMARY.at, { y: M.rise.row });
+          M.riseIn(tl, $(".lh-sum em"), SUMMARY.at + 0.12, { y: M.rise.row, ghost: 0 });
+          tl.to(box, { opacity: 0, duration: 0.15, ease: "power2.out" }, SUMMARY.at);
+        }
+        if (MARQUEE) {
+          const m = $(".lh-mq"); m.style.display = "block"; m.style.top = after + "px";
+          const half = Math.ceil(MARQUEE.items.length / 2);
+          const fill = function (row, list) {
+            for (let k = 0; k < 4; k++) list.forEach(function (c) {
+              const d = document.createElement("div"); d.className = "lh-chip";
+              d.innerHTML = "<i></i><span></span><em></em>";
+              if (isImg(c.logo)) d.firstChild.style.backgroundImage = "url('" + c.logo + "')";
+              d.querySelector("span").textContent = c.name; d.querySelector("em").textContent = c.tag || "FREE";
+              row.appendChild(d);
+            });
+          };
+          const r1 = $(".lh-mq-row.r1"), r2 = $(".lh-mq-row.r2");
+          fill(r1, MARQUEE.items.slice(0, half).concat(MARQUEE.items.slice(half)));
+          fill(r2, MARQUEE.items.slice(half).concat(MARQUEE.items.slice(0, half)));
+          const run = Math.max(0.5, DURATION - MARQUEE.at), dist = MQ_SPEED * run;
+          // top row drifts left, bottom row drifts right (starts shifted left so it never runs out of chips)
+          M.riseIn(tl, r1, MARQUEE.at, { y: 0, dur: 0.1 });
+          tl.fromTo(r1, { x: -120 }, { x: -120 - dist, duration: run, ease: "none" }, MARQUEE.at);   // motion-ok: marquee, a constant-speed ticker
+          M.riseIn(tl, r2, MARQUEE.at + MQ_DELAY, { y: 0, dur: 0.1 });
+          tl.fromTo(r2, { x: -700 }, { x: -700 + dist, duration: run, ease: "none" }, MARQUEE.at);   // motion-ok: marquee, a constant-speed ticker
+          tl.to(box, { opacity: 0, duration: 0.15, ease: "power2.out" }, MARQUEE.at);
+        }
+        tl.set({}, {}, DURATION);
+        window.__timelines["knows"] = tl;
+      })();
+    </script>
+  </div>
+</template>

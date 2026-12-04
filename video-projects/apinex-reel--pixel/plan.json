@@ -1,0 +1,563 @@
+{
+  "slug": "apinex-reel--pixel",
+  "pixelOf": "apinex-reel",
+  "builtAt": "2026-12-03T14:09:21.918Z",
+  "format": "vertical",
+  "width": 1080,
+  "height": 1920,
+  "duration": 35,
+  "reference": "short-1",
+  "audio": "assets/voice.wav",
+  "bed": "soft-air-drift.mp3",
+  "layers": [
+    {
+      "id": "cover-panel",
+      "use": "cover-panel",
+      "start": 0,
+      "dur": 35,
+      "track": 2,
+      "set": {
+        "STATES": [
+          {
+            "t": 0,
+            "s": "window",
+            "grow": true
+          },
+          {
+            "t": 3.6,
+            "s": "cover"
+          },
+          {
+            "t": 8.9,
+            "s": "window"
+          },
+          {
+            "t": 11.6,
+            "s": "cover"
+          },
+          {
+            "t": 20.12,
+            "s": "window"
+          },
+          {
+            "t": 22.3,
+            "s": "cover"
+          },
+          {
+            "t": 26.88,
+            "s": "window"
+          },
+          {
+            "t": 32.3,
+            "s": "full"
+          }
+        ],
+        "TOTAL": 35,
+        "WINDOW": {
+          "x": 108,
+          "y": 1344,
+          "w": 864
+        }
+      }
+    },
+    {
+      "id": "price-cards",
+      "use": "price-cards",
+      "start": 0,
+      "dur": 3.6,
+      "track": 5,
+      "set": {
+        "CARDS": [
+          {
+            "name": "Claude",
+            "logo": "assets/logos/claude.svg",
+            "color": "#c96442",
+            "key": "sk-ant-••••••",
+            "from": "$140"
+          },
+          {
+            "name": "ChatGPT",
+            "logo": "assets/logos/openai.svg",
+            "color": "#6b5bd6",
+            "key": "sk-proj-••••••",
+            "from": "$100"
+          },
+          {
+            "name": "Gemini",
+            "logo": "assets/logos/gemini.svg",
+            "color": "#3b82f6",
+            "key": "AIzaSy••••••",
+            "from": "$60"
+          }
+        ],
+        "UP_AT": 0.85,
+        "KEY_AT": 2,
+        "DOWN_AT": 3
+      }
+    },
+    {
+      "id": "screen-home",
+      "use": "screen-panel",
+      "start": 3.6,
+      "dur": 5.3,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/home.mp4",
+        "kind": "video"
+      },
+      "top": 446,
+      "h": 830
+    },
+    {
+      "id": "number-roll",
+      "use": "number-roll",
+      "start": 8.9,
+      "dur": 2.7,
+      "track": 5,
+      "set": {
+        "TAG": "tokens every day",
+        "SUB": "today's allowance",
+        "ROLL_START": 0.38,
+        "TAG_AT": 0.33,
+        "CHIP_START": 0.88,
+        "REFILL_AT": 2,
+        "CHIPS": [
+          {
+            "logo": "assets/logos/openai.svg",
+            "label": "GPT"
+          },
+          {
+            "logo": "assets/logos/claude.svg",
+            "label": "Claude"
+          },
+          {
+            "logo": "assets/logos/gemini.svg",
+            "label": "Gemini"
+          },
+          {
+            "logo": "assets/logos/deepseek.svg",
+            "label": "DeepSeek"
+          },
+          {
+            "logo": "assets/logos/zhipu.svg",
+            "label": "GLM"
+          },
+          {
+            "logo": "assets/logos/kimi.svg",
+            "label": "Kimi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "screen-models",
+      "use": "screen-panel",
+      "start": 11.6,
+      "dur": 3.25,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/models.mp4",
+        "kind": "video"
+      },
+      "top": 252,
+      "h": 1028
+    },
+    {
+      "id": "list-models",
+      "use": "list-highlight",
+      "start": 14.85,
+      "dur": 5.27,
+      "track": 5,
+      "set": {
+        "HEAD": "Free models",
+        "HEAD_SUB": "· 21 on APInex",
+        "ITEMS": [
+          {
+            "name": "GPT-6 Luna",
+            "sub": "free/gpt-6-luna",
+            "tag": "FREE",
+            "logo": "assets/logos/openai.svg",
+            "color": "#5b5bd6",
+            "at": 0.05
+          },
+          {
+            "name": "DeepSeek V3",
+            "sub": "free/deepseek-v3",
+            "tag": "FREE",
+            "logo": "assets/logos/deepseek.svg",
+            "color": "#4d6bfe",
+            "at": 0.07
+          },
+          {
+            "name": "GLM 5.3",
+            "sub": "free/glm-5.3",
+            "tag": "FREE",
+            "logo": "assets/logos/zhipu.svg",
+            "color": "#5b5bd6",
+            "at": 1.39
+          },
+          {
+            "name": "Kimi K3",
+            "sub": "free/kimi-k3",
+            "tag": "FREE",
+            "logo": "assets/logos/kimi.svg",
+            "color": "#5b5bd6",
+            "at": 3.27
+          }
+        ],
+        "MARQUEE": {
+          "at": 4.31,
+          "items": [
+            {
+              "logo": "assets/logos/gemini.svg",
+              "name": "Gemini 3.8 Flash"
+            },
+            {
+              "logo": "assets/logos/claude.svg",
+              "name": "Claude Opus 4.6"
+            },
+            {
+              "logo": "assets/logos/zhipu.svg",
+              "name": "GLM 5.3 Flash"
+            },
+            {
+              "logo": "assets/logos/qwen.svg",
+              "name": "Qwen 3.8 Max"
+            },
+            {
+              "logo": "assets/logos/grok.svg",
+              "name": "Grok 4.7"
+            },
+            {
+              "logo": "assets/logos/deepseek.svg",
+              "name": "DeepSeek V4 Flash"
+            }
+          ]
+        },
+        "TOP": 254,
+        "H": 1022,
+        "ENTRANCE": "none"
+      }
+    },
+    {
+      "id": "screen-register",
+      "use": "screen-panel",
+      "start": 20.12,
+      "dur": 0.82,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/register.mp4",
+        "kind": "video"
+      },
+      "top": 252,
+      "h": 728
+    },
+    {
+      "id": "screen-keys",
+      "use": "screen-panel",
+      "start": 20.94,
+      "dur": 1.36,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/apinex-keys.png",
+        "kind": "image"
+      },
+      "top": 252,
+      "h": 728
+    },
+    {
+      "id": "screen-docs",
+      "use": "screen-panel",
+      "start": 22.3,
+      "dur": 4.58,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/docs.mp4",
+        "kind": "video"
+      },
+      "top": 252,
+      "h": 1028
+    },
+    {
+      "id": "list-uses",
+      "use": "list-highlight",
+      "start": 26.88,
+      "dur": 5.42,
+      "track": 5,
+      "set": {
+        "HEAD": "",
+        "ITEMS": [
+          {
+            "name": "AI agents",
+            "sub": "free/kimi-k3 · 1.2M tokens",
+            "tag": "FREE",
+            "logo": "⚙",
+            "color": "#7c4dff",
+            "at": 0.6
+          },
+          {
+            "name": "Side projects",
+            "sub": "free/glm-5.3 · 640K tokens",
+            "tag": "FREE",
+            "logo": "▣",
+            "color": "#e0603a",
+            "at": 1.64
+          },
+          {
+            "name": "Testing stuff",
+            "sub": "free/gpt-6-luna · 85K tokens",
+            "tag": "FREE",
+            "logo": "⚗",
+            "color": "#3b82f6",
+            "at": 2.9
+          }
+        ],
+        "SUMMARY": {
+          "at": 4.54,
+          "label": "Spent so far",
+          "sub": "1.9M tokens · this month",
+          "value": "$0"
+        },
+        "TOP": 254,
+        "H": 724
+      }
+    },
+    {
+      "id": "cursor-click",
+      "use": "cursor-click",
+      "start": 20.94,
+      "dur": 1.36,
+      "track": 6,
+      "set": {
+        "PATH": [
+          {
+            "t": 0,
+            "x": 980,
+            "y": 1010
+          },
+          {
+            "t": 0.55,
+            "x": 857,
+            "y": 624
+          }
+        ],
+        "CLICKS": [
+          0.9
+        ]
+      }
+    },
+    {
+      "id": "badge",
+      "use": "badge",
+      "start": 7.48,
+      "dur": 1.42,
+      "track": 6,
+      "set": {
+        "FIG": "15+",
+        "LINE1": "top AI models",
+        "LINE2": "for free",
+        "TOP": 330
+      }
+    },
+    {
+      "id": "title-typed",
+      "use": "title-typed",
+      "start": 0,
+      "dur": 3.6,
+      "track": 6,
+      "set": {
+        "LINE1": "Stop Paying For",
+        "LINE2": "API Keys",
+        "TOP": 258
+      }
+    },
+    {
+      "id": "captions",
+      "use": "captions",
+      "start": 0,
+      "dur": 35,
+      "track": 7,
+      "set": {
+        "CUTS": [
+          3.6,
+          8.9,
+          11.6,
+          20.12,
+          22.3,
+          26.88,
+          32.3
+        ],
+        "Y_STATES": [
+          {
+            "t": 0,
+            "y": 0
+          },
+          {
+            "t": 3.6,
+            "y": 363
+          },
+          {
+            "t": 8.9,
+            "y": 0
+          },
+          {
+            "t": 11.6,
+            "y": 363
+          },
+          {
+            "t": 20.12,
+            "y": 0
+          },
+          {
+            "t": 22.3,
+            "y": 363
+          },
+          {
+            "t": 26.88,
+            "y": 0
+          },
+          {
+            "t": 32.3,
+            "y": 367
+          }
+        ],
+        "ACCENT": [
+          {
+            "p": "apinex",
+            "color": "highlight"
+          },
+          {
+            "p": "gpt-6 luna",
+            "color": "highlight"
+          },
+          {
+            "p": "deepseek v3",
+            "color": "text"
+          },
+          {
+            "p": "glm 5.3",
+            "color": "text"
+          },
+          {
+            "p": "kimi k3",
+            "color": "text"
+          },
+          {
+            "p": "check the",
+            "color": "text"
+          },
+          {
+            "p": "claude code",
+            "plain": true
+          },
+          {
+            "p": "codex",
+            "plain": true
+          }
+        ],
+        "EMPHASIS": [
+          "hundreds",
+          {
+            "p": "free",
+            "t": 5.68
+          },
+          "15",
+          "3 million",
+          "money"
+        ],
+        "HIDE": [
+          {
+            "from": 32.3,
+            "to": 33.6
+          },
+          {
+            "from": 34.2,
+            "to": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "cta-box",
+      "use": "cta-box",
+      "start": 34.22,
+      "dur": 0.78,
+      "track": 8,
+      "set": {
+        "TEXT": "“Pinned Comment”",
+        "Y": 1494
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "swell",
+      "at": 3.02,
+      "dur": 0.95,
+      "track": 10,
+      "volume": 0.8
+    },
+    {
+      "file": "swell",
+      "at": 8.32,
+      "dur": 0.95,
+      "track": 10,
+      "volume": 0.8
+    },
+    {
+      "file": "swell",
+      "at": 11.02,
+      "dur": 0.95,
+      "track": 10,
+      "volume": 0.8
+    },
+    {
+      "file": "swell",
+      "at": 19.53,
+      "dur": 0.95,
+      "track": 10,
+      "volume": 0.8
+    },
+    {
+      "file": "swell",
+      "at": 21.72,
+      "dur": 0.95,
+      "track": 10,
+      "volume": 0.8
+    },
+    {
+      "file": "swell",
+      "at": 26.3,
+      "dur": 0.95,
+      "track": 10,
+      "volume": 0.8
+    },
+    {
+      "file": "swell",
+      "at": 31.71,
+      "dur": 0.95,
+      "track": 10,
+      "volume": 0.8
+    },
+    {
+      "file": "whoosh",
+      "at": 0.02,
+      "dur": 0.16,
+      "track": 11,
+      "volume": 0.55
+    },
+    {
+      "file": "mouse-click",
+      "at": 21.84,
+      "dur": 0.4,
+      "track": 12,
+      "volume": 0.3
+    }
+  ],
+  "screens": []
+}

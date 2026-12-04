@@ -14,7 +14,8 @@ sentence gets, the rhythm, the camera, the icons, measured on the reference: fol
 have to explain the edit)**. Motion: the `motion-standard` skill (every motion eases out; nothing pops on or off; durations
 are paced by the kit, `K.PACE`). Engine: the same as reels (`beats.js` -> `npm run reel:build`), with `format: "horizontal"`.
 The presenter is `library/longform/components/stage/pixel-character.html` (rig `library/character/pixel-rig.js`) with the
-hybrid character art: sheets the user generates from `library/character/hybrid/PROMPTS.md`, imported by
+hybrid character art: sheets the user generates from `library/character/hybrid/PROMPTS.md` (prompts live in `hybrid/sheets.json`,
+`npm run character:prompts`; import + pack in one command: `npm run character:build`), imported by
 `library/character/hybrid/importer.py`, packed with the warm studio by `library/character/hybrid/pack.py` ->
 `looks/hybrid.parts.json` (`h.look()`). Art change: new or regenerated sheets in `hybrid/inbox/`, run importer.py, then
 pack.py, look at `output/previews/hybrid-overview.png`, `hybrid-studio*.png` and `hybrid-rig-patches.png` (every body with
@@ -28,7 +29,12 @@ crop and where Claude Code's prompt box is (the camera window sits above it), ma
 20 s: which page when) and MEASURE its activity per second (full-screen graphics only where it is idle). Plan with
 `h.longform({ presenter, screenSpans, sfxAuto: true, theme })`. Follow every rule in `brand/longform.md` "Presenter: the
 user's own camera" (whole screen, no zoom on the screen, soft camera zooms that never shake, no callout boxes, window never resized, photos <= 3 s off the face, real logos,
-product palette + Malinton, a sound for everything, subscribe at the end). Example: `video-projects/hany-studio-explainer/beats.js`.
+product palette + Malinton, a sound for everything, subscribe at the end). **Layout: the SIDE layout** (the user,
+2026-12-02: the camera is not an overlay): `h.lfKit({ screenMode: "side", window, chapters })` — the screen as a 78 % rounded
+card on the right, the camera as a vertical 9:16 window on the left, both on the moving cutting mat; use `keyS` / `chipsS`
+over the card and `K.reels(id, from, to, [{ project, file, at }])` to show other videos of the repo big on the mat (a
+feature's own output, a reel being played on screen: sync it to the narration by loudness-envelope correlation). Example:
+`video-projects/clipping-enhanced-studio/beats.js` (side), `video-projects/hany-studio-explainer/beats.js` (the older pip).
 Snapshot a 23-min build in windows (`--from/--to`, `--no-proxy`): the whole page times out in the snapshot tool. Before a
 full render, render a 30 s part around a camera zoom and record the Studio preview playing it; track an edge frame by frame
 in both (it must move one way only). Never remove an effect the user dislikes instead of fixing it. The end card shows the user's REAL channel (Mohamad Hany,
@@ -74,11 +80,13 @@ Check: mouth moves on speech and rests in pauses, blinks, the gestures land on t
 board, nothing covers the face, every visual lands on its word, icons and logos are the right ones, the dark gradient sits
 under each overlay. Compare each moment with the reference moment of the same type (side by side), not only by eye. Fix in `beats.js`; generic fixes go into the rig, look, room or `brand/longform.md`.
 
-## 5. Review in 30-second parts, then the whole video
-The user reviews long videos 30 seconds at a time, from the start: build one part, render it, show it, fix what they say,
-then the next part. A part render takes about a minute. Before rendering a part, the user can watch the build live in
-Hany Studio's Edit page (`http://localhost:4321/#/edit?project=<slug>`, next to the reference) and ask for changes in the
-chat ("here" / "this": `studio-context` skill).
+## 5. Preview first, render only when the user asks (the user, 2026-12-02)
+**Never render before the user has previewed the build.** After the build, the checks and your own snapshots, hand over
+the live preview — Hany Studio's Edit page `http://localhost:4321/#/edit?project=<slug>` — and STOP. The user watches it,
+asks for fixes ("here" / "this": `studio-context` skill), you rebuild; render only when they ask for the render. This
+holds for long videos especially (a full render is ~40 min), and for reels and clips too (their preview: the Clips page).
+When the user asks to review in 30-second parts: build one part, let them preview it, render it only on their word, fix
+what they say, then the next part. A part render takes about a minute.
 ```sh
 npm run video:build -- <slug> --part 1          # seconds 0-30 (--part 2 = 30-60 ...; --part-len 20 for other lengths)
 npx hyperframes render video-projects/<slug> -o video-projects/<slug>/renders/part-01.mp4

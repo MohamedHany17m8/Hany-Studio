@@ -1,0 +1,20 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "ابعت لينك ريل… وClaude Code يعملّك نفس المونتاج 🤯",
+    "description": "كل اللي عليك إنك تدّي Claude Code لينك ريل عاجبك: بيبني كل الموشن جرافيك اللي فيه، ويضيفها على الفيديو بتاعك.\nمن غير ما تكتب سطر كود، ومن غير Premiere ولا DaVinci.\nوالأداة مفتوحة المصدر ومجانية بالكامل.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #مونتاج #AI #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "reel editing",
+      "Premiere Pro",
+      "DaVinci Resolve",
+      "open source"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (إزاي اتعمل Hany Studio وكل الأدوات اللي فيه): {full}"
+}

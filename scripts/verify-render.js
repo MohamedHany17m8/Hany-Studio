@@ -54,7 +54,10 @@ for (const m of idx.matchAll(/<div\b[^>]*\bid="sm-([^"]+)"[^>]*\bdata-rect="([^"
     };
     const winCrop = (m) => { const f = FRm[m]; return f && f.w < 1900 ? { x: Math.round(f.x + 6), y: Math.round(f.y + 6), w: Math.round(f.w - 12), h: Math.round(f.h - 12) } : null; };
     add("pv-speaker", sp, spans((m) => FRm[m] && FRm[m].o > 0), winCrop);
-    add("pv-screen", sc, spans((m) => FRm[m] && FRm[m].scr > 0), () => ({ x: 520, y: 0, w: 1400, h: 1080 }));
+    // the screen: the whole frame (pip / screen) or the side layout's card (P.srect), checked right of Claude Code's panel
+    const scrCrop = (m) => { const G = P.srect && P.show[m].srect && P.srect[P.show[m].srect]; if (!G || G.s === 1) return { x: 520, y: 0, w: 1400, h: 1080 };
+      return { x: Math.round(G.x + 520 * G.s), y: Math.round(G.y + 8), w: Math.round(1400 * G.s - 8), h: Math.round(1080 * G.s - 16) }; };
+    add("pv-screen", sc, spans((m) => FRm[m] && FRm[m].scr > 0), scrCrop);
   }
 }
 const srcTag = (idx.match(/<video\b[^>]*\bid="source"[^>]*>/) || [])[0];
@@ -72,7 +75,9 @@ if (srcTag) items.push({ id: "source", crop: null, start: Number(attr(srcTag, "d
 
 let fail = 0;
 for (const it of items) {
-  const a = it.start + Math.min(0.35, it.dur / 3), b = it.start + it.dur - 0.05;
+  // a screen media block fades out over its last 0.4 s (screen-media.js): its last sample is taken before that fade, or a
+  // darker clip reads as "blank" while it is only fading (2026-12-02, walls of reels)
+  const a = it.start + Math.min(0.35, it.dur / 3), b = it.start + it.dur - (it.popout || it.presenter || it.id === "source" ? 0.05 : Math.min(0.45, it.dur / 3));
   const ts = it.samples ? it.samples.map((s) => s.t) : Array.from({ length: 6 }, (_, k) => +(a + ((b - a) * k) / 5).toFixed(3));
   const rend = ts.map((t, k) => grab(out, t, it.samples ? it.samples[k].crop : it.crop));
   const srcf = it.src ? ts.map((t) => grab(it.src, it.ms + (t - it.start), null)) : [];

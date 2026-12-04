@@ -1,0 +1,143 @@
+{
+ "parent": "clipping-enhanced-studio",
+ "clip": "c06",
+ "duration": 30.27,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 676.1333333333333,
+   "to": 684.7
+  },
+  {
+   "reel": 6.853,
+   "from": 685.5,
+   "to": 688.9333333333333
+  },
+  {
+   "reel": 9.6,
+   "from": 690.6,
+   "to": 700.5333333333333
+  },
+  {
+   "reel": 17.547,
+   "from": 701.0333333333333,
+   "to": 706.7666666666667
+  },
+  {
+   "reel": 22.133,
+   "from": 711.4333333333333,
+   "to": 717.1
+  },
+  {
+   "reel": 26.667,
+   "from": 717.5,
+   "to": 722
+  }
+ ],
+ "crop": {
+  "x": 661,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c06",
+  "status": "pick",
+  "segments": [
+   [
+    103,
+    110,
+    {
+     "dropStart": 11,
+     "dropEnd": 10
+    }
+   ],
+   [
+    112,
+    113,
+    {
+     "dropEnd": 15
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 20,
+   "standalone": 17,
+   "payoff": 19,
+   "emotion": 10,
+   "specifics": 7,
+   "lastLine": 9
+  },
+  "penalties": [],
+  "score": 82,
+  "spikes": [
+   "reveal",
+   "before_after",
+   "demo"
+  ],
+  "angle": "reveal",
+  "hookLine": "Fix it once. Fixed in every reel.",
+  "title": "Fix a mistake once and it never comes back",
+  "reason": "Starts on the problem (mistakes in the motion graphics), the fix (copy the second, a screenshot, say what is wrong), then the reveal: the fix goes into every other reel and into the clipping process, every instruction to Claude Code is saved, so the same mistake never happens twice.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 103
+   },
+   {
+    "beat": "steps",
+    "at": 104
+   },
+   {
+    "beat": "solution",
+    "at": 106
+   },
+   {
+    "beat": "examples",
+    "at": 107
+   },
+   {
+    "beat": "cta",
+    "at": 113
+   }
+  ],
+  "visuals": [
+   "screen: copy the second / screenshot",
+   "cards: this reel · every other reel · the process",
+   "struck chip: the same mistake twice"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 676.12,
+    "to": 706.76,
+    "sentences": [
+     103,
+     110
+    ],
+    "words": [
+     1495,
+     1572
+    ],
+    "text": "كان فيه شوية اخطاء فيه الـ motion graphics وطبعا كانت تقوم بعمل كوبة للثانية اللي حصل فيها الخطأ ده وممكن تاخد سكرينشوت للخطأ اللي في الـ motion graphics وتقوله ان حصل كذا كذا كذا وعايزك تعدله هو بكل وساطة هيعدله ومش بس فيه الـ real دي بل في كل الـ reals التانية اللي عمل لها clipping وهيحط الـ instruction دي في الـ process بتاعتي الـ clipping بشكل عام بحيث ان الفيديوهات الجاية كذلك ما يحصلش فيها نفس المشكلة"
+   },
+   {
+    "from": 711.38,
+    "to": 722.02,
+    "sentences": [
+     112,
+     113
+    ],
+    "words": [
+     1586,
+     1611
+    ],
+    "text": "اي instruction انا اديها لـ cloud code دايما تتخزن ودايما يتعمل حسابها في كل في اي process تانية هتحصل شباهها بحيث انهم يقعشف نفس الخطأ تانية"
+   }
+  ],
+  "duration": 41.3,
+  "start": 676.12,
+  "end": 722.02,
+  "text": "كان فيه شوية اخطاء فيه الـ motion graphics وطبعا كانت تقوم بعمل كوبة للثانية اللي حصل فيها الخطأ ده وممكن تاخد سكرينشوت للخطأ اللي في الـ motion graphics وتقوله ان حصل كذا كذا كذا وعايزك تعدله هو بكل وساطة هيعدله ومش بس فيه الـ real دي بل في كل الـ reals التانية اللي عمل لها clipping وهيحط الـ instruction دي في الـ process بتاعتي الـ clipping بشكل عام بحيث ان الفيديوهات الجاية كذلك ما يحصلش فيها نفس المشكلة … اي instruction انا اديها لـ cloud code دايما تتخزن ودايما يتعمل حسابها في كل في اي process تانية هتحصل شباهها بحيث انهم يقعشف نفس الخطأ تانية"
+ }
+}

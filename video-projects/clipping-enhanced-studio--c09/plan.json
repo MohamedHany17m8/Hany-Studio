@@ -1,0 +1,704 @@
+{
+  "slug": "clipping-enhanced-studio--c09",
+  "builtAt": "2026-12-02T16:10:40.089Z",
+  "format": "vertical",
+  "width": 1080,
+  "height": 1920,
+  "duration": 29.66,
+  "reference": "short-1",
+  "audio": "assets/voice.wav",
+  "bed": "soft-air-drift.mp3",
+  "layers": [
+    {
+      "id": "cover-panel",
+      "use": "cover-panel",
+      "start": 0,
+      "dur": 29.66,
+      "track": 2,
+      "set": {
+        "STATES": [
+          {
+            "t": 0,
+            "s": "window",
+            "grow": true
+          }
+        ],
+        "TOTAL": 29.66,
+        "WINDOW": {
+          "x": 108,
+          "y": 1344,
+          "w": 864
+        }
+      }
+    },
+    {
+      "id": "title-typed",
+      "use": "title-typed",
+      "start": 0,
+      "dur": 2.3,
+      "track": 6,
+      "set": {
+        "LINE1": "Never an",
+        "LINE2": "empty second.",
+        "TOP": 172
+      }
+    },
+    {
+      "id": "screen-crowded",
+      "use": "screen-panel",
+      "start": 2.3,
+      "dur": 5.3,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/reel-c01.mp4",
+        "kind": "video",
+        "from": 23.1
+      },
+      "top": 345,
+      "h": 580
+    },
+    {
+      "id": "k-crowded",
+      "use": "lf-keyline",
+      "start": 2.4,
+      "dur": 1.9,
+      "track": 6,
+      "set": {
+        "TEXT": "Always *crowded*",
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "c-elements",
+      "use": "lf-chips",
+      "start": 4.35,
+      "dur": 3.2,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "layers",
+            "label": "Elements",
+            "at": 1.02
+          },
+          {
+            "icon": "eye",
+            "label": "Attention",
+            "at": 2.38
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": -325
+      }
+    },
+    {
+      "id": "w-retention",
+      "use": "lf-word",
+      "start": 7.6,
+      "dur": 1.68,
+      "track": 5,
+      "set": {
+        "KICKER": "THE VIEWER'S",
+        "FROM": null,
+        "BIG": "Retention",
+        "BIG_SCALE": 1.15,
+        "AT": 0.6
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 145
+      }
+    },
+    {
+      "id": "c-viewer",
+      "use": "lf-chips",
+      "start": 7.65,
+      "dur": 1.6,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "user",
+            "label": "The viewer",
+            "at": 1.18
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "not-done",
+      "use": "lf-cards",
+      "start": 9.28,
+      "dur": 2.41,
+      "track": 5,
+      "set": {
+        "TITLE": null,
+        "CARDS": [
+          {
+            "icon": "layers",
+            "label": "Always crowded",
+            "at": 0.05,
+            "xAt": 1.17
+          },
+          {
+            "icon": "eye",
+            "label": "Grabs attention",
+            "at": 0.3,
+            "xAt": 1.67
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.85,
+        "x": -276,
+        "y": 215
+      }
+    },
+    {
+      "id": "k-notwell",
+      "use": "lf-keyline",
+      "start": 9.33,
+      "dur": 2.32,
+      "track": 6,
+      "set": {
+        "TEXT": "Not *always* done well",
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.05,
+        "x": -468,
+        "y": -353
+      }
+    },
+    {
+      "id": "empty",
+      "use": "lf-halves",
+      "start": 11.69,
+      "dur": 4.16,
+      "track": 5,
+      "set": {
+        "TITLE": "Some *seconds*",
+        "AT": 0.1,
+        "ITEMS": [
+          {
+            "icon": "square-pen",
+            "label": "Almost empty",
+            "at": 2.93
+          },
+          {
+            "icon": "message-square",
+            "label": "Just talking",
+            "at": 3.67
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.95,
+        "x": -372,
+        "y": 265
+      }
+    },
+    {
+      "id": "screen-timeline",
+      "use": "screen-panel",
+      "start": 15.85,
+      "dur": 3.3,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/screen.mp4",
+        "kind": "video",
+        "from": 15.85
+      },
+      "top": 365,
+      "h": 560
+    },
+    {
+      "id": "u-timeline",
+      "use": "lf-urlpill",
+      "start": 15.9,
+      "dur": 3.2,
+      "track": 6,
+      "set": {
+        "URL": "Clips · the reel's timeline",
+        "ICON": "film",
+        "X": 690,
+        "Y": 470,
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": -240
+      }
+    },
+    {
+      "id": "parts",
+      "use": "lf-roadmap",
+      "start": 19.15,
+      "dur": 3.75,
+      "track": 5,
+      "set": {
+        "TITLE": "The reel, *in parts*",
+        "AT": 0.05,
+        "CURRENT": null,
+        "DONE": null,
+        "LINE": true,
+        "STEPS": [
+          {
+            "icon": "monitor",
+            "label": "Part 1",
+            "at": 0.92
+          },
+          {
+            "icon": "image",
+            "label": "Part 2",
+            "at": 1.65
+          },
+          {
+            "icon": "captions",
+            "label": "Part 3",
+            "at": 2.35
+          }
+        ]
+      },
+      "fit": {
+        "scale": 0.54,
+        "x": 21.6,
+        "y": 353.4
+      }
+    },
+    {
+      "id": "k-element",
+      "use": "lf-keyline",
+      "start": 20.4,
+      "dur": 2.45,
+      "track": 6,
+      "set": {
+        "TEXT": "Each part: *one element*",
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.05,
+        "x": -468,
+        "y": -353
+      }
+    },
+    {
+      "id": "screen-elements",
+      "use": "screen-panel",
+      "start": 22.9,
+      "dur": 6.76,
+      "track": 5,
+      "set": {},
+      "media": {
+        "src": "assets/broll/reel-c09.mp4",
+        "kind": "video",
+        "from": 18.38
+      },
+      "top": 345,
+      "h": 580
+    },
+    {
+      "id": "c-broll",
+      "use": "lf-chips",
+      "start": 22.95,
+      "dur": 1.77,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "monitor",
+            "label": "B-roll",
+            "at": 0.47
+          },
+          {
+            "icon": "image",
+            "label": "Image",
+            "at": 1.11
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": -325
+      }
+    },
+    {
+      "id": "a-logo",
+      "use": "lf-appicon",
+      "start": 24.75,
+      "dur": 0.8,
+      "track": 6,
+      "set": {
+        "ICON": "logo:youtube",
+        "LABEL": "Logo",
+        "X": "center",
+        "Y": 200,
+        "SIZE": 130,
+        "LAYOUT": "row",
+        "AT": 0.05
+      },
+      "fit": {
+        "scale": 1,
+        "x": -420,
+        "y": 0
+      }
+    },
+    {
+      "id": "c-caption",
+      "use": "lf-chips",
+      "start": 25.58,
+      "dur": 0.72,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "captions",
+            "label": "Caption",
+            "at": 0.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "c-any",
+      "use": "lf-chips",
+      "start": 26.33,
+      "dur": 1.77,
+      "track": 6,
+      "set": {
+        "ITEMS": [
+          {
+            "icon": "sparkles",
+            "label": "Any visual",
+            "at": 0.05
+          }
+        ],
+        "Y": 560,
+        "SCRIM": null
+      },
+      "fit": {
+        "scale": 1.1,
+        "x": -516,
+        "y": -381
+      }
+    },
+    {
+      "id": "cta-box",
+      "use": "cta-box",
+      "start": 28.15,
+      "dur": 1.51,
+      "track": 8,
+      "set": {
+        "TEXT": "Full video: pinned comment",
+        "Y": 1040,
+        "SIZE": 54
+      }
+    },
+    {
+      "id": "captions",
+      "use": "captions",
+      "start": 0,
+      "dur": 29.66,
+      "track": 7,
+      "set": {
+        "CUTS": [],
+        "Y_STATES": [
+          {
+            "t": 0,
+            "y": 0
+          }
+        ],
+        "DIR": "rtl",
+        "ACCENT": [
+          {
+            "p": "crowded",
+            "color": "highlight"
+          },
+          {
+            "p": "retention",
+            "color": "highlight"
+          },
+          {
+            "p": "reel",
+            "plain": true
+          },
+          {
+            "p": "process",
+            "plain": true
+          },
+          {
+            "p": "b-roll",
+            "plain": true
+          },
+          {
+            "p": "caption",
+            "plain": true
+          }
+        ],
+        "EMPHASIS": [
+          {
+            "p": "مزدحمة",
+            "t": 4.7
+          },
+          {
+            "p": "فاضية",
+            "t": 14.83
+          }
+        ],
+        "HIDE": [
+          {
+            "from": 28.1,
+            "to": 29.66
+          }
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh",
+      "at": 0.02,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "shutter-modern",
+      "at": 2.35,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 4.7,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 5.35,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 6.17,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 6.71,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 8.2,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 8.81,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 9.31,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "switch",
+      "at": 9.56,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 10.43,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 10.93,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "whoosh",
+      "at": 11.79,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 14.6,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 15.34,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "shutter-modern",
+      "at": 15.9,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 17.9,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 19.2,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "mouse-click",
+      "at": 20.05,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "whoosh",
+      "at": 20.45,
+      "dur": 0.15,
+      "track": 10,
+      "volume": 0.7
+    },
+    {
+      "file": "switch",
+      "at": 20.78,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 21.48,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "shutter-modern",
+      "at": 22.95,
+      "dur": 0.49,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "mouse-click",
+      "at": 23.4,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 24.04,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "mouse-click",
+      "at": 24.77,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "mouse-click",
+      "at": 25.58,
+      "dur": 0.4,
+      "track": 10,
+      "volume": 0.3
+    },
+    {
+      "file": "switch",
+      "at": 26.33,
+      "dur": 0.33,
+      "track": 10,
+      "volume": 0.45
+    },
+    {
+      "file": "riser",
+      "at": 27.25,
+      "dur": 1,
+      "track": 10,
+      "volume": 0.35
+    },
+    {
+      "file": "chime",
+      "at": 28.25,
+      "dur": 1.29,
+      "track": 10,
+      "volume": 0.3
+    }
+  ],
+  "screens": []
+}

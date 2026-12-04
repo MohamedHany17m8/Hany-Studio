@@ -5,7 +5,8 @@ description: Know what the user is looking at in Hany Studio (the project websit
 
 # What the user is looking at in Hany Studio
 
-Hany Studio (`os/`, `npm run os`, http://localhost:4321) only **shows** the project; the user never edits there. They watch
+Hany Studio (`os/`, `npm run os`, http://localhost:4321) only **shows** the project (the Character page also converts
+videos and builds the character: skill `pixel-convert`); the user never edits there. They watch
 a video on the **Edit** page (`#/edit?project=<slug>`): the build playing live in HyperFrames' player next to the
 reference, the timeline (layers by track, sounds, spoken words) and the asset library. Then they tell you in the chat
 what to change. Your job is to turn "put a whoosh here" or "make this card bigger" into an exact edit.

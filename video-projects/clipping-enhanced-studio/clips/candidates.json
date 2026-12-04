@@ -1,0 +1,459 @@
+{
+ "slug": "clipping-enhanced-studio",
+ "duration": 830.61,
+ "sentences": 135,
+ "windows": 399,
+ "chapters": [
+  {
+   "t": 0,
+   "title": "Opening / hook",
+   "soft": false
+  },
+  {
+   "t": 57.6,
+   "title": "The new feature",
+   "soft": false
+  },
+  {
+   "t": 179.9,
+   "title": "Picking the moments",
+   "soft": false
+  },
+  {
+   "t": 294.3,
+   "title": "Editing & your review",
+   "soft": false
+  },
+  {
+   "t": 503,
+   "title": "Direction & sharing",
+   "soft": false
+  },
+  {
+   "t": 727.9,
+   "title": "Outro (estimate)",
+   "soft": true
+  }
+ ],
+ "media": {
+  "voice": "assets/voice.wav",
+  "camera": "assets/broll/speaker.mp4",
+  "screen": "assets/broll/screen.mp4"
+ },
+ "candidates": [
+  {
+   "id": "k01",
+   "sentences": [
+    0,
+    4
+   ],
+   "start": 0,
+   "end": 26.36,
+   "dur": 26.4,
+   "hint": 0.36,
+   "chapter": "Opening / hook",
+   "crossesChapter": false,
+   "modes": [
+    "full",
+    "hide",
+    "side"
+   ],
+   "graphics": [
+    "chips: Long YouTube videos · Podcasts",
+    "chips: Motion graphics · Animation · Captions · Sound effects",
+    "photo: ",
+    "chips: Editing software · Video editing skills",
+    "promo: Previous video · Hany Studio",
+    "keyline: An editing app inside Claude Code Desktop",
+    "halves: You give it a reference · edited in a certain way · A Reel · A long YouTube video"
+   ],
+   "firstLine": "في أخري الفيديو ستقدر تضع فيديوهات اليوتيوب الطويلة أو البودكاست"
+  },
+  {
+   "id": "k02",
+   "sentences": [
+    19,
+    22
+   ],
+   "start": 124.44,
+   "end": 152.3,
+   "dur": 27.9,
+   "hint": 0.37,
+   "chapter": "The new feature",
+   "crossesChapter": false,
+   "modes": [
+    "full",
+    "hide"
+   ],
+   "graphics": [
+    "chips: The reference · Its analysis · Its components",
+    "keyline: A fully edited reel, not just a cut and captions",
+    "keyline: Tested on my last YouTube video",
+    "stat: ",
+    "chips: On my YouTube Shorts · All 10 clipped by the project"
+   ],
+   "firstLine": "بناء على الرفرنس اللي احنا ادانا للمشروع قبل كده عملنا الالاليسز وخزننا الكمونيس بتاعته"
+  },
+  {
+   "id": "k03",
+   "sentences": [
+    36,
+    40
+   ],
+   "start": 233.74,
+   "end": 263.3,
+   "dur": 29.6,
+   "hint": 0.56,
+   "chapter": "Picking the moments",
+   "crossesChapter": false,
+   "modes": [
+    "full",
+    "hide"
+   ],
+   "graphics": [
+    "keyline: Holds attention from the first second to the last",
+    "loop: The reel structure · Hook · Loop · Call to action",
+    "chips: Build curiosity · Then give the answer · Again and again",
+    "keyline: Hook → the body → call to action"
+   ],
+   "firstLine": "بيحافظ على انتباه المشاهد ولا لا لان الريل النجح هو اللي بيقدر يجزب انتباه المشاهد من اول ثانية الاخر ثانية في الفيديو"
+  },
+  {
+   "id": "k04",
+   "sentences": [
+    40,
+    45
+   ],
+   "start": 256.12,
+   "end": 300.7,
+   "dur": 44.6,
+   "hint": 0.55,
+   "chapter": "Picking the moments",
+   "crossesChapter": false,
+   "modes": [
+    "full",
+    "side",
+    "hide"
+   ],
+   "graphics": [
+    "keyline: Hook → the body → call to action",
+    "keyline: The closer to this structure, the higher the score",
+    "keyline: It takes the best 10",
+    "chips: Its first 10 picks",
+    "statchip: Minimum score",
+    "chips: Edited · Rendered · Your review",
+    "chapters: The new feature · Picking the moments · Editing & your review · Direction & sharing",
+    "chips: Mistakes · Silences"
+   ],
+   "firstLine": "خلال الريل ممكن الـ loop دي تتكرر كذا مرة وده بيبقى الـ body بتاع الريل واوله طبعا بيبقى hook وفي النهار"
+  },
+  {
+   "id": "k05",
+   "sentences": [
+    49,
+    54
+   ],
+   "start": 323.36,
+   "end": 359.2,
+   "dur": 35.8,
+   "hint": 0.52,
+   "chapter": "Editing & your review",
+   "crossesChapter": false,
+   "modes": [
+    "hide",
+    "full",
+    "side"
+   ],
+   "graphics": [
+    "chips: It edits every clip · In the style you chose · A style reference",
+    "flow: Style reference · All its components · Analysis · Extract",
+    "keyline: Edited to my colours and style"
+   ],
+   "firstLine": "الاماكن دي بيعمل زيادة في سرعة الـ real بنسبة"
+  },
+  {
+   "id": "k06",
+   "sentences": [
+    54,
+    58
+   ],
+   "start": 353.4,
+   "end": 382.58,
+   "dur": 29.2,
+   "hint": 0.78,
+   "chapter": "Editing & your review",
+   "crossesChapter": false,
+   "modes": [
+    "side"
+   ],
+   "graphics": [
+    "keyline: Edited to my colours and style",
+    "keyline: The colours of the project you're seeing",
+    "keyline: A little different from the reference",
+    "keyline: Your turn: review the edit",
+    "chips: Like the long videos · Watch the reel · Spot the mistake"
+   ],
+   "firstLine": "عدلت عليها بحيث ان هي تاخد الـ colors و styles بتاعتي القناة"
+  },
+  {
+   "id": "k07",
+   "sentences": [
+    58,
+    61
+   ],
+   "start": 381.64,
+   "end": 413.16,
+   "dur": 31.5,
+   "hint": 0.94,
+   "chapter": "Editing & your review",
+   "crossesChapter": false,
+   "modes": [
+    "side"
+   ],
+   "graphics": [
+    "chips: Copy this clip for Claude",
+    "chips: The exact second · The reel's name",
+    "keyline: So it knows exactly where",
+    "keyline: Then just describe the fix",
+    "chips: All rendered · Uploaded to YouTube"
+   ],
+   "firstLine": "على الـ real"
+  },
+  {
+   "id": "k08",
+   "sentences": [
+    64,
+    66
+   ],
+   "start": 428.88,
+   "end": 456.14,
+   "dur": 27.3,
+   "hint": 2.11,
+   "chapter": "Editing & your review",
+   "crossesChapter": false,
+   "modes": [
+    "hide"
+   ],
+   "graphics": [
+    "sidecard: Reel D: no camera needed · Record your voice · Or an ElevenLabs voice · A pixel-art character · Claude Code helps you"
+   ],
+   "firstLine": "D لو انت مش عايز تصور فيديو وانت بتتكلم فيه قدام الكاميرا ومعك مثلا record voice او انت عملت generation voice معين على 11 labs مثلا"
+  },
+  {
+   "id": "k09",
+   "sentences": [
+    66,
+    72
+   ],
+   "start": 453.4,
+   "end": 480.58,
+   "dur": 27.2,
+   "hint": 1.31,
+   "chapter": "Editing & your review",
+   "crossesChapter": false,
+   "modes": [
+    "hide",
+    "side",
+    "full"
+   ],
+   "graphics": [
+    "keyline: A good edit: I was happy with it",
+    "keyline: Not perfect on the first try",
+    "keyline: A system for every reel",
+    "sidecard: The layout of every reel · Bottom: me explaining · Middle: the captions · Top: logos & icons · Under them: motion graphics · …or B-roll & ph"
+   ],
+   "firstLine": "ده مثال الكاركتر اللي انا عملته ده"
+  },
+  {
+   "id": "k10",
+   "sentences": [
+    72,
+    75
+   ],
+   "start": 474.5,
+   "end": 503.46,
+   "dur": 29,
+   "hint": 0.37,
+   "chapter": "Editing & your review",
+   "crossesChapter": false,
+   "modes": [
+    "hide"
+   ],
+   "graphics": [
+    "chapters: The new feature · Picking the moments · Editing & your review · Direction & sharing"
+   ],
+   "firstLine": "النص اللي تحت من الـ real يبقى دايما يبقى فيه اما انا نفسي بشرح وفي نص"
+  },
+  {
+   "id": "k11",
+   "sentences": [
+    76,
+    78
+   ],
+   "start": 503.46,
+   "end": 528.92,
+   "dur": 25.5,
+   "hint": 0.47,
+   "chapter": "Direction & sharing",
+   "crossesChapter": false,
+   "modes": [
+    "full"
+   ],
+   "graphics": [
+    "keyline: A weak spot: I focused on functionality",
+    "chips: Components for any video · Edits the way I want",
+    "keyline: But I had to pick them myself",
+    "chips: From the library · Every sound effect · At the exact second"
+   ],
+   "firstLine": "طبعا لقيت ان الـ project كان عنده قصور فيها وضعيف فيها جدا ان"
+  },
+  {
+   "id": "k12",
+   "sentences": [
+    78,
+    81
+   ],
+   "start": 522.84,
+   "end": 551.94,
+   "dur": 29.1,
+   "hint": 0.83,
+   "chapter": "Direction & sharing",
+   "crossesChapter": false,
+   "modes": [
+    "full",
+    "hide"
+   ],
+   "graphics": [
+    "keyline: But I had to pick them myself",
+    "chips: From the library · Every sound effect · At the exact second",
+    "titlecard: The problem · Direction · the planning of the edit",
+    "ring: "
+   ],
+   "firstLine": "زي ما انا عايز بس كان فيه مشكلة وهي ان انا ببقى مضطر ان انا ادخل على الـ library"
+  },
+  {
+   "id": "k13",
+   "sentences": [
+    81,
+    85
+   ],
+   "start": 547.74,
+   "end": 573.46,
+   "dur": 25.7,
+   "hint": 0.5,
+   "chapter": "Direction & sharing",
+   "crossesChapter": false,
+   "modes": [
+    "hide",
+    "full"
+   ],
+   "graphics": [
+    "keyline: Context: the meaning of every component",
+    "doc: Every component's meaning · library/GRAPHICS-GUIDE.md · Use · when to use it · Not · when not to · Means · what it stands for on screen",
+    "appicon: ",
+    "keyline: Some sounds can't repeat with every element"
+   ],
+   "firstLine": "حلتها بنسبة 80 % الحل اللي انا وصلت له ان انا"
+  },
+  {
+   "id": "k14",
+   "sentences": [
+    89,
+    96
+   ],
+   "start": 586.34,
+   "end": 630.04,
+   "dur": 43.7,
+   "hint": 0.57,
+   "chapter": "Direction & sharing",
+   "crossesChapter": false,
+   "modes": [
+    "full",
+    "hide",
+    "side"
+   ],
+   "graphics": [
+    "keyline: So how does it choose?",
+    "flow: Each part of the video · its context · The library · each component's meaning · What fits? · The best fit",
+    "chips: The graphics that fit · The best of them",
+    "keyline: It saves you the manual part",
+    "keyline: It plans and directs the whole video"
+   ],
+   "firstLine": "وادة رول لاستخدام كل"
+  },
+  {
+   "id": "k15",
+   "sentences": [
+    96,
+    99
+   ],
+   "start": 623.98,
+   "end": 651.98,
+   "dur": 28,
+   "hint": 0.62,
+   "chapter": "Direction & sharing",
+   "crossesChapter": false,
+   "modes": [
+    "side",
+    "full"
+   ],
+   "graphics": [
+    "keyline: It plans and directs the whole video",
+    "keyline: Video meaning ↔ component meaning",
+    "keyline: A reel must always be crowded",
+    "chips: Grabs attention · Retention",
+    "keyline: Some seconds were almost empty"
+   ],
+   "firstLine": "هيقدر يعمل planning و direction للفيديو كله لوحده باستخدام الصياق"
+  },
+  {
+   "id": "k16",
+   "sentences": [
+    108,
+    113
+   ],
+   "start": 701.4,
+   "end": 728.46,
+   "dur": 27.1,
+   "hint": 0.6,
+   "chapter": "Direction & sharing",
+   "crossesChapter": false,
+   "modes": [
+    "hide",
+    "full",
+    "side"
+   ],
+   "graphics": [
+    "keyline: Next videos: not the same problem",
+    "keyline: Every instruction to Claude Code is saved",
+    "chips: Applied to every process · The same mistake twice",
+    "keyline: All the reels, right here"
+   ],
+   "firstLine": "process بتاعتي الـ clipping بشكل عام"
+  },
+  {
+   "id": "k17",
+   "sentences": [
+    114,
+    117
+   ],
+   "start": 728.46,
+   "end": 768.76,
+   "dur": 40.3,
+   "hint": 0.5,
+   "chapter": "Direction & sharing",
+   "crossesChapter": false,
+   "modes": [
+    "side"
+   ],
+   "graphics": [
+    "chips: A title · A description · For YouTube Shorts",
+    "keyline: Posting on Instagram or TikTok?",
+    "keyline: A title and description for each platform",
+    "chips: Every composition · Copy it · Reuse it in any reel",
+    "promo: Now on GitHub · Hany Studio · git pull"
+   ],
+   "firstLine": "كل الـ reals موجودة هنا زي دي كده مثلا انا اديت برضو لـ cloud instruction انه هو يعمل لي title و description مناسب لي اليوتيوب shorts"
+  }
+ ]
+}

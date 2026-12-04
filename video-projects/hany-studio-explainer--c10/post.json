@@ -1,0 +1,20 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "فيديو كامل من غير كاميرا ولا مايك… بالـ AI 🤖",
+    "description": "Claude Code يحلّل الرفرنس ويدّيك الـ Script جاهز، تعمل الصوت على ElevenLabs، وهو يعمل الـ Pixel Art بتاعك.\nمن غير ما تتصوّر ولا حتى تسجّل… From A to Z من غير أي مجهود.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #AI #ElevenLabs #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "ElevenLabs",
+      "faceless YouTube",
+      "AI video",
+      "pixel art"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (إزاي اتعمل Hany Studio وكل الأدوات اللي فيه): {full}"
+}

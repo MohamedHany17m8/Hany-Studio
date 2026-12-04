@@ -160,7 +160,11 @@ sheet, add a photo, Claude builds the character"; "script → AI voice → pixel
 **lf-prompt** — an AI chat window typing a prompt. *Means*: "you just ask". *Use*: he says what you type to the AI.
 **lf-search** — a search box + results. **lf-terminal** — a command + code. **lf-workflow** — an automation canvas.
 **lf-week** — a week planner. **lf-sp-*** — sponsor segment only.
-Stage: **lf-backdrop** (long-form background), **pixel-character** (the pixel presenter) — structure, not graphics.
+Stage: **lf-backdrop** (long-form background; theme `mat` = the reels' cutting mat for 16:9, behind the side layout and
+walls of reels), **pixel-character** (the pixel presenter) — structure, not graphics.
+**A wall of reels** (`K.reels`, long-form kit; not a component: real videos of the repo on the mat). *Means*: "here is what
+it made" / "watch this one". *Use*: he talks about reels or clips that exist in the repo (a feature's output, "you'll find
+them on my Shorts"), or one reel plays on his screen (show it big, in sync). *Not*: a reel that does not exist yet.
 
 ## Formats (any component in any video)
 - `reel:build` places a component drawn for the other canvas scaled into this one: a 1920x1080 scene in a reel is

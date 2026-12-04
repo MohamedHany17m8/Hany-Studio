@@ -52,6 +52,16 @@ gives the geometry (`R.split`) and the helpers:
 - **Logos are big and framed**: `R.logo` = a 130 px plate with a light frame, the name beside it; a logo that is itself an
   app tile (Premiere, After Effects…) fills its plate (kit `isTileLogo`), never a small square inside another tile. Logos in
   chips (60 px) and card tiles get the same plate. Add a missing logo to `library/logos/brands/` (ask before downloading).
+- **A reel shown on screen goes WHOLE in a vertical window** (the user, 2026-12-02: "a vertical window that shows the whole
+  reel", never a 16:9 card with black sides): `screen-panel` with `...R.reelCard()` (9:16, no toolbar; override `left:` to
+  put it beside a list). A reel file: `src: { w: 1080, h: 1920 }`, `focus: [{ t: 0, x: 0, y: 0, w: 1080 }]` (a 540x960 file
+  works: `src` is the coordinate space). A reel on a page (the Clips page preview): focus on its rectangle in the recording.
+  Box its parts as they are named with `R.reelBox("speaker" | "captions" | "strip" | "stage" | "top", t0, t1, base)`
+  (`base` = the panel's start). The panel thickens its box lines below camera scale 0.7, so they keep the card size.
+- A two-line `title-typed` reaches y ~440: a stage card under it starts after the title ends, or sits lower
+  (`{ top: 455, h: 470 }`). A 16:9 video card without a toolbar: `{ top: 390, h: 510, bar: false }`.
+- A second stage element beside a window (e.g. a list-highlight next to the reel window) goes on track 10: track 9 is the
+  sound mix (`fx-mix.wav`), and two clips on one track fail `reel:check`.
 
 ## 5. Structure of a clip
 1. **Hook (0–3 s)**: the title (≤ 6 words) + a visual already moving by 0.3 s (the screen, a photo, a logo).

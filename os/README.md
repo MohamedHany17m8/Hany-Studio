@@ -10,7 +10,7 @@ npm run os          # from the project root; opens http://localhost:4321
 First time on a new machine: `npm run setup` (installs the site's packages with the rest of the kit).
 
 ## Edit (watch a video live, then ask Claude)
-The site only **shows**: you review here, you ask for changes in the Claude chat. `#/edit?project=<slug>`, made for Claude
+The site only **shows** (one exception: the Character page, below): you review here, you ask for changes in the Claude chat. `#/edit?project=<slug>`, made for Claude
 Desktop's browser pane at about 75 % of the screen; everything fits one screen (sidebar collapses to icons on this page).
 - **Program**: the project's `index.html` running in HyperFrames' own `<hyperframes-player>`, served at `/hf/p/<slug>/`. It reloads by itself after every build and keeps its place.
 - **Reference**: the reference video, following the program's clock with an offset (or free); hide it to enlarge the program. Monitors place themselves side by side or stacked, whichever shows them bigger.
@@ -36,17 +36,32 @@ page and sized for two thirds of a 1920 px screen with no page scroll:
   `video-projects/<slug>/clips/state.json`, why the moment was picked, and **what each graphic shows** next to the words
   spoken when it appears (click to jump). **Copy** puts a message for Claude on the clipboard (render the approved ones).
 
+## Character (the pixel character, A to Z)
+Eight windows (`#/character?tab=`), written for someone who has never seen it:
+- **Start here**: the character running live, 2D against 3D, the whole way in six steps, the words, where every file is.
+- **Make the images**: the 3 attachments and every prompt ready to paste (`library/character/hybrid/sheets.json`), for this
+  character or **your own** (a description kept in the browser). Drop the finished PNG on its card: it is saved in
+  `hybrid/inbox/` under the right name (the old one goes to `inbox/previous/`).
+- **Build the character**: what happens to an image, before and after for every sheet, what to do when something is wrong,
+  and the button (`npm run character:build`; the character before is kept, `-- --restore` puts it back).
+- **Change it**: what can change, where, and the sentence to ask Claude; every pose with the words that trigger it.
+- **Convert videos**: every video with the sources it is made of (what is replaced, what is kept, what is missing), the
+  **Convert** button with its progress, and the original next to the pixel version, playing together. It makes a new project
+  `<slug>--pixel` (`npm run pixel:convert`), never touches the original and never renders. Keys: up / down video, Space play.
+- **The 3D character**: the prompt that made it, how the code draws it, everything it drew, why it was replaced.
+- **All sprites**, **Documents**. Photos of the person are never shown on the page.
+
 ## Sections
 | section | what you see |
 |---|---|
-| Videos | every video in `video-projects/`: renders (play, compare two versions side by side), compositions playing live, snapshots, assets, brief, beat plan |
+| Videos | every video in `video-projects/`; the reels cut from a long video sit in one folder under it, **Clips of <video>**, numbered 1..n (cards with each render; a clip page has Previous / Next and a link back to its folder): renders (play, compare two versions side by side), the YouTube Shorts title / description / tags / pinned comment from its `post.json` with Copy buttons, compositions playing live, snapshots, assets, brief, beat plan |
 | Components | all 48 components, plus **In videos**: every composition of every video, grouped by video, labelled with the component it is built from (and each component page lists its versions in videos); (`library/components`, `library/longform/components`) rendered live on their defaults; scrub, read the settings, copy the `beats.js` line |
 | Brand | `brand/tokens.css` as swatches, Malinton / Midable specimens, the 1080×1920 canvas with every geometry token drawn over a real frame, the `library/motion.js` curves running, the style guides |
 | Skills | each skill's steps as a flow, what goes in and what comes out (real files from this project), the components, commands and files it uses |
 | Captures | screen recordings with their scripted actions drawn as a timeline; raw vs prepared clip |
 | References | the reference video with its shot cuts as a clickable strip, measured palette, contact / zoom sheets, frames, sound study, analysis and recipe |
 | Sound | sound effects as pads (keys 1–9), music beds and voice studies as waveforms, the sfx map |
-| Character | the pixel presenter running live, its animations, sprite folders (pixel-sharp), the docs |
+| Character | the pixel character from A to Z: see **Character** below |
 | Logos | every logo on a card, the mat, white and the long-form scene |
 | Commands | the production pipeline as a map, what each command does and what it made here |
 | Files | every folder, with pictures instead of names |
@@ -58,8 +73,9 @@ Theme: light, dark or match the system (bottom of the sidebar; remembered in the
 The search field in the header (`Ctrl K` or `/`) finds anything by name; its results are a page you can go back from. It finds anything (a component, skill, colour token, render, sound, capture…). Every item has **Copy name**, so you can tell Claude exactly which one you mean.
 
 ## How it works
+- `server/pixel.ts` runs the Character page's jobs (convert, build, save an image) and lists each video's sources.
 - `server/indexer.ts` reads the project (read-only) into one JSON tree; `server/plugin.ts` serves it on the Vite dev server:
-  `/api/index`, `/fs/<path>` (with ranges so videos seek; `.env`, `.git`, caches and `node_modules` are blocked), `/api/editor`, `/api/watch` (build events), `/api/state` (the playhead). The site never builds, renders, runs or edits anything.
+  `/api/index`, `/fs/<path>` (with ranges so videos seek; an open-ended media range is answered in 2 MB pieces so a preview with many videos never runs out of browser connections and leaves recordings black in its first seconds; `.env`, `.git`, caches and `node_modules` are blocked), `/api/editor`, `/api/watch` (build events), `/api/state` (the playhead). The site never builds, renders, runs or edits anything.
 - **Live renders**: `/live/component/<name>` and `/live/project/<slug>/<composition>` build a small page with GSAP, `tokens.css` and `motion.js` (from a project's `assets/`), inline the long-form kit the way `reel:build` does, and drive the component's `window.__timelines` timeline with a player the OS controls (play, pause, scrub).
   Screen recordings are not inside components (house rule), so a `screen-panel` shows its frame and highlights only.
 - Front end: React 19, Vite, Tailwind CSS 4, zustand + the URL hash (routing), WaveSurfer (waveforms; files over 40 MB get a plain player), react-markdown, prism-react-renderer.

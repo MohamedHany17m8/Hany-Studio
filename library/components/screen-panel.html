@@ -98,6 +98,8 @@
         const root = '[data-composition-id="screen-panel"]';
         const URL_TEXT = "example.com";                       // EDIT: text in the address bar
         const TOP = 252, H = 1028;                             // EDIT: card top and height (tokens --card-*, --gcard-*)
+        const LEFT = 91, W = 898, BAR = true;                  // EDIT: card left and width; BAR false = no browser toolbar
+                                                               // (a vertical reel shown whole: a narrow 9:16 card, R.reelCard())
         const SRC = { w: 1280, h: 944 };                       // EDIT: native size of the media
         const FOCUS = [{ t: 0, x: 0, y: 0, w: 1280 }];         // EDIT: camera keyframes in source px
         const HIGHLIGHTS = [];                                 // EDIT: [{ t, x, y, w, h, until }]
@@ -110,16 +112,30 @@
         const $ = function (c) { return document.querySelector(root + " " + c); };
         $(".sp-url-t").textContent = URL_TEXT;
         const card = $(".sp-card");
-        card.style.top = TOP + "px"; card.style.height = H + "px";
+        card.style.top = TOP + "px"; card.style.height = H + "px"; card.style.left = LEFT + "px"; card.style.width = W + "px";
         if (!CURSOR) $(".sp-cursor").style.display = "none";
-        const viewW = 898 - 10, viewH = H - 10 - 67;           // card 898 wide, border 5, toolbar 67 (keep in step with screen-media.js)
+        if (!BAR) { $(".sp-bar").style.display = "none"; $(".sp-view").style.top = "0px"; }
+        const viewW = W - 10, viewH = H - 10 - (BAR ? 67 : 0); // border 5, toolbar 67 (keep in step with screen-media.js)
         const stage = $(".sp-stage");
         stage.style.width = SRC.w + "px"; stage.style.height = SRC.h + "px";
         $(".sp-over").innerHTML = OVERLAY;
+        // boxes live in source pixels, so their lines shrink with the camera: below a camera scale of 0.7 (a narrow 9:16 reel
+        // window is ~0.3) lines and handles are thickened so they keep the size measured on the reference cards (2026-12-02)
+        const focusAt = function (t) { let f = FOCUS[0]; FOCUS.forEach(function (x) { if (x.t <= t) f = x; }); return f; };
         const hlEls = HIGHLIGHTS.map(function (h) {
           const d = document.createElement("div");
           d.className = "sp-hl"; d.innerHTML = '<b></b><b></b><b></b><b></b><div class="f"></div><i class="e el"></i><i class="e er"></i>';
           d.style.left = h.x + "px"; d.style.top = h.y + "px"; d.style.width = h.w + "px"; d.style.height = h.h + "px";
+          const k = Math.max(1, 0.7 / (viewW / focusAt(h.t).w));
+          if (k > 1.02) {
+            const px = function (n) { return (n * k).toFixed(1) + "px"; }, f = d.querySelector(".f");
+            f.style.borderTopWidth = f.style.borderBottomWidth = px(3);
+            d.querySelectorAll(".e").forEach(function (e) { e.style.width = px(3); });
+            d.querySelectorAll("b").forEach(function (b, i) {
+              b.style.width = b.style.height = px(9);
+              b.style[i % 2 ? "right" : "left"] = px(-6); b.style[i < 2 ? "top" : "bottom"] = px(-6);
+            });
+          }
           $(".sp-hls").appendChild(d);
           return d;
         });

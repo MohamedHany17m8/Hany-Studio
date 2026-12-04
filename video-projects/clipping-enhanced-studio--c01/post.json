@@ -1,0 +1,21 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "حوّل أي فيديو طويل لـ Reels متمنتجة بالكامل بـ Claude Code",
+    "description": "حوّل فيديوهات اليوتيوب الطويلة أو البودكاست لـ Reels متمنتجة بالكامل بـ Claude Code والـ AI.\nموشن جرافيكس وأنيميشن وكابشنز وساوند إفكتس، من غير أي خبرة في المونتاج: Whisper بيفرّغ الكلام، وClaude Code بيلاقي كل معلومة مفيدة، يقصّها ويمنتجها.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #AI #مونتاج #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "Whisper",
+      "AI clipping",
+      "video to reels",
+      "podcast clips",
+      "repurpose content"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (إزاي Hany Studio بيحوّل الفيديو الطويل لـ Reels متمنتجة): {full}"
+}

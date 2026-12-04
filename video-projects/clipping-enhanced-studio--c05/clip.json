@@ -1,0 +1,126 @@
+{
+ "parent": "clipping-enhanced-studio",
+ "clip": "c05",
+ "duration": 29.47,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 372.1333333333333,
+   "to": 380.6666666666667
+  },
+  {
+   "reel": 6.827,
+   "from": 381.53333333333336,
+   "to": 383.96666666666664
+  },
+  {
+   "reel": 8.773,
+   "from": 384.26666666666665,
+   "to": 390.8666666666667
+  },
+  {
+   "reel": 14.053,
+   "from": 390.96666666666664,
+   "to": 393.8666666666667
+  },
+  {
+   "reel": 16.373,
+   "from": 394.3333333333333,
+   "to": 404.4
+  },
+  {
+   "reel": 24.427,
+   "from": 404.76666666666665,
+   "to": 411.06666666666666
+  }
+ ],
+ "crop": {
+  "x": 661,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c05",
+  "status": "pick",
+  "segments": [
+   [
+    56,
+    61,
+    {
+     "dropStart": 16,
+     "dropEnd": 5
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 19,
+   "standalone": 16,
+   "payoff": 16,
+   "emotion": 9,
+   "specifics": 8,
+   "lastLine": 8
+  },
+  "penalties": [
+   {
+    "type": "context_dependent",
+    "pts": 5
+   }
+  ],
+  "score": 71,
+  "spikes": [
+   "how_to",
+   "demo"
+  ],
+  "angle": "how-to",
+  "hookLine": "Fix any reel by pointing at the mistake",
+  "title": "Found a mistake in the reel? Just point at it",
+  "reason": "A how-to on the real page: watch the reel, stop where the mistake is, press Copy this clip for Claude (the exact second and the reel's name), describe the fix, Claude Code edits it. The screen recording shows every step.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 56
+   },
+   {
+    "beat": "steps",
+    "at": 59
+   },
+   {
+    "beat": "steps",
+    "at": 60
+   },
+   {
+    "beat": "solution",
+    "at": 61
+   },
+   {
+    "beat": "cta",
+    "at": 61
+   }
+  ],
+  "visuals": [
+   "screen: Clips page, Copy this clip for Claude",
+   "chips: the exact second · the reel's name"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 372.14,
+    "to": 411.08,
+    "sentences": [
+     56,
+     61
+    ],
+    "words": [
+     785,
+     883
+    ],
+    "text": "بيجي دورك انت ان انت تبدأ تعمل preview او ان انت تراجع المنتاج اللي هو عمله ونفس الـ process بتعدل في الفيديوهات الطويلة انت بتتفرج على الـ real بتلاقي نقطة معينة حصل فيها خطأ انت مش عايزك ولي اللي عليك ان انت تروحان على copy this clip for clode هنا بيعمل نسخ للمنطقة اللي انت وقفت عندها وبيحدد المكان بالضبط بالثانية وبيحدد مكان الـ real بالاسم بحيث انه يبقى عارف دلوقتي احنا بنتكلم عن انه مكان بالضبط فيه الـ real وانت هنا بقى تبدأ تكلمه توصف له التعديل اللي انت عايزه او الخطأ اللي حصل بحيث انه يبدأ يعده"
+   }
+  ],
+  "duration": 38.9,
+  "start": 372.14,
+  "end": 411.08,
+  "text": "بيجي دورك انت ان انت تبدأ تعمل preview او ان انت تراجع المنتاج اللي هو عمله ونفس الـ process بتعدل في الفيديوهات الطويلة انت بتتفرج على الـ real بتلاقي نقطة معينة حصل فيها خطأ انت مش عايزك ولي اللي عليك ان انت تروحان على copy this clip for clode هنا بيعمل نسخ للمنطقة اللي انت وقفت عندها وبيحدد المكان بالضبط بالثانية وبيحدد مكان الـ real بالاسم بحيث انه يبقى عارف دلوقتي احنا بنتكلم عن انه مكان بالضبط فيه الـ real وانت هنا بقى تبدأ تكلمه توصف له التعديل اللي انت عايزه او الخطأ اللي حصل بحيث انه يبدأ يعده"
+ }
+}

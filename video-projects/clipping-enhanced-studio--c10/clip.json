@@ -1,0 +1,108 @@
+{
+ "parent": "clipping-enhanced-studio",
+ "clip": "c10",
+ "duration": 33.84,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 524.1333333333333,
+   "to": 547.2333333333333
+  },
+  {
+   "reel": 18.48,
+   "from": 547.4,
+   "to": 549.3
+  },
+  {
+   "reel": 20,
+   "from": 549.5,
+   "to": 553.2333333333333
+  },
+  {
+   "reel": 22.987,
+   "from": 553.5,
+   "to": 559.9333333333333
+  },
+  {
+   "reel": 28.133,
+   "from": 560.2666666666667,
+   "to": 567.4
+  }
+ ],
+ "crop": {
+  "x": 661,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c10",
+  "status": "maybe",
+  "segments": [
+   [
+    78,
+    85,
+    {
+     "dropStart": 4,
+     "dropEnd": 10
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 16,
+   "standalone": 16,
+   "payoff": 15,
+   "emotion": 8,
+   "specifics": 8,
+   "lastLine": 6
+  },
+  "penalties": [],
+  "score": 69,
+  "spikes": [
+   "pain",
+   "big_number"
+  ],
+  "angle": "reveal",
+  "hookLine": "I had to pick every graphic myself",
+  "title": "The 80% fix for AI video editing",
+  "reason": "The problem (picking every component and sound by hand at the exact second), 80% solved by giving every component a meaning. Close to c07 (the same idea from the other side), so a maybe.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 78
+   },
+   {
+    "beat": "number",
+    "at": 81
+   },
+   {
+    "beat": "cta",
+    "at": 85
+   }
+  ],
+  "visuals": [
+   "ring 80%",
+   "doc: component meanings"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 524.1,
+    "to": 567.43,
+    "sentences": [
+     78,
+     85
+    ],
+    "words": [
+     1152,
+     1260
+    ],
+    "text": "بس كان فيه مشكلة وهي ان انا ببقى مضطر ان انا ادخل على الـ library وانه هو الـ components اللي انا عايز استخدمها او ادخل على الـ sound effects وحدد له الـ sound effects اللي انا عايز استخدمه عند الثانية المعينة طبعا دي كانت مشكلة لها علاقة بالـ direction او الاخراج او الـ planning بتاع المونتاج بشكل عام فانا علشان احل حاجة زي دي طبعا حلتها بنسبة 80 % الحل اللي انا وصلت له ان انا بدأت ادي context او صياق او meaning لكل components تعمله استخراج من الـ reference بحيث انه يعرف الـ component ده بستخدمه امتى استخدمه امتى استخدمه امتى مستخدمه امتى مستخدمهش هو بيمثل ايه بالظبط"
+   }
+  ],
+  "duration": 43.3,
+  "start": 524.1,
+  "end": 567.43,
+  "text": "بس كان فيه مشكلة وهي ان انا ببقى مضطر ان انا ادخل على الـ library وانه هو الـ components اللي انا عايز استخدمها او ادخل على الـ sound effects وحدد له الـ sound effects اللي انا عايز استخدمه عند الثانية المعينة طبعا دي كانت مشكلة لها علاقة بالـ direction او الاخراج او الـ planning بتاع المونتاج بشكل عام فانا علشان احل حاجة زي دي طبعا حلتها بنسبة 80 % الحل اللي انا وصلت له ان انا بدأت ادي context او صياق او meaning لكل components تعمله استخراج من الـ reference بحيث انه يعرف الـ component ده بستخدمه امتى استخدمه امتى استخدمه امتى مستخدمه امتى مستخدمهش هو بيمثل ايه بالظبط"
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "ليه كل Reel بيتسرّع 1.25×؟ سر الـ Attention Span ⚡",
+    "description": "ليه كل Reel بيتسرّع 1.25× بعد ما بيتقص منه الأخطاء والسكوت؟\nاللي بيعمل Scrolling الـ Attention Span بتاعه ضعيف جدًا، فلازم الـ Reel يبقى أقصر وإيقاعه أسرع. وأنا بتكلم ببطء في الفيديوهات الطويلة، فخليته يزوّد السرعة 1.25×.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #AI #مونتاج #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "attention span",
+      "retention",
+      "video pacing",
+      "silence removal"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (إزاي بيقص ويمنتج الـ Reels لوحده): {full}"
+}

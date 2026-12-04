@@ -1,0 +1,21 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "إزاي الـ AI بيختار أنهي لحظة تتحول لـ Reel؟",
+    "description": "إزاي الـ AI بيختار أنهي جزء من الفيديو الطويل يتحول لـ Reel؟ بـ Score لكل مقطع.\nالـ Reel الناجح بيمسك انتباه المشاهد من أول ثانية لآخر ثانية: يبدأ بـ Hook، جواه Loop يثير الفضول ويديك المعلومة، ويخلص بـ Call to Action. كل ما المقطع يمشي مع الـ Structure ده، الـ Score بتاعه يعلى.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #AI #Reels #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "hook",
+      "retention",
+      "reel structure",
+      "call to action",
+      "AI clipping"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (إزاي بيختار ويمنتج الـ Reels): {full}"
+}

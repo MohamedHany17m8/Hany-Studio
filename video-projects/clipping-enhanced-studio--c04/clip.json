@@ -1,0 +1,132 @@
+{
+ "parent": "clipping-enhanced-studio",
+ "clip": "c04",
+ "duration": 30.85,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 298.3333333333333,
+   "to": 300.7
+  },
+  {
+   "reel": 1.893,
+   "from": 300.96666666666664,
+   "to": 302.46666666666664
+  },
+  {
+   "reel": 3.093,
+   "from": 303.06666666666666,
+   "to": 305.56666666666666
+  },
+  {
+   "reel": 5.093,
+   "from": 306.26666666666665,
+   "to": 315.7
+  },
+  {
+   "reel": 12.64,
+   "from": 316.06666666666666,
+   "to": 326.96666666666664
+  },
+  {
+   "reel": 21.36,
+   "from": 327.46666666666664,
+   "to": 328.8666666666667
+  },
+  {
+   "reel": 22.48,
+   "from": 328.96666666666664,
+   "to": 339.43333333333334
+  }
+ ],
+ "crop": {
+  "x": 661,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c04",
+  "status": "pick",
+  "segments": [
+   [
+    45,
+    52,
+    {
+     "dropStart": 26,
+     "dropEnd": 15
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 18,
+   "standalone": 18,
+   "payoff": 17,
+   "emotion": 9,
+   "specifics": 9,
+   "lastLine": 8
+  },
+  "penalties": [
+   {
+    "type": "context_dependent",
+    "pts": 5
+   }
+  ],
+  "score": 74,
+  "spikes": [
+   "big_number",
+   "pain"
+  ],
+  "angle": "reveal",
+  "hookLine": "Why every reel plays at 1.25×",
+  "title": "Why my reels play 1.25× faster",
+  "reason": "A pain every viewer knows (scrollers have a very short attention span) and what the tool does about it: cuts mistakes and silences, keeps the reel as short as possible, speeds it up 1.25× because he talks slowly in long videos. It opens on 'it starts by cutting the mistakes': the hook title carries the question.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 45
+   },
+   {
+    "beat": "steps",
+    "at": 46
+   },
+   {
+    "beat": "solution",
+    "at": 47
+   },
+   {
+    "beat": "number",
+    "at": 49
+   },
+   {
+    "beat": "cta",
+    "at": 52
+   }
+  ],
+  "visuals": [
+   "struck chips: mistakes · silences",
+   "photo: phone scrolling",
+   "pair: 1.25× vs 1×"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 298.38,
+    "to": 339.42,
+    "sentences": [
+     45,
+     52
+    ],
+    "words": [
+     617,
+     706
+    ],
+    "text": "بيبدأ يقطع الاماكن اللي فيها اخطاء في الكلام ويبدأ يقطع الاماكن اللي فيها سكوت بحيث ان هو يقلل المدة بتاع الـ real بقدر الامكان لان المشاهد اللي بيعمل scrolling الـ attention span بتاعه بتبقى ضعيفة جدا فلازم نقلل الاحتمالية ان هو يسكرول الـ real بقدر الامكان ويبعد ما بيقص الاماكن دي بيعمل زيادة في سرعة الـ real بنسبة 1 وربع بحيث ان الاقاع بتاع الـ real برضو يبقى سريع لو انا مثلا بكلم ببطء وانا بكلم ببطء في الفيديوهات الطويلة بتاعتي فالـ real انا خليت انه يزوده بنسبة 1 وربع"
+   }
+  ],
+  "duration": 41,
+  "start": 298.38,
+  "end": 339.42,
+  "text": "بيبدأ يقطع الاماكن اللي فيها اخطاء في الكلام ويبدأ يقطع الاماكن اللي فيها سكوت بحيث ان هو يقلل المدة بتاع الـ real بقدر الامكان لان المشاهد اللي بيعمل scrolling الـ attention span بتاعه بتبقى ضعيفة جدا فلازم نقلل الاحتمالية ان هو يسكرول الـ real بقدر الامكان ويبعد ما بيقص الاماكن دي بيعمل زيادة في سرعة الـ real بنسبة 1 وربع بحيث ان الاقاع بتاع الـ real برضو يبقى سريع لو انا مثلا بكلم ببطء وانا بكلم ببطء في الفيديوهات الطويلة بتاعتي فالـ real انا خليت انه يزوده بنسبة 1 وربع"
+ }
+}

@@ -13,19 +13,30 @@
 //   - the camera window sits on the LEFT, above Claude Code's prompt box (the right side holds Hany Studio's navigation);
 //   - camera punch-ins (full mode only) are soft: +8 % over 1.2 s, ease-out, no slow creep;
 //   - no zoom-out to a small centred window at the end.
+// The side layout (the user, 2026-12-02, clipping-enhanced-studio: "I don't want it to be an overlay"): the screen recording,
+// whole, scaled down into a rounded card on the right (78 % of the width), and the camera as a tall 9:16 window in the free
+// space on the left, "like a vertical reel", over the moving cutting mat (lf-backdrop THEMES "mat", added by h.longform).
+// Nothing covers the screen card. The window and the card fade in rising (house rise-in, ease-out); nothing scales.
 //
 // presenterBlocks(p) -> [{ html, js }]
 //   p.speaker = { src, mediaStart, face: { x, y } (source px: punch-ins zoom about it), crop: { x, y, w, h } (source px shown
-//               in the window; 16:9 like the window) }
+//               in the window; 16:9 like the window), crops: { side: { x, y, w, h } } (the tall window's crop; default: the
+//               whole height, 9:16, centred on face.x) }
 //   p.screen  = { src, mediaStart }  the screen recording, full frame
-//   p.frames  = [{ t, mode }]  full (camera fills the frame) | pip (screen + camera window) | screen (screen only) | hide
+//   p.frames  = [{ t, mode }]  full (camera fills the frame) | pip (screen + camera window) | side (screen card + tall camera
+//               window beside it) | screen (screen only) | hide
 //               (a full-screen scene: both fade out, nothing moves)
 //   p.shots   = [{ t, zoom, dur, ease }]  punch-ins on the camera (1 = base)
 //   p.D       = clip length (s)
 const W = 1920, H = 1080;
 // where the camera sits. pip: above Claude Code's prompt box (screen recording 2026-11-29: box x 40-480, y 862-970)
-const RECT = { full: { x: 0, y: 0, w: W, h: H, r: 0, b: 0 }, pip: { x: 40, y: 604, w: 440, h: 248, r: 18, b: 1 } };
-const SHOW = { full: { cam: 1, scr: 0, rect: "full" }, pip: { cam: 1, scr: 1, rect: "pip" }, screen: { cam: 0, scr: 1, rect: "pip" }, hide: { cam: 0, scr: 0, rect: null } };
+// side: a 9:16 window (320x570) centred in the free column left of the screen card (36 px margins, 30 px gap)
+const RECT = { full: { x: 0, y: 0, w: W, h: H, r: 0, b: 0 }, pip: { x: 40, y: 604, w: 440, h: 248, r: 18, b: 1 }, side: { x: 36, y: 255, w: 320, h: 570, r: 22, b: 1 } };
+// where the screen recording sits: the whole frame, or (side) the whole recording scaled into a card: 1498x842 at x 386 y 119
+const SRECT = { full: { x: 0, y: 0, s: 1, r: 0, b: 0 }, side: { x: 386, y: 119, s: 0.78, r: 18, b: 1 } };
+const SHOW = { full: { cam: 1, scr: 0, rect: "full" }, pip: { cam: 1, scr: 1, rect: "pip", srect: "full" }, side: { cam: 1, scr: 1, rect: "side", srect: "side" },
+  screen: { cam: 0, scr: 1, rect: "pip", srect: "full" }, hide: { cam: 0, scr: 0, rect: null } };
+const RISE = 24;   // side: the window and the card rise this many px while they fade in (0.5 s, power3.out)
 const FADE_OUT = 0.25, FADE_IN = 0.35;
 const r3 = (n) => Math.round(n * 1000) / 1000;
 
@@ -33,19 +44,23 @@ function presenterBlocks(p) {
   const sp = p.speaker, sc = p.screen, D = p.D;
   const crop = sp.crop || { x: 560, y: 70, w: 960, h: 540 };
   const face = sp.face || { x: 960, y: 330 };
+  // the tall window's crop: the camera's whole height, 9:16, centred on the face (or the measured crops.side)
+  const tall = (() => { const R = RECT.side, w = Math.round(H * R.w / R.h); return { x: Math.round(Math.min(W - w, Math.max(0, face.x - w / 2))), y: 0, w, h: H }; })();
+  const cropFor = (rect) => (sp.crops && sp.crops[rect]) || (rect === "side" ? tall : crop);
   const frames = (p.frames && p.frames.length ? p.frames : [{ t: 0, mode: "full" }]).map((f) => (SHOW[f.mode] ? f : Object.assign({}, f, { mode: "full" })));
   const blocks = [];
   if (sc) {
     blocks.push({
-      html: `      <div id="pv-screen" data-screen-media="pv-screen" style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;overflow:hidden;background:#0b0d12;opacity:0;">` +
+      html: `      <div id="pv-screen" data-screen-media="pv-screen" style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;overflow:hidden;background:#0b0d12;opacity:0;transform-origin:0 0;box-shadow:0 18px 50px rgba(0,0,0,.55);">` +
         `<video id="pv-screen-m" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;" src="${sc.src}" muted playsinline data-start="0" data-duration="${D}" data-media-start="${sc.mediaStart || 0}" data-track-index="2"></video>` +
+        `<div id="pv-screen-b" style="position:absolute;inset:0;border:3px solid var(--lf-accent, #6b6bff);border-radius:inherit;opacity:0;pointer-events:none;"></div>` +
         `</div>`,
       js: "",
     });
   }
   // the window: a box at a fixed place (set while invisible), the camera picture cropped into it, the punch-in layer inside
   const geo = (rect) => {
-    const R = RECT[rect], full = rect === "full";
+    const R = RECT[rect], full = rect === "full", crop = cropFor(rect);
     const s = full ? 1 : Math.max(R.w / crop.w, R.h / crop.h);
     const x = full ? 0 : -(crop.x + crop.w / 2) * s + R.w / 2, y = full ? 0 : -(crop.y + crop.h / 2) * s + R.h / 2;
     return { win: { left: R.x, top: R.y, width: R.w, height: R.h, borderRadius: R.r }, crop: { x: r3(x), y: r3(y), scale: r3(s) }, border: R.b };
@@ -64,10 +79,13 @@ function presenterBlocks(p) {
   const q = (s) => JSON.stringify(s);
   const setAt = (sel, v, t) => L.push(`tl.set(${q(sel)}, ${q(v)}, ${r3(t)});   // motion-ok: changed while invisible`);
   const fade = (sel, a, b, d, t) => L.push(`tl.fromTo(${q(sel)}, { opacity: ${a} }, { opacity: ${b}, duration: ${d}, ease: "power2.out", immediateRender: false }, ${r3(t)});`);
-  let cam = 0, scr = 0, rect = SHOW[frames[0].mode].rect || "full";
+  const rise = (sel, y, t) => L.push(`tl.fromTo(${q(sel)}, { y: ${y + RISE} }, { y: ${y}, duration: 0.5, ease: "power3.out", immediateRender: false }, ${r3(t)});`);
+  let cam = 0, scr = 0, rect = SHOW[frames[0].mode].rect || "full", srect = SHOW[frames[0].mode].srect || "full";
   const place = (t, r) => { const g = geo(r); setAt("#pv-win", g.win, t); setAt("#pv-crop", g.crop, t); setAt("#pv-border", { opacity: g.border }, t); rect = r; };
+  // the screen card: the whole recording at one scale (never zoomed or panned), set while it is invisible
+  const placeScr = (t, r) => { if (!sc) return; const G = SRECT[r]; setAt("#pv-screen", { x: G.x, y: G.y, scale: G.s, borderRadius: r3(G.r / G.s) + "px" }, t); setAt("#pv-screen-b", { opacity: G.b, borderWidth: r3(3 / G.s) + "px" }, t); srect = r; };
   setAt("#pv-win", { opacity: 0 }, 0); setAt("#pv-screen", { opacity: 0 }, 0);
-  place(0, rect);
+  place(0, rect); placeScr(0, srect);
   frames.forEach((f, i) => {
     const S = SHOW[f.mode], t = f.t;
     if (i === 0) {
@@ -75,19 +93,23 @@ function presenterBlocks(p) {
       if (S.scr) { setAt("#pv-screen", { opacity: 1 }, 0); scr = 1; }
       return;
     }
-    const R = S.rect || rect;                       // a scene (hide) keeps the window where it is
-    let camIn = t;
+    const R = S.rect || rect, SR = S.srect || srect;   // a scene (hide) keeps the window and the card where they are
+    let camIn = t, scrIn = t;
     if (R !== rect) {                                // a new place: out, move while invisible, in
       if (cam) { fade("#pv-win", 1, 0, FADE_OUT, t); cam = 0; place(t + FADE_OUT, R); camIn = t + FADE_OUT; }
       else place(t, R);
     }
-    if (S.cam && !cam) { fade("#pv-win", 0, 1, FADE_IN, camIn); cam = 1; }
+    if (SR !== srect) {                              // the card changes place the same way
+      if (scr) { fade("#pv-screen", 1, 0, FADE_OUT, t); scr = 0; placeScr(t + FADE_OUT, SR); scrIn = t + FADE_OUT; }
+      else placeScr(t, SR);
+    }
+    if (S.cam && !cam) { fade("#pv-win", 0, 1, FADE_IN, camIn); if (R === "side") rise("#pv-win", 0, camIn); cam = 1; }
     else if (!S.cam && cam) { fade("#pv-win", 1, 0, FADE_OUT, t); cam = 0; }
-    if (S.scr && !scr) { fade("#pv-screen", 0, 1, FADE_IN, t); scr = 1; }
+    if (S.scr && !scr) { fade("#pv-screen", 0, 1, FADE_IN, scrIn); if (SR === "side") rise("#pv-screen", SRECT.side.y, scrIn); scr = 1; }
     else if (!S.scr && scr) { const ft = f.mode === "full" ? camIn + FADE_IN : t; fade("#pv-screen", 1, 0, FADE_OUT, ft); scr = 0; }
   });
   // for reel:verify: where each video is on screen
-  L.push(`window.__pv = ${q({ frames, rect: RECT, show: SHOW, D })};`);
+  L.push(`window.__pv = ${q({ frames, rect: RECT, srect: SRECT, show: SHOW, D })};`);
   // punch-ins (eased, about the face); a move that starts while the last one runs picks up from where it is
   const shots = [{ t: 0, zoom: 1, dur: 0.01 }].concat(p.shots || []);
   // the zoom layer stays on the GPU with sub-pixel positions (will-change + force3D). Without it the live preview snapped the
@@ -120,4 +142,4 @@ function shiftRows(rows, from, keepFirst = true) {
   return out;
 }
 
-module.exports = { presenterBlocks, shiftRows, RECT };
+module.exports = { presenterBlocks, shiftRows, RECT, SRECT };

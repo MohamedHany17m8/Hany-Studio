@@ -1,0 +1,48 @@
+{
+  "reference": "short-1",
+  "cutout": "assets/speaker-cut.webm",
+  "measured": "2026-11-20",
+  "framing": [
+    {
+      "t": 0,
+      "scale": 0.8,
+      "x": 108,
+      "y": 682,
+      "origin": "0 0",
+      "dur": 0
+    },
+    {
+      "t": 8.9,
+      "scale": 0.8,
+      "x": 108,
+      "y": 660,
+      "origin": "0 0",
+      "dur": 0
+    },
+    {
+      "t": 20.12,
+      "scale": 0.8184,
+      "x": 108,
+      "y": 598,
+      "origin": "0 0",
+      "dur": 0
+    },
+    {
+      "t": 26.88,
+      "scale": 0.8135,
+      "x": 108,
+      "y": 610,
+      "origin": "0 0",
+      "dur": 0
+    },
+    {
+      "t": 32.3,
+      "scale": 1.8508,
+      "x": -298,
+      "y": -1070,
+      "origin": "0 0",
+      "dur": 0.3,
+      "ease": "power3.out"
+    }
+  ]
+}

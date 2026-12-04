@@ -1,0 +1,106 @@
+{
+ "parent": "clipping-enhanced-studio",
+ "clip": "c08",
+ "duration": 29.73,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 464.56666666666666,
+   "to": 466.56666666666666
+  },
+  {
+   "reel": 1.6,
+   "from": 467,
+   "to": 472
+  },
+  {
+   "reel": 5.6,
+   "from": 472.26666666666665,
+   "to": 474.1666666666667
+  },
+  {
+   "reel": 7.12,
+   "from": 474.3,
+   "to": 487.8666666666667
+  },
+  {
+   "reel": 17.973,
+   "from": 487.96666666666664,
+   "to": 502.6666666666667
+  }
+ ],
+ "crop": {
+  "x": 661,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c08",
+  "status": "maybe",
+  "segments": [
+   [
+    68,
+    75,
+    {
+     "dropStart": 11,
+     "dropEnd": 1
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 15,
+   "standalone": 15,
+   "payoff": 14,
+   "emotion": 7,
+   "specifics": 8,
+   "lastLine": 7
+  },
+  "penalties": [],
+  "score": 66,
+  "spikes": [
+   "reveal"
+  ],
+  "angle": "list",
+  "hookLine": "Every reel follows one layout",
+  "title": "The layout behind every reel I make",
+  "reason": "The layout system (bottom: me explaining, middle: captions, top: logos and icons, under them motion graphics or B-roll). Clear, but a weak opening line.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 68
+   },
+   {
+    "beat": "steps",
+    "at": 72
+   },
+   {
+    "beat": "cta",
+    "at": 75
+   }
+  ],
+  "visuals": [
+   "a real reel with its layers named"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 464.58,
+    "to": 502.68,
+    "sentences": [
+     68,
+     75
+    ],
+    "words": [
+     1029,
+     1112
+    ],
+    "text": "انا حاولت ان انا عملله system يمشي عليه لكل الـ reals اللي هو عملها الـ reals اللي هنعملها بعدين ويساعدك ان احنا في النص اللي تحت من الـ real يبقى دايما يبقى فيه اما انا نفسي بشرح وفي نص الـ real بيبقى فيه الـ caption او الكلام اللي انا بقوله وفي النص اللي فوق حاجتين اما logos وايكونات فوق وتحتها motion graphic او B -roll للـ screen اللي انا بشرح منها او B -roll للفيديوهات مثلا او صور ليه علاقة بالكلام اللي انا بشرح"
+   }
+  ],
+  "duration": 38.1,
+  "start": 464.58,
+  "end": 502.68,
+  "text": "انا حاولت ان انا عملله system يمشي عليه لكل الـ reals اللي هو عملها الـ reals اللي هنعملها بعدين ويساعدك ان احنا في النص اللي تحت من الـ real يبقى دايما يبقى فيه اما انا نفسي بشرح وفي نص الـ real بيبقى فيه الـ caption او الكلام اللي انا بقوله وفي النص اللي فوق حاجتين اما logos وايكونات فوق وتحتها motion graphic او B -roll للـ screen اللي انا بشرح منها او B -roll للفيديوهات مثلا او صور ليه علاقة بالكلام اللي انا بشرح"
+ }
+}

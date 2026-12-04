@@ -1,0 +1,13 @@
+{
+  "id": "clipping-enhanced-studio--c02",
+  "name": "Other clipping tools just cut. This edits the whole reel",
+  "createdAt": "2026-12-02T13:43:15.259Z",
+  "format": "vertical",
+  "parent": "clipping-enhanced-studio",
+  "clip": "c02",
+  "window": [
+    101.12,
+    150.44
+  ],
+  "hookLine": "Not just a cut and captions"
+}

@@ -8,7 +8,8 @@
 //   /hf/runtime.js /hf/player.js          the HyperFrames runtime and <hyperframes-player> (node_modules/hyperframes)
 //   /hf/p/<slug>/<path>                   a video project served for the player (runtime injected into index.html)
 //   /api/clips /api/clips/state          the Clips page (clips.ts): moments picked in a long video, the user's decisions
-//   /api/editor /api/state /api/watch     the Edit page (editor.ts). The site never builds, renders or edits anything.
+//   /api/pixel, /api/pixel/job|start|stop|image  the Character page: convert a video, build the character (pixel.ts): all the site runs
+//   /api/editor /api/state /api/watch     the Edit page (editor.ts). Otherwise the site never builds, renders or edits anything.
 import fs from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
@@ -16,6 +17,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { BLOCKED, createIndexer } from "./indexer";
 import { createEditor } from "./editor";
 import { createClips } from "./clips";
+import { createPixel } from "./pixel";
 
 const MIME: Record<string, string> = {
   ".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime", ".wav": "audio/wav", ".mp3": "audio/mpeg", ".m4a": "audio/mp4",
@@ -32,6 +34,7 @@ export function studioOs(root: string): Plugin {
   const ix = createIndexer(root);
   const ed = createEditor(root);
   const cl = createClips(root);
+  const px = createPixel(root);
   const safe = (p: string) => {
     const clean = decodeURIComponent(p).replace(/\\/g, "/").replace(/^\/+/, "");
     const abs = path.resolve(root, clean);
@@ -43,6 +46,7 @@ export function studioOs(root: string): Plugin {
   };
   const send = (res: ServerResponse, code: number, body: string, type = "text/plain; charset=utf-8") => { res.statusCode = code; res.setHeader("Content-Type", type); res.setHeader("Cache-Control", "no-store"); res.end(body); };
 
+  const MEDIA_CHUNK = 2 * 1024 * 1024;
   function serveFile(req: IncomingMessage, res: ServerResponse, abs: string) {
     let st: fs.Stats; try { st = fs.statSync(abs); } catch { return send(res, 404, "Not found"); }
     if (st.isDirectory()) return send(res, 400, "Is a folder");
@@ -51,7 +55,13 @@ export function studioOs(root: string): Plugin {
     if (req.method === "HEAD") { res.setHeader("Content-Length", st.size); return res.end(); }   // size checks: no body
     const range = req.headers.range?.match(/bytes=(\d*)-(\d*)/);
     if (range) {
-      const start = range[1] ? +range[1] : 0, end = range[2] ? Math.min(+range[2], st.size - 1) : st.size - 1;
+      // An open-ended media range ("bytes=0-") is answered in MEDIA_CHUNK pieces: the response ends and frees its socket, and
+      // the browser asks for the next piece when it needs it. Sent whole, every <video>/<audio> keeps its socket open once its
+      // buffer is full, and a reel has more media than the browser's 6 sockets per host: the rest (often the first screen
+      // recording) waited seconds before their first frame in the preview (the user, 2026-12-02).
+      const media = /^(video|audio)\//.test(type);
+      const start = range[1] ? +range[1] : 0;
+      const end = range[2] ? Math.min(+range[2], st.size - 1) : media ? Math.min(st.size - 1, start + MEDIA_CHUNK - 1) : st.size - 1;
       res.statusCode = 206; res.setHeader("Content-Range", `bytes ${start}-${end}/${st.size}`); res.setHeader("Content-Length", end - start + 1);
       fs.createReadStream(abs, { start, end }).pipe(res);
     } else { res.setHeader("Content-Length", st.size); fs.createReadStream(abs).pipe(res); }
@@ -95,6 +105,12 @@ export function studioOs(root: string): Plugin {
     if (name === "pixel-character") {
       const look = ix.read("library/character/looks/hybrid.parts.json");
       if (look) s = s.replace(/const ART = \{[^;]*\};/, "const ART = " + look.trim() + ";");
+      // the demo talks and shows every pose once (the real data comes from a voice: h.lipsync, h.autoActs)
+      const poses = ["wave", "explain", "point", "one", "two", "three", "open", "think", "shrug", "together", "raise", "chest", "thumbs"];
+      const acts = poses.map((pose, i) => ({ t: 1 + i * 2, pose, dur: 1.5 })), D = poses.length * 2 + 2, mouth: [number, string][] = [];
+      for (let t = 0.4, i = 0; t < D - 1; t += 1 / 7.5, i++) mouth.push([+t.toFixed(2), i % 23 > 19 ? "X" : "DBCEACFB"[(i * 5 + (i >> 2)) % 8]]);
+      mouth.push([D - 1, "X"]);
+      s = s.replace("const MOUTH = [], ACTS = [], NODS = [];", `const MOUTH = ${JSON.stringify(mouth)}, ACTS = ${JSON.stringify(acts)}, NODS = [];`).replace("DURATION = 10;", `DURATION = ${D};`);
     }
     const base = c.family === "reel" ? "/fs/video-projects/apinex-reel/" : "/fs/video-projects/lf-gallery/";
     return playerPage({ id: name, w: c.w, h: c.h, dur: c.duration, base, body: inline(templateBody(s)) });
@@ -132,6 +148,24 @@ export function studioOs(root: string): Plugin {
           // ---------- Clips page ----------
           if (p === "/api/clips") return send(res, 200, JSON.stringify(cl.clipsData(url.searchParams.get("slug") || "")), "application/json; charset=utf-8");
           if (p === "/api/clips/state" && req.method === "POST") { const b = await body(req); return send(res, 200, JSON.stringify({ ok: true, decisions: cl.saveState(b.slug, b.decisions || {}) }), "application/json"); }
+          // ---------- Character page, Convert window ----------
+          if (p === "/api/pixel") return send(res, 200, JSON.stringify(px.data()), "application/json; charset=utf-8");
+          if (p === "/api/pixel/job") return send(res, 200, JSON.stringify(px.job()), "application/json; charset=utf-8");
+          if (["/api/pixel/start", "/api/pixel/stop", "/api/pixel/image"].includes(p) && req.method === "POST") {
+            // it starts a program or writes a file: only this site's own pages may ask (not another website open in the browser)
+            const from = req.headers.origin; let same = false; try { same = !!from && new URL(from).host === req.headers.host; } catch { /* not a URL */ }
+            const img = p.endsWith("image");
+            if (!same || !String(req.headers["content-type"]).startsWith(img ? "image/png" : "application/json")) return send(res, 403, "Only from Hany Studio");
+            try {
+              if (img) {
+                const parts: Buffer[] = []; let n = 0;
+                for await (const c of req) { n += (c as Buffer).length; if (n > 40e6) return send(res, 413, "Too big: 40 MB at most"); parts.push(c as Buffer); }
+                return send(res, 200, JSON.stringify(px.image(url.searchParams.get("file") || "", Buffer.concat(parts))), "application/json; charset=utf-8");
+              }
+              const b = await body(req);
+              return send(res, 200, JSON.stringify(p.endsWith("start") ? px.start(b.kind === "build" ? "build" : "convert", String(b.slug || ""), !!b.own) : px.stop()), "application/json; charset=utf-8");
+            } catch (e) { return send(res, 409, (e as Error).message); }
+          }
           // ---------- Edit page ----------
           if (p === "/api/editor") return send(res, 200, JSON.stringify(ed.editorData(url.searchParams.get("slug") || "")), "application/json; charset=utf-8");
           if (p === "/api/state" && req.method === "POST") { const b = await body(req); ed.saveState(b.slug, b.state || {}); return send(res, 200, '{"ok":true}', "application/json"); }

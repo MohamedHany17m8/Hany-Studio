@@ -1,0 +1,131 @@
+{
+ "parent": "clipping-enhanced-studio",
+ "clip": "c07",
+ "duration": 27.65,
+ "speed": 1.25,
+ "map": [
+  {
+   "reel": 0,
+   "from": 591.1333333333333,
+   "to": 591.4333333333333
+  },
+  {
+   "reel": 0.24,
+   "from": 592.3,
+   "to": 598.1
+  },
+  {
+   "reel": 4.88,
+   "from": 598.6,
+   "to": 601.2333333333333
+  },
+  {
+   "reel": 6.987,
+   "from": 601.7,
+   "to": 602.9
+  },
+  {
+   "reel": 7.947,
+   "from": 603.0333333333333,
+   "to": 606.9333333333333
+  },
+  {
+   "reel": 11.067,
+   "from": 607.1333333333333,
+   "to": 617.4333333333333
+  },
+  {
+   "reel": 19.307,
+   "from": 618.0333333333333,
+   "to": 623.4333333333333
+  },
+  {
+   "reel": 23.627,
+   "from": 623.7,
+   "to": 628.7333333333333
+  }
+ ],
+ "crop": {
+  "x": 661,
+  "w": 608,
+  "h": 1080
+ },
+ "pick": {
+  "id": "c07",
+  "status": "pick",
+  "segments": [
+   [
+    91,
+    96,
+    {
+     "dropEnd": 2
+    }
+   ]
+  ],
+  "scores": {
+   "hook": 22,
+   "standalone": 17,
+   "payoff": 17,
+   "emotion": 8,
+   "specifics": 6,
+   "lastLine": 7
+  },
+  "penalties": [],
+  "score": 77,
+  "spikes": [
+   "reveal",
+   "how_to"
+  ],
+  "angle": "reveal",
+  "hookLine": "How it chooses every graphic",
+  "title": "How AI picks the right graphic for every second",
+  "reason": "Question hook (how does it know where to use each component?), the method (a context for each part of the video, matched with the meaning of each component in the library: the graphics that fit, the best of them), the payoff: it plans and directs the whole video by itself.",
+  "beats": [
+   {
+    "beat": "hook",
+    "at": 91
+   },
+   {
+    "beat": "solution",
+    "at": 92
+   },
+   {
+    "beat": "steps",
+    "at": 94
+   },
+   {
+    "beat": "examples",
+    "at": 95
+   },
+   {
+    "beat": "cta",
+    "at": 96
+   }
+  ],
+  "visuals": [
+   "flow: part ↔ library",
+   "chips: the graphics that fit · the best",
+   "screen: the plan"
+  ],
+  "recipe": "short-1",
+  "cuts": [
+   {
+    "from": 591.08,
+    "to": 628.72,
+    "sentences": [
+     91,
+     96
+    ],
+    "words": [
+     1302,
+     1387
+    ],
+    "text": "طيب هو بقى بيعرف الـ component ده هيستخدمها في الفيديو ازاي بيدي context برضو لكل جزء في الفيديو ويحاول يشوف ايه الـ components اللي تنفع مع الـ context تاعها هينفع مع context او الصياق بتاع الجزء ده من الفيديو ويبدأ يختار مجموعة الـ motion graphics اللي تنفع في الجزء ده من الفيديو ويبدأ يحطهم كلهم او يحط الاحسن منهم او الانسب فالعملية دي بتوفر عليك جزء المانت او الجزء اليدوي ان انا ابدأ اختار بنفسي كل فيديو وانه هيقدر يعمل planning و direction للفيديو كله لوحده"
+   }
+  ],
+  "duration": 37.6,
+  "start": 591.08,
+  "end": 628.72,
+  "text": "طيب هو بقى بيعرف الـ component ده هيستخدمها في الفيديو ازاي بيدي context برضو لكل جزء في الفيديو ويحاول يشوف ايه الـ components اللي تنفع مع الـ context تاعها هينفع مع context او الصياق بتاع الجزء ده من الفيديو ويبدأ يختار مجموعة الـ motion graphics اللي تنفع في الجزء ده من الفيديو ويبدأ يحطهم كلهم او يحط الاحسن منهم او الانسب فالعملية دي بتوفر عليك جزء المانت او الجزء اليدوي ان انا ابدأ اختار بنفسي كل فيديو وانه هيقدر يعمل planning و direction للفيديو كله لوحده"
+ }
+}

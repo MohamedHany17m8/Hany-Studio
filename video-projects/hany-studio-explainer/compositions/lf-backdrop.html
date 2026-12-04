@@ -6,7 +6,14 @@
      THEMES: segments with their own look, crossfaded in and out (0.5 s, ease-out). "sponsor" (reference 188.5-266.5 s, the sponsor
      read): deep navy (#0a0f1c -> #05070d), a soft red glow left of centre (ACCENT), no grid, and a thin white progress line along
      the bottom edge that runs across the segment (a time indicator, so it grows at constant speed).
-     Use: { use: "lf-backdrop", start: 0, dur: D, track: 0, set: { DURATION: D, GRID: true, THEMES: [{ from, to, theme: "sponsor", accent }] } } -->
+     "mat" (the user, 2026-12-02, clipping-enhanced-studio: the reels' moving background "for long-form horizontal videos"):
+     the reel's cutting mat (cover-panel BACKGROUND "mat", measured on references/short-1) laid out for 16:9 in the house
+     colours (--mat tokens): a 49 px grid with a 2 px major line every 5 units, rulers along the TOP and BOTTOM edges (ticks
+     every unit, numbers 5, 10, 15 … every 5), the mat sliding LEFT 15 px/s (along its rulers, as the reel's slides up along
+     its side rulers), a protractor (arcs R10 / R15, 3°/15° ticks, labels) centred off the top-left corner turning slowly
+     counter-clockwise, and the reel's sheen. One mat layer is shared by every "mat" span (it fades in and out per span).
+     h.longform adds it under the side layout (camera window + screen card) automatically.
+     Use: { use: "lf-backdrop", start: 0, dur: D, track: 0, set: { DURATION: D, GRID: true, THEMES: [{ from, to, theme: "sponsor", accent }, { from, to, theme: "mat" }] } } -->
 <template id="lf-backdrop-template">
   <div data-composition-id="lf-backdrop" data-start="0" data-duration="1398.74" data-width="1920" data-height="1080">
     <div class="bd-base"></div><div class="bd-grid"></div><div class="bd-glow"></div><div class="bd-glow2"></div><div class="bd-vig"></div><div class="bd-themes"></div>
@@ -23,6 +30,24 @@
       [data-composition-id="lf-backdrop"] .bd-th.sponsor { background: radial-gradient(ellipse 80% 75% at 40% 40%, #0d1424 0%, #090d18 55%, #04060b 100%); }
       [data-composition-id="lf-backdrop"] .bd-th .th-glow { position: absolute; left: 150px; top: 240px; width: 960px; height: 620px; border-radius: 50%; }
       [data-composition-id="lf-backdrop"] .bd-th .th-prog { position: absolute; left: 0; bottom: 0; height: 4px; width: 1920px; background: rgba(255, 255, 255, .92); transform-origin: 0 50%; }
+      [data-composition-id="lf-backdrop"] .bd-th.mat { background: var(--mat, #121420); overflow: hidden; }
+      [data-composition-id="lf-backdrop"] .mat-grid { position: absolute; left: 0; top: 0; height: 1080px; }
+      [data-composition-id="lf-backdrop"] .mat-grid i { position: absolute; left: 0; right: 0; }
+      [data-composition-id="lf-backdrop"] .mat-grid .g-minor { top: 48px; height: 984px;
+        background-image: linear-gradient(90deg, var(--mat-minor) 1px, transparent 1px), linear-gradient(var(--mat-minor) 1px, transparent 1px);
+        background-size: 49px 100%, 100% 49px; background-position: 31px 0, 0 0; }
+      [data-composition-id="lf-backdrop"] .mat-grid .g-major { top: 0; bottom: 0;
+        background-image: linear-gradient(90deg, var(--mat-major) 2px, transparent 2px), linear-gradient(var(--mat-major) 2px, transparent 2px);
+        background-size: 245px 100%, 100% 245px; background-position: 30px 0, 0 47px; }
+      [data-composition-id="lf-backdrop"] .mat-grid .g-tick { height: 20px; background-image: linear-gradient(90deg, var(--mat-major) 2px, transparent 2px); background-size: 49px 100%; background-position: 30px 0; }
+      [data-composition-id="lf-backdrop"] .mat-grid .g-tt { top: 28px; } [data-composition-id="lf-backdrop"] .mat-grid .g-tb { top: 1032px; }
+      [data-composition-id="lf-backdrop"] .mat-grid span { position: absolute; width: 40px; text-align: center; font: 500 16px/20px var(--font-mono, monospace); color: var(--mat-ink); }
+      [data-composition-id="lf-backdrop"] .mat-arcs { position: absolute; overflow: visible; }
+      [data-composition-id="lf-backdrop"] .mat-arcs circle, [data-composition-id="lf-backdrop"] .mat-arcs line { stroke: var(--mat-ink); }
+      [data-composition-id="lf-backdrop"] .mat-arcs text { font: 500 15px var(--font-mono, monospace); fill: var(--mat-ink); }
+      [data-composition-id="lf-backdrop"] .mat-shade { position: absolute; inset: 0;
+        background: linear-gradient(115deg, transparent 30%, rgba(0, 0, 0, 0.10) 42%, transparent 52%, rgba(255, 255, 255, 0.06) 62%, transparent 72%),
+          radial-gradient(ellipse at 18% 22%, rgba(255, 255, 255, 0.08), transparent 62%); }
       [data-composition-id="lf-backdrop"] .bd-vig { position: absolute; inset: 0; background: radial-gradient(120% 95% at 50% 40%, transparent 58%, rgba(0, 0, 0, .5)); }
     </style>
     <script>
@@ -31,14 +56,56 @@
         const root = '[data-composition-id="lf-backdrop"]';
         const DURATION = 1398.74;   // EDIT
         const GRID = true;     // EDIT: the 96 px grid (false = plain)
-        const THEMES = [];     // EDIT: [{ from, to, theme: "sponsor", accent: "#e8193c", progress: true }]
+        const THEMES = [];     // EDIT: [{ from, to, theme: "sponsor", accent: "#e8193c", progress: true }, { from, to, theme: "mat" }]
+        // the cutting mat for 16:9 (reel cover-panel MAT, measured on references/short-1): 49 px units, slides left 15 px/s,
+        // protractor centred off the top-left corner turning 2.56°/s counter-clockwise
+        const MAT = { unit: 49, scroll: 15, cx: -120, cy: -160, radii: [10, 15], spin: 2.56, labelR: 810, ray: 108.8 };
         const tl = gsap.timeline({ paused: true });
         const $ = (s) => document.querySelector(root + " " + s);
         if (!GRID) $(".bd-grid").style.display = "none";
         tl.fromTo($(".bd-glow"), { x: -100 }, { x: 100, duration: 20, ease: "sine.inOut", repeat: Math.ceil(DURATION / 20), yoyo: true, immediateRender: false }, 0);   // motion-ok: ambient loop (the glow drifts forever)
         tl.fromTo($(".bd-glow2"), { x: 80, opacity: 0.6 }, { x: -140, opacity: 1, duration: 26, ease: "sine.inOut", repeat: Math.ceil(DURATION / 26), yoyo: true, immediateRender: false }, 0);   // motion-ok: ambient loop
+        // the cutting mat: ONE layer for every "mat" span (built once, faded in and out per span)
+        const mats = THEMES.filter((s) => s.theme === "mat");
+        if (mats.length) {
+          const U = MAT.unit, P5 = 5 * U, th = document.createElement("div"); th.className = "bd-th mat"; $(".bd-themes").appendChild(th);
+          // the ruler numbers ride the grid; the grid wraps every 5 units and the numbers move on by one, so it reads as endless
+          let labels = "";
+          for (let k = 0; k < 11; k++) { const x = 30 + k * P5 - 20; labels += '<span style="left:' + x + 'px;top:6px;"></span><span style="left:' + x + 'px;top:1056px;"></span>'; }
+          th.innerHTML = '<div class="mat-grid" data-layout-ignore style="width:' + (1920 + 2 * P5) + 'px;"><i class="g-minor"></i><i class="g-major"></i><i class="g-tick g-tt"></i><i class="g-tick g-tb"></i>' + labels + '</div>';
+          // protractor in its own coordinates (centre = 0,0, y down, angles from +x); one label set per quadrant so it never runs out
+          const R = 1300, rad = (a) => a * Math.PI / 180, pt = (r, a) => [(r * Math.cos(rad(a))).toFixed(1), (r * Math.sin(rad(a))).toFixed(1)];
+          let svg = "";
+          MAT.radii.forEach((u) => {
+            const r = u * U; svg += '<circle r="' + r + '" fill="none" stroke-width="2"/>';
+            for (let a = 0; a < 360; a += 3) { const big = a % 15 === 0, p = pt(r - (big ? 10 : 4), a), q = pt(r + (big ? 12 : 8), a); svg += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke-width="' + (big ? 2.5 : 1.5) + '"/>'; }
+          });
+          for (let k = 0; k < 4; k++) {
+            const o = k * 90;
+            MAT.radii.forEach((u) => { const p = pt(u * U - 32, 135 + o); svg += '<text x="' + p[0] + '" y="' + p[1] + '" text-anchor="middle" dominant-baseline="middle">R' + u + '</text>'; });
+            [[30, 150], [45, 135], [60, 120]].forEach((d) => { const p = pt(MAT.labelR, d[1] + o); svg += '<text x="' + p[0] + '" y="' + p[1] + '" text-anchor="middle" dominant-baseline="middle">' + d[0] + '°</text>'; });
+            const e = pt(R, MAT.ray + o); svg += '<line x1="0" y1="0" x2="' + e[0] + '" y2="' + e[1] + '" stroke-width="1.5"/>';
+          }
+          th.insertAdjacentHTML("beforeend", '<svg class="mat-arcs" data-layout-ignore width="' + 2 * R + '" height="' + 2 * R + '" viewBox="' + -R + ' ' + -R + ' ' + 2 * R + ' ' + 2 * R + '" style="left:' + (MAT.cx - R) + 'px;top:' + (MAT.cy - R) + 'px;">' + svg + '</svg><div class="mat-shade"></div>');
+          const grid = th.querySelector(".mat-grid"), arcs = th.querySelector(".mat-arcs"), spans = th.querySelectorAll(".mat-grid span");
+          gsap.set(arcs, { transformOrigin: "50% 50%" });
+          let base = -1;
+          const slide = { t: 0 }, draw = () => {
+            const O = MAT.scroll * slide.t, b = Math.floor(O / P5);
+            gsap.set(grid, { x: -(O - b * P5) });
+            if (b !== base) { base = b; spans.forEach((el, i) => { el.textContent = String(5 * (b + (i >> 1) + 1)); }); }
+          };
+          draw();
+          tl.fromTo(slide, { t: 0 }, { t: DURATION, duration: DURATION, ease: "none", onUpdate: draw, immediateRender: false }, 0);   // motion-ok: ambient drift of the mat texture (continuous)
+          tl.fromTo(arcs, { rotation: 0 }, { rotation: -MAT.spin * DURATION, duration: DURATION, ease: "none", immediateRender: false }, 0);   // motion-ok: ambient spin of the mat arcs (continuous)
+          gsap.set(th, { opacity: 0 }); tl.set(th, { opacity: 0 }, 0);
+          mats.forEach((s) => {
+            tl.fromTo(th, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, s.from);
+            tl.fromTo(th, { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, Math.max(s.from + 0.5, s.to - 0.5));
+          });
+        }
         // segment themes: a full-frame layer that fades in over the house look and out again
-        THEMES.forEach((s) => {
+        THEMES.filter((s) => s.theme !== "mat").forEach((s) => {
           const th = document.createElement("div"); th.className = "bd-th " + (s.theme || "sponsor"); $(".bd-themes").appendChild(th);
           const g = document.createElement("div"); g.className = "th-glow"; g.style.background = `radial-gradient(closest-side, ${s.accent || "#e8193c"}38, transparent)`; th.appendChild(g);
           gsap.set(th, { opacity: 0 }); tl.set(th, { opacity: 0 }, 0);

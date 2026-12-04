@@ -10,14 +10,15 @@ export default function Home() {
   const go = useOS((s) => s.go);
   const reels = ix.projects.filter((p) => p.renders.length).sort((a, b) => b.renders[0].mtime - a.renders[0].mtime);
   const renders = ix.projects.reduce((s, p) => s + p.renders.length, 0);
+  const clips = ix.projects.filter((p) => p.meta?.parent && !p.pixelOf).length, pixel = ix.projects.filter((p) => p.pixelOf).length;   // reels cut from a long video sit in its clips folder
   const stats = [
-    { label: "Videos", value: ix.projects.length, page: "projects" as const },
+    { label: "Videos", value: ix.projects.length - clips - pixel, page: "projects" as const },
     { label: "Renders", value: renders, page: "projects" as const },
     { label: "Components", value: ix.components.length, page: "library" as const },
     { label: "Skills", value: ix.skills.length, page: "skills" as const },
   ];
   const detail: Record<string, string> = {
-    projects: `${ix.projects.length} videos, ${renders} renders`, library: `${ix.components.filter((c) => c.family === "reel").length} reel, ${ix.components.filter((c) => c.family === "longform").length} long-form`,
+    projects: `${ix.projects.length - clips - pixel} videos, ${clips} clips, ${pixel} pixel versions, ${renders} renders`, library: `${ix.components.filter((c) => c.family === "reel").length} reel, ${ix.components.filter((c) => c.family === "longform").length} long-form`,
     brand: `${ix.brand.tokens.length} tokens, ${ix.brand.fonts.length} fonts`, skills: `${ix.skills.length} skills`, captures: `${ix.captures.length} recordings`, references: `${ix.references.length} references`,
     sound: `${ix.sound.sfx.length} effects, ${ix.sound.music.length} music`, character: `${ix.character.groups.reduce((s, g) => s + g.files.length, 0)} sprites`, logos: `${ix.logos.length} logos`, scripts: `${ix.scripts.npm.length} commands`, files: "Every folder",
   };

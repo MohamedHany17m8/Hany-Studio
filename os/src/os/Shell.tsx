@@ -4,23 +4,24 @@
 //   < 720 px    no side bar; sections and items are two horizontal tab bars under the header
 // Search lives in the header; its results are a page (#/search?q=), never a pop-up.
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { GitBranch, Monitor, Moon, PanelRightClose, PanelRightOpen, RefreshCw, Search, Sun, X } from "lucide-react";
+import { Folder, FolderOpen, GitBranch, Monitor, Moon, PanelRightClose, PanelRightOpen, RefreshCw, Search, Sun, X } from "lucide-react";
 import { useTheme, type ThemeMode } from "../lib/theme";
 import { useOS, type Page } from "../lib/store";
 import { PAGES, page } from "../apps/registry";
-import { refreshIndex, useIndex, type Index } from "../lib/api";
+import { refreshIndex, useIndex, videoList, type Index } from "../lib/api";
 import { allHits, search } from "../lib/search";
 import { cx } from "../ui/kit";
 import { PeekLayer, usePeek } from "../ui/live";
 
-interface Child { value: string; label: string; sub?: string }
+// folder / indent / num: the Videos page's clip folders (a long video's clips, numbered, under it)
+interface Child { value: string; label: string; sub?: string; folder?: boolean; open?: boolean; indent?: boolean; num?: number }
 interface Sub { param: string; def: string; items: Child[] }
 
-function subnav(ix: Index, p: Page): Sub | null {
+function subnav(ix: Index, p: Page, params: Record<string, string> = {}): Sub | null {
   switch (p) {
     case "edit": return { param: "project", def: ix.projects.find((x) => x.compositions.length)?.name || "apinex-reel", items: ix.projects.filter((x) => x.compositions.length).map((x) => ({ value: x.name, label: x.title, sub: x.format === "vertical" ? "9:16" : "16:9" })) };
     case "clips": return { param: "project", def: ix.projects.find((x) => x.clips)?.name || "hany-studio-explainer", items: ix.projects.filter((x) => x.clips).map((x) => ({ value: x.name, label: x.title, sub: "clips" })) };
-    case "projects": return { param: "project", def: "apinex-reel", items: ix.projects.map((x) => ({ value: x.name, label: x.title, sub: x.format === "vertical" ? "9:16" : "16:9" })) };
+    case "projects": return { param: "project", def: "apinex-reel", items: videoList(ix, params.project) };
     case "library": return { param: "filter", def: "all", items: [
       { value: "all", label: "All", sub: String(ix.components.length) }, { value: "reel", label: "Reel", sub: String(ix.components.filter((c) => c.family === "reel").length) },
       { value: "scenes", label: "Scenes", sub: String(ix.components.filter((c) => c.group === "scenes").length) }, { value: "overlays", label: "Overlays", sub: String(ix.components.filter((c) => c.group === "overlays").length) },
@@ -30,13 +31,13 @@ function subnav(ix: Index, p: Page): Sub | null {
     case "skills": return { param: "skill", def: "style-reel", items: ix.skills.map((s) => ({ value: s.name, label: s.name })) };
     case "captures": return { param: "capture", def: "", items: [{ value: "", label: "All", sub: String(ix.captures.length) }, ...ix.captures.map((c) => ({ value: c.name, label: c.name }))] };
     case "references": return { param: "ref", def: "short-1", items: ix.references.map((r) => ({ value: r.name, label: r.name, sub: (r.meta?.height || 0) > (r.meta?.width || 0) ? "9:16" : "16:9" })) };
-    case "character": return { param: "tab", def: "live", items: [{ value: "live", label: "Live rig" }, { value: "sprites", label: "Sprites" }, { value: "docs", label: "How it works" }] };
+    case "character": return { param: "tab", def: "start", items: [{ value: "start", label: "Start here" }, { value: "images", label: "Make the images" }, { value: "import", label: "Build the character" }, { value: "adjust", label: "Change it" }, { value: "convert", label: "Convert videos" }, { value: "3d", label: "The 3D character" }, { value: "sprites", label: "All sprites" }, { value: "docs", label: "Documents" }] };
     case "scripts": return { param: "script", def: "reel:build", items: [...ix.scripts.npm.map((s) => ({ value: s.name, label: s.name })), ...ix.scripts.python.map((s) => ({ value: s.name, label: s.name }))] };
     case "files": return { param: "path", def: "", items: ["", "brand", "library", "video-projects", "references", "captures", "scripts", ".claude/skills"].map((d) => ({ value: d, label: d || "Project" })) };
     default: return null;
   }
 }
-const count = (ix: Index | null, p: Page) => ix ? ({ projects: ix.projects.length, library: ix.components.length, brand: ix.brand.tokens.length, skills: ix.skills.length, captures: ix.captures.length, references: ix.references.length, sound: ix.sound.sfx.length + ix.sound.music.length, character: ix.character.groups.reduce((s, g) => s + g.files.length, 0), logos: ix.logos.length, scripts: ix.scripts.npm.length } as Record<string, number>)[p] : undefined;
+const count = (ix: Index | null, p: Page) => ix ? ({ projects: ix.projects.filter((x) => !x.meta?.parent && !x.pixelOf).length, library: ix.components.length, brand: ix.brand.tokens.length, skills: ix.skills.length, captures: ix.captures.length, references: ix.references.length, sound: ix.sound.sfx.length + ix.sound.music.length, character: ix.character.groups.reduce((s, g) => s + g.files.length, 0), logos: ix.logos.length, scripts: ix.scripts.npm.length } as Record<string, number>)[p] : undefined;
 
 export function Logo({ size = 28 }: { size?: number }) {
   return (
@@ -76,7 +77,7 @@ function SideNav({ ix, full, onToggle }: { ix: Index | null; full: boolean; onTo
       <div className="flex-1 overflow-y-auto py-2.5 px-2.5 space-y-0.5">
         {PAGES.filter((p) => p.nav).map((p) => {
           const active = p.id === current;
-          const sub = active && ix ? subnav(ix, p.id) : null;
+          const sub = active && ix ? subnav(ix, p.id, route.params) : null;
           const Icon = p.icon;
           const n = count(ix, p.id);
           return (
@@ -92,8 +93,10 @@ function SideNav({ ix, full, onToggle }: { ix: Index | null; full: boolean; onTo
                   {sub.items.map((c) => {
                     const on = (route.params[sub.param] ?? sub.def) === c.value && route.page !== "file";
                     return (
-                      <button key={c.value || "_"} onClick={() => go(p.id, c.value ? { [sub.param]: c.value } : {})}
-                        className={cx("w-full flex items-center gap-2 h-7 px-2 rounded-md text-left transition-colors duration-150", on ? "text-fg font-semibold bg-sunken" : "text-muted hover:text-fg hover:bg-sunken/70")}>
+                      <button key={c.value || "_"} onClick={() => go(p.id, c.value ? { [sub.param]: c.value } : {})} title={c.folder || c.indent ? c.label : undefined}
+                        className={cx("w-full flex items-center gap-2 h-7 px-2 rounded-md text-left transition-colors duration-150", c.indent && "pl-5", on ? "text-fg font-semibold bg-sunken" : c.open ? "text-fg font-medium hover:bg-sunken/70" : "text-muted hover:text-fg hover:bg-sunken/70")}>
+                        {c.folder && (c.open ? <FolderOpen size={14} className="text-brand shrink-0" /> : <Folder size={14} className="text-brand shrink-0" fill="currentColor" fillOpacity={0.2} />)}
+                        {c.num != null && <span className="font-mono text-[10.5px] text-faint w-3.5 text-right shrink-0 tabular">{c.num}</span>}
                         <span className="text-[12.5px] truncate flex-1">{c.label}</span>
                         {c.sub && <span className="text-[10.5px] text-faint font-mono shrink-0">{c.sub}</span>}
                       </button>
@@ -176,7 +179,7 @@ function Header({ ix, full }: { ix: Index | null; full: boolean }) {
   const { route, current } = useCurrent();
   const go = useOS((s) => s.go);
   const def = page(current);
-  const sub = ix ? subnav(ix, current) : null;
+  const sub = ix ? subnav(ix, current, route.params) : null;
   const item = sub?.items.find((c) => c.value === (route.params[sub.param] ?? sub.def));
   const crumb = route.page === "search" ? "Search" : route.page === "file" ? route.params.path?.split("/").pop() : route.params.component || (item && item.value !== sub?.def ? item.label : item?.label);
   return (
@@ -241,13 +244,18 @@ export function Shell() {
   const [vw, setVw] = useState(window.innerWidth);
   const [pref, setPref] = useState<string>(() => { try { return localStorage.getItem("hs-nav") || "auto"; } catch { return "auto"; } });
   useEffect(() => { const r = () => setVw(window.innerWidth); window.addEventListener("resize", r); return () => window.removeEventListener("resize", r); }, []);
-  const full = vw >= 720 && (pref === "open" || (pref === "auto" && vw >= 1024 && route.page !== "edit" && route.page !== "clips"));
+  const full = vw >= 720 && (pref === "open" || (pref === "auto" && vw >= 1024 && route.page !== "edit" && route.page !== "clips" && !(route.page === "character" && route.params.tab === "convert")));
   // focus mode (Edit page): no sidebar and no header, the videos and the library get the whole window
   const focus = route.page === "edit" && route.params.mode === "focus";
   const toggleNav = () => { const n = full ? "closed" : "open"; setPref(n); try { localStorage.setItem("hs-nav", n); } catch { /* private window */ } };
   const def = route.page === "search" ? null : page(route.page);
   const main = useRef<HTMLElement>(null);
-  const key = route.page + "|" + (route.params.project || route.params.skill || route.params.ref || route.params.component || route.params.script || route.params.capture || route.params.path || route.params.filter || "");
+  // the header's real height (one row, or two with the tab bar) as --hdr, for working pages that fill the window exactly
+  useEffect(() => {
+    const h = main.current?.querySelector("header"); if (!h) return;
+    const ro = new ResizeObserver(() => main.current?.style.setProperty("--hdr", h.offsetHeight + "px")); ro.observe(h); return () => ro.disconnect();
+  }, [focus]);
+  const key = route.page + "|" + (route.params.project || route.params.skill || route.params.ref || route.params.component || route.params.script || route.params.capture || route.params.path || route.params.filter || "") + (route.page === "character" ? route.params.tab || "" : "");
   useEffect(() => { main.current?.scrollTo({ top: 0 }); usePeek.getState().hide(); }, [key]);
   useEffect(() => { document.title = (def ? def.name : "Search") + " · Hany Studio"; }, [def?.name]);
   return (

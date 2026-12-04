@@ -1,0 +1,20 @@
+{
+  "note": "YouTube Shorts post text (the Videos page shows it with copy buttons). {full} = the full video's link: set it as `youtube` in the long video's meta.json.",
+  "youtube": {
+    "title": "مش عايز تصوّر نفسك؟ شخصية Pixel Art تقدّم بدالك 🎮",
+    "description": "مش لازم كاميرا ولا Setup: صوتك، أو صوت من ElevenLabs، وشخصية Pixel Art بتتحرك وتتكلم بدالك.\nوClaude Code بيساعدك تعمل كل Frame بتتحرك فيه.\n\n🎥 الفيديو الكامل: {full}\n⭐ المشروع مجاني ومفتوح المصدر: https://github.com/MohamedHany17m8/Hany-Studio\n\n#ClaudeCode #PixelArt #AI #Shorts",
+    "tags": [
+      "Claude Code",
+      "AI",
+      "مونتاج",
+      "مونتاج بالذكاء الاصطناعي",
+      "AI video editing",
+      "Shorts",
+      "ElevenLabs",
+      "pixel art",
+      "faceless YouTube",
+      "AI voice"
+    ]
+  },
+  "pinned": "📌 الفيديو الكامل (إزاي اتعمل Hany Studio وكل الأدوات اللي فيه): {full}"
+}

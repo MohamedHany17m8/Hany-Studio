@@ -3,7 +3,10 @@
 //   beats.js:  return h.longform({ D, scenes, overlays, shots, notes })
 //   scenes:    [{ id, from, to, type, data, mode }]   type -> lf-<type> (steps -> lf-<data.style>), mode: hide | pip | left | end
 //   overlays:  [{ id, from, to, type, data }]          over the speaker, tracks 6-8 (the lowest free one)
-//   recordings: [{ id, from, to, file, mediaFrom, frame: { x, y, w, h }, scroll }]  screen recordings of public pages
+//   recordings: [{ id, from, to, file, mediaFrom, frame: { x, y, w, h }, scroll, mode, in, inFrom, inTo, srcSize, radius, border, rise, track }]
+//              screen recordings of public pages, or any other video of the repo (in: its path, e.g. another project's render;
+//              inFrom / inTo trim it): rounded (radius), framed (border) and rising in (rise) when asked; mode "hide" hides the
+//              presenter while they play (a wall of reels, K.reels); each needs its own track when several play at once
 //              (npm run capture -> captures/<file>; prepared into assets/broll/), full frame by default, UNDER the character
 //              window (the reference's speaker sits over the page). A scene with `under: true` (an app canvas drawn by a
 //              component) goes there too (track 2), so the character window stays on top of it.
@@ -81,7 +84,7 @@ function autoCamera(stretches, starts, from) {
 
 // Sound design for a long-form video (library/sound.js `auto`): a sound for every scene, overlay, element inside a graphic,
 // photo, camera zoom and window change. Returns sfx rows { file, at, track, volume }.
-function autoSfx(root, scenes, overlays, cam, windows) {
+function autoSfx(root, scenes, overlays, cam, windows, recordings = []) {
   // the user's palette by context (library/sfx/sfx-map.md), varied (scripts/lib/reel-sfx.js vary)
   const ev = [], add = (ctx, t) => { if (t != null && t >= 0) ev.push({ ctx, t }); };
   const inner = (data) => { const ts = []; for (const k in data) if (Array.isArray(data[k])) data[k].forEach((x) => { if (x && typeof x.at === "number") ts.push(x); }); return ts; };
@@ -100,6 +103,8 @@ function autoSfx(root, scenes, overlays, cam, windows) {
     else if (ov.type === "subscribe") { add("buildup", first - 0.9); add("positive", first + 0.2); }
     else { add("overlay", first - 0.02); inner(ov.data).forEach((x) => add("item", x.at - 0.02)); }
   }
+  // a video card appears; a wall of reels (cards rising 0.12 s apart) gets ONE sound, not one per card
+  recordings.filter((r, i, a) => i === 0 || r.from - a[i - 1].from > 0.6).forEach((r) => add("image", r.from - 0.02));
   cam.filter((r) => r.zoom && r.zoom !== 1 && r.dur >= 0.5).forEach((r) => add("zoom", r.t - 0.05));
   windows.forEach((t) => add("window", t - 0.05));
   return require("./reel-sfx").vary(root, ev);
@@ -147,6 +152,15 @@ function assemble(h, root, o) {
     // only while the camera fills the frame
     presenter = { speaker: o.presenter.speaker, screen: o.presenter.screen, frames: dedupe(FRAMES, "mode"),
       shots: SHOTS.filter((r) => r.t > 0).map((r) => ({ t: r.t, zoom: r.zoom || 1, dur: r.dur, ease: r.ease })) };
+    // the side layout (camera window + screen card, presenter-video.js) sits on the moving cutting mat (lf-backdrop THEMES
+    // "mat"): one span per side stretch, held 0.5 s past its end so it fades out under the next graphic or the full camera.
+    // A wall of reels (recordings with mode "hide", K.reels) stands on the same mat.
+    const fr = presenter.frames, mat = [], spans = [];
+    fr.forEach((f, i) => { if (f.mode === "side") spans.push([f.t, i + 1 < fr.length ? fr[i + 1].t : D]); });
+    (o.recordings || []).forEach((r) => { if (r.mode === "hide") spans.push([r.from, r.to]); });
+    spans.sort((a, b) => a[0] - b[0]).forEach(([s0, s1]) => { const last = mat[mat.length - 1];
+      if (last && s0 - last.to < 1) last.to = r2(Math.min(D, Math.max(last.to, s1 + 0.5))); else mat.push({ from: r2(s0), to: r2(Math.min(D, s1 + 0.5)), theme: "mat" }); });
+    if (mat.length) layers[0].set.THEMES = (layers[0].set.THEMES || []).concat(mat);
   } else layers.push({ use: "pixel-character", start: 0, dur: D, track: 3, set: {
     ART: h.look(o.look), MOUTH: h.lipsync(), NODS: h.autoNods(), ACTS: [...h.autoActs({ seed: o.actsSeed || 5 })],
     SHOTS, FRAMES: dedupe(FRAMES, "mode"), SEED: o.seed || 11, DURATION: D } });
@@ -168,13 +182,14 @@ function assemble(h, root, o) {
     layers.push({ use: component(ov.type, ov.data), id: "o-" + ov.id, start: r2(ov.from), dur: r2(to - ov.from), track: tr, set: settings(ov.data, ov.from, r2(to - ov.from)) });
   }
   const recs = (o.recordings || []).map((r) => ({ id: "rec-" + r.id, start: r2(r.from), dur: r2(r.to - r.from), src: "assets/broll/" + r.file, mediaStart: r.mediaFrom || 0,
-    frame: r.frame, srcSize: r.srcSize || { w: 1280, h: 720 }, scroll: r.scroll || [], track: 2 }));
-  const media = (o.recordings || []).map((r) => ({ in: "captures/" + r.file, out: r.file }));
+    frame: r.frame, srcSize: r.srcSize || { w: 1280, h: 720 }, scroll: r.scroll || [], track: r.track || 2, radius: r.radius, border: r.border, rise: r.rise }));
+  const media = (o.recordings || []).filter((r, i, a) => a.findIndex((x) => x.file === r.file) === i)
+    .map((r) => ({ in: r.in || "captures/" + r.file, out: r.file, from: r.inFrom, to: r.inTo }));
   layers.sort((a, b) => a.track - b.track);                       // DOM order = stacking order = track
   let sfx = o.sfx || [];
   if (o.sfxAuto) {
-    const fr = dedupe(FRAMES, "mode"), win = fr.filter((f, i) => i > 0 && (f.mode === "pip" || (f.mode === "full" && fr[i - 1].mode === "pip"))).map((f) => f.t);
-    sfx = autoSfx(root, scenes, overlays, SHOTS, win).concat(sfx).sort((a, b) => a.at - b.at);
+    const fr = dedupe(FRAMES, "mode"), W = (m) => m === "pip" || m === "side", win = fr.filter((f, i) => i > 0 && (W(f.mode) || (f.mode === "full" && W(fr[i - 1].mode)))).map((f) => f.t);
+    sfx = autoSfx(root, scenes, overlays, SHOTS, win, o.recordings || []).concat(sfx).sort((a, b) => a.at - b.at);
   }
   return { format: "horizontal", duration: D, audio: o.audio || "assets/narration.wav", layers, screens: recs, media: media.concat(o.media || []), presenter,
     sfx, sound: o.sound, theme: o.theme, notes: o.notes || [] };
